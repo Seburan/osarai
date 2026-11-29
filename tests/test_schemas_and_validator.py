@@ -807,3 +807,174 @@ def test_validator_cross_file_invariants_and_warnings(sample_repo: Path) -> None
     assert "ASSET_SHA256_MISMATCH" in codes
     assert "DISALLOWED_YOUTUBE_CHANNEL" in codes
     assert "BO_SHA256_MISSING" in codes
+
+
+def test_emc_subject_control_chars_duplicates_and_pedagogical_warnings(
+    sample_repo: Path, tmp_path: Path
+) -> None:
+    """Vérifie la matière `emc`, le rejet des caractères de contrôle/doublons et les warnings."""
+    from osarai.schemas import CurriculumFile, ThemeMeta
+
+    # 1) Validation de la 8ème matière dédiée `emc` (`subject_code: "emc"`, préfixe `c4-emc-*`)
+    emc_curr = CurriculumFile.model_validate(
+        {
+            "schema_version": 1,
+            "cycle": "cycle-4",
+            "subject": "emc",
+            "subject_code": "emc",
+            "subject_label": "Enseignement Moral et Civique (EMC)",
+            "bo_sources": [
+                {
+                    "title": "Programme d'EMC Cycle 4",
+                    "producer": "Ministère de l'Éducation nationale",
+                    "publication_date": "2024-06-13",
+                    "url": "https://eduscol.education.gouv.fr/document/99999/download",
+                    "license_spdx": "Etalab-2.0",
+                    "license_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+                    "sha256": "c" * 64,
+                }
+            ],
+            "themes": [
+                {
+                    "theme_slug": "egalite-et-discriminations",
+                    "title": "L'égalité et la lutte contre les discriminations",
+                    "macro_theme_bo": "EMC 5e",
+                    "reperes_levels": ["5eme"],
+                    "attendus_bo": ["Comprendre le principe républicain d'égalité."],
+                    "scope_exclusions": ["Contentieux constitutionnel approfondi."],
+                }
+            ],
+        }
+    )
+    assert emc_curr.subject == "emc"
+    emc_meta = ThemeMeta.model_validate(
+        {
+            "schema_version": 1,
+            "cycle": "cycle-4",
+            "subject": "emc",
+            "subject_code": "emc",
+            "theme_slug": "egalite-et-discriminations",
+            "title": "L'égalité et la lutte contre les discriminations",
+            "reperes_levels": ["5eme"],
+            "scope_exclusions": ["Contentieux constitutionnel approfondi."],
+            "qa_status": "hitl_verified",
+            "key_concepts": [
+                {
+                    "concept_id": "principe-egalite",
+                    "label": "Principe d'égalité",
+                    "reperes_level": "5eme",
+                }
+            ],
+            "last_card_seq": 1,
+            "last_quiz_seq": 1,
+            "retired_ids": ["c4-emc-egalite-et-discriminations-c0001"],
+        }
+    )
+    assert emc_meta.id_prefix == "c4-emc-egalite-et-discriminations"
+
+    # 2) Rejet des caractères de contrôle YAML (`\f` issu de `"\frac"`, `\t` issu de `"\text"`)
+    bad_yaml = tmp_path / "bad_escapes.yaml"
+    bad_yaml.write_text(
+        r'frac_corrompue: "\\(\frac{1}{2}\\)"'
+        + "\n"
+        + r'text_corrompu: "\\(\text{CO}_2\\)"'
+        + "\n",
+        encoding="utf-8",
+    )
+    loaded_bad = load_yaml(bad_yaml)
+    with pytest.raises(ValidationError, match="contrôle ASCII"):
+        Flashcard(
+            concept_id="c1",
+            reperes_level="5eme",
+            priority="essentiel",
+            type="basic",
+            front="Formule ?",
+            back=loaded_bad["frac_corrompue"],
+        )
+    with pytest.raises(ValidationError, match="tabulation"):
+        Flashcard(
+            concept_id="c1",
+            reperes_level="5eme",
+            priority="essentiel",
+            type="basic",
+            front="Gaz ?",
+            back=loaded_bad["text_corrompu"],
+        )
+
+    # 3) Deux cartes visuelles avec le même énoncé mais des `occlusions` distinctes sont permises
+    theme_dir = sample_repo / "content" / "cycle-4" / "svt" / "la-respiration"
+    dump_yaml_roundtrip(
+        theme_dir / "flashcards.yaml",
+        lambda d: d["cards"].__setitem__(
+            3,
+            {
+                "id": "c4-svt-la-respiration-c0004",
+                "concept_id": "echanges-alveolaires",
+                "reperes_level": "5eme",
+                "priority": "essentiel",
+                "type": "basic",
+                "front": d["cards"][0]["front"],
+                "back": "Le dioxyde de carbone",
+                "asset_id": "alveoles",
+                "asset_role": "front_occluded",
+                "occlusions": [
+                    {
+                        "id": "occ-diff",
+                        "x": 55.0,
+                        "y": 60.0,
+                        "w": 20.0,
+                        "h": 10.0,
+                        "role": "target",
+                        "badge": "?",
+                    }
+                ],
+            },
+        ),
+    )
+    assert validate_target(sample_repo).ok
+
+    # 4) Avertissements de calibrage pédagogique (sans bloquer) puis doublons bloquants
+    dump_yaml_roundtrip(
+        theme_dir / "flashcards.yaml",
+        lambda d: [c.__setitem__("priority", "essentiel") for c in d["cards"]],
+    )
+    dump_yaml_roundtrip(
+        theme_dir / "quiz.yaml",
+        lambda d: [
+            (
+                q.__setitem__("difficulty", "facile"),
+                q.__setitem__("concept_id", "echanges-alveolaires"),
+            )
+            for q in d["questions"]
+        ],
+    )
+    calib_rep = validate_target(sample_repo)
+    assert calib_rep.ok
+    calib_warns = {w.code for w in calib_rep.warnings}
+    assert "PRIORITY_BALANCE_WARNING" in calib_warns
+    assert "UNCOVERED_CONCEPT_IN_QUIZ" in calib_warns
+    assert "QUIZ_DIFFICULTY_WARNING" in calib_warns
+
+    # Injection d'un doublon exact de carte et de QCM -> erreurs bloquantes
+    dump_yaml_roundtrip(
+        theme_dir / "flashcards.yaml",
+        lambda d: d["cards"][5].__setitem__("front", d["cards"][4]["front"]),
+    )
+    dump_yaml_roundtrip(
+        theme_dir / "quiz.yaml",
+        lambda d: d["questions"][1].__setitem__("question", d["questions"][0]["question"]),
+    )
+    dup_rep = validate_target(sample_repo)
+    assert not dup_rep.ok
+    dup_codes = {e.code for e in dup_rep.errors}
+    assert "DUPLICATE_CARD_PROMPT" in dup_codes
+    assert "DUPLICATE_QUIZ_QUESTION" in dup_codes
+
+
+def test_real_repository_pilot_themes_pass_with_zero_warnings() -> None:
+    """Confirme que les 3 thèmes pilotes réels du dépôt passent sans erreur ni avertissement."""
+    real_root = Path(__file__).resolve().parents[1]
+    report = validate_target(real_root)
+    assert report.ok, [i.to_dict() for i in report.issues]
+    assert report.checked_themes >= 3
+    assert report.warnings == []

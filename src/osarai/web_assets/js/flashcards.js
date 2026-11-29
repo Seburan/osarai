@@ -92,6 +92,27 @@ export function buildAssetFigure(asset, role, occlusions, isRevealed) {
   return { figure, container, details, img };
 }
 
+export function hasOpenOverlay() {
+  if (document.querySelector("dialog[open]")) return true;
+  const toolsPopover = document.getElementById("header-tools-popover");
+  if (!toolsPopover) return false;
+  if (toolsPopover.classList.contains(":popover-open")) return true;
+  try {
+    return toolsPopover.matches(":popover-open");
+  } catch {
+    return false;
+  }
+}
+
+export function shuffleCopy(items) {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
 export function initFlashcards({
   themeData,
   getGrade,
@@ -101,10 +122,12 @@ export function initFlashcards({
   openFlagModal,
   requestPersist,
 }) {
+  const panel = document.getElementById("panel-flashcards");
   const stage = document.getElementById("flashcards-stage");
   if (!stage || !themeData || !Array.isArray(themeData.flashcards)) return;
 
   const filterButtons = Array.from(document.querySelectorAll("[data-card-filter]"));
+  const shuffleBtn = document.getElementById("btn-shuffle-cards");
   const reviewCountEl = document.getElementById("review-only-count");
   const allLevelsWrap = document.getElementById("cards-all-levels-wrap");
   const allLevelsToggle = document.getElementById("cards-all-levels-toggle");
@@ -112,8 +135,16 @@ export function initFlashcards({
 
   let activeFilter = "all";
   let includeAllLevels = false;
+  let isShuffled = false;
+  let shuffledRank = null;
   let currentIndex = 0;
   let isRevealed = false;
+  let pendingSpaceReveal = false;
+
+  function rebuildShuffleOrder() {
+    const shuffledIds = shuffleCopy(themeData.flashcards.map((c) => c.item_id));
+    shuffledRank = new Map(shuffledIds.map((id, idx) => [id, idx]));
+  }
 
   function getDeck() {
     const grade = getGrade();
@@ -154,15 +185,21 @@ export function initFlashcards({
       reviewCountEl.textContent = `(${reviewTotal})`;
     }
 
+    let filtered = gradeFiltered;
     if (activeFilter === "essentiel") {
-      return gradeFiltered.filter((c) => c.priority === "essentiel");
-    }
-    if (activeFilter === "a_revoir") {
-      return gradeFiltered.filter(
+      filtered = gradeFiltered.filter((c) => c.priority === "essentiel");
+    } else if (activeFilter === "a_revoir") {
+      filtered = gradeFiltered.filter(
         (c) => cardStates[c.item_id] && cardStates[c.item_id].state === "a_revoir"
       );
     }
-    return gradeFiltered;
+
+    if (isShuffled && shuffledRank) {
+      return [...filtered].sort(
+        (a, b) => (shuffledRank.get(a.item_id) ?? 0) - (shuffledRank.get(b.item_id) ?? 0)
+      );
+    }
+    return filtered;
   }
 
   function markCardState(itemId, state) {
@@ -360,8 +397,20 @@ export function initFlashcards({
       activeFilter = btn.dataset.cardFilter || "all";
       for (const b of filterButtons) {
         const selected = b === btn;
-        b.classList.toggle("is-active", selected);
         b.setAttribute("aria-pressed", selected ? "true" : "false");
+      }
+      currentIndex = 0;
+      isRevealed = false;
+      render();
+    });
+  }
+
+  if (shuffleBtn) {
+    shuffleBtn.addEventListener("click", () => {
+      isShuffled = !isShuffled;
+      shuffleBtn.setAttribute("aria-pressed", isShuffled ? "true" : "false");
+      if (isShuffled) {
+        rebuildShuffleOrder();
       }
       currentIndex = 0;
       isRevealed = false;
@@ -377,6 +426,76 @@ export function initFlashcards({
       render();
     });
   }
+
+  function canHandleStudyKey(event) {
+    if (!panel || panel.hasAttribute("hidden")) return false;
+    if (event.defaultPrevented || event.isComposing) return false;
+    if (event.ctrlKey || event.altKey || event.metaKey) return false;
+    if (hasOpenOverlay()) return false;
+    const tgt = event.target instanceof Element ? event.target : null;
+    if (tgt && tgt.closest('input, textarea, select, [contenteditable], [role="tablist"]')) {
+      return false;
+    }
+    return true;
+  }
+
+  document.addEventListener("keydown", (event) => {
+    if (!canHandleStudyKey(event)) return;
+    const deck = getDeck();
+    if (deck.length === 0) return;
+
+    const tgt = event.target instanceof Element ? event.target : null;
+    const onNativeInteractive = Boolean(tgt && tgt.closest("button, a[href], summary"));
+
+    if (event.key === " " && !onNativeInteractive && !isRevealed) {
+      event.preventDefault();
+      if (!event.repeat) {
+        pendingSpaceReveal = true;
+      }
+      return;
+    }
+
+    if (event.repeat) return;
+
+    if (event.key === "Enter" && !onNativeInteractive && !isRevealed) {
+      event.preventDefault();
+      isRevealed = true;
+      render();
+      return;
+    }
+
+    if ((event.key === "1" || event.key === "2") && isRevealed) {
+      event.preventDefault();
+      const currentCard = deck[Math.min(currentIndex, deck.length - 1)];
+      markCardState(currentCard.item_id, event.key === "1" ? "a_revoir" : "connu");
+      isRevealed = false;
+      const nextDeck = getDeck();
+      currentIndex = nextDeck.length ? (currentIndex + 1) % nextDeck.length : 0;
+      render();
+      return;
+    }
+
+    if (event.key === "ArrowLeft" && deck.length > 1) {
+      event.preventDefault();
+      isRevealed = false;
+      currentIndex = (currentIndex - 1 + deck.length) % deck.length;
+      render();
+    } else if (event.key === "ArrowRight" && deck.length > 1) {
+      event.preventDefault();
+      isRevealed = false;
+      currentIndex = (currentIndex + 1) % deck.length;
+      render();
+    }
+  });
+
+  document.addEventListener("keyup", (event) => {
+    if (event.key !== " " || !pendingSpaceReveal) return;
+    pendingSpaceReveal = false;
+    if (!canHandleStudyKey(event) || isRevealed) return;
+    event.preventDefault();
+    isRevealed = true;
+    render();
+  });
 
   window.addEventListener("osarai:grade-changed", () => {
     currentIndex = 0;

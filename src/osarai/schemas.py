@@ -19,6 +19,7 @@ CYCLE_CODE_MAP: dict[str, str] = {
 SUBJECT_CODE_MAP: dict[str, str] = {
     "svt": "svt",
     "histoire-geographie": "hg",
+    "emc": "emc",
     "mathematiques": "maths",
     "physique-chimie": "pc",
     "francais": "fr",
@@ -37,13 +38,14 @@ CycleName = Literal["cycle-3", "cycle-4"]
 SubjectName = Literal[
     "svt",
     "histoire-geographie",
+    "emc",
     "mathematiques",
     "physique-chimie",
     "francais",
     "anglais",
     "technologie",
 ]
-SubjectCode = Literal["svt", "hg", "maths", "pc", "fr", "en", "techno"]
+SubjectCode = Literal["svt", "hg", "emc", "maths", "pc", "fr", "en", "techno"]
 GradeLevel = Literal["6eme", "5eme", "4eme", "3eme"]
 QaStatus = Literal["hitl_verified", "field_tested"]
 CardPriority = Literal["essentiel", "approfondissement"]
@@ -76,6 +78,7 @@ ASSET_FILENAME_RE = re.compile(
 )
 YOUTUBE_WATCH_RE = re.compile(r"^https://www\.youtube\.com/watch\?v=([A-Za-z0-9_-]{11})$")
 RAW_HTML_TAG_RE = re.compile(r"</?[a-zA-Z][a-zA-Z0-9-]*(?:\s[^<>]*)?>|<!--")
+FORBIDDEN_CONTROL_CHAR_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
 CE_MACRO_RE = re.compile(r"\\ce\s*\{")
 INLINE_CODE_RE = re.compile(r"(`+)([^`]*?)\1")
 FENCED_CODE_RE = re.compile(r"```[\s\S]*?```")
@@ -141,8 +144,21 @@ def _strip_code_spans(text: str, *, allow_fenced: bool = False) -> str:
     return INLINE_CODE_RE.sub(" ", cleaned)
 
 
+def validate_no_control_chars(text: str) -> None:
+    """Rejette les caractères de contrôle ASCII (macros LaTeX mal échappées en YAML)."""
+    ctrl_match = FORBIDDEN_CONTROL_CHAR_RE.search(text)
+    if ctrl_match:
+        ch = ctrl_match.group(0)
+        raise ValueError(
+            f"Caractère de contrôle ASCII interdit (U+{ord(ch):04X}) détecté "
+            "(probable macro LaTeX comme `\\frac`, `\\beta`, `\\alpha` ou `\\vec` non doublée "
+            "dans une chaîne YAML entre guillemets doubles)."
+        )
+
+
 def validate_no_raw_html(text: str, *, allow_fenced: bool = False) -> None:
-    """Rejette toute balise HTML brute hors blocs/spans de code Markdown."""
+    """Rejette les caractères de contrôle ASCII et toute balise HTML brute hors spans de code."""
+    validate_no_control_chars(text)
     target = _strip_code_spans(text, allow_fenced=allow_fenced)
     match = RAW_HTML_TAG_RE.search(target)
     if match:
@@ -152,6 +168,12 @@ def validate_no_raw_html(text: str, *, allow_fenced: bool = False) -> None:
 
 
 def _check_latex_braces_balanced(expr: str) -> None:
+    if "\t" in expr:
+        raise ValueError(
+            "Caractère tabulation (`\\t`) détecté dans une formule mathématique "
+            "(probable macro LaTeX `\\text`, `\\times` ou `\\theta` non doublée dans une chaîne "
+            'YAML entre guillemets doubles : écrivez `"\\\\text{...}"`).'
+        )
     depth = 0
     i = 0
     while i < len(expr):

@@ -208,11 +208,12 @@ Ne pas confondre la ventilation pulmonaire (mouvements d'air) et les échanges g
     )
     for idx in range(3, 21):
         concept = "echanges-alveolaires" if idx % 2 == 0 else "besoins-organes"
+        prio = "approfondissement" if idx >= 15 else "essentiel"
         cards_lines.append(
             f"""  - id: "c4-svt-la-respiration-c{idx:04d}"
     concept_id: "{concept}"
     reperes_level: "5eme"
-    priority: "essentiel"
+    priority: "{prio}"
     type: "basic"
     front: "Question de révision numéro {idx} sur {concept} ?"
     back: "Réponse concise numéro {idx}." """
@@ -220,13 +221,15 @@ Ne pas confondre la ventilation pulmonaire (mouvements d'air) et les échanges g
     (theme_dir / "flashcards.yaml").write_text("\n".join(cards_lines) + "\n", encoding="utf-8")
 
     quiz_lines = ["schema_version: 1", "questions:"]
+    difficulties = ("facile", "moyen", "difficile")
     for q_idx in range(1, 11):
         concept = "echanges-alveolaires" if q_idx <= 5 else "besoins-organes"
+        diff = difficulties[(q_idx - 1) % len(difficulties)]
         quiz_lines.append(
             f"""  - id: "c4-svt-la-respiration-q{q_idx:04d}"
     concept_id: "{concept}"
     reperes_level: "5eme"
-    difficulty: "facile"
+    difficulty: "{diff}"
     question: "Question QCM numéro {q_idx} concernant {concept} ?"
     choices:
       - "Proposition exacte {q_idx}"

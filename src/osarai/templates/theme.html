@@ -99,21 +99,35 @@
   <div class="tab-panel-surface">
     <div class="island-toolbar">
       <div class="filter-pills" role="group" aria-label="Filtrer la pile de cartes">
-        <button type="button" class="pill-btn is-active" data-card-filter="all" aria-pressed="true">Toutes</button>
+        <button type="button" class="pill-btn" data-card-filter="all" aria-pressed="true">Toutes</button>
         <button type="button" class="pill-btn" data-card-filter="essentiel" aria-pressed="false">Essentielles</button>
         <button type="button" class="pill-btn" data-card-filter="a_revoir" aria-pressed="false">
           À revoir uniquement <span id="review-only-count" class="count-inline">(0)</span>
         </button>
       </div>
-      <label id="cards-all-levels-wrap" class="toggle-inline" hidden>
-        <input type="checkbox" id="cards-all-levels-toggle">
-        <span>Tout le thème (inclure niveaux supérieurs)</span>
-      </label>
+      <div class="toolbar-secondary">
+        <button
+          type="button"
+          id="btn-shuffle-cards"
+          class="pill-btn"
+          aria-pressed="false"
+          aria-label="Mélanger la pile de cartes mémoire"
+        >
+          Mélanger
+        </button>
+        <label id="cards-all-levels-wrap" class="toggle-inline" hidden>
+          <input type="checkbox" id="cards-all-levels-toggle">
+          <span>Tout le thème (inclure niveaux supérieurs)</span>
+        </label>
+      </div>
     </div>
     <p id="cards-grade-banner" class="info-banner" hidden></p>
     <div id="flashcards-stage" class="study-stage" aria-live="polite">
       <noscript>Activez JavaScript pour utiliser les cartes mémoire interactives (la Fiche de Synthèse reste intégralement lisible ci-dessus).</noscript>
     </div>
+    <p class="keyboard-hint">
+      Raccourcis clavier : <kbd>Espace</kbd> voir la réponse · <kbd>1</kbd> À revoir · <kbd>2</kbd> Je connais · <kbd>←</kbd> <kbd>→</kbd> naviguer
+    </p>
   </div>
 </section>
 
@@ -127,16 +141,44 @@
 >
   <div class="tab-panel-surface">
     <div class="island-toolbar">
-      <p id="quiz-progress-label" class="progress-text"></p>
-      <label id="quiz-all-levels-wrap" class="toggle-inline" hidden>
-        <input type="checkbox" id="quiz-all-levels-toggle">
-        <span>Tout le thème (inclure niveaux supérieurs)</span>
-      </label>
+      <div class="filter-pills" role="group" aria-label="Filtrer les questions par difficulté">
+        <button type="button" class="pill-btn" data-quiz-difficulty="all" aria-pressed="true">Toutes</button>
+        <button type="button" class="pill-btn" data-quiz-difficulty="facile" aria-pressed="false">Facile</button>
+        <button type="button" class="pill-btn" data-quiz-difficulty="moyen" aria-pressed="false">Moyen</button>
+        <button type="button" class="pill-btn" data-quiz-difficulty="difficile" aria-pressed="false">Difficile</button>
+      </div>
+      <div class="toolbar-secondary">
+        <button
+          type="button"
+          id="btn-shuffle-quiz"
+          class="pill-btn"
+          aria-pressed="false"
+          aria-label="Mélanger les questions du QCM"
+        >
+          Mélanger
+        </button>
+        <button
+          type="button"
+          id="btn-retry-saved-missed"
+          class="btn btn-amber"
+          hidden
+        >
+          Revoir mes erreurs
+        </button>
+        <label id="quiz-all-levels-wrap" class="toggle-inline" hidden>
+          <input type="checkbox" id="quiz-all-levels-toggle">
+          <span>Tout le thème (inclure niveaux supérieurs)</span>
+        </label>
+      </div>
     </div>
+    <p id="quiz-progress-label" class="progress-text"></p>
     <p id="quiz-grade-banner" class="info-banner" hidden></p>
     <div id="quiz-stage" class="study-stage" aria-live="polite">
       <noscript>Activez JavaScript pour répondre au QCM interactif.</noscript>
     </div>
+    <p class="keyboard-hint">
+      Raccourcis clavier : <kbd>1</kbd>–<kbd>4</kbd> choisir une réponse · <kbd>Entrée</kbd> question suivante
+    </p>
   </div>
 </section>
 

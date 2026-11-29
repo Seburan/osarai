@@ -198,6 +198,13 @@ def test_build_site_full_theme_csp_cloze_tasl_and_search(sample_repo: Path, tmp_
     assert 'hidden="until-found"' in html_text
     assert '<div class="table-wrapper" tabindex="0" role="region"' in html_text
     assert '<th scope="col"' in html_text
+    assert 'id="btn-shuffle-cards"' in html_text
+    assert 'id="btn-shuffle-quiz"' in html_text
+    assert 'id="btn-retry-saved-missed"' in html_text
+    assert 'data-quiz-difficulty="facile"' in html_text
+    assert 'data-quiz-difficulty="moyen"' in html_text
+    assert 'data-quiz-difficulty="difficile"' in html_text
+    assert "<kbd>Espace</kbd>" in html_text
 
 
 def test_build_site_search_index_does_not_truncate_keywords_on_long_themes(

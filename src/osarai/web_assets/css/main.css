@@ -558,11 +558,17 @@ code {
   font-weight: 600;
   border-radius: var(--radius-sm);
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease, scale 0.1s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
-:where(button):not(:disabled):active {
-  scale: 0.98;
+@media (prefers-reduced-motion: no-preference) {
+  :where(.btn, .pill-btn, .tab-btn, .btn-icon, .btn-zoom-asset, .choice-btn) {
+    transition: background-color 0.15s ease, border-color 0.15s ease, scale 0.1s ease;
+  }
+
+  :where(button):not(:disabled):active {
+    scale: 0.98;
+  }
 }
 
 .btn {
@@ -1103,13 +1109,15 @@ code {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  margin-block-end: 1rem;
+  gap: 0.65rem;
+  margin-block-end: 0.9rem;
 }
 
-.filter-pills {
+.filter-pills,
+.toolbar-secondary {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.4rem;
 }
 
@@ -1120,10 +1128,30 @@ code {
   padding: 0.4rem 0.8rem;
 }
 
-.pill-btn:is(.is-active, [aria-pressed="true"]) {
+.pill-btn[aria-pressed="true"] {
   background-color: var(--color-primary);
   border-color: var(--color-primary);
   color: var(--text-on-primary);
+}
+
+@media (forced-colors: active) {
+  .pill-btn[aria-pressed="true"] {
+    background-color: Highlight;
+    border-color: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+}
+
+.progress-text {
+  margin: 0 0 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.progress-text:empty {
+  display: none;
 }
 
 .toggle-inline {
@@ -1174,10 +1202,21 @@ code {
   text-wrap: pretty;
 }
 
+@keyframes study-reveal {
+  from {
+    opacity: 0;
+    translate: 0 0.35rem;
+  }
+}
+
 .card-answer-panel {
   margin-block-start: 1rem;
   padding-block-start: 1rem;
   border-block-start: 2px dashed var(--border-subtle);
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: study-reveal 0.18s ease-out both;
+  }
 }
 
 .card-answer-body {
@@ -1196,6 +1235,12 @@ code {
   margin-block-start: 0.75rem;
   max-inline-size: 72ch;
   text-wrap: pretty;
+}
+
+.quiz-explanation {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: study-reveal 0.18s ease-out both;
+  }
 }
 
 .cloze-blank {
@@ -1262,10 +1307,43 @@ code {
   background-color: var(--bg-accent-soft);
 }
 
+.choice-key {
+  flex: none;
+  font-weight: 700;
+  color: var(--text-muted);
+  min-inline-size: 1.4ch;
+  line-height: 1.5;
+}
+
 .choice-verdict {
   flex: none;
   font-weight: 800;
   line-height: 1.4;
+}
+
+.keyboard-hint {
+  margin: 0.85rem 0 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.keyboard-hint kbd {
+  display: inline-block;
+  padding: 0.06rem 0.38rem;
+  border-radius: 4px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-subtle);
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .keyboard-hint {
+    display: none;
+  }
 }
 
 .choice-text {
@@ -1526,12 +1604,11 @@ dialog::backdrop {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  html {
+    scroll-behavior: auto;
+  }
+
+  .occlusion-box {
+    transition: none;
   }
 }

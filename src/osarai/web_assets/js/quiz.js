@@ -1,10 +1,11 @@
-// Îlot interactif de Quiz QCM (4 choix, schémas masqués, explication immédiate et relance d'erreurs)
+// Îlot interactif de Quiz QCM (4 choix, filtres de difficulté, mélange, masques et relance d'erreurs)
 
 import { isItemQuarantined } from "./feedback.js";
-import { buildAssetFigure } from "./flashcards.js";
+import { buildAssetFigure, hasOpenOverlay, shuffleCopy } from "./flashcards.js";
 
 const GRADE_ORDER = { "6eme": 0, "5eme": 1, "4eme": 2, "3eme": 3 };
 const GRADE_LABELS = { "6eme": "6ème", "5eme": "5ème", "4eme": "4ème", "3eme": "3ème" };
+const DIFFICULTY_LABELS = { facile: "Facile", moyen: "Moyen", difficile: "Difficile" };
 
 export function initQuiz({
   themeData,
@@ -15,14 +16,21 @@ export function initQuiz({
   openFlagModal,
   requestPersist,
 }) {
+  const panel = document.getElementById("panel-quiz");
   const stage = document.getElementById("quiz-stage");
   const progressLabel = document.getElementById("quiz-progress-label");
+  const difficultyButtons = Array.from(document.querySelectorAll("[data-quiz-difficulty]"));
+  const shuffleBtn = document.getElementById("btn-shuffle-quiz");
+  const retrySavedBtn = document.getElementById("btn-retry-saved-missed");
   const allLevelsWrap = document.getElementById("quiz-all-levels-wrap");
   const allLevelsToggle = document.getElementById("quiz-all-levels-toggle");
   const gradeBanner = document.getElementById("quiz-grade-banner");
 
   if (!stage || !themeData || !Array.isArray(themeData.quiz)) return;
 
+  let activeDifficulty = "all";
+  let isShuffled = false;
+  let shuffledPlan = null;
   let includeAllLevels = false;
   let retryMissedOnly = false;
   let missedIdsSnapshot = [];
@@ -30,8 +38,23 @@ export function initQuiz({
   let selectedChoice = null;
   let score = 0;
   let sessionMissedIds = [];
+  let sessionAnsweredIds = [];
+  let pendingSpaceNext = false;
 
-  function getPool() {
+  function rebuildShufflePlan() {
+    const order = shuffleCopy(themeData.quiz.map((q) => q.item_id));
+    shuffledPlan = new Map(
+      order.map((itemId, idx) => [
+        itemId,
+        {
+          rank: idx,
+          choiceOrder: shuffleCopy([0, 1, 2, 3]),
+        },
+      ])
+    );
+  }
+
+  function getGradePool() {
     const grade = getGrade();
     const maxOrder = GRADE_ORDER[grade] ?? 1;
     const available = themeData.quiz.filter(
@@ -56,33 +79,96 @@ export function initQuiz({
       }
     }
 
-    const gradePool = includeAllLevels
+    return includeAllLevels
       ? available
       : available.filter((q) => (GRADE_ORDER[q.reperes_level] ?? 1) <= maxOrder);
+  }
 
+  function getSavedActiveMissedIds(gradePool) {
+    const saved = readThemeProgress().quiz?.missed_ids;
+    if (!Array.isArray(saved) || saved.length === 0) return [];
+    const activeIds = new Set(gradePool.map((q) => q.item_id));
+    return saved.filter((id) => activeIds.has(id));
+  }
+
+  function syncSavedMissedButton(gradePool) {
+    if (!retrySavedBtn) return;
+    const savedMissed = getSavedActiveMissedIds(gradePool);
+    if (!retryMissedOnly && savedMissed.length > 0) {
+      retrySavedBtn.hidden = false;
+      retrySavedBtn.textContent = `Revoir mes erreurs (${savedMissed.length})`;
+    } else {
+      retrySavedBtn.hidden = true;
+    }
+  }
+
+  function getPool() {
+    const gradePool = getGradePool();
+    syncSavedMissedButton(gradePool);
+
+    let filtered = gradePool;
     if (retryMissedOnly && missedIdsSnapshot.length > 0) {
       const missedSet = new Set(missedIdsSnapshot);
-      return gradePool.filter((q) => missedSet.has(q.item_id));
+      filtered = gradePool.filter((q) => missedSet.has(q.item_id));
+    } else if (activeDifficulty !== "all") {
+      filtered = gradePool.filter((q) => q.difficulty === activeDifficulty);
     }
-    return gradePool;
+
+    if (isShuffled && shuffledPlan) {
+      return [...filtered].sort(
+        (a, b) => (shuffledPlan.get(a.item_id)?.rank ?? 0) - (shuffledPlan.get(b.item_id)?.rank ?? 0)
+      );
+    }
+    return filtered;
+  }
+
+  function setDifficultyButtonsUI(nextDiff) {
+    activeDifficulty = nextDiff;
+    for (const b of difficultyButtons) {
+      const selected = (b.dataset.quizDifficulty || "all") === nextDiff;
+      b.setAttribute("aria-pressed", selected ? "true" : "false");
+    }
   }
 
   function resetSession(onlyMissed = false) {
     retryMissedOnly = onlyMissed;
+    if (isShuffled) {
+      rebuildShufflePlan();
+    }
     qIndex = 0;
     selectedChoice = null;
     score = 0;
     sessionMissedIds = [];
+    sessionAnsweredIds = [];
     render();
   }
 
   function saveCompletedQuiz(totalCount) {
     const progress = readThemeProgress();
-    const prevBest = progress.quiz?.best_score ?? 0;
+    const prevQuiz = progress.quiz || null;
+    const isFullDifficultyRun = !retryMissedOnly && activeDifficulty === "all";
+
+    let nextMissedIds = [...sessionMissedIds];
+    if (!isFullDifficultyRun && prevQuiz && Array.isArray(prevQuiz.missed_ids)) {
+      const answeredSet = new Set(sessionAnsweredIds);
+      const missedNowSet = new Set(sessionMissedIds);
+      const keptPrevious = prevQuiz.missed_ids.filter(
+        (id) => !answeredSet.has(id) || missedNowSet.has(id)
+      );
+      for (const id of sessionMissedIds) {
+        if (!keptPrevious.includes(id)) {
+          keptPrevious.push(id);
+        }
+      }
+      nextMissedIds = keptPrevious;
+    }
+
     progress.quiz = {
-      best_score: retryMissedOnly ? prevBest : Math.max(prevBest, score),
-      total: retryMissedOnly ? progress.quiz?.total || totalCount : totalCount,
-      missed_ids: [...sessionMissedIds],
+      best_score: isFullDifficultyRun
+        ? Math.max(prevQuiz?.best_score ?? 0, score)
+        : (prevQuiz?.best_score ?? score),
+      total: isFullDifficultyRun ? totalCount : (prevQuiz?.total || totalCount),
+      missed_ids: nextMissedIds,
       updated_at: new Date().toISOString(),
     };
     writeThemeProgress(progress);
@@ -93,6 +179,7 @@ export function initQuiz({
 
   function renderSummaryScreen(totalCount) {
     saveCompletedQuiz(totalCount);
+    syncSavedMissedButton(getGradePool());
     stage.replaceChildren();
     if (progressLabel) {
       progressLabel.textContent = `Séance terminée : ${score} / ${totalCount}`;
@@ -149,7 +236,10 @@ export function initQuiz({
       if (progressLabel) progressLabel.textContent = "";
       const empty = document.createElement("p");
       empty.className = "empty-state";
-      empty.textContent = "Aucune question QCM disponible pour ce niveau.";
+      empty.textContent =
+        activeDifficulty !== "all"
+          ? `Aucune question QCM de difficulté « ${DIFFICULTY_LABELS[activeDifficulty] || activeDifficulty} » pour ce niveau.`
+          : "Aucune question QCM disponible pour ce niveau.";
       stage.appendChild(empty);
       return;
     }
@@ -160,11 +250,17 @@ export function initQuiz({
     }
 
     const q = pool[qIndex];
+    const choiceOrder =
+      isShuffled && shuffledPlan?.has(q.item_id)
+        ? shuffledPlan.get(q.item_id).choiceOrder
+        : [0, 1, 2, 3];
+    const effectiveAnswerIndex = choiceOrder.indexOf(q.answer_index);
     const answered = selectedChoice !== null;
     if (progressLabel) {
       const best = readThemeProgress().quiz;
       const bestSuffix = best ? ` · Meilleur score : ${best.best_score}/${best.total}` : "";
-      progressLabel.textContent = `Question ${qIndex + 1} / ${pool.length}${bestSuffix}`;
+      const modePrefix = retryMissedOnly ? "Révision de vos erreurs · " : "";
+      progressLabel.textContent = `${modePrefix}Question ${qIndex + 1} / ${pool.length}${bestSuffix}`;
     }
 
     const box = document.createElement("div");
@@ -173,8 +269,9 @@ export function initQuiz({
     const metaBar = document.createElement("div");
     metaBar.className = "study-meta-bar";
     const diffSpan = document.createElement("span");
+    const diffLabel = DIFFICULTY_LABELS[q.difficulty] || q.difficulty;
     diffSpan.textContent =
-      `Difficulté : ${q.difficulty} · ${GRADE_LABELS[q.reperes_level] || q.reperes_level}`;
+      `Difficulté : ${diffLabel} · ${GRADE_LABELS[q.reperes_level] || q.reperes_level}`;
     const scoreSpan = document.createElement("span");
     scoreSpan.textContent = `Score en cours : ${score}`;
     metaBar.append(diffSpan, scoreSpan);
@@ -194,18 +291,38 @@ export function initQuiz({
     const choicesGrid = document.createElement("div");
     choicesGrid.className = "choices-grid";
 
-    q.choices_html.forEach((choiceHtml, idx) => {
+    function selectChoice(idx) {
+      if (selectedChoice !== null) return;
+      selectedChoice = idx;
+      if (!sessionAnsweredIds.includes(q.item_id)) {
+        sessionAnsweredIds.push(q.item_id);
+      }
+      if (idx === effectiveAnswerIndex) {
+        score += 1;
+      } else if (!sessionMissedIds.includes(q.item_id)) {
+        sessionMissedIds.push(q.item_id);
+      }
+      render();
+    }
+
+    choiceOrder.forEach((origIdx, idx) => {
+      const choiceHtml = q.choices_html[origIdx];
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "choice-btn";
       btn.disabled = answered;
+
+      const keySpan = document.createElement("span");
+      keySpan.className = "choice-key";
+      keySpan.setAttribute("aria-hidden", "true");
+      keySpan.textContent = `${idx + 1}.`;
 
       const textSpan = document.createElement("span");
       textSpan.className = "choice-text";
       // Contenu pré-rendu au build par markdown-it-py (html=False)
       textSpan.innerHTML = choiceHtml;
 
-      if (answered && idx === q.answer_index) {
+      if (answered && idx === effectiveAnswerIndex) {
         btn.classList.add("is-correct");
         const iconSpan = document.createElement("span");
         iconSpan.className = "choice-verdict";
@@ -226,19 +343,10 @@ export function initQuiz({
         srSpan.textContent = " — Réponse choisie (incorrecte)";
         btn.append(iconSpan, textSpan, srSpan);
       } else {
-        btn.appendChild(textSpan);
+        btn.append(keySpan, textSpan);
       }
 
-      btn.addEventListener("click", () => {
-        if (selectedChoice !== null) return;
-        selectedChoice = idx;
-        if (idx === q.answer_index) {
-          score += 1;
-        } else if (!sessionMissedIds.includes(q.item_id)) {
-          sessionMissedIds.push(q.item_id);
-        }
-        render();
-      });
+      btn.addEventListener("click", () => selectChoice(idx));
       choicesGrid.appendChild(btn);
     });
     box.appendChild(choicesGrid);
@@ -297,12 +405,96 @@ export function initQuiz({
     renderMath(box);
   }
 
+  for (const btn of difficultyButtons) {
+    btn.addEventListener("click", () => {
+      setDifficultyButtonsUI(btn.dataset.quizDifficulty || "all");
+      missedIdsSnapshot = [];
+      resetSession(false);
+    });
+  }
+
+  if (shuffleBtn) {
+    shuffleBtn.addEventListener("click", () => {
+      isShuffled = !isShuffled;
+      shuffleBtn.setAttribute("aria-pressed", isShuffled ? "true" : "false");
+      resetSession(retryMissedOnly);
+    });
+  }
+
+  if (retrySavedBtn) {
+    retrySavedBtn.addEventListener("click", () => {
+      const savedMissed = getSavedActiveMissedIds(getGradePool());
+      if (savedMissed.length === 0) return;
+      setDifficultyButtonsUI("all");
+      missedIdsSnapshot = [...savedMissed];
+      resetSession(true);
+    });
+  }
+
   if (allLevelsToggle) {
     allLevelsToggle.addEventListener("change", () => {
       includeAllLevels = Boolean(allLevelsToggle.checked);
       resetSession(false);
     });
   }
+
+  function canHandleQuizKey(event) {
+    if (!panel || panel.hasAttribute("hidden")) return false;
+    if (event.defaultPrevented || event.isComposing) return false;
+    if (event.ctrlKey || event.altKey || event.metaKey) return false;
+    if (hasOpenOverlay()) return false;
+    const tgt = event.target instanceof Element ? event.target : null;
+    if (tgt && tgt.closest('input, textarea, select, [contenteditable], [role="tablist"]')) {
+      return false;
+    }
+    return true;
+  }
+
+  document.addEventListener("keydown", (event) => {
+    if (!canHandleQuizKey(event)) return;
+    const pool = getPool();
+    if (pool.length === 0 || qIndex >= pool.length) return;
+
+    const tgt = event.target instanceof Element ? event.target : null;
+    const onNativeInteractive = Boolean(tgt && tgt.closest("button, a[href], summary"));
+
+    if (selectedChoice !== null && event.key === " " && !onNativeInteractive) {
+      event.preventDefault();
+      if (!event.repeat) {
+        pendingSpaceNext = true;
+      }
+      return;
+    }
+
+    if (event.repeat) return;
+
+    if (selectedChoice === null && ["1", "2", "3", "4"].includes(event.key)) {
+      const idx = Number(event.key) - 1;
+      const choiceBtns = stage.querySelectorAll(".choice-btn");
+      if (choiceBtns[idx] && !choiceBtns[idx].disabled) {
+        event.preventDefault();
+        choiceBtns[idx].click();
+      }
+      return;
+    }
+
+    if (selectedChoice !== null && event.key === "Enter" && !onNativeInteractive) {
+      event.preventDefault();
+      selectedChoice = null;
+      qIndex += 1;
+      render();
+    }
+  });
+
+  document.addEventListener("keyup", (event) => {
+    if (event.key !== " " || !pendingSpaceNext) return;
+    pendingSpaceNext = false;
+    if (!canHandleQuizKey(event) || selectedChoice === null) return;
+    event.preventDefault();
+    selectedChoice = null;
+    qIndex += 1;
+    render();
+  });
 
   window.addEventListener("osarai:grade-changed", () => {
     resetSession(false);

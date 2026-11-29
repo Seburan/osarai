@@ -66,27 +66,34 @@ flowchart TD
 Déployé sur **GitHub Pages** sans compte utilisateur, sans cookie et sans requête réseau vers un domaine tiers :
 
 1. **Fiche de Synthèse** : résumé structuré du cours, définitions clés, formules rendues par KaTeX auto-hébergé et pièges fréquents au contrôle.
-2. **Cartes Mémoire en Ligne** : cartes question/réponse, textes à trous *Cloze* dépliés par indice et schémas occultés zoomables sur mobile, avec filtre *Essentielles / À revoir uniquement*.
-3. **Quiz QCM Interactif** : 10 à 20 questions à 4 choix avec explication immédiate et relance des erreurs.
+2. **Cartes Mémoire en Ligne** : cartes question/réponse, textes à trous *Cloze* dépliés par indice et schémas occultés zoomables sur mobile, avec filtre *Essentielles / À revoir uniquement*, mélange aléatoire de la pile et raccourcis clavier d'étude.
+3. **Quiz QCM Interactif** : 10 à 20 questions à 4 choix avec filtre par difficulté (*Facile / Moyen / Difficile*), mode *Mélanger* sur l'ensemble du QCM, raccourcis clavier, explication immédiate et reprise des erreurs mémorisées.
 4. **Ressources Externes Vérifiées** : sélection de liens contrôlés (*Lumni*, *Lelivrescolaire.fr*, *Vikidia*, *CoopMaths*, chaînes YouTube éducatives autorisées).
 5. **Quarantaine Locale et Signalement** : tout élément signalé est immédiatement écarté de la séance dans `localStorage` et exportable au format `osarai-feedback-v1` (partage mobile ou GitHub Issue) ainsi qu'en sauvegarde locale `osarai-backup-v1.json`.
 
 ---
 
-## Périmètre du Pilote MVP
+## Périmètre du Pilote MVP & Socle des Matières
 
-La **Phase 1 (MVP)** cible le niveau pilote **5ème** (*Cycle 4*) sur deux disciplines de référence avant extension aux autres matières et niveaux du collège (`6ème`, `4ème`, `3ème`) :
+L'architecture couvre les **8 disciplines fondamentales du Collège** (`Cycle 3` : `6ème` ; `Cycle 4` : `5ème`, `4ème`, `3ème`). La **Phase 1 (MVP)** démarre sur le niveau pilote **5ème** avant déploiement progressif sur l'ensemble des matières et niveaux :
 
-| Discipline | Niveau Pilote (Phase 1) | Thèmes Pilotes | Extension Collège |
+| Discipline (`subject` / `code`) | Statut Actuel | Thèmes Publiés / Programme | Couverture Collège Cible |
 | :--- | :---: | :--- | :---: |
-| **SVT (Sciences de la Vie et de la Terre)** | 5ème | *La respiration*, *La digestion* | Cycle 3 (6ème) & Cycle 4 (5ème–3ème) |
-| **Histoire-Géographie** | 5ème | *La croissance démographique et ses effets* | Cycle 3 (6ème) & Cycle 4 (5ème–3ème) |
+| **SVT** (`svt`) | Pilote 5ème actif | *La respiration*, *La digestion* (programme Cycle 4 découpé : 13 thèmes) | Cycle 3 (6ème) & Cycle 4 (5ème–3ème) |
+| **Histoire-Géographie** (`histoire-geographie` / `hg`) | Pilote 5ème actif | *La croissance démographique et ses effets* (programme Cycle 4 découpé : 19 thèmes) | Cycle 3 (6ème) & Cycle 4 (5ème–3ème) |
+| **Enseignement Moral et Civique — EMC** (`emc`) | Socle configuré | À initialiser via `init-curriculum` | Cycle 3 (6ème) & Cycle 4 (5ème–3ème) |
+| **Mathématiques** (`mathematiques` / `maths`) | Socle configuré | À initialiser via `init-curriculum` | Cycle 3 (6ème) & Cycle 4 (5ème–3ème) |
+| **Français** (`francais` / `fr`) | Socle configuré | À initialiser via `init-curriculum` | Cycle 3 (6ème) & Cycle 4 (5ème–3ème) |
+| **Physique-Chimie** (`physique-chimie` / `pc`) | Socle configuré | À initialiser via `init-curriculum` | Cycle 3 (6ème) & Cycle 4 (5ème–3ème) |
+| **Anglais — LV1** (`anglais` / `en`) | Socle configuré | À initialiser via `init-curriculum` | Cycle 3 (6ème) & Cycle 4 (5ème–3ème) |
+| **Technologie** (`technologie` / `techno`) | Socle configuré | À initialiser via `init-curriculum` | Cycle 4 (5ème–3ème) |
 
-### Feuille de route Phase 2
-- **Paquets Anki (`.apkg`) pré-compilés via `genanki`** : diffusion automatisée sur GitHub Releases (et méga-paquets sur AnkiWeb) appuyée sans migration sur les identifiants permanents et noms d'images plats définis dès la Phase 1.
+### Feuille de route Phase 2 et au-delà
+- **Paquets Anki (`.apkg`) hiérarchiques pré-compilés via `genanki`** : 3 granularités (Thème, Matière, Méga-Deck Niveau sous `Collège::<Niveau>::<Matière>::<Thème>`), diffusion automatisée sur GitHub Releases (et méga-paquets sur AnkiWeb) appuyée sans migration sur les identifiants permanents (`guid` déterministe) et noms d'images plats définis dès la Phase 1.
+- **Évaluation et audit de qualité pédagogique des cartes mémoire et QCM** : combinaison des contrôles déterministes Python (`osarai validate`) et d'une compétence d'audit par sous-agents critiques isolés (conformité BO sous « voile d'ignorance », atomicité des cartes, plausibilité des distracteurs QCM et clarté des explications, sans coût API).
 - **Répétition espacée dans le navigateur (*SRS*)** : planificateur *FSRS* / *SM-2* côté client avec file quotidienne de cartes dues et courbe de progression locale.
 - **Page dédiée « Mes données & Statistiques »** : espace centralisé de gestion de la progression locale regroupant l'export, l'import, la réinitialisation (*reset* global ou par matière/thème avec confirmation) et les statistiques détaillées d'avancement (cartes maîtrisées / à revoir, scores aux QCM, suivi par classe), permettant d'alléger les raccourcis d'en-tête du MVP.
-- **Figures géométriques et schémas SVG par code Python** pour les *Mathématiques* et la *Physique-Chimie*, orchestration par lots bornée, et statistiques d'audience agrégées conformes au référentiel d'exemption de la CNIL.
+- **Figures géométriques et schémas SVG par code Python** pour les *Mathématiques* et la *Physique-Chimie*, orchestration par lots bornée, statistiques d'audience agrégées conformes au référentiel d'exemption de la CNIL, ouverture aux LV2/options du Collège et **extension structurelle au Lycée général et technologique (`2nde`, `1ère`, `Terminale`)**.
 
 ---
 

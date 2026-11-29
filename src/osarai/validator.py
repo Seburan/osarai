@@ -634,8 +634,34 @@ def _validate_single_theme(
             missing_map = dict(missing_assignments)
 
             seen_card_ids: set[str] = set()
+            seen_card_prompts: set[tuple[Any, ...]] = set()
             for idx, card in enumerate(cards_file.cards):
                 card_line = _resolve_loc_line(raw_cards, ("cards", idx))
+                occ_sig = tuple(
+                    (round(b.x, 3), round(b.y, 3), round(b.w, 3), round(b.h, 3), b.role, b.badge)
+                    for b in card.occlusions
+                )
+                prompt_sig = (
+                    card.type,
+                    normalize_search_text(card.front),
+                    card.asset_id,
+                    occ_sig,
+                )
+                if prompt_sig in seen_card_prompts:
+                    issues.append(
+                        ValidationIssue(
+                            severity="error",
+                            code="DUPLICATE_CARD_PROMPT",
+                            file=rel_cards,
+                            line=card_line,
+                            message=(
+                                f"Énoncé de carte mémoire en doublon sur "
+                                f"`{card.id or f'carte #{idx + 1}'}`."
+                            ),
+                        )
+                    )
+                seen_card_prompts.add(prompt_sig)
+
                 if card.concept_id not in concept_levels:
                     issues.append(
                         ValidationIssue(
@@ -827,6 +853,27 @@ def _validate_single_theme(
                         )
                     )
 
+            total_cards = len(cards_file.cards)
+            if total_cards > 0:
+                essentiel_count = sum(1 for c in cards_file.cards if c.priority == "essentiel")
+                approf_count = total_cards - essentiel_count
+                essentiel_ratio = essentiel_count / total_cards
+                if approf_count == 0 or essentiel_ratio < 0.50 or essentiel_ratio > 0.90:
+                    issues.append(
+                        ValidationIssue(
+                            severity="warning",
+                            code="PRIORITY_BALANCE_WARNING",
+                            file=rel_cards,
+                            line=None,
+                            message=(
+                                f"Répartition des priorités déséquilibrée "
+                                f"({essentiel_count}/{total_cards} `essentiel`, soit "
+                                f"{essentiel_ratio * 100:.0f} % ; cible recommandée ~70 % "
+                                "`essentiel` / ~30 % `approfondissement`)."
+                            ),
+                        )
+                    )
+
     # Validation de `quiz.yaml`
     if quiz_path.is_file():
         raw_quiz = load_yaml_with_lines(quiz_path)
@@ -855,8 +902,34 @@ def _validate_single_theme(
             missing_q_map = dict(missing_q_assignments)
 
             seen_quiz_ids: set[str] = set()
+            seen_quiz_prompts: set[tuple[Any, ...]] = set()
+            quiz_covered_concepts: set[str] = set()
             for idx, question in enumerate(quiz_file.questions):
                 q_line = _resolve_loc_line(raw_quiz, ("questions", idx))
+                q_occ_sig = tuple(
+                    (round(b.x, 3), round(b.y, 3), round(b.w, 3), round(b.h, 3), b.role, b.badge)
+                    for b in question.occlusions
+                )
+                q_prompt_sig = (
+                    normalize_search_text(question.question),
+                    question.asset_id,
+                    q_occ_sig,
+                )
+                if q_prompt_sig in seen_quiz_prompts:
+                    issues.append(
+                        ValidationIssue(
+                            severity="error",
+                            code="DUPLICATE_QUIZ_QUESTION",
+                            file=rel_quiz,
+                            line=q_line,
+                            message=(
+                                f"Énoncé de question QCM en doublon sur "
+                                f"`{question.id or f'question #{idx + 1}'}`."
+                            ),
+                        )
+                    )
+                seen_quiz_prompts.add(q_prompt_sig)
+
                 if question.concept_id not in concept_levels:
                     issues.append(
                         ValidationIssue(
@@ -871,6 +944,7 @@ def _validate_single_theme(
                         )
                     )
                 else:
+                    quiz_covered_concepts.add(question.concept_id)
                     expected_lvl = concept_levels[question.concept_id]
                     if question.reperes_level != expected_lvl:
                         issues.append(
@@ -973,6 +1047,37 @@ def _validate_single_theme(
                                 ),
                             )
                         )
+
+            for concept in meta.key_concepts:
+                if concept.concept_id not in quiz_covered_concepts:
+                    issues.append(
+                        ValidationIssue(
+                            severity="warning",
+                            code="UNCOVERED_CONCEPT_IN_QUIZ",
+                            file=rel_quiz,
+                            line=None,
+                            message=(
+                                f"Le concept clé `{concept.concept_id}` de `meta.yaml` n'est "
+                                "couvert par aucune question dans `quiz.yaml`."
+                            ),
+                        )
+                    )
+
+            if len(quiz_file.questions) >= 2:
+                distinct_difficulties = {q.difficulty for q in quiz_file.questions}
+                if len(distinct_difficulties) < 2:
+                    issues.append(
+                        ValidationIssue(
+                            severity="warning",
+                            code="QUIZ_DIFFICULTY_WARNING",
+                            file=rel_quiz,
+                            line=None,
+                            message=(
+                                "Toutes les questions du QCM ont le même niveau de difficulté ; "
+                                "panachez `facile`, `moyen` et `difficile`."
+                            ),
+                        )
+                    )
 
     # Validation de `resources.yaml` contre `sources.yaml`
     if resources_path.is_file():

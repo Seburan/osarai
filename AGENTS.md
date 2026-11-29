@@ -49,6 +49,7 @@ Référence d'architecture faisant foi : [`docs/designs/osarai-mvp-architecture.
 2. **Norme YAML 1.2, formules mathématiques et Cloze** :
    - Tous les fichiers YAML respectent la norme **YAML 1.2** (`ruamel.yaml`).
    - Utilisez exclusivement `\(...\)` (en ligne) et `\[...\]` (bloc). La macro `\ce{...}` et tout HTML brut hors spans de code sont interdits (écrivez `\text{CO}_2`, `\text{O}_2`, `\text{H}_2\text{O}`).
+   - Dans une chaîne YAML entre guillemets doubles (`"..."`), doublez toujours les antislashs LaTeX (`"\\(\\text{CO}_2\\)"`, `"\\(\\frac{1}{2}\\)"`) ou utilisez des apostrophes simples (`'...'`), afin que YAML n'altère jamais `\t`, `\f`, `\b`, `\a` ou `\v` en caractères de contrôle ASCII.
    - Sur une carte `type: "cloze"` :
      - `back` doit être `""` et `asset_role: "front_occluded"` est interdit (compatibilité Phase 2 Anki).
      - Les indices `{{c1::...}}..{{cK::...}}` doivent être contigus de `1` à `K`.

@@ -51,13 +51,16 @@ Lisez au préalable `AGENTS.md` et la tranche du thème visé dans `curriculum/<
      4. `## Pièges fréquents au contrôle`
    - Si le thème couvre plusieurs années dans `reperes_levels`, isolez les notions des années supérieures sous `### Approfondissement 4ème` / `### Approfondissement 3ème`.
    - Respectez strictement `scope_exclusions` et utilisez `\(...\)` / `\[...\]` avec `\text{...}` (jamais `\ce{...}` ni HTML brut).
-2. **`flashcards.yaml`** (`20` à `50` cartes, couvrant 100 % des `concept_id` de `meta.yaml`) :
+2. **`flashcards.yaml`** (`20` à `50` cartes, calibrées autour de `1,5×` à `2×` le nombre de `key_concepts` et couvrant `100 %` des `concept_id` de `meta.yaml`) :
    - **N'écrivez aucun champ `id` à la main** (ils seront attribués par `assign-ids`).
+   - Respectez le principe d'**atomicité** (une seule notion ou question précise par carte, aucun énoncé en doublon) et diversifiez les **4 angles pédagogiques** : *Définition*, *Repère chronologique ou spatial*, *Formule ou mécanisme*, *Piège fréquent au contrôle*.
+   - Ciblez une répartition d'environ **~70 % `priority: "essentiel"`** (socle exigible du contrôle) et **~30 % `priority: "approfondissement"`** (maîtrise complète sans jamais déborder du programme).
    - Variez cartes `type: "basic"` (définitions actives, relations cause-conséquence, lecture de schémas/cartes avec `asset_role: "front_occluded"` et boîtes `occlusions` distinguant `role: "target"` avec `badge: "?"` et `role: "mask"` pour les autres légendes dévoilant le contexte) et cartes `type: "cloze"` (`back: ""`, indices `{{c1::réponse::indice court}}` contigus `1..K`, **jamais** couplées à `front_occluded`).
-   - Gardez des réponses concises (`<= 250` caractères recommandés, plafond `500`).
+   - Dans les chaînes YAML entre guillemets doubles (`"..."`), doublez systématiquement les antislashs LaTeX (`"\\(\\text{CO}_2\\)"`) pour éviter toute altération en caractère de contrôle (`\t`, `\f`, `\b`), et gardez des réponses concises (`<= 250` caractères recommandés, plafond `500`).
 3. **`quiz.yaml`** (`10` à `20` QCM à 4 choix distincts) :
    - **N'écrivez aucun champ `id` à la main**.
-   - Rédigez des distracteurs plausibles inspirés des confusions fréquentes d'élèves en contrôle, et fournissez une `explanation` claire pour chaque question.
+   - Couvrez `100 %` des `concept_id` de `meta.yaml` par au moins une question (dès que `len(key_concepts) <= len(questions)`) et panachez les niveaux `difficulty` (`facile`, `moyen`, `difficile`).
+   - Rédigez 3 distracteurs plausibles inspirés des confusions fréquentes d'élèves en contrôle (sans proposition caricaturale ni indice de longueur ou de grammaire trahissant la bonne réponse), et fournissez une `explanation` claire pour chaque question.
 
 ### 1.5 Attribution des ID, aperçus d'occultation HITL et verrouillage de Phase 1
 1. Numérotez automatiquement les cartes et QCM :
@@ -69,10 +72,12 @@ Lisez au préalable `AGENTS.md` et la tranche du thème visé dans `curriculum/<
    uv run osarai preview-occlusions --theme content/<cycle>/<matiere>/<theme_slug> --json
    ```
    - Vérifiez que chaque boîte `target` / `mask` couvre intégralement le texte de la légende sans masquer la pointe des flèches anatomiques ou géographiques, et que le `badge` reste lisible à `320 px` de large. Ajustez `{x, y, w, h}` et relancez `--item-id <id>` si nécessaire.
-3. **Point de contrôle HITL de fin de Phase 1** :
+3. **Auto-contrôle hors-programme sous « voile d'ignorance »** :
+   - Relisez chaque carte et chaque QCM uniquement en regard des `attendus_bo` et `scope_exclusions` de `curriculum/<cycle>/<matiere>.yaml` (sans rouvrir l'article encyclopédique d'appui) afin de corriger ou retirer tout détail relevant d'une classe supérieure ou du Lycée.
+4. **Point de contrôle HITL de fin de Phase 1** :
    - Présentez les aperçus d'illustrations et le résumé des notions couvertes à l'humain.
    - Après validation visuelle, passez `hitl_verified: true` sur chaque entrée de `assets.yaml`.
-4. Exécutez la validation hors-ligne de Phase 1 jusqu'à obtenir `0` erreur :
+5. Exécutez la validation hors-ligne de Phase 1 jusqu'à obtenir `0` erreur :
    ```bash
    uv run osarai validate --theme content/<cycle>/<matiere>/<theme_slug> --allow-empty-resources --json
    ```
