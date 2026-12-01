@@ -12,6 +12,7 @@ assets:
     author: 'File:Digestive system simplified.svg: Mariana Ruiz LadyofHats derivative work: Chandres'
     title: Digestive system simplified FR
     modifications_note: Rendu Wikimedia Commons (SVG langfr 1280 px) converti en WebP (qualité 85) sans modification éditoriale.
+    has_labels: true
     hitl_verified: true
   - asset_id: tube-digestif
     filename: c4-svt-la-digestion--tube-digestif.webp
@@ -25,4 +26,5 @@ assets:
     author: 'Indolences created it then alnokta translated it. This SVG image was created by Medium69. Cette image SVG a été créée par Medium69. Please credit this : William Crochot'
     title: Stomach colon rectum diagram-fr
     modifications_note: Rendu Wikimedia Commons (SVG langfr 1280 px) converti en WebP (qualité 85) sans modification éditoriale.
+    has_labels: true
     hitl_verified: true

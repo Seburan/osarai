@@ -30,7 +30,7 @@ questions:
     concept_id: "etudes-de-cas-emergents-afrique"
     reperes_level: "5eme"
     difficulty: "facile"
-    question: "Sur ce planisphère du taux de croissance démographique, quel État d'Afrique de l'Ouest désigné par **`?`** illustre un pays à très forte croissance démographique et à population très jeune ?"
+    question: "Sur ce planisphère du taux de croissance démographique, quel État d'Afrique de l'Ouest pointé par la flèche **`?`** illustre un pays à très forte croissance démographique et à population très jeune ?"
     choices:
       - "L'Afrique du Sud."
       - "Le Nigeria."
@@ -42,11 +42,11 @@ questions:
     asset_role: "front_occluded"
     occlusions:
       - id: "q-occ-nigeria"
-        x: 47.5
-        y: 40.2
-        w: 3.6
-        h: 6.0
-        role: "target"
+        x: 49.3
+        y: 43.6
+        from_x: 43.0
+        from_y: 57.0
+        role: "pointer"
         badge: "?"
 
   - id: c4-hg-la-croissance-demographique-et-ses-effets-q0004

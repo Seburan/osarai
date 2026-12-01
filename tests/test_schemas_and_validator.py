@@ -971,6 +971,114 @@ def test_emc_subject_control_chars_duplicates_and_pedagogical_warnings(
     assert "DUPLICATE_QUIZ_QUESTION" in dup_codes
 
 
+def test_pointer_occlusion_validation_and_unlabeled_asset_warning(sample_repo: Path) -> None:
+    """Vérifie le contrat `role: 'pointer'` et l'avertissement `UNLABELED_ASSET_MASK_WARNING`."""
+    ptr = OcclusionBox(
+        id="ptr-nigeria",
+        x=50,
+        y=43,
+        from_x=44,
+        from_y=57,
+        role="pointer",
+        badge="?",
+    )
+    ptr_float = OcclusionBox(
+        id="ptr-nigeria",
+        x=50.0,
+        y=43.0,
+        from_x=44.0,
+        from_y=57.0,
+        role="pointer",
+        badge="?",
+    )
+    c1 = Flashcard(
+        concept_id="c1",
+        reperes_level="5eme",
+        priority="essentiel",
+        type="basic",
+        front="Quel pays est pointé ?",
+        back="Le Nigeria",
+        asset_id="carte",
+        asset_role="front_occluded",
+        occlusions=[ptr],
+    )
+    c2 = Flashcard(
+        concept_id="c1",
+        reperes_level="5eme",
+        priority="essentiel",
+        type="basic",
+        front="Quel pays est pointé ?",
+        back="Le Nigeria",
+        asset_id="carte",
+        asset_role="front_occluded",
+        occlusions=[ptr_float],
+    )
+    assert compute_content_hash(card_canonical_fields(c1.model_dump(mode="json"))) == (
+        compute_content_hash(card_canonical_fields(c2.model_dump(mode="json")))
+    )
+
+    # Erreurs géométriques sur `pointer` et `target`
+    with pytest.raises(ValidationError, match="from_x"):
+        OcclusionBox(id="p1", x=50, y=40, role="pointer")
+    with pytest.raises(ValidationError, match="omettez"):
+        OcclusionBox(id="p2", x=50, y=40, w=5, h=5, from_x=30, from_y=30, role="pointer")
+    with pytest.raises(ValidationError, match="trop courte"):
+        OcclusionBox(id="p3", x=50, y=40, from_x=52, from_y=41, role="pointer")
+    with pytest.raises(ValidationError, match="obligatoires"):
+        OcclusionBox(id="t1", x=10, y=10, role="target")
+    with pytest.raises(ValidationError, match="pointer"):
+        OcclusionBox(id="t2", x=10, y=10, w=10, h=10, from_x=30, from_y=30, role="target")
+
+    # Interdiction d'un `front_occluded` ne contenant que `mask` sans `target` ni `pointer`
+    with pytest.raises(ValidationError, match="au moins une cible"):
+        Flashcard(
+            concept_id="c1",
+            reperes_level="5eme",
+            priority="essentiel",
+            type="basic",
+            front="Question ?",
+            back="Réponse",
+            asset_id="carte",
+            asset_role="front_occluded",
+            occlusions=[OcclusionBox(id="m1", x=10, y=10, w=10, h=10, role="mask")],
+        )
+    with pytest.raises(ValidationError, match="au moins une cible"):
+        QuizQuestion(
+            concept_id="c1",
+            reperes_level="5eme",
+            difficulty="facile",
+            question="Question ?",
+            choices=["A", "B", "C", "D"],
+            answer_index=0,
+            explanation="Explication.",
+            asset_id="carte",
+            asset_role="front_occluded",
+            occlusions=[OcclusionBox(id="m1", x=10, y=10, w=10, h=10, role="mask")],
+        )
+
+    # Si `has_labels: false` dans `assets.yaml`, un `role: 'target'` déclenche l'avertissement
+    theme_dir = sample_repo / "content" / "cycle-4" / "svt" / "la-respiration"
+    dump_yaml_roundtrip(
+        theme_dir / "assets.yaml",
+        lambda d: d["assets"][0].__setitem__("has_labels", False),
+    )
+    dump_yaml_roundtrip(
+        theme_dir / "quiz.yaml",
+        lambda d: (
+            d["questions"][0].__setitem__("asset_id", "alveoles"),
+            d["questions"][0].__setitem__("asset_role", "front_occluded"),
+            d["questions"][0].__setitem__(
+                "occlusions",
+                [{"id": "q-m", "x": 10.0, "y": 10.0, "w": 15.0, "h": 10.0, "role": "target"}],
+            ),
+        ),
+    )
+    rep = validate_target(sample_repo)
+    assert rep.ok
+    unlabeled_warns = [w for w in rep.warnings if w.code == "UNLABELED_ASSET_MASK_WARNING"]
+    assert len(unlabeled_warns) == 2
+
+
 def test_real_repository_pilot_themes_pass_with_zero_warnings() -> None:
     """Confirme que les 3 thèmes pilotes réels du dépôt passent sans erreur ni avertissement."""
     real_root = Path(__file__).resolve().parents[1]

@@ -1080,6 +1080,15 @@ code {
   pointer-events: none;
 }
 
+.occlusion-svg-layer {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+
 .btn-zoom-asset {
   background-color: var(--bg-subtle);
   border: 1px solid var(--border-subtle);
@@ -1176,10 +1185,20 @@ code {
 
 .flashcard-box,
 .quiz-box {
+  container: study-card / inline-size;
+  scroll-margin-top: var(--header-offset, 5.5rem);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   padding: 1.25rem;
   background-color: var(--bg-page);
+}
+
+@media (max-width: 26rem) {
+  .tab-panel-surface,
+  .flashcard-box,
+  .quiz-box {
+    padding: 0.9rem;
+  }
 }
 
 .study-meta-bar {
@@ -1275,7 +1294,101 @@ code {
 .study-actions-group {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.6rem;
+}
+
+/* Ergonomie cartes mémoire en 3 étages : Évaluation / Navigation gauche-droite / Signalement en retrait */
+.card-eval-bar {
+  margin-block-start: 1.35rem;
+}
+
+.card-eval-bar--single {
+  display: flex;
+  justify-content: center;
+}
+
+.card-eval-bar--single .btn {
+  min-inline-size: min(100%, 17rem);
+  min-block-size: 48px;
+}
+
+.card-eval-bar--split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.7rem;
+}
+
+@container study-card (inline-size >= 14rem) {
+  .card-eval-bar--split {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+
+.btn-eval {
+  inline-size: 100%;
+  min-block-size: 48px;
+}
+
+.card-nav-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  margin-block-start: 1rem;
+  padding-block-start: 0.9rem;
+  border-block-start: 1px solid var(--border-subtle);
+}
+
+@container study-card (inline-size < 18rem) {
+  .card-nav-bar .btn {
+    padding-inline: 0.65rem;
+    font-size: 0.88rem;
+  }
+}
+
+.quiz-action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-block-start: 1.1rem;
+  padding-block-start: 0.9rem;
+  border-block-start: 1px solid var(--border-subtle);
+}
+
+.quiz-skipped-note {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.9rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-block: 0.65rem 1rem;
+}
+
+.study-flag-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-block-start: 0.7rem;
+}
+
+.btn-flag-subtle {
+  background-color: transparent;
+  border: 1px dashed var(--border-subtle);
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 0.35rem 0.75rem;
+}
+
+.btn-flag-subtle:hover {
+  background-color: var(--bg-subtle);
+  border-style: solid;
+  border-color: var(--border-strong);
+  color: var(--text-main);
 }
 
 .choices-grid {
@@ -1456,6 +1569,18 @@ code {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
   gap: 1.2rem;
+}
+
+.footer-meta-bar {
+  margin-block-start: 1.25rem;
+  padding-block-start: 0.9rem;
+  border-block-start: 1px solid var(--border-subtle);
+}
+
+.footer-version {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
 }
 
 /* Fenêtres modales natives <dialog> (confinement du scroll sans toucher à html/body) */

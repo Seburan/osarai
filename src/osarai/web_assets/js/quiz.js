@@ -1,7 +1,7 @@
-// Îlot interactif de Quiz QCM (4 choix, filtres de difficulté, mélange, masques et relance d'erreurs)
+// Îlot interactif de Quiz QCM (4 choix, filtres, mélange, saut « pas encore vu » et flèches SVG)
 
 import { isItemQuarantined } from "./feedback.js";
-import { buildAssetFigure, hasOpenOverlay, shuffleCopy } from "./flashcards.js";
+import { buildAssetFigure, hasOpenOverlay, scrollStudyTop, shuffleCopy } from "./flashcards.js";
 
 const GRADE_ORDER = { "6eme": 0, "5eme": 1, "4eme": 2, "3eme": 3 };
 const GRADE_LABELS = { "6eme": "6ème", "5eme": "5ème", "4eme": "4ème", "3eme": "3ème" };
@@ -32,13 +32,14 @@ export function initQuiz({
   let isShuffled = false;
   let shuffledPlan = null;
   let includeAllLevels = false;
-  let retryMissedOnly = false;
-  let missedIdsSnapshot = [];
+  let subsetMode = "none"; // "none" | "missed" | "skipped"
+  let subsetIdsSnapshot = [];
   let qIndex = 0;
   let selectedChoice = null;
   let score = 0;
   let sessionMissedIds = [];
   let sessionAnsweredIds = [];
+  let sessionSkippedIds = [];
   let pendingSpaceNext = false;
 
   function rebuildShufflePlan() {
@@ -94,7 +95,7 @@ export function initQuiz({
   function syncSavedMissedButton(gradePool) {
     if (!retrySavedBtn) return;
     const savedMissed = getSavedActiveMissedIds(gradePool);
-    if (!retryMissedOnly && savedMissed.length > 0) {
+    if (subsetMode !== "missed" && savedMissed.length > 0) {
       retrySavedBtn.hidden = false;
       retrySavedBtn.textContent = `Revoir mes erreurs (${savedMissed.length})`;
     } else {
@@ -107,9 +108,9 @@ export function initQuiz({
     syncSavedMissedButton(gradePool);
 
     let filtered = gradePool;
-    if (retryMissedOnly && missedIdsSnapshot.length > 0) {
-      const missedSet = new Set(missedIdsSnapshot);
-      filtered = gradePool.filter((q) => missedSet.has(q.item_id));
+    if (subsetMode !== "none" && subsetIdsSnapshot.length > 0) {
+      const targetSet = new Set(subsetIdsSnapshot);
+      filtered = gradePool.filter((q) => targetSet.has(q.item_id));
     } else if (activeDifficulty !== "all") {
       filtered = gradePool.filter((q) => q.difficulty === activeDifficulty);
     }
@@ -130,8 +131,8 @@ export function initQuiz({
     }
   }
 
-  function resetSession(onlyMissed = false) {
-    retryMissedOnly = onlyMissed;
+  function resetSession(mode = "none", shouldScrollTop = false) {
+    subsetMode = mode;
     if (isShuffled) {
       rebuildShufflePlan();
     }
@@ -140,16 +141,23 @@ export function initQuiz({
     score = 0;
     sessionMissedIds = [];
     sessionAnsweredIds = [];
-    render();
+    sessionSkippedIds = [];
+    render(shouldScrollTop);
   }
 
   function saveCompletedQuiz(totalCount) {
+    const skippedCount = sessionSkippedIds.length;
+    const answeredCount = totalCount - skippedCount;
+    if (answeredCount <= 0) {
+      return;
+    }
+
     const progress = readThemeProgress();
     const prevQuiz = progress.quiz || null;
-    const isFullDifficultyRun = !retryMissedOnly && activeDifficulty === "all";
+    const isFullDifficultyRun = subsetMode === "none" && activeDifficulty === "all";
 
     let nextMissedIds = [...sessionMissedIds];
-    if (!isFullDifficultyRun && prevQuiz && Array.isArray(prevQuiz.missed_ids)) {
+    if ((!isFullDifficultyRun || skippedCount > 0) && prevQuiz && Array.isArray(prevQuiz.missed_ids)) {
       const answeredSet = new Set(sessionAnsweredIds);
       const missedNowSet = new Set(sessionMissedIds);
       const keptPrevious = prevQuiz.missed_ids.filter(
@@ -177,27 +185,54 @@ export function initQuiz({
     }
   }
 
-  function renderSummaryScreen(totalCount) {
+  function renderSummaryScreen(totalCount, shouldScrollTop = false) {
+    const skippedCount = sessionSkippedIds.length;
+    const answeredCount = Math.max(0, totalCount - skippedCount);
+
     saveCompletedQuiz(totalCount);
     syncSavedMissedButton(getGradePool());
     stage.replaceChildren();
+
     if (progressLabel) {
-      progressLabel.textContent = `Séance terminée : ${score} / ${totalCount}`;
+      if (answeredCount > 0) {
+        const skipSuffix = skippedCount > 0 ? ` · ${skippedCount} passée(s)` : "";
+        progressLabel.textContent = `Séance terminée : ${score} / ${answeredCount} répondue(s)${skipSuffix}`;
+      } else {
+        progressLabel.textContent = `Séance terminée : ${skippedCount} question(s) passée(s)`;
+      }
     }
 
     const box = document.createElement("div");
     box.className = "quiz-box";
 
     const heading = document.createElement("h3");
-    heading.textContent = `Résultat : ${score} bonne(s) réponse(s) sur ${totalCount}`;
+    heading.textContent =
+      answeredCount > 0
+        ? `Résultat : ${score} bonne(s) réponse(s) sur ${answeredCount} question(s) répondue(s)`
+        : `Aucune question répondue (${skippedCount} question(s) passée(s))`;
     box.appendChild(heading);
 
     const sub = document.createElement("p");
-    sub.textContent =
-      sessionMissedIds.length === 0
-        ? "Bravo ! Toutes les questions de cette série ont été réussies."
-        : `Il reste ${sessionMissedIds.length} question(s) à consolider.`;
+    if (answeredCount === 0) {
+      sub.textContent =
+        "Toutes les questions de cette série ont été passées car non encore vues en cours.";
+    } else if (sessionMissedIds.length === 0) {
+      sub.textContent =
+        skippedCount > 0
+          ? "Bravo ! Toutes les questions auxquelles vous avez répondu sont réussies."
+          : "Bravo ! Toutes les questions de cette série ont été réussies.";
+    } else {
+      sub.textContent = `Il reste ${sessionMissedIds.length} question(s) répondue(s) à consolider.`;
+    }
     box.appendChild(sub);
+
+    if (skippedCount > 0 && answeredCount > 0) {
+      const skippedNote = document.createElement("p");
+      skippedNote.className = "quiz-skipped-note";
+      skippedNote.textContent =
+        `${skippedCount} question(s) passée(s) (non vues en cours — non comptabilisées comme erreurs).`;
+      box.appendChild(skippedNote);
+    }
 
     const actions = document.createElement("div");
     actions.className = "study-actions-group";
@@ -208,10 +243,22 @@ export function initQuiz({
       retryBtn.className = "btn btn-amber";
       retryBtn.textContent = `Relancer mes erreurs (${sessionMissedIds.length})`;
       retryBtn.addEventListener("click", () => {
-        missedIdsSnapshot = [...sessionMissedIds];
-        resetSession(true);
+        subsetIdsSnapshot = [...sessionMissedIds];
+        resetSession("missed", true);
       });
       actions.appendChild(retryBtn);
+    }
+
+    if (skippedCount > 0) {
+      const viewSkippedBtn = document.createElement("button");
+      viewSkippedBtn.type = "button";
+      viewSkippedBtn.className = "btn btn-subtle";
+      viewSkippedBtn.textContent = `Voir les questions passées (${skippedCount})`;
+      viewSkippedBtn.addEventListener("click", () => {
+        subsetIdsSnapshot = [...sessionSkippedIds];
+        resetSession("skipped", true);
+      });
+      actions.appendChild(viewSkippedBtn);
     }
 
     const restartBtn = document.createElement("button");
@@ -219,16 +266,30 @@ export function initQuiz({
     restartBtn.className = "btn btn-primary";
     restartBtn.textContent = "Recommencer tout le QCM";
     restartBtn.addEventListener("click", () => {
-      missedIdsSnapshot = [];
-      resetSession(false);
+      subsetIdsSnapshot = [];
+      resetSession("none", true);
     });
     actions.appendChild(restartBtn);
 
     box.appendChild(actions);
     stage.appendChild(box);
+    if (shouldScrollTop) {
+      scrollStudyTop(box);
+    }
   }
 
-  function render() {
+  function skipCurrentQuestion() {
+    const pool = getPool();
+    if (pool.length === 0 || qIndex >= pool.length || selectedChoice !== null) return;
+    const q = pool[qIndex];
+    if (!sessionSkippedIds.includes(q.item_id)) {
+      sessionSkippedIds.push(q.item_id);
+    }
+    qIndex += 1;
+    render(true);
+  }
+
+  function render(shouldScrollTop = false) {
     const pool = getPool();
     stage.replaceChildren();
 
@@ -245,7 +306,7 @@ export function initQuiz({
     }
 
     if (qIndex >= pool.length) {
-      renderSummaryScreen(pool.length);
+      renderSummaryScreen(pool.length, shouldScrollTop);
       return;
     }
 
@@ -256,10 +317,16 @@ export function initQuiz({
         : [0, 1, 2, 3];
     const effectiveAnswerIndex = choiceOrder.indexOf(q.answer_index);
     const answered = selectedChoice !== null;
+
     if (progressLabel) {
       const best = readThemeProgress().quiz;
       const bestSuffix = best ? ` · Meilleur score : ${best.best_score}/${best.total}` : "";
-      const modePrefix = retryMissedOnly ? "Révision de vos erreurs · " : "";
+      const modePrefix =
+        subsetMode === "missed"
+          ? "Révision de vos erreurs · "
+          : subsetMode === "skipped"
+            ? "Questions passées · "
+            : "";
       progressLabel.textContent = `${modePrefix}Question ${qIndex + 1} / ${pool.length}${bestSuffix}`;
     }
 
@@ -273,7 +340,9 @@ export function initQuiz({
     diffSpan.textContent =
       `Difficulté : ${diffLabel} · ${GRADE_LABELS[q.reperes_level] || q.reperes_level}`;
     const scoreSpan = document.createElement("span");
-    scoreSpan.textContent = `Score en cours : ${score}`;
+    const skipBadge =
+      sessionSkippedIds.length > 0 ? ` · Passées : ${sessionSkippedIds.length}` : "";
+    scoreSpan.textContent = `Score en cours : ${score}${skipBadge}`;
     metaBar.append(diffSpan, scoreSpan);
     box.appendChild(metaBar);
 
@@ -302,7 +371,7 @@ export function initQuiz({
       } else if (!sessionMissedIds.includes(q.item_id)) {
         sessionMissedIds.push(q.item_id);
       }
-      render();
+      render(false);
     }
 
     choiceOrder.forEach((origIdx, idx) => {
@@ -363,12 +432,18 @@ export function initQuiz({
       }
     }
 
-    const actionsRow = document.createElement("div");
-    actionsRow.className = "study-actions-row";
+    // Barre d'action principale du QCM (« Passer » avant réponse, « Question suivante → » après)
+    const actionBar = document.createElement("div");
+    actionBar.className = "quiz-action-bar";
 
-    const leftActions = document.createElement("div");
-    leftActions.className = "study-actions-group";
-    if (answered) {
+    if (!answered) {
+      const skipBtn = document.createElement("button");
+      skipBtn.type = "button";
+      skipBtn.className = "btn btn-subtle";
+      skipBtn.textContent = "Passer (pas encore vu)";
+      skipBtn.addEventListener("click", skipCurrentQuestion);
+      actionBar.appendChild(skipBtn);
+    } else {
       const nextBtn = document.createElement("button");
       nextBtn.type = "button";
       nextBtn.className = "btn btn-primary";
@@ -377,15 +452,19 @@ export function initQuiz({
       nextBtn.addEventListener("click", () => {
         selectedChoice = null;
         qIndex += 1;
-        render();
+        render(true);
       });
-      leftActions.appendChild(nextBtn);
+      actionBar.appendChild(nextBtn);
     }
+
+    // Signalement d'erreur isolé en retrait en bas
+    const flagRow = document.createElement("div");
+    flagRow.className = "study-flag-row";
 
     const flagBtn = document.createElement("button");
     flagBtn.type = "button";
-    flagBtn.className = "btn btn-outline";
-    flagBtn.textContent = "Signaler une erreur";
+    flagBtn.className = "btn btn-flag-subtle";
+    flagBtn.textContent = "⚑ Signaler une erreur";
     flagBtn.addEventListener("click", () => {
       openFlagModal({
         cycle: themeData.cycle,
@@ -398,18 +477,21 @@ export function initQuiz({
       });
     });
 
-    actionsRow.append(leftActions, flagBtn);
-    box.appendChild(actionsRow);
+    flagRow.appendChild(flagBtn);
+    box.append(actionBar, flagRow);
 
     stage.appendChild(box);
     renderMath(box);
+    if (shouldScrollTop) {
+      scrollStudyTop(box);
+    }
   }
 
   for (const btn of difficultyButtons) {
     btn.addEventListener("click", () => {
       setDifficultyButtonsUI(btn.dataset.quizDifficulty || "all");
-      missedIdsSnapshot = [];
-      resetSession(false);
+      subsetIdsSnapshot = [];
+      resetSession("none", false);
     });
   }
 
@@ -417,7 +499,7 @@ export function initQuiz({
     shuffleBtn.addEventListener("click", () => {
       isShuffled = !isShuffled;
       shuffleBtn.setAttribute("aria-pressed", isShuffled ? "true" : "false");
-      resetSession(retryMissedOnly);
+      resetSession(subsetMode, false);
     });
   }
 
@@ -426,15 +508,16 @@ export function initQuiz({
       const savedMissed = getSavedActiveMissedIds(getGradePool());
       if (savedMissed.length === 0) return;
       setDifficultyButtonsUI("all");
-      missedIdsSnapshot = [...savedMissed];
-      resetSession(true);
+      subsetIdsSnapshot = [...savedMissed];
+      resetSession("missed", true);
     });
   }
 
   if (allLevelsToggle) {
     allLevelsToggle.addEventListener("change", () => {
       includeAllLevels = Boolean(allLevelsToggle.checked);
-      resetSession(false);
+      subsetIdsSnapshot = [];
+      resetSession("none", false);
     });
   }
 
@@ -478,11 +561,21 @@ export function initQuiz({
       return;
     }
 
+    if (
+      selectedChoice === null &&
+      !onNativeInteractive &&
+      (event.key === "s" || event.key === "S")
+    ) {
+      event.preventDefault();
+      skipCurrentQuestion();
+      return;
+    }
+
     if (selectedChoice !== null && event.key === "Enter" && !onNativeInteractive) {
       event.preventDefault();
       selectedChoice = null;
       qIndex += 1;
-      render();
+      render(true);
     }
   });
 
@@ -493,17 +586,22 @@ export function initQuiz({
     event.preventDefault();
     selectedChoice = null;
     qIndex += 1;
-    render();
+    render(true);
   });
 
   window.addEventListener("osarai:grade-changed", () => {
-    resetSession(false);
+    subsetIdsSnapshot = [];
+    resetSession("none", false);
   });
 
   window.addEventListener("osarai:flags-changed", () => {
+    const activeIds = new Set(getGradePool().map((q) => q.item_id));
+    sessionMissedIds = sessionMissedIds.filter((id) => activeIds.has(id));
+    sessionAnsweredIds = sessionAnsweredIds.filter((id) => activeIds.has(id));
+    sessionSkippedIds = sessionSkippedIds.filter((id) => activeIds.has(id));
     selectedChoice = null;
-    render();
+    render(false);
   });
 
-  render();
+  render(false);
 }

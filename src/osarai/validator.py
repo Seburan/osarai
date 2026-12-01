@@ -24,6 +24,7 @@ from osarai.schemas import (
     CurriculumTheme,
     FeedbackPayload,
     FlashcardsFile,
+    OcclusionBox,
     QuizFile,
     ResourcesFile,
     SourcesPolicy,
@@ -85,6 +86,19 @@ def _rel_str(path: Path, repo_root: Path) -> str:
         return path.resolve().relative_to(repo_root.resolve()).as_posix()
     except ValueError:
         return path.as_posix()
+
+
+def _occlusion_sig(box: OcclusionBox) -> tuple[Any, ...]:
+    return (
+        round(box.x, 3),
+        round(box.y, 3),
+        round(box.w, 3) if box.w is not None else None,
+        round(box.h, 3) if box.h is not None else None,
+        round(box.from_x, 3) if box.from_x is not None else None,
+        round(box.from_y, 3) if box.from_y is not None else None,
+        box.role,
+        box.badge,
+    )
 
 
 def _resolve_loc_line(raw_node: Any, loc: tuple[int | str, ...]) -> int | None:
@@ -418,6 +432,7 @@ def _validate_single_theme(
 
     # Validation de `assets.yaml` et des fichiers binaires `assets/`
     declared_assets: dict[str, str] = {}
+    asset_has_labels: dict[str, bool] = {}
     if assets_path.is_file():
         raw_assets = load_yaml_with_lines(assets_path)
         rel_assets = _rel_str(assets_path, repo_root)
@@ -431,6 +446,7 @@ def _validate_single_theme(
             expected_asset_prefix = f"{meta.id_prefix}--"
             for idx, asset in enumerate(assets_file.assets):
                 declared_assets[asset.asset_id] = asset.filename
+                asset_has_labels[asset.asset_id] = asset.has_labels
                 asset_line = _resolve_loc_line(raw_assets, ("assets", idx))
                 if not asset.filename.startswith(expected_asset_prefix):
                     issues.append(
@@ -637,10 +653,7 @@ def _validate_single_theme(
             seen_card_prompts: set[tuple[Any, ...]] = set()
             for idx, card in enumerate(cards_file.cards):
                 card_line = _resolve_loc_line(raw_cards, ("cards", idx))
-                occ_sig = tuple(
-                    (round(b.x, 3), round(b.y, 3), round(b.w, 3), round(b.h, 3), b.role, b.badge)
-                    for b in card.occlusions
-                )
+                occ_sig = tuple(_occlusion_sig(b) for b in card.occlusions)
                 prompt_sig = (
                     card.type,
                     normalize_search_text(card.front),
@@ -700,6 +713,24 @@ def _validate_single_theme(
                             file=rel_cards,
                             line=card_line,
                             message=(f"`asset_id` ({card.asset_id!r}) absent de `assets.yaml`."),
+                        )
+                    )
+                elif (
+                    card.asset_id is not None
+                    and asset_has_labels.get(card.asset_id) is False
+                    and any(b.role == "target" for b in card.occlusions)
+                ):
+                    issues.append(
+                        ValidationIssue(
+                            severity="warning",
+                            code="UNLABELED_ASSET_MASK_WARNING",
+                            file=rel_cards,
+                            line=card_line,
+                            message=(
+                                f"L'illustration `{card.asset_id}` est muette "
+                                f"(`has_labels: false`) sur `{card.id or f'carte #{idx + 1}'}` : "
+                                "utilisez `role: 'pointer'` (flèche) au lieu de `role: 'target'`."
+                            ),
                         )
                     )
 
@@ -906,10 +937,7 @@ def _validate_single_theme(
             quiz_covered_concepts: set[str] = set()
             for idx, question in enumerate(quiz_file.questions):
                 q_line = _resolve_loc_line(raw_quiz, ("questions", idx))
-                q_occ_sig = tuple(
-                    (round(b.x, 3), round(b.y, 3), round(b.w, 3), round(b.h, 3), b.role, b.badge)
-                    for b in question.occlusions
-                )
+                q_occ_sig = tuple(_occlusion_sig(b) for b in question.occlusions)
                 q_prompt_sig = (
                     normalize_search_text(question.question),
                     question.asset_id,
@@ -969,6 +997,25 @@ def _validate_single_theme(
                             line=q_line,
                             message=(
                                 f"`asset_id` ({question.asset_id!r}) absent de `assets.yaml`."
+                            ),
+                        )
+                    )
+                elif (
+                    question.asset_id is not None
+                    and asset_has_labels.get(question.asset_id) is False
+                    and any(b.role == "target" for b in question.occlusions)
+                ):
+                    issues.append(
+                        ValidationIssue(
+                            severity="warning",
+                            code="UNLABELED_ASSET_MASK_WARNING",
+                            file=rel_quiz,
+                            line=q_line,
+                            message=(
+                                f"L'illustration `{question.asset_id}` est muette "
+                                f"(`has_labels: false`) sur "
+                                f"`{question.id or f'question #{idx + 1}'}` : utilisez "
+                                "`role: 'pointer'` (flèche) au lieu d'un masque `role: 'target'`."
                             ),
                         )
                     )

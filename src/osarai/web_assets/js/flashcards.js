@@ -1,9 +1,148 @@
-// Îlot de révision des cartes mémoire (`basic`, `cloze` dépliées et schémas occultés)
+// Îlot de révision des cartes mémoire (`basic`, `cloze` dépliées, masques et flèches SVG)
 
 import { isItemQuarantined } from "./feedback.js";
 
+const SVG_NS = "http://www.w3.org/2000/svg";
 const GRADE_ORDER = { "6eme": 0, "5eme": 1, "4eme": 2, "3eme": 3 };
 const GRADE_LABELS = { "6eme": "6ème", "5eme": "5ème", "4eme": "4ème", "3eme": "3ème" };
+
+function createSvgEl(tagName, attrs = {}) {
+  const el = document.createElementNS(SVG_NS, tagName);
+  for (const [key, val] of Object.entries(attrs)) {
+    el.setAttribute(key, String(val));
+  }
+  return el;
+}
+
+function appendPointerLayer(container, asset, pointers, isRevealed) {
+  const width = Math.max(1, Number(asset.width) || 1000);
+  const height = Math.max(1, Number(asset.height) || 1000);
+  const svg = createSvgEl("svg", {
+    class: "occlusion-svg-layer",
+    viewBox: `0 0 ${width} ${height}`,
+    "aria-hidden": "true",
+    focusable: "false",
+  });
+
+  const ref = Math.min(width, height);
+  const badgeR = Math.max(13, Math.round(ref * 0.03));
+  const shaftW = Math.max(3, ref * 0.006);
+  const headLen = Math.max(11, ref * 0.022);
+  const headHalfW = Math.max(6.5, ref * 0.013);
+  const strokeW = Math.max(1.6, ref * 0.0035);
+  const haloR = Math.max(2.5, ref * 0.0045);
+
+  const fillColor = isRevealed ? "#15803d" : "#b45309";
+  const outlineColor = isRevealed ? "#14532d" : "#7c2d12";
+
+  for (const box of pointers) {
+    const tipX = (Number(box.x) / 100) * width;
+    const tipY = (Number(box.y) / 100) * height;
+    const origX = (Number(box.from_x) / 100) * width;
+    const origY = (Number(box.from_y) / 100) * height;
+
+    const dx = tipX - origX;
+    const dy = tipY - origY;
+    const len = Math.max(1, Math.hypot(dx, dy));
+    const ux = dx / len;
+    const uy = dy / len;
+    const px = -uy;
+    const py = ux;
+
+    const shaftEndX = tipX - ux * (headLen * 0.65);
+    const shaftEndY = tipY - uy * (headLen * 0.65);
+    const baseX = tipX - ux * headLen;
+    const baseY = tipY - uy * headLen;
+    const triPoints =
+      `${tipX.toFixed(1)},${tipY.toFixed(1)} ` +
+      `${(baseX + px * headHalfW).toFixed(1)},${(baseY + py * headHalfW).toFixed(1)} ` +
+      `${(baseX - px * headHalfW).toFixed(1)},${(baseY - py * headHalfW).toFixed(1)}`;
+
+    const group = createSvgEl("g", {
+      class: isRevealed ? "occlusion-pointer is-revealed" : "occlusion-pointer",
+    });
+
+    // 1. Halo blanc 100 % uniforme à angles arrondis (contraste WCAG >= 3:1 sur tout fond)
+    group.appendChild(
+      createSvgEl("line", {
+        x1: origX.toFixed(1),
+        y1: origY.toFixed(1),
+        x2: shaftEndX.toFixed(1),
+        y2: shaftEndY.toFixed(1),
+        stroke: "#ffffff",
+        "stroke-width": (shaftW + 2 * haloR).toFixed(1),
+        "stroke-linecap": "round",
+      })
+    );
+    group.appendChild(
+      createSvgEl("polygon", {
+        points: triPoints,
+        fill: "#ffffff",
+        stroke: "#ffffff",
+        "stroke-width": (strokeW + 2 * haloR).toFixed(1),
+        "stroke-linejoin": "round",
+      })
+    );
+    group.appendChild(
+      createSvgEl("circle", {
+        cx: origX.toFixed(1),
+        cy: origY.toFixed(1),
+        r: (badgeR + strokeW * 0.5 + haloR).toFixed(1),
+        fill: "#ffffff",
+      })
+    );
+
+    // 2. Flèche colorée (`?` ambre avant réponse, `✓` émeraude après révélation)
+    group.appendChild(
+      createSvgEl("line", {
+        x1: origX.toFixed(1),
+        y1: origY.toFixed(1),
+        x2: shaftEndX.toFixed(1),
+        y2: shaftEndY.toFixed(1),
+        stroke: fillColor,
+        "stroke-width": shaftW.toFixed(1),
+        "stroke-linecap": "round",
+      })
+    );
+    group.appendChild(
+      createSvgEl("polygon", {
+        points: triPoints,
+        fill: fillColor,
+        stroke: outlineColor,
+        "stroke-width": strokeW.toFixed(1),
+        "stroke-linejoin": "round",
+      })
+    );
+    group.appendChild(
+      createSvgEl("circle", {
+        cx: origX.toFixed(1),
+        cy: origY.toFixed(1),
+        r: badgeR.toFixed(1),
+        fill: fillColor,
+        stroke: outlineColor,
+        "stroke-width": strokeW.toFixed(1),
+      })
+    );
+
+    const badgeLabel = isRevealed ? "✓" : String(box.badge || "?");
+    const textEl = createSvgEl("text", {
+      x: origX.toFixed(1),
+      y: origY.toFixed(1),
+      fill: "#ffffff",
+      "text-anchor": "middle",
+      "dominant-baseline": "central",
+      "font-family": 'system-ui, -apple-system, "Segoe UI", sans-serif',
+      "font-weight": "800",
+      "font-size": String(Math.round(badgeR * 1.15)),
+    });
+    textEl.textContent = badgeLabel;
+    group.appendChild(textEl);
+
+    svg.appendChild(group);
+  }
+
+  container.appendChild(svg);
+}
 
 export function buildAssetFigure(asset, role, occlusions, isRevealed) {
   const figure = document.createElement("figure");
@@ -23,12 +162,17 @@ export function buildAssetFigure(asset, role, occlusions, isRevealed) {
   img.height = Number(asset.height);
   img.alt =
     role === "front_occluded" && !isRevealed
-      ? "Illustration pédagogique à légender"
+      ? "Illustration pédagogique à identifier"
       : String(asset.title || "Illustration pédagogique");
   container.appendChild(img);
 
   if (role === "front_occluded" && Array.isArray(occlusions)) {
+    const pointers = [];
     for (const box of occlusions) {
+      if (box.role === "pointer") {
+        pointers.push(box);
+        continue;
+      }
       const boxEl = document.createElement("div");
       const boxRole = box.role === "target" ? "target" : "mask";
       boxEl.className = `occlusion-box occlusion-box--${boxRole}`;
@@ -42,6 +186,9 @@ export function buildAssetFigure(asset, role, occlusions, isRevealed) {
         boxEl.appendChild(span);
       }
       container.appendChild(boxEl);
+    }
+    if (pointers.length > 0) {
+      appendPointerLayer(container, asset, pointers, isRevealed);
     }
   }
 
@@ -90,6 +237,23 @@ export function buildAssetFigure(asset, role, occlusions, isRevealed) {
   figure.appendChild(details);
 
   return { figure, container, details, img };
+}
+
+export function scrollStudyTop(targetEl) {
+  if (!targetEl || typeof targetEl.getBoundingClientRect !== "function") return;
+  const rect = targetEl.getBoundingClientRect();
+  const rootStyle = window.getComputedStyle(document.documentElement);
+  const headerOffset = Number.parseFloat(rootStyle.getPropertyValue("--header-offset")) || 88;
+  const outAbove = rect.top < headerOffset - 4;
+  const outBelow = rect.top > window.innerHeight * 0.65;
+  if (!outAbove && !outBelow) return;
+
+  const reducedMotion =
+    Boolean(window.matchMedia) && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  targetEl.scrollIntoView({
+    block: "start",
+    behavior: reducedMotion ? "auto" : "smooth",
+  });
 }
 
 export function hasOpenOverlay() {
@@ -217,7 +381,7 @@ export function initFlashcards({
     }
   }
 
-  function render() {
+  function render(shouldScrollTop = false) {
     const deck = getDeck();
     stage.replaceChildren();
 
@@ -229,6 +393,9 @@ export function initFlashcards({
           ? "Aucune carte marquée « À revoir » dans cette sélection."
           : "Aucune carte mémoire active pour ce filtre ou ce niveau.";
       stage.appendChild(empty);
+      if (shouldScrollTop) {
+        scrollStudyTop(empty);
+      }
       return;
     }
 
@@ -300,11 +467,11 @@ export function initFlashcards({
       box.appendChild(answerPanel);
     }
 
-    const actionsRow = document.createElement("div");
-    actionsRow.className = "study-actions-row";
-
-    const mainGroup = document.createElement("div");
-    mainGroup.className = "study-actions-group";
+    // Zone 1 : Barre d'auto-évaluation (centrée avant réponse, 2 colonnes gauche/droite après)
+    const evalBar = document.createElement("div");
+    evalBar.className = isRevealed
+      ? "card-eval-bar card-eval-bar--split"
+      : "card-eval-bar card-eval-bar--single";
 
     if (!isRevealed) {
       const revealBtn = document.createElement("button");
@@ -313,38 +480,40 @@ export function initFlashcards({
       revealBtn.textContent = "Voir la réponse";
       revealBtn.addEventListener("click", () => {
         isRevealed = true;
-        render();
+        render(false);
       });
-      mainGroup.appendChild(revealBtn);
+      evalBar.appendChild(revealBtn);
     } else {
       const reviewBtn = document.createElement("button");
       reviewBtn.type = "button";
-      reviewBtn.className = "btn btn-amber";
+      reviewBtn.className = "btn btn-amber btn-eval";
       reviewBtn.textContent = "À revoir";
       reviewBtn.addEventListener("click", () => {
         markCardState(card.item_id, "a_revoir");
         isRevealed = false;
-        currentIndex = (currentIndex + 1) % Math.max(1, getDeck().length);
-        render();
+        const nextDeck = getDeck();
+        currentIndex = nextDeck.length ? (currentIndex + 1) % nextDeck.length : 0;
+        render(true);
       });
 
       const knownBtn = document.createElement("button");
       knownBtn.type = "button";
-      knownBtn.className = "btn btn-success";
+      knownBtn.className = "btn btn-success btn-eval";
       knownBtn.textContent = "Je connais";
       knownBtn.addEventListener("click", () => {
         markCardState(card.item_id, "connu");
         isRevealed = false;
         const nextDeck = getDeck();
         currentIndex = nextDeck.length ? (currentIndex + 1) % nextDeck.length : 0;
-        render();
+        render(true);
       });
 
-      mainGroup.append(reviewBtn, knownBtn);
+      evalBar.append(reviewBtn, knownBtn);
     }
 
-    const navGroup = document.createElement("div");
-    navGroup.className = "study-actions-group";
+    // Zone 2 : Barre de navigation alignée gauche / droite (séparée de l'évaluation)
+    const navBar = document.createElement("div");
+    navBar.className = "card-nav-bar";
 
     const prevBtn = document.createElement("button");
     prevBtn.type = "button";
@@ -354,7 +523,7 @@ export function initFlashcards({
     prevBtn.addEventListener("click", () => {
       isRevealed = false;
       currentIndex = (currentIndex - 1 + deck.length) % deck.length;
-      render();
+      render(true);
     });
 
     const nextBtn = document.createElement("button");
@@ -365,13 +534,19 @@ export function initFlashcards({
     nextBtn.addEventListener("click", () => {
       isRevealed = false;
       currentIndex = (currentIndex + 1) % deck.length;
-      render();
+      render(true);
     });
+
+    navBar.append(prevBtn, nextBtn);
+
+    // Zone 3 : Signalement d'erreur isolé en retrait en bas
+    const flagRow = document.createElement("div");
+    flagRow.className = "study-flag-row";
 
     const flagBtn = document.createElement("button");
     flagBtn.type = "button";
-    flagBtn.className = "btn btn-outline";
-    flagBtn.textContent = "Signaler une erreur";
+    flagBtn.className = "btn btn-flag-subtle";
+    flagBtn.textContent = "⚑ Signaler une erreur";
     flagBtn.addEventListener("click", () => {
       openFlagModal({
         cycle: themeData.cycle,
@@ -384,12 +559,14 @@ export function initFlashcards({
       });
     });
 
-    navGroup.append(prevBtn, nextBtn, flagBtn);
-    actionsRow.append(mainGroup, navGroup);
-    box.appendChild(actionsRow);
+    flagRow.appendChild(flagBtn);
+    box.append(evalBar, navBar, flagRow);
 
     stage.appendChild(box);
     renderMath(box);
+    if (shouldScrollTop) {
+      scrollStudyTop(box);
+    }
   }
 
   for (const btn of filterButtons) {
@@ -401,7 +578,7 @@ export function initFlashcards({
       }
       currentIndex = 0;
       isRevealed = false;
-      render();
+      render(false);
     });
   }
 
@@ -414,7 +591,7 @@ export function initFlashcards({
       }
       currentIndex = 0;
       isRevealed = false;
-      render();
+      render(false);
     });
   }
 
@@ -423,7 +600,7 @@ export function initFlashcards({
       includeAllLevels = Boolean(allLevelsToggle.checked);
       currentIndex = 0;
       isRevealed = false;
-      render();
+      render(false);
     });
   }
 
@@ -460,7 +637,7 @@ export function initFlashcards({
     if (event.key === "Enter" && !onNativeInteractive && !isRevealed) {
       event.preventDefault();
       isRevealed = true;
-      render();
+      render(false);
       return;
     }
 
@@ -471,7 +648,7 @@ export function initFlashcards({
       isRevealed = false;
       const nextDeck = getDeck();
       currentIndex = nextDeck.length ? (currentIndex + 1) % nextDeck.length : 0;
-      render();
+      render(true);
       return;
     }
 
@@ -479,12 +656,12 @@ export function initFlashcards({
       event.preventDefault();
       isRevealed = false;
       currentIndex = (currentIndex - 1 + deck.length) % deck.length;
-      render();
+      render(true);
     } else if (event.key === "ArrowRight" && deck.length > 1) {
       event.preventDefault();
       isRevealed = false;
       currentIndex = (currentIndex + 1) % deck.length;
-      render();
+      render(true);
     }
   });
 
@@ -494,19 +671,19 @@ export function initFlashcards({
     if (!canHandleStudyKey(event) || isRevealed) return;
     event.preventDefault();
     isRevealed = true;
-    render();
+    render(false);
   });
 
   window.addEventListener("osarai:grade-changed", () => {
     currentIndex = 0;
     isRevealed = false;
-    render();
+    render(false);
   });
 
   window.addEventListener("osarai:flags-changed", () => {
     isRevealed = false;
-    render();
+    render(false);
   });
 
-  render();
+  render(false);
 }

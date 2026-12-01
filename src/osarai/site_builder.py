@@ -16,7 +16,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 from markdown_it import MarkdownIt
 from mdit_py_plugins.texmath import texmath_plugin
 
-from osarai import ExitCode, OsaraiError
+from osarai import ExitCode, OsaraiError, __version__
 from osarai.schemas import (
     GRADE_ORDER,
     AssetsFile,
@@ -492,6 +492,7 @@ def _create_jinja_env() -> Environment:
     )
     env.globals["GRADE_LABELS"] = GRADE_LABELS
     env.globals["CYCLE_LABELS"] = CYCLE_LABELS
+    env.globals["APP_VERSION"] = __version__
     return env
 
 

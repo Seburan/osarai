@@ -7,6 +7,7 @@ import re
 import shutil
 from pathlib import Path
 
+from osarai import __version__
 from osarai.schemas import normalize_search_text
 from osarai.site_builder import build_site, create_markdown_renderer, normalize_base_url
 from osarai.yaml_io import dump_yaml_roundtrip
@@ -205,6 +206,10 @@ def test_build_site_full_theme_csp_cloze_tasl_and_search(sample_repo: Path, tmp_
     assert 'data-quiz-difficulty="moyen"' in html_text
     assert 'data-quiz-difficulty="difficile"' in html_text
     assert "<kbd>Espace</kbd>" in html_text
+    assert "<kbd>S</kbd>" in html_text
+    assert 'id="app-version"' in html_text
+    assert f"v{__version__}" in html_text
+    assert summary.build_sha in html_text
 
 
 def test_build_site_search_index_does_not_truncate_keywords_on_long_themes(

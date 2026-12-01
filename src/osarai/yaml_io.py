@@ -114,11 +114,35 @@ def compute_content_hash(canonical_fields: Mapping[str, Any]) -> str:
     return hashlib.sha256(serialized.encode("utf-8")).hexdigest()[:8]
 
 
+def _canonical_occlusion(box: Mapping[str, Any]) -> dict[str, Any]:
+    """Normalise une zone ou flèche sans altérer l'empreinte des boîtes `target`/`mask`."""
+    if box.get("role") == "pointer":
+        return {
+            "id": box["id"],
+            "x": box["x"],
+            "y": box["y"],
+            "from_x": box["from_x"],
+            "from_y": box["from_y"],
+            "role": "pointer",
+            "badge": box.get("badge"),
+        }
+    return {
+        "id": box["id"],
+        "x": box["x"],
+        "y": box["y"],
+        "w": box["w"],
+        "h": box["h"],
+        "role": box["role"],
+        "badge": box.get("badge"),
+    }
+
+
 def card_canonical_fields(
     card_json: Mapping[str, Any],
     active_cloze_index: int | None = None,
 ) -> dict[str, Any]:
     """Construit les champs canoniques d'une carte depuis `model_dump(mode='json')`."""
+    raw_occlusions = card_json.get("occlusions") or []
     return {
         "type": card_json["type"],
         "front": card_json["front"],
@@ -126,13 +150,14 @@ def card_canonical_fields(
         "explanation": card_json.get("explanation"),
         "asset_id": card_json.get("asset_id"),
         "asset_role": card_json.get("asset_role", "none"),
-        "occlusions": card_json.get("occlusions") or [],
+        "occlusions": [_canonical_occlusion(b) for b in raw_occlusions],
         "active_cloze_index": active_cloze_index if card_json["type"] == "cloze" else None,
     }
 
 
 def quiz_canonical_fields(quiz_json: Mapping[str, Any]) -> dict[str, Any]:
     """Construit le dictionnaire canonique d'un QCM à partir de `model_dump(mode='json')`."""
+    raw_occlusions = quiz_json.get("occlusions") or []
     return {
         "question": quiz_json["question"],
         "choices": list(quiz_json["choices"]),
@@ -140,5 +165,5 @@ def quiz_canonical_fields(quiz_json: Mapping[str, Any]) -> dict[str, Any]:
         "explanation": quiz_json["explanation"],
         "asset_id": quiz_json.get("asset_id"),
         "asset_role": quiz_json.get("asset_role", "none"),
-        "occlusions": quiz_json.get("occlusions") or [],
+        "occlusions": [_canonical_occlusion(b) for b in raw_occlusions],
     }

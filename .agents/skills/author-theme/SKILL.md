@@ -40,7 +40,9 @@ Lisez au préalable `AGENTS.md` et la tranche du thème visé dans `curriculum/<
    ```bash
    uv run osarai fetch-commons --file "File:<Nom_exact>" --theme content/<cycle>/<matiere>/<theme_slug> --asset-id <slug-court> --json
    ```
-3. Inspectez visuellement l'image importée (`content/.../assets/<filename>`) ainsi que sa **grille graduée `0..100 %`** générée hors Git dans `.osarai_tmp/previews/<filename>--grid.png` pour relever précisément les coordonnées `{x, y, w, h}` des légendes à masquer.
+3. Inspectez visuellement l'image importée (`content/.../assets/<filename>`) ainsi que sa **grille graduée `0..100 %`** générée hors Git dans `.osarai_tmp/previews/<filename>--grid.png`, puis distinguez dans `assets.yaml` les **deux catégories d'illustrations** :
+   - **Catégorie A — Illustration avec texte imprimé à masquer (`has_labels: true`, par défaut)** : schémas légendés, graphiques chiffrés → relevez `{x, y, w, h}` pour recouvrir le texte avec `role: "target"` (badge `"?"`) et `role: "mask"` (autres légendes qui trahiraient la réponse).
+   - **Catégorie B — Illustration sans texte / carte muette (`has_labels: false`)** : fonds de carte géographique, photographies muettes → **ne masquez jamais le pays ou la zone** avec un rectangle opaque ; relevez la pointe `{x, y}` **exactement au milieu géométrique** du pays ou de la zone à identifier (jamais sur sa bordure) et la position déportée `{from_x, from_y}` (`3..97 %`) du badge `"?"` dans une zone neutre (océan, marge) avec `role: "pointer"`.
 
 ### 1.4 Rédaction pédagogique (`summary.md`, `flashcards.yaml`, `quiz.yaml`)
 1. **`summary.md`** :
@@ -55,7 +57,7 @@ Lisez au préalable `AGENTS.md` et la tranche du thème visé dans `curriculum/<
    - **N'écrivez aucun champ `id` à la main** (ils seront attribués par `assign-ids`).
    - Respectez le principe d'**atomicité** (une seule notion ou question précise par carte, aucun énoncé en doublon) et diversifiez les **4 angles pédagogiques** : *Définition*, *Repère chronologique ou spatial*, *Formule ou mécanisme*, *Piège fréquent au contrôle*.
    - Ciblez une répartition d'environ **~70 % `priority: "essentiel"`** (socle exigible du contrôle) et **~30 % `priority: "approfondissement"`** (maîtrise complète sans jamais déborder du programme).
-   - Variez cartes `type: "basic"` (définitions actives, relations cause-conséquence, lecture de schémas/cartes avec `asset_role: "front_occluded"` et boîtes `occlusions` distinguant `role: "target"` avec `badge: "?"` et `role: "mask"` pour les autres légendes dévoilant le contexte) et cartes `type: "cloze"` (`back: ""`, indices `{{c1::réponse::indice court}}` contigus `1..K`, **jamais** couplées à `front_occluded`).
+   - Variez cartes `type: "basic"` (définitions actives, relations cause-conséquence, lecture de schémas légendés via `role: "target"` / `"mask"` ou de cartes muettes via `role: "pointer"` sous `asset_role: "front_occluded"`) et cartes `type: "cloze"` (`back: ""`, indices `{{c1::réponse::indice court}}` contigus `1..K`, **jamais** couplées à `front_occluded`).
    - Dans les chaînes YAML entre guillemets doubles (`"..."`), doublez systématiquement les antislashs LaTeX (`"\\(\\text{CO}_2\\)"`) pour éviter toute altération en caractère de contrôle (`\t`, `\f`, `\b`), et gardez des réponses concises (`<= 250` caractères recommandés, plafond `500`).
 3. **`quiz.yaml`** (`10` à `20` QCM à 4 choix distincts) :
    - **N'écrivez aucun champ `id` à la main**.
@@ -71,7 +73,7 @@ Lisez au préalable `AGENTS.md` et la tranche du thème visé dans `curriculum/<
    ```bash
    uv run osarai preview-occlusions --theme content/<cycle>/<matiere>/<theme_slug> --json
    ```
-   - Vérifiez que chaque boîte `target` / `mask` couvre intégralement le texte de la légende sans masquer la pointe des flèches anatomiques ou géographiques, et que le `badge` reste lisible à `320 px` de large. Ajustez `{x, y, w, h}` et relancez `--item-id <id>` si nécessaire.
+   - Sur une illustration légendée (`has_labels: true`), vérifiez que chaque boîte `target` / `mask` couvre intégralement le texte sans masquer le dessin ; sur une carte/illustration muette (`has_labels: false`), inspectez systématiquement la loupe `<item_id>--zoom.png` pour vérifier que la pointe `(x, y)` de chaque flèche `pointer` tombe **au milieu géométrique** du pays ou de la zone cible (et non sur son bord), depuis une zone neutre `(from_x, from_y)` sans masquer aucun repère voisin, et que le badge reste lisible à `320 px`. Ajustez les coordonnées et relancez `--item-id <id>` si nécessaire.
 3. **Auto-contrôle hors-programme sous « voile d'ignorance »** :
    - Relisez chaque carte et chaque QCM uniquement en regard des `attendus_bo` et `scope_exclusions` de `curriculum/<cycle>/<matiere>.yaml` (sans rouvrir l'article encyclopédique d'appui) afin de corriger ou retirer tout détail relevant d'une classe supérieure ou du Lycée.
 4. **Point de contrôle HITL de fin de Phase 1** :

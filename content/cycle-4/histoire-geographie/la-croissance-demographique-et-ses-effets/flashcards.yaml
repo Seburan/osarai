@@ -54,18 +54,18 @@ cards:
     reperes_level: "5eme"
     priority: "essentiel"
     type: "basic"
-    front: "Sur ce planisphère, quelle puissance émergente d'Asie du Sud désignée par **`?`** est devenue l'État le plus peuplé du monde (plus de \\(1,4\\) milliard d'habitants) ?"
+    front: "Sur ce planisphère, quelle puissance émergente d'Asie du Sud pointée par la flèche **`?`** est devenue l'État le plus peuplé du monde (plus de \\(1,4\\) milliard d'habitants) ?"
     back: "L'**Inde**."
     explanation: "Avec plus de 1,4 milliard d'habitants, l'Inde a dépassé la Chine et conserve une croissance démographique positive portée par la jeunesse de sa population."
     asset_id: "croissance-mondiale"
     asset_role: "front_occluded"
     occlusions:
       - id: "occ-inde"
-        x: 66.8
-        y: 33.5
-        w: 4.2
-        h: 8.5
-        role: "target"
+        x: 68.4
+        y: 36.8
+        from_x: 61.0
+        from_y: 51.5
+        role: "pointer"
         badge: "?"
 
   - id: c4-hg-la-croissance-demographique-et-ses-effets-c0006
@@ -73,18 +73,18 @@ cards:
     reperes_level: "5eme"
     priority: "essentiel"
     type: "basic"
-    front: "Sur ce planisphère du taux de croissance démographique, quel grand pays d'Afrique de l'Ouest désigné par **`?`** au bord du golfe de Guinée est le pays le plus peuplé d'Afrique ?"
+    front: "Sur ce planisphère du taux de croissance démographique, quel grand pays d'Afrique de l'Ouest pointé par la flèche **`?`** au bord du golfe de Guinée est le pays le plus peuplé d'Afrique ?"
     back: "Le **Nigeria**."
     explanation: "Fort de plus de 220 millions d'habitants et d'une croissance rapide, le Nigeria (où se situe la mégapole de Lagos) est un futur géant démographique mondial."
     asset_id: "croissance-mondiale"
     asset_role: "front_occluded"
     occlusions:
       - id: "occ-nigeria"
-        x: 47.5
-        y: 40.2
-        w: 3.6
-        h: 6.0
-        role: "target"
+        x: 49.3
+        y: 43.6
+        from_x: 43.0
+        from_y: 57.0
+        role: "pointer"
         badge: "?"
 
   - id: c4-hg-la-croissance-demographique-et-ses-effets-c0007
@@ -134,18 +134,18 @@ cards:
     reperes_level: "5eme"
     priority: "approfondissement"
     type: "basic"
-    front: "Sur ce planisphère, quel foyer majeur de population en Asie orientale désigné par **`?`** apparaît en violet foncé car sa croissance démographique est devenue quasi nulle voire négative ?"
+    front: "Sur ce planisphère, quel foyer majeur de population en Asie orientale pointé par la flèche **`?`** apparaît en violet foncé car sa croissance démographique est devenue quasi nulle voire négative ?"
     back: "La **Chine**."
     explanation: "Comme l'Europe ou le Japon, la Chine fait désormais face à un ralentissement démographique marqué et à un vieillissement accéléré de sa société."
     asset_id: "croissance-mondiale"
     asset_role: "front_occluded"
     occlusions:
       - id: "occ-chine"
-        x: 69.5
-        y: 22.5
-        w: 8.5
-        h: 9.0
-        role: "target"
+        x: 73.8
+        y: 29.2
+        from_x: 88.0
+        from_y: 35.0
+        role: "pointer"
         badge: "?"
 
   - id: c4-hg-la-croissance-demographique-et-ses-effets-c0013

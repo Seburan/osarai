@@ -525,6 +525,42 @@ def test_occlusion_preview_generates_full_and_mobile_320w(sample_repo: Path) -> 
     with Image.open(mobile_png) as img_mob:
         assert img_mob.width == 320
 
+    # Vérifier le tracé d'une flèche `role: 'pointer'` (badge ambre déporté, zone cible non masquée)
+    dump_yaml_roundtrip(
+        theme_dir / "flashcards.yaml",
+        lambda d: d["cards"][0].__setitem__(
+            "occlusions",
+            [
+                {
+                    "id": "ptr-zone",
+                    "x": 50.0,
+                    "y": 50.0,
+                    "from_x": 20.0,
+                    "from_y": 20.0,
+                    "role": "pointer",
+                    "badge": "?",
+                }
+            ],
+        ),
+    )
+    ptr_paths = generate_occlusion_previews(
+        theme_dir,
+        out_dir,
+        item_id="c4-svt-la-respiration-c0001",
+    )
+    assert len(ptr_paths) == 3
+    assert ptr_paths[2].name == "c4-svt-la-respiration-c0001--zoom.png"
+    with Image.open(ptr_paths[2]) as ptr_zoom:
+        assert ptr_zoom.size == (400, 400)
+    with Image.open(ptr_paths[0]) as ptr_full:
+        assert ptr_full.size == (640, 480)
+        # Autour du centre du badge `(20 %, 20 %)`, la pastille ambre `(180, 83, 9)` est présente
+        badge_ring_px = ptr_full.getpixel((int(0.20 * 640) + 10, int(0.20 * 480)))
+        assert badge_ring_px == (180, 83, 9)
+        # Juste au-delà de la pointe `(53 %, 53 %)`, l'illustration reste intacte (non couverte)
+        beyond_tip_px = ptr_full.getpixel((int(0.53 * 640), int(0.53 * 480)))
+        assert beyond_tip_px != (180, 83, 9)
+
 
 @respx.mock
 def test_url_checker_youtube_oembed_soft404_and_diff_blocking(git_sample_repo: Path) -> None:

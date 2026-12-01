@@ -12,6 +12,7 @@ assets:
     author: https://commons.wikimedia.org/wiki/User:Berrucomons
     title: Respiratory system complete fr simplified
     modifications_note: Rendu Wikimedia Commons (SVG langfr 1280 px) converti en WebP (qualité 75) sans modification éditoriale.
+    has_labels: true
     hitl_verified: true
   - asset_id: alveoles
     filename: c4-svt-la-respiration--alveoles.webp
@@ -25,4 +26,5 @@ assets:
     author: domdomegg
     title: Gas exchange in the aveolus simple (fr)
     modifications_note: Rendu Wikimedia Commons (SVG langfr 1280 px) converti en WebP (qualité 85) sans modification éditoriale.
+    has_labels: true
     hitl_verified: true

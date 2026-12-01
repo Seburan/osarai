@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 import re
 import unicodedata
 from dataclasses import dataclass
@@ -54,7 +55,7 @@ CardAssetRole = Literal["front_occluded", "back_reference", "none"]
 QuizAssetRole = Literal["front_occluded", "explanation_reference", "none"]
 QuizDifficulty = Literal["facile", "moyen", "difficile"]
 ResourceType = Literal["video", "cours", "exercice", "article"]
-OcclusionRole = Literal["target", "mask"]
+OcclusionRole = Literal["target", "mask", "pointer"]
 SourceAdapter = Literal["eduscol_bo", "mediawiki_text", "wikimedia_commons", "outbound_probe"]
 FeedbackItemType = Literal["flashcard", "quiz"]
 FeedbackReason = Literal[
@@ -638,6 +639,7 @@ class AssetEntry(StrictModel):
     author: str = Field(min_length=1)
     title: str = Field(min_length=1)
     modifications_note: str = Field(min_length=1)
+    has_labels: bool = True
     hitl_verified: bool = False
 
     @field_validator("commons_title")
@@ -695,13 +697,15 @@ class AssetsFile(StrictModel):
 
 
 class OcclusionBox(StrictModel):
-    """Boîte de masquage CSS en pourcentage (`0..100`)."""
+    """Boîte de masquage CSS (`target`/`mask`) ou flèche (`pointer`) en pourcentage (`0..100`)."""
 
     id: SlugStr
     x: float = Field(ge=0.0, le=100.0)
     y: float = Field(ge=0.0, le=100.0)
-    w: float = Field(gt=0.0, le=100.0)
-    h: float = Field(gt=0.0, le=100.0)
+    w: float | None = Field(default=None, gt=0.0, le=100.0)
+    h: float | None = Field(default=None, gt=0.0, le=100.0)
+    from_x: float | None = Field(default=None, ge=3.0, le=97.0)
+    from_y: float | None = Field(default=None, ge=3.0, le=97.0)
     role: OcclusionRole
     badge: str | None = None
 
@@ -720,6 +724,33 @@ class OcclusionBox(StrictModel):
 
     @model_validator(mode="after")
     def _check_bounds(self) -> OcclusionBox:
+        if self.role == "pointer":
+            if self.from_x is None or self.from_y is None:
+                raise ValueError(
+                    f"Sur une flèche `role: 'pointer'` ({self.id!r}), `from_x` et `from_y` "
+                    "sont obligatoires."
+                )
+            if self.w is not None or self.h is not None:
+                raise ValueError(
+                    f"Sur une flèche `role: 'pointer'` ({self.id!r}), omettez `w` et `h` "
+                    "(`(x, y)` désigne la pointe de la flèche)."
+                )
+            dist = math.hypot(self.x - self.from_x, self.y - self.from_y)
+            if dist < 5.0 - 1e-6:
+                raise ValueError(
+                    f"La flèche {self.id!r} est trop courte ({dist:.1f} % < 5 %) : "
+                    "éloignez `(from_x, from_y)` de la pointe `(x, y)`."
+                )
+            return self
+
+        if self.w is None or self.h is None:
+            raise ValueError(
+                f"Sur une boîte `role: {self.role!r}` ({self.id!r}), `w` et `h` sont obligatoires."
+            )
+        if self.from_x is not None or self.from_y is not None:
+            raise ValueError(
+                f"`from_x` et `from_y` ne sont autorisés que pour `role: 'pointer'` ({self.id!r})."
+            )
         if self.x + self.w > 100.0 + 1e-6 or self.y + self.h > 100.0 + 1e-6:
             raise ValueError(
                 f"La boîte d'occultation {self.id!r} dépasse 100 % "
@@ -784,6 +815,11 @@ class Flashcard(StrictModel):
                 raise ValueError(
                     "`occlusions` doit contenir au moins une boîte lorsque "
                     "`asset_role == 'front_occluded'`."
+                )
+            if not any(b.role in ("target", "pointer") for b in self.occlusions):
+                raise ValueError(
+                    "`occlusions` doit contenir au moins une cible `role: 'target'` ou "
+                    "`role: 'pointer'` lorsque `asset_role == 'front_occluded'`."
                 )
         elif self.occlusions:
             raise ValueError(
@@ -927,6 +963,11 @@ class QuizQuestion(StrictModel):
                 raise ValueError(
                     "`occlusions` doit contenir au moins une boîte lorsque "
                     "`asset_role == 'front_occluded'`."
+                )
+            if not any(b.role in ("target", "pointer") for b in self.occlusions):
+                raise ValueError(
+                    "`occlusions` doit contenir au moins une cible `role: 'target'` ou "
+                    "`role: 'pointer'` lorsque `asset_role == 'front_occluded'`."
                 )
         elif self.occlusions:
             raise ValueError(
