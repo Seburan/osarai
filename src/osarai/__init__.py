@@ -5,7 +5,7 @@ from __future__ import annotations
 from enum import IntEnum
 from typing import Any
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"
 
 USER_AGENT = f"Osarai/{__version__} (+https://github.com/Seburan/osarai)"
 

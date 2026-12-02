@@ -333,7 +333,7 @@ def cmd_preview_occlusions(
     repo_root: RepoRootOpt = Path("."),
     as_json: JsonOpt = False,
 ) -> None:
-    """Génère hors Git les aperçus pleine taille et mobile (`320 px`) des masques CSS."""
+    """Génère hors Git les aperçus pleine taille et mobile Retina (`800 px`) des masques CSS."""
     try:
         resolved_theme = _resolve_theme_dir(repo_root, theme)
         if repo_root != Path("."):

@@ -69,11 +69,11 @@ Lisez au préalable `AGENTS.md` et la tranche du thème visé dans `curriculum/<
    ```bash
    uv run osarai assign-ids --theme content/<cycle>/<matiere>/<theme_slug> --json
    ```
-2. Si le thème comporte des éléments `front_occluded`, générez et inspectez les aperçus pleine taille (`--full.png`) et mobile (`--mobile-320w.png`) :
+2. Si le thème comporte des éléments `front_occluded`, générez et inspectez les aperçus pleine taille (`--full.png`), mobile Retina (`--mobile-800w.png`) et loupe (`--zoom.png`) :
    ```bash
    uv run osarai preview-occlusions --theme content/<cycle>/<matiere>/<theme_slug> --json
    ```
-   - Sur une illustration légendée (`has_labels: true`), vérifiez que chaque boîte `target` / `mask` couvre intégralement le texte sans masquer le dessin ; sur une carte/illustration muette (`has_labels: false`), inspectez systématiquement la loupe `<item_id>--zoom.png` pour vérifier que la pointe `(x, y)` de chaque flèche `pointer` tombe **au milieu géométrique** du pays ou de la zone cible (et non sur son bord), depuis une zone neutre `(from_x, from_y)` sans masquer aucun repère voisin, et que le badge reste lisible à `320 px`. Ajustez les coordonnées et relancez `--item-id <id>` si nécessaire.
+   - Sur une illustration légendée (`has_labels: true`), vérifiez que chaque boîte `target` / `mask` couvre intégralement le texte sans masquer le dessin et que les textes/chiffres restent parfaitement lisibles sur l'aperçu mobile Retina `--mobile-800w.png` (`800 px`) ; si la typographie source demeure trop fine même à `800 px`, privilégiez une carte muette (`has_labels: false` + `role: "pointer"`) ou un schéma à police plus grande. Sur une carte/illustration muette (`has_labels: false`), inspectez systématiquement la loupe `<item_id>--zoom.png` pour vérifier que la pointe `(x, y)` de chaque flèche `pointer` tombe **au milieu géométrique** du pays ou de la zone cible (et non sur son bord), depuis une zone neutre `(from_x, from_y)` sans masquer aucun repère voisin, et que le badge reste net sur `--mobile-800w.png`. Ajustez les coordonnées et relancez `--item-id <id>` si nécessaire.
 3. **Auto-contrôle hors-programme sous « voile d'ignorance »** :
    - Relisez chaque carte et chaque QCM uniquement en regard des `attendus_bo` et `scope_exclusions` de `curriculum/<cycle>/<matiere>.yaml` (sans rouvrir l'article encyclopédique d'appui) afin de corriger ou retirer tout détail relevant d'une classe supérieure ou du Lycée.
 4. **Point de contrôle HITL de fin de Phase 1** :

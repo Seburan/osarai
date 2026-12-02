@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import io
 import json
 from pathlib import Path
@@ -35,6 +36,28 @@ def test_cli_validate_text_and_json_modes(sample_repo: Path) -> None:
     assert data["ok"] is True
     assert data["checked_themes"] == 1
     assert data["error_count"] == 0
+
+    # Image entre 150 Ko et 300 Ko : sortie CLI code 0 malgré l'avertissement ASSET_SIZE_WARNING
+    theme_dir = sample_repo / "content" / "cycle-4" / "svt" / "la-respiration"
+    asset_path = theme_dir / "assets" / "c4-svt-la-respiration--alveoles.webp"
+    med_img = Image.effect_noise((520, 420), 100.0).convert("RGB")
+    med_img.save(asset_path, format="WEBP", lossless=True)
+    med_sha = hashlib.sha256(asset_path.read_bytes()).hexdigest()
+    dump_yaml_roundtrip(
+        theme_dir / "assets.yaml",
+        lambda d: (
+            d["assets"][0].__setitem__("width", 520),
+            d["assets"][0].__setitem__("height", 420),
+            d["assets"][0].__setitem__("sha256", med_sha),
+        ),
+    )
+    warn_cli = runner.invoke(app, ["validate", "--repo-root", str(sample_repo), "--json"])
+    assert warn_cli.exit_code == 0
+    warn_payload = json.loads(warn_cli.stdout)
+    assert warn_payload["ok"] is True
+    assert warn_payload["error_count"] == 0
+    assert warn_payload["warning_count"] == 1
+    assert warn_payload["issues"][0]["code"] == "ASSET_SIZE_WARNING"
 
 
 def test_cli_assign_ids_and_validate_failure_exit_code_2(sample_repo: Path) -> None:

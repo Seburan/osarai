@@ -284,9 +284,10 @@
   <div class="modal-surface zoom-surface">
     <div class="modal-header">
       <h2 id="image-zoom-title">Schéma agrandi</h2>
-      <button type="button" class="btn-icon" data-close-dialog="image-zoom-dialog" aria-label="Fermer l'aperçu agrandi">✕</button>
+      <button type="button" class="btn-icon" data-close-dialog="image-zoom-dialog" aria-label="Fermer l'aperçu agrandi" autofocus>✕</button>
     </div>
-    <div id="image-zoom-body" class="zoom-body"></div>
+    <p class="zoom-pan-hint">Glissez pour explorer le schéma agrandi.</p>
+    <div id="image-zoom-body" class="zoom-body" tabindex="0" role="region" aria-labelledby="image-zoom-title"></div>
   </div>
 </dialog>
 {% endblock %}

@@ -159,7 +159,7 @@ uv run python -m http.server -d .osarai_tmp/gh_pages_sim 8000
 
 ### 4. Principales commandes métier (`uv run osarai --help`)
 - `uv run osarai assign-ids --theme <chemin>` : attribue les identifiants permanents monotones manquants.
-- `uv run osarai preview-occlusions --theme <chemin>` : génère dans `.osarai_tmp/previews/` les aperçus `--full.png` et `--mobile-320w.png`.
+- `uv run osarai preview-occlusions --theme <chemin>` : génère dans `.osarai_tmp/previews/` les aperçus `--full.png`, `--mobile-800w.png` (Retina mobile `800 px`) et `--zoom.png` (loupe sur les flèches `pointer`).
 - `uv run osarai validate --against-ref origin/main` : valide hors-ligne les schémas YAML 1.2, LaTeX/Cloze, TASL et l'immuabilité Git.
 - `uv run osarai check-urls` : vérifie les liens externes de `resources.yaml` (`oEmbed` YouTube et détection Soft-404).
 

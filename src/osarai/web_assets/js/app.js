@@ -202,6 +202,28 @@ function initTabs() {
   });
 }
 
+function centerZoomView(zoomBody, cloned) {
+  let pctX = 50;
+  let pctY = 0;
+  const targetBox = cloned.querySelector(".occlusion-box--target");
+  const pointerEl = cloned.querySelector(".occlusion-pointer[data-tip-x]");
+  if (targetBox) {
+    pctX = (parseFloat(targetBox.style.left) || 0) + (parseFloat(targetBox.style.width) || 0) / 2;
+    pctY = (parseFloat(targetBox.style.top) || 0) + (parseFloat(targetBox.style.height) || 0) / 2;
+  } else if (pointerEl) {
+    pctX = parseFloat(pointerEl.dataset.tipX) || 50;
+    pctY = parseFloat(pointerEl.dataset.tipY) || 50;
+  }
+  zoomBody.scrollLeft =
+    zoomBody.scrollWidth > zoomBody.clientWidth
+      ? Math.max(0, (pctX / 100) * zoomBody.scrollWidth - zoomBody.clientWidth / 2)
+      : 0;
+  zoomBody.scrollTop =
+    zoomBody.scrollHeight > zoomBody.clientHeight && (targetBox || pointerEl)
+      ? Math.max(0, (pctY / 100) * zoomBody.scrollHeight - zoomBody.clientHeight / 2)
+      : 0;
+}
+
 function initDialogsAndZoom() {
   document.addEventListener("click", (event) => {
     const closeBtn = event.target.closest("[data-close-dialog]");
@@ -221,9 +243,11 @@ function initDialogsAndZoom() {
       const stage = zoomBtn.closest(".asset-stage");
       const container = stage ? stage.querySelector(".asset-container") : null;
       if (zoomDialog && zoomBody && container) {
-        zoomBody.replaceChildren(container.cloneNode(true));
+        const cloned = container.cloneNode(true);
+        zoomBody.replaceChildren(cloned);
         if (typeof zoomDialog.showModal === "function") zoomDialog.showModal();
         else zoomDialog.setAttribute("open", "");
+        centerZoomView(zoomBody, cloned);
       }
     }
   });

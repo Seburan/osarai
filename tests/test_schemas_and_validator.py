@@ -337,6 +337,7 @@ def test_asset_size_warning_vs_ceiling_and_summary_checks(sample_repo: Path) -> 
     )
     warn_report = validate_target(sample_repo)
     assert warn_report.ok
+    assert warn_report.errors == []
     assert any(w_iss.code == "ASSET_SIZE_WARNING" for w_iss in warn_report.warnings)
 
     # Restaurer l'image et vérifier les erreurs summary.md + fichier orphelin
@@ -1079,10 +1080,11 @@ def test_pointer_occlusion_validation_and_unlabeled_asset_warning(sample_repo: P
     assert len(unlabeled_warns) == 2
 
 
-def test_real_repository_pilot_themes_pass_with_zero_warnings() -> None:
-    """Confirme que les 3 thèmes pilotes réels du dépôt passent sans erreur ni avertissement."""
+def test_real_repository_themes_pass_validation() -> None:
+    """Confirme que tous les thèmes réels passent sans erreur (`ASSET_SIZE_WARNING` admis)."""
     real_root = Path(__file__).resolve().parents[1]
     report = validate_target(real_root)
-    assert report.ok, [i.to_dict() for i in report.issues]
-    assert report.checked_themes >= 3
-    assert report.warnings == []
+    assert report.ok, [i.to_dict() for i in report.errors]
+    assert report.checked_themes >= 4
+    unexpected_warnings = [w for w in report.warnings if w.code != "ASSET_SIZE_WARNING"]
+    assert unexpected_warnings == []

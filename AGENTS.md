@@ -60,7 +60,7 @@ Référence d'architecture faisant foi : [`docs/designs/osarai-mvp-architecture.
    - Distinguez deux modes selon `has_labels` dans `assets.yaml` :
      - **Illustrations avec texte imprimé (`has_labels: true`)** : boîtes 100 % opaques `role: "target"` / `"mask"` (`{x, y, w, h}`) masquant les légendes.
      - **Illustrations sans texte / cartes muettes (`has_labels: false`)** : flèches vectorielles `role: "pointer"` (`{x, y, from_x, from_y}` sans `w`/`h`) dont la pointe `(x, y)` vise le **milieu géométrique** du pays ou de la zone (vérifié sur `<item_id>--zoom.png`) sans le recouvrir.
-   - Vérifiez systématiquement avec l'humain (HITL) les aperçus pleine taille (`--full.png`) et mobile (`--mobile-320w.png`) produits dans `.osarai_tmp/previews/` par `uv run osarai preview-occlusions` avant de passer `hitl_verified: true` dans `assets.yaml`.
+   - Vérifiez systématiquement avec l'humain (HITL) les aperçus pleine taille (`--full.png`), mobile Retina (`--mobile-800w.png`) et loupe (`--zoom.png`) produits dans `.osarai_tmp/previews/` par `uv run osarai preview-occlusions` avant de passer `hitl_verified: true` dans `assets.yaml`.
 
 ---
 

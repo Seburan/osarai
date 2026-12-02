@@ -500,7 +500,7 @@ def test_commons_fetcher_svg_fallback_pdm_gfdl_and_grid(sample_repo: Path) -> No
     assert size_exc.value.exit_code == ExitCode.VALIDATION_ERROR
 
 
-def test_occlusion_preview_generates_full_and_mobile_320w(sample_repo: Path) -> None:
+def test_occlusion_preview_generates_full_and_mobile_800w(sample_repo: Path) -> None:
     theme_dir = sample_repo / "content" / "cycle-4" / "svt" / "la-respiration"
     out_dir = sample_repo / ".osarai_tmp" / "previews"
 
@@ -512,7 +512,7 @@ def test_occlusion_preview_generates_full_and_mobile_320w(sample_repo: Path) -> 
     assert len(generated) == 2
     full_png, mobile_png = generated
     assert full_png.name == "c4-svt-la-respiration-c0001--full.png"
-    assert mobile_png.name == "c4-svt-la-respiration-c0001--mobile-320w.png"
+    assert mobile_png.name == "c4-svt-la-respiration-c0001--mobile-800w.png"
 
     with Image.open(full_png) as img_full:
         assert img_full.size == (640, 480)
@@ -522,8 +522,25 @@ def test_occlusion_preview_generates_full_and_mobile_320w(sample_repo: Path) -> 
         assert target_px == (180, 83, 9)
         assert mask_px == (71, 85, 105)
 
+    # Image source 640 px (< 800 px) : aucun sur-agrandissement flou
     with Image.open(mobile_png) as img_mob:
-        assert img_mob.width == 320
+        assert img_mob.size == (640, 480)
+
+    # Image panoramique 1280x640 : réduction Retina 800x400 et tracé net après redimensionnement
+    asset_file = theme_dir / "assets" / "c4-svt-la-respiration--alveoles.webp"
+    Image.new("RGB", (1280, 640), color=(248, 250, 252)).save(asset_file, format="WEBP")
+    wide_paths = generate_occlusion_previews(
+        theme_dir,
+        out_dir,
+        item_id="c4-svt-la-respiration-c0001",
+    )
+    with Image.open(wide_paths[1]) as img_mob_wide:
+        assert img_mob_wide.size == (800, 400)
+        assert img_mob_wide.getpixel((int(0.16 * 800), int(0.22 * 400))) == (180, 83, 9)
+        assert img_mob_wide.getpixel((int(0.56 * 800), int(0.62 * 400))) == (71, 85, 105)
+
+    # Restaurer 640x480 pour le test `role: 'pointer'`
+    Image.new("RGB", (640, 480), color=(248, 250, 252)).save(asset_file, format="WEBP")
 
     # Vérifier le tracé d'une flèche `role: 'pointer'` (badge ambre déporté, zone cible non masquée)
     dump_yaml_roundtrip(

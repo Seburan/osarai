@@ -1,4 +1,4 @@
-"""Générateur local d'aperçus visuels pleine taille et mobile (`320 px`) des masques et flèches."""
+"""Générateur local d'aperçus visuels pleine taille et mobile Retina (`800 px`) des masques."""
 
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ MASK_FILL_RGBA = (71, 85, 105, 255)
 MASK_OUTLINE_RGBA = (30, 41, 59, 255)
 MASK_TEXT_RGBA = (255, 255, 255, 255)
 
-MOBILE_PREVIEW_WIDTH = 320
+MOBILE_PREVIEW_WIDTH = 800
 ZOOM_CROP_RADIUS_PX = 100
 ZOOM_OUTPUT_SIZE_PX = 400
 
@@ -195,7 +195,7 @@ def generate_occlusion_previews(
     out_dir: Path,
     item_id: str | None = None,
 ) -> list[Path]:
-    """Génère hors Git `<item_id>--full.png` et `<item_id>--mobile-320w.png`."""
+    """Génère hors Git `<item_id>--full.png` et `<item_id>--mobile-800w.png`."""
     if not theme_dir.is_dir():
         raise OsaraiError(
             f"Dossier de thème introuvable : {theme_dir}",
@@ -294,19 +294,23 @@ def generate_occlusion_previews(
             )
 
         with Image.open(img_path) as src_img:
-            rendered_full = _draw_occlusion_boxes(src_img, boxes)
+            base_rgba = _compose_on_white(src_img)
 
+        rendered_full = _draw_occlusion_boxes(base_rgba, boxes)
         full_path = out_dir / f"{elem_id}--full.png"
         rendered_full.save(full_path, format="PNG")
         generated_paths.append(full_path)
 
-        full_w, full_h = rendered_full.size
-        mobile_h = max(1, round(full_h * (MOBILE_PREVIEW_WIDTH / full_w)))
-        rendered_mobile = rendered_full.resize(
-            (MOBILE_PREVIEW_WIDTH, mobile_h),
-            Image.Resampling.LANCZOS,
+        src_w, src_h = base_rgba.size
+        target_w = min(src_w, MOBILE_PREVIEW_WIDTH)
+        mobile_h = max(1, round(src_h * (target_w / src_w)))
+        resized_base = (
+            base_rgba
+            if (target_w, mobile_h) == (src_w, src_h)
+            else base_rgba.resize((target_w, mobile_h), Image.Resampling.LANCZOS)
         )
-        mobile_path = out_dir / f"{elem_id}--mobile-320w.png"
+        rendered_mobile = _draw_occlusion_boxes(resized_base, boxes)
+        mobile_path = out_dir / f"{elem_id}--mobile-800w.png"
         rendered_mobile.save(mobile_path, format="PNG")
         generated_paths.append(mobile_path)
 

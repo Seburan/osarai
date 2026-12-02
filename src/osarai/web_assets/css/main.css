@@ -1609,16 +1609,48 @@ dialog::backdrop {
   background: rgba(15, 23, 42, 0.62);
 }
 
+.modal-surface {
+  padding: 1.25rem;
+}
+
 .zoom-dialog {
   inline-size: min(96vw, 1100px);
+  max-inline-size: min(96vw, 1100px);
+}
+
+.zoom-surface {
+  padding: clamp(0.6rem, 2.5vw, 1.25rem);
+}
+
+.zoom-pan-hint {
+  margin: 0 0 0.5rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.zoom-body {
+  overflow: auto;
+  overscroll-behavior: contain;
+  max-block-size: calc(90vh - 5.25rem);
+  max-block-size: calc(90dvh - 5.25rem);
+  border-radius: var(--radius-sm);
 }
 
 .zoom-body .asset-container {
-  max-width: min(100%, calc(80vh * (var(--asset-w) / var(--asset-h))));
+  width: max(100%, min(calc(var(--asset-w) * 1px), 800px));
+  max-width: none;
 }
 
-.modal-surface {
-  padding: 1.25rem;
+@media (min-width: 840px) {
+  .zoom-pan-hint {
+    display: none;
+  }
+
+  .zoom-body .asset-container {
+    width: 100%;
+    max-width: min(100%, calc(80vh * (var(--asset-w) / var(--asset-h))));
+    max-width: min(100%, calc(80dvh * (var(--asset-w) / var(--asset-h))));
+  }
 }
 
 .modal-header {

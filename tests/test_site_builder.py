@@ -210,6 +210,11 @@ def test_build_site_full_theme_csp_cloze_tasl_and_search(sample_repo: Path, tmp_
     assert 'id="app-version"' in html_text
     assert f"v{__version__}" in html_text
     assert summary.build_sha in html_text
+    assert (
+        'id="image-zoom-body" class="zoom-body" tabindex="0" '
+        'role="region" aria-labelledby="image-zoom-title"'
+    ) in html_text
+    assert 'class="zoom-pan-hint"' in html_text
 
 
 def test_build_site_search_index_does_not_truncate_keywords_on_long_themes(

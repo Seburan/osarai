@@ -52,7 +52,7 @@ Choisissez avec validation humaine (HITL) l'une des deux actions suivantes :
 
 ## Étape 4 — Vérification visuelle et validation hors-ligne
 
-1. Si la correction touche une boîte d'occultation (`masque_decale` ou élément `front_occluded`), régénérez et inspectez les aperçus pleine taille et `320 px` :
+1. Si la correction touche une boîte d'occultation (`masque_decale` ou élément `front_occluded`), régénérez et inspectez les aperçus pleine taille (`--full.png`), mobile Retina (`--mobile-800w.png`) et loupe (`--zoom.png`) :
    ```bash
    uv run osarai preview-occlusions --theme content/<cycle>/<subject>/<theme_slug> --item-id <id-parent> --json
    ```

@@ -60,6 +60,8 @@ function appendPointerLayer(container, asset, pointers, isRevealed) {
 
     const group = createSvgEl("g", {
       class: isRevealed ? "occlusion-pointer is-revealed" : "occlusion-pointer",
+      "data-tip-x": String(box.x),
+      "data-tip-y": String(box.y),
     });
 
     // 1. Halo blanc 100 % uniforme à angles arrondis (contraste WCAG >= 3:1 sur tout fond)
