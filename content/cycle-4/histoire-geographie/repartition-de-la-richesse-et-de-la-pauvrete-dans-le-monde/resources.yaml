@@ -1,0 +1,28 @@
+schema_version: 1
+resources:
+  - title: "Richesse et pauvreté dans le monde (Géographie 5ème) — Les Bons Profs"
+    url: "https://www.youtube.com/watch?v=mp1ejsLxMok"
+    source_domain: "youtube.com"
+    type: "video"
+    channel_url: "https://www.youtube.com/@LesBonsProfs"
+    last_verified_at: 2026-12-02
+  - title: "Chapitre 5ème — Des inégalités à toutes les échelles (Lelivrescolaire.fr)"
+    url: "https://www.lelivrescolaire.fr/page/15110252"
+    source_domain: "lelivrescolaire.fr"
+    type: "cours"
+    last_verified_at: 2026-12-02
+  - title: "Étude de cas — Les inégalités de richesse et de développement à l'échelle mondiale (Lelivrescolaire.fr)"
+    url: "https://www.lelivrescolaire.fr/page/15110253"
+    source_domain: "lelivrescolaire.fr"
+    type: "exercice"
+    last_verified_at: 2026-12-02
+  - title: "Indice de développement humain — Encyclopédie Vikidia"
+    url: "https://fr.vikidia.org/wiki/Indice_de_d%C3%A9veloppement_humain"
+    source_domain: "fr.vikidia.org"
+    type: "article"
+    last_verified_at: 2026-12-02
+  - title: "Bidonville — Encyclopédie Vikidia"
+    url: "https://fr.vikidia.org/wiki/Bidonville"
+    source_domain: "fr.vikidia.org"
+    type: "article"
+    last_verified_at: 2026-12-02

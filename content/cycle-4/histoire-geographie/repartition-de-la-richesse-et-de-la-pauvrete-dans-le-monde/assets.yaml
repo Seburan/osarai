@@ -1,0 +1,44 @@
+schema_version: 1
+assets:
+  - asset_id: idh-monde
+    filename: c4-hg-repartition-de-la-richesse-et-de-la-pauvrete-dans-le-monde--idh-monde.webp
+    width: 1280
+    height: 650
+    sha256: 44040fd9a41ae52ee83fe69bdcd1c04cb6026ad7dd58cb34707700f4f77b0286
+    commons_title: File:2023 HDI World Map.svg
+    source_url: https://commons.wikimedia.org/wiki/File:2023_HDI_World_Map.svg
+    license_spdx: CC-BY-SA-4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0
+    author: Crossover1370, based on work by HSingh1996
+    title: 2023 HDI World Map
+    modifications_note: Rendu Wikimedia Commons (SVG langfr 1280 px) converti en WebP (qualité 85) sans modification éditoriale.
+    has_labels: false
+    hitl_verified: true
+  - asset_id: pib-habitant-monde
+    filename: c4-hg-repartition-de-la-richesse-et-de-la-pauvrete-dans-le-monde--pib-habitant-monde.webp
+    width: 1280
+    height: 624
+    sha256: c634c20f73c0321df9d4423d6218e9347f302087e601eea8d490455af43f482d
+    commons_title: File:Carte du monde du PIB par habitant en 2024.svg
+    source_url: https://commons.wikimedia.org/wiki/File:Carte_du_monde_du_PIB_par_habitant_en_2024.svg
+    license_spdx: CC-BY-SA-4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0
+    author: Maxime (France Statistiques)
+    title: Carte du monde du PIB par habitant en 2024
+    modifications_note: Rendu Wikimedia Commons (SVG langfr 1280 px) converti en WebP (qualité 85) sans modification éditoriale.
+    has_labels: true
+    hitl_verified: true
+  - asset_id: contraste-urbain-mumbai
+    filename: c4-hg-repartition-de-la-richesse-et-de-la-pauvrete-dans-le-monde--contraste-urbain-mumbai.webp
+    width: 1280
+    height: 960
+    sha256: a249d6dd2edc73f3e8f461d986c9bf02b20b4d048061e5ac567b735b8a138105
+    commons_title: File:Dharavi slum in Mumbai, India August 2009 5.jpg
+    source_url: https://commons.wikimedia.org/wiki/File:Dharavi_slum_in_Mumbai,_India_August_2009_5.jpg
+    license_spdx: CC-BY-2.0
+    license_url: https://creativecommons.org/licenses/by/2.0
+    author: Mark Hillary
+    title: Dharavi slum in Mumbai, India August 2009 5
+    modifications_note: Rendu Wikimedia Commons (vignette 1280 px) converti en WebP (qualité 65) sans modification éditoriale.
+    has_labels: false
+    hitl_verified: true

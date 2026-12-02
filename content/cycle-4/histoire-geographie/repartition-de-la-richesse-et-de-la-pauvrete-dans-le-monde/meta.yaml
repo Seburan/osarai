@@ -1,0 +1,91 @@
+schema_version: 1
+cycle: "cycle-4"
+subject: "histoire-geographie"
+subject_code: "hg"
+theme_slug: "repartition-de-la-richesse-et-de-la-pauvrete-dans-le-monde"
+title: "Répartition de la richesse et de la pauvreté dans le monde"
+reperes_levels:
+  - "5eme"
+scope_exclusions:
+  - "Calcul économétrique du coefficient de Gini, courbes de Lorenz et parité de pouvoir d'achat (SES Lycée)."
+  - "Vision figée d'une coupure Nord / Sud ignorant l'essor des pays émergents et la pauvreté dans les pays développés."
+qa_status: "hitl_verified"
+key_concepts:
+  - concept_id: "mesurer-richesse-developpement-pauvrete"
+    label: "Mesurer la richesse, le développement et la pauvreté (PIB par habitant, IDH, extrême pauvreté)"
+    reperes_level: "5eme"
+  - concept_id: "contrastes-mondiaux-developpes-emergents-pma"
+    label: "Contrastes mondiaux : pays développés, puissances émergentes (BRICS) et pays les moins avancés (PMA)"
+    reperes_level: "5eme"
+  - concept_id: "lecture-planispheres-richesse-idh"
+    label: "Lecture et comparaison de planisphères thématiques de la richesse et de l'IDH"
+    reperes_level: "5eme"
+  - concept_id: "inegalites-internes-aux-etats"
+    label: "Inégalités socio-spatiales à l'intérieur des États (pays développés et émergents, écarts villes/campagnes)"
+    reperes_level: "5eme"
+  - concept_id: "fractures-socio-spatiales-metropoles"
+    label: "Inégalités socio-spatiales à l'échelle locale des métropoles (quartiers d'affaires, résidences fermées, bidonvilles)"
+    reperes_level: "5eme"
+  - concept_id: "reduire-pauvrete-inegalites-odd"
+    label: "Réduire la pauvreté et les inégalités : acteurs et Objectifs de développement durable (ODD 1, 4, 5 et 10)"
+    reperes_level: "5eme"
+sources_used:
+  - title: Inégalités de richesse entre pays — Vikidia
+    url: https://fr.vikidia.org/wiki/In%C3%A9galit%C3%A9s_de_richesse_entre_pays
+    source_domain: fr.vikidia.org
+    authors_or_history_url: https://fr.vikidia.org/wiki/Special:History/In%C3%A9galit%C3%A9s_de_richesse_entre_pays
+    license_spdx: CC-BY-SA-3.0
+    license_url: https://creativecommons.org/licenses/by-sa/3.0/
+    revision_or_date: '1536858'
+  - title: Pauvreté — Vikidia
+    url: https://fr.vikidia.org/wiki/Pauvret%C3%A9
+    source_domain: fr.vikidia.org
+    authors_or_history_url: https://fr.vikidia.org/wiki/Special:History/Pauvret%C3%A9
+    license_spdx: CC-BY-SA-3.0
+    license_url: https://creativecommons.org/licenses/by-sa/3.0/
+    revision_or_date: '2336644'
+  - title: Indice de développement humain — Vikidia
+    url: https://fr.vikidia.org/wiki/Indice_de_d%C3%A9veloppement_humain
+    source_domain: fr.vikidia.org
+    authors_or_history_url: https://fr.vikidia.org/wiki/Special:History/Indice_de_d%C3%A9veloppement_humain
+    license_spdx: CC-BY-SA-3.0
+    license_url: https://creativecommons.org/licenses/by-sa/3.0/
+    revision_or_date: '2494296'
+  - title: Bidonville — Vikidia
+    url: https://fr.vikidia.org/wiki/Bidonville
+    source_domain: fr.vikidia.org
+    authors_or_history_url: https://fr.vikidia.org/wiki/Special:History/Bidonville
+    license_spdx: CC-BY-SA-3.0
+    license_url: https://creativecommons.org/licenses/by-sa/3.0/
+    revision_or_date: '2494272'
+  - title: Pays les moins avancés — Wikipédia
+    url: https://fr.wikipedia.org/wiki/Pays_les_moins_avanc%C3%A9s
+    source_domain: fr.wikipedia.org
+    authors_or_history_url: https://fr.wikipedia.org/wiki/Special:History/Pays_les_moins_avanc%C3%A9s
+    license_spdx: CC-BY-SA-4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0/deed.fr
+    revision_or_date: '241734934'
+  - title: Pays émergent — Wikipédia
+    url: https://fr.wikipedia.org/wiki/Pays_%C3%A9mergent
+    source_domain: fr.wikipedia.org
+    authors_or_history_url: https://fr.wikipedia.org/wiki/Special:History/Pays_%C3%A9mergent
+    license_spdx: CC-BY-SA-4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0/deed.fr
+    revision_or_date: '240601321'
+  - title: Extrême pauvreté — Wikipédia
+    url: https://fr.wikipedia.org/wiki/Extr%C3%AAme_pauvret%C3%A9
+    source_domain: fr.wikipedia.org
+    authors_or_history_url: https://fr.wikipedia.org/wiki/Special:History/Extr%C3%AAme_pauvret%C3%A9
+    license_spdx: CC-BY-SA-4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0/deed.fr
+    revision_or_date: '235699112'
+  - title: Objectifs de développement durable — Wikipédia
+    url: https://fr.wikipedia.org/wiki/Objectifs_de_d%C3%A9veloppement_durable
+    source_domain: fr.wikipedia.org
+    authors_or_history_url: https://fr.wikipedia.org/wiki/Special:History/Objectifs_de_d%C3%A9veloppement_durable
+    license_spdx: CC-BY-SA-4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0/deed.fr
+    revision_or_date: '241606322'
+last_card_seq: 24
+last_quiz_seq: 12
+retired_ids: []

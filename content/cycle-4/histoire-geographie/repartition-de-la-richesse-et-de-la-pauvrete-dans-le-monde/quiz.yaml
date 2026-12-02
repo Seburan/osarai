@@ -1,0 +1,183 @@
+schema_version: 1
+questions:
+  - id: c4-hg-repartition-de-la-richesse-et-de-la-pauvrete-dans-le-monde-q0001
+    concept_id: "mesurer-richesse-developpement-pauvrete"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Quelle différence fondamentale distingue le **PIB par habitant** de l'**Indice de développement humain (IDH)** ?"
+    choices:
+      - "Le PIB par habitant mesure l'espérance de vie alors que l'IDH ne compte que les exportations agricoles."
+      - "Le PIB par habitant mesure uniquement une richesse économique moyenne, tandis que l'IDH intègre aussi la santé et l'éducation."
+      - "L'IDH s'exprime en milliards de dollars alors que le PIB par habitant est toujours compris entre 0 et 1."
+      - "Le PIB par habitant ne concerne que les pays développés alors que l'IDH ne s'applique qu'aux PMA."
+    answer_index: 1
+    explanation: "Le PIB par habitant est une moyenne purement économique, tandis que l'IDH (de 0 à 1) combine niveau de vie, espérance de vie à la naissance et niveau de scolarisation."
+
+  - id: c4-hg-repartition-de-la-richesse-et-de-la-pauvrete-dans-le-monde-q0002
+    concept_id: "mesurer-richesse-developpement-pauvrete"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Quelle affirmation décrit correctement l'évolution mondiale de l'**extrême pauvreté** depuis les années 1990 ?"
+    choices:
+      - "Elle a totalement disparu sur tous les continents grâce à la mondialisation des échanges."
+      - "Elle touche aujourd'hui plus de 80 % de la population mondiale, principalement en Europe et en Amérique du Nord."
+      - "Elle a fortement reculé en proportion grâce à l'essor de l'Asie, mais touche encore environ 700 millions de personnes, surtout en Afrique subsaharienne."
+      - "Elle est restée strictement identique dans chaque pays du monde depuis 1990."
+    answer_index: 2
+    explanation: "Passée de près de 2 milliards de personnes en 1990 à moins de 10 % de l'humanité aujourd'hui, l'extrême pauvreté demeure toutefois très concentrée en Afrique subsaharienne et en Asie du Sud."
+
+  - id: c4-hg-repartition-de-la-richesse-et-de-la-pauvrete-dans-le-monde-q0003
+    concept_id: "contrastes-mondiaux-developpes-emergents-pma"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "À quelle catégorie appartiennent le **Brésil**, l'**Inde**, la **Chine** et l'**Afrique du Sud** lorsqu'on étudie l'inégal développement dans le monde ?"
+    choices:
+      - "Les pays les moins avancés (PMA) à l'économie exclusivement rurale."
+      - "Les puissances émergentes, marquées par une croissance rapide et de forts contrastes internes."
+      - "Les micro-États insulaires dépourvus d'industrie et de grandes métropoles."
+      - "Les États membres fondateurs de l'Union européenne."
+    answer_index: 1
+    explanation: "Membres du groupe des BRICS, ces États connaissent une industrialisation et un enrichissement rapides qui font progresser leur classe moyenne, malgré des inégalités persistantes."
+
+  - id: c4-hg-repartition-de-la-richesse-et-de-la-pauvrete-dans-le-monde-q0004
+    concept_id: "contrastes-mondiaux-developpes-emergents-pma"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Pourquoi les géographes jugent-ils aujourd'hui **dépassée** l'idée d'une coupure unique et figée entre un « Nord riche » et un « Sud pauvre » ?"
+    choices:
+      - "Parce que tous les pays de la planète ont désormais exactement le même IDH et le même PIB par habitant."
+      - "Parce que l'essor des puissances émergentes diversifie les Suds et que la pauvreté existe aussi au sein des pays développés."
+      - "Parce que les pays les moins avancés (PMA) se situent désormais tous en Amérique du Nord et en Europe."
+      - "Parce qu'il n'existe plus aucune inégalité entre les villes et les campagnes dans le monde."
+    answer_index: 1
+    explanation: "Les trajectoires des anciens pays du « Sud » ont fortement divergé (pays devenus développés comme la Corée du Sud, puissances émergentes, PMA), et chaque État connaît des écarts sociaux internes."
+
+  - id: c4-hg-repartition-de-la-richesse-et-de-la-pauvrete-dans-le-monde-q0005
+    concept_id: "lecture-planispheres-richesse-idh"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Sur ce planisphère de l'**IDH**, quel grand pays d'Asie orientale pointé par la flèche **`?`** (en bleu clair) illustre le rattrapage d'une **puissance émergente** dont l'IDH est devenu élevé ?"
+    choices:
+      - "Le Japon."
+      - "L'Australie."
+      - "La Chine."
+      - "Le Niger."
+    answer_index: 2
+    explanation: "Grâce à plusieurs décennies de forte croissance économique, la Chine a fait reculer massivement l'extrême pauvreté et atteint un IDH élevé, tout en gardant des écarts entre littoral et intérieur."
+    asset_id: "idh-monde"
+    asset_role: "front_occluded"
+    occlusions:
+      - id: "q-occ-chine-idh"
+        x: 73.8
+        y: 29.0
+        from_x: 88.5
+        from_y: 34.0
+        role: "pointer"
+        badge: "?"
+
+  - id: c4-hg-repartition-de-la-richesse-et-de-la-pauvrete-dans-le-monde-q0006
+    concept_id: "lecture-planispheres-richesse-idh"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Sur ce planisphère du **PIB par habitant** en 2024, à quel niveau de richesse annuelle moyenne correspond la classe bleu marine masquée par **`?`** (États-Unis, Norvège, Suisse, Australie) ?"
+    choices:
+      - "Moins de 500 dollars par habitant et par an."
+      - "De 1 000 à 3 000 dollars par habitant et par an."
+      - "De 3 000 à 10 000 dollars par habitant et par an."
+      - "60 000 dollars ou plus par habitant et par an."
+    answer_index: 3
+    explanation: "La tranche supérieure du planisphère regroupe les économies développées les plus riches (60 000 dollars ou plus par habitant), soit plus de soixante fois la moyenne des PMA les plus pauvres."
+    asset_id: "pib-habitant-monde"
+    asset_role: "front_occluded"
+    occlusions:
+      - id: "q-occ-tranche-haute"
+        x: 72.4
+        y: 96.5
+        w: 11.2
+        h: 3.3
+        role: "target"
+        badge: "?"
+      - id: "q-occ-tranche-voisine-haute-mask"
+        x: 57.8
+        y: 96.5
+        w: 11.6
+        h: 3.3
+        role: "mask"
+
+  - id: c4-hg-repartition-de-la-richesse-et-de-la-pauvrete-dans-le-monde-q0007
+    concept_id: "inegalites-internes-aux-etats"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Comment expliquer que l'**Inde** figure parmi les cinq plus grandes puissances économiques mondiales par son PIB total alors que son **PIB par habitant** reste modeste sur les planisphères ?"
+    choices:
+      - "Parce que l'Inde compte moins de dix millions d'habitants sur son territoire."
+      - "Parce que sa richesse totale est répartie entre plus de 1,4 milliard d'habitants, avec de forts écarts entre métropoles dynamiques et campagnes pauvres."
+      - "Parce que le calcul du PIB par habitant exclut toutes les activités de services et d'informatique."
+      - "Parce que l'Inde interdit toute activité industrielle ou agricole dans ses grandes régions."
+    answer_index: 1
+    explanation: "Un PIB national très élevé divisé par une population géante donne un PIB moyen par habitant modéré, qui recouvre lui-même de fortes inégalités entre classes aisées urbaines et populations rurales."
+
+  - id: c4-hg-repartition-de-la-richesse-et-de-la-pauvrete-dans-le-monde-q0008
+    concept_id: "inegalites-internes-aux-etats"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Que montre l'existence de plusieurs millions de personnes vivant sous le seuil de **pauvreté relative** dans des pays comme la France ou les États-Unis ?"
+    choices:
+      - "Que les inégalités socio-spatiales s'observent aussi à l'intérieur des États développés et riches."
+      - "Que la France et les États-Unis font partie de la liste des pays les moins avancés (PMA) de l'ONU."
+      - "Que l'espérance de vie moyenne y est inférieure à quarante ans."
+      - "Qu'aucun service public d'éducation ou de santé n'existe dans les pays développés."
+    answer_index: 0
+    explanation: "Même dans les États à IDH très élevé, le chômage, les emplois précaires ou l'isolement territorial maintiennent une part de la population dans la pauvreté relative."
+
+  - id: c4-hg-repartition-de-la-richesse-et-de-la-pauvrete-dans-le-monde-q0009
+    concept_id: "fractures-socio-spatiales-metropoles"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Dans les grandes métropoles de nombreux pays émergents ou en développement, comment appelle-t-on un quartier d'habitat précaire auto-construit souvent dépourvu d'eau courante et d'assainissement ?"
+    choices:
+      - "Un quartier central des affaires (CBD)."
+      - "Une résidence fermée de luxe (*gated community*)."
+      - "Un bidonville (appelé par exemple *favela* au Brésil ou *slum* en Inde)."
+      - "Une technopole universitaire de haute technologie."
+    answer_index: 2
+    explanation: "Bâtis avec des matériaux de récupération par des ménages pauvres faute de logements accessibles, les bidonvilles regroupent environ un milliard de citadins dans le monde."
+
+  - id: c4-hg-repartition-de-la-richesse-et-de-la-pauvrete-dans-le-monde-q0010
+    concept_id: "fractures-socio-spatiales-metropoles"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Dans une métropole comme São Paulo, Mumbai ou Johannesburg, que traduit le voisinage immédiat entre une **résidence fermée sécurisée** (*gated community*) et un **bidonville** ?"
+    choices:
+      - "La disparition complète des écarts de revenus entre les habitants d'une même ville."
+      - "Une forte fragmentation socio-spatiale à l'échelle locale, où richesse et grande pauvreté se côtoient tout en étant séparées par des barrières physiques."
+      - "L'abandon total des centres urbains au profit exclusif de l'agriculture vivrière."
+      - "Une politique municipale imposant le même logement identique à toutes les familles."
+    answer_index: 1
+    explanation: "Le changement d'échelle vers le niveau local révèle des fractures urbaines marquées : murs, grilles et surveillance séparent parfois à quelques mètres près les quartiers aisés des quartiers précaires."
+
+  - id: c4-hg-repartition-de-la-richesse-et-de-la-pauvrete-dans-le-monde-q0011
+    concept_id: "reduire-pauvrete-inegalites-odd"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Parmi les **17 Objectifs de développement durable (ODD)** de l'ONU à l'horizon 2030, quel duo cible directement l'**éradication de la pauvreté** et la **réduction des inégalités** ?"
+    choices:
+      - "L'ODD 1 (Pas de pauvreté) et l'ODD 10 (Inégalités réduites)."
+      - "L'ODD 14 (Vie aquatique) et l'ODD 15 (Vie terrestre) uniquement."
+      - "La suppression des impôts et la fermeture des écoles publiques."
+      - "Le remplacement de l'IDH par la seule production pétrolière."
+    answer_index: 0
+    explanation: "Le programme de 5ème relie l'étude de l'inégal développement à l'ODD 1 (Pas de pauvreté) et à l'ODD 10 (Inégalités réduites), appuyés par l'ODD 4 (Éducation) et l'ODD 5 (Égalité des sexes)."
+
+  - id: c4-hg-repartition-de-la-richesse-et-de-la-pauvrete-dans-le-monde-q0012
+    concept_id: "reduire-pauvrete-inegalites-odd"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "En quoi la réalisation de l'**ODD 4** (*Éducation de qualité*) et de l'**ODD 5** (*Égalité entre les sexes*) contribue-t-elle directement au recul durable de la pauvreté dans les PMA et les pays émergents ?"
+    choices:
+      - "Elle réserve l'accès aux universités uniquement aux habitants des quartiers les plus riches."
+      - "La scolarisation de tous les enfants, notamment des filles, favorise l'accès à des emplois qualifiés, améliore la santé familiale et brise la reproduction de la pauvreté."
+      - "Elle remplace tous les services de santé et d'eau potable par des exportations minières."
+      - "Elle interdit aux ONG et à l'ONU d'intervenir dans les campagnes rurales."
+    answer_index: 1
+    explanation: "L'éducation et l'autonomisation des femmes agissent simultanément sur les trois dimensions du développement humain : qualification économique, santé et recul des inégalités."

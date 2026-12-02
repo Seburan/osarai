@@ -1,0 +1,254 @@
+schema_version: 1
+cards:
+  - id: c4-hg-repartition-de-la-richesse-et-de-la-pauvrete-dans-le-monde-c0001
+    concept_id: "mesurer-richesse-developpement-pauvrete"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Que mesure le **PIB par habitant** d'un pays, et quelle est sa principale limite pour étudier le niveau de vie réel de la population ?"
+    back: "Il divise la richesse totale produite en un an (**PIB**) par le nombre d'habitants : ce n'est qu'une **moyenne économique** qui masque les écarts entre riches et pauvres."
+
+  - id: c4-hg-repartition-de-la-richesse-et-de-la-pauvrete-dans-le-monde-c0002
+    concept_id: "mesurer-richesse-developpement-pauvrete"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Compris entre \\(0\\) et \\(1\\), l'**Indice de développement humain** ({{c1::IDH::sigle}}) associe trois critères : le niveau de vie moyen, la {{c2::santé::espérance de vie}} et le niveau d'{{c3::éducation::scolarisation}}."
+    back: ""
+
+  - id: c4-hg-repartition-de-la-richesse-et-de-la-pauvrete-dans-le-monde-c0003
+    concept_id: "mesurer-richesse-developpement-pauvrete"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Comment l'ONU et la Banque mondiale définissent-elles l'**extrême pauvreté** dans le monde ?"
+    back: "C'est l'incapacité aiguë à satisfaire ses **besoins vitaux** (se nourrir, boire, se soigner, se loger, s'instruire), mesurée sous un seuil international d'environ **\\(2\\) dollars par jour**."
+
+  - id: c4-hg-repartition-de-la-richesse-et-de-la-pauvrete-dans-le-monde-c0004
+    concept_id: "mesurer-richesse-developpement-pauvrete"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Comment la part de la population mondiale vivant dans l'**extrême pauvreté** a-t-elle évolué depuis 1990, et où se concentre-t-elle aujourd'hui ?"
+    back: "Elle a **fortement reculé** (passant de près de \\(2\\) milliards à environ \\(700\\) millions de personnes, soit moins de \\(10\\,\\%\\) de l'humanité), mais reste très élevée en **Afrique subsaharienne** et en **Asie du Sud**."
+
+  - id: c4-hg-repartition-de-la-richesse-et-de-la-pauvrete-dans-le-monde-c0005
+    concept_id: "contrastes-mondiaux-developpes-emergents-pma"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "À l'échelle mondiale, les géographes distinguent trois grands ensembles d'États : les **pays développés**, les puissances {{c1::émergentes::en croissance rapide}} et les **pays les moins avancés** ({{c2::PMA::sigle ONU}})."
+    back: ""
+
+  - id: c4-hg-repartition-de-la-richesse-et-de-la-pauvrete-dans-le-monde-c0006
+    concept_id: "contrastes-mondiaux-developpes-emergents-pma"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Quelles sont les caractéristiques principales d'une **puissance émergente**, et quels cinq grands États forment l'acronyme historique des **BRICS** ?"
+    back: "Un pays à **forte croissance économique** s'intégrant vite au commerce mondial mais gardant d'importantes **inégalités internes** (**Brésil, Russie, Inde, Chine, Afrique du Sud**)."
+
+  - id: c4-hg-repartition-de-la-richesse-et-de-la-pauvrete-dans-le-monde-c0007
+    concept_id: "contrastes-mondiaux-developpes-emergents-pma"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Que désigne la catégorie des **pays les moins avancés (PMA)** établie par l'ONU, et sur quel continent se trouvent près des trois quarts d'entre eux ?"
+    back: "Elle regroupe la quarantaine d'États les plus pauvres et vulnérables (faible revenu par habitant et **IDH faible** \\(< 0,55\\)), situés en grande majorité en **Afrique subsaharienne**."
+
+  - id: c4-hg-repartition-de-la-richesse-et-de-la-pauvrete-dans-le-monde-c0008
+    concept_id: "contrastes-mondiaux-developpes-emergents-pma"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Pourquoi est-il faux de découper le monde par une **frontière unique et figée** opposant un « Nord riche » à un « Sud pauvre » ?"
+    back: "Parce que le « Sud » est devenu très divers avec l'essor des **pays émergents** et de riches États pétroliers, tandis que la **pauvreté existe aussi à l'intérieur des pays développés**."
+
+  - id: c4-hg-repartition-de-la-richesse-et-de-la-pauvrete-dans-le-monde-c0009
+    concept_id: "lecture-planispheres-richesse-idh"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Sur ce planisphère thématique, quel **indicateur économique** (masqué par **`?`** en bas à gauche), exprimé en dollars courants par personne et par an, sert à comparer la richesse moyenne des États ?"
+    back: "Le **PIB par habitant** (Produit intérieur brut par habitant)."
+    explanation: "Le PIB par habitant divise la richesse produite en un an par l'effectif de la population : il permet de comparer la richesse économique moyenne des pays."
+    asset_id: "pib-habitant-monde"
+    asset_role: "front_occluded"
+    occlusions:
+      - id: "occ-titre-pib"
+        x: 0.3
+        y: 92.5
+        w: 11.7
+        h: 3.4
+        role: "target"
+        badge: "?"
+
+  - id: c4-hg-repartition-de-la-richesse-et-de-la-pauvrete-dans-le-monde-c0010
+    concept_id: "lecture-planispheres-richesse-idh"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Sur cette carte du **PIB par habitant**, quelle tranche annuelle de richesse la plus basse (masquée par **`?`** dans la légende, en vert très clair) caractérise plusieurs **PMA** d'Afrique subsaharienne ?"
+    back: "**Moins de \\(1\\,000\\) dollars** par habitant et par an."
+    explanation: "Dans de nombreux pays les moins avancés (comme le Niger, le Tchad, la RDC ou Madagascar), le PIB annuel moyen par habitant est inférieur à 1 000 dollars, contre plus de 60 000 dollars aux États-Unis."
+    asset_id: "pib-habitant-monde"
+    asset_role: "front_occluded"
+    occlusions:
+      - id: "occ-tranche-basse"
+        x: 2.1
+        y: 96.5
+        w: 11.2
+        h: 3.3
+        role: "target"
+        badge: "?"
+      - id: "occ-tranche-voisine-mask"
+        x: 16.0
+        y: 96.5
+        w: 10.2
+        h: 3.3
+        role: "mask"
+
+  - id: c4-hg-repartition-de-la-richesse-et-de-la-pauvrete-dans-le-monde-c0011
+    concept_id: "lecture-planispheres-richesse-idh"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Sur ce planisphère de l'**IDH**, quelle grande région d'Afrique située au sud du Sahara — où la flèche **`?`** désigne le Niger en rouge sombre — concentre la majorité des **PMA** à faible IDH ?"
+    back: "L'**Afrique subsaharienne**."
+    explanation: "Plus de trente des quarante-quatre PMA recensés par l'ONU se trouvent en Afrique subsaharienne, où les indicateurs de santé, de scolarisation et de revenu restent les plus fragiles."
+    asset_id: "idh-monde"
+    asset_role: "front_occluded"
+    occlusions:
+      - id: "occ-afrique-subsaharienne"
+        x: 50.3
+        y: 38.8
+        from_x: 37.5
+        from_y: 44.5
+        role: "pointer"
+        badge: "?"
+
+  - id: c4-hg-repartition-de-la-richesse-et-de-la-pauvrete-dans-le-monde-c0012
+    concept_id: "lecture-planispheres-richesse-idh"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Sur ce planisphère de l'**IDH**, quelle grande puissance émergente d'Amérique du Sud (membre des **BRICS**), pointée par la flèche **`?`** en bleu clair, affiche un IDH élevé malgré de forts écarts internes ?"
+    back: "Le **Brésil**."
+    explanation: "Puissance agricole et industrielle émergente, le Brésil dispose d'un IDH élevé à l'échelle nationale mais demeure marqué par d'importantes inégalités régionales et urbaines."
+    asset_id: "idh-monde"
+    asset_role: "front_occluded"
+    occlusions:
+      - id: "occ-bresil"
+        x: 33.2
+        y: 54.5
+        from_x: 43.0
+        from_y: 59.0
+        role: "pointer"
+        badge: "?"
+
+  - id: c4-hg-repartition-de-la-richesse-et-de-la-pauvrete-dans-le-monde-c0013
+    concept_id: "inegalites-internes-aux-etats"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Pourquoi la **Chine** et l'**Inde**, qui figurent parmi les toutes premières économies mondiales par leur PIB total, ont-elles un **PIB par habitant** bien inférieur à celui des États-Unis ou de la France ?"
+    back: "Parce que leur production totale de richesses doit être divisée entre **plus de \\(1,4\\) milliard d'habitants** dans chacun de ces deux pays."
+
+  - id: c4-hg-repartition-de-la-richesse-et-de-la-pauvrete-dans-le-monde-c0014
+    concept_id: "inegalites-internes-aux-etats"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Dans les **pays développés** comme la France ou les États-Unis, la richesse nationale élevée n'empêche pas la persistance d'une {{c1::pauvreté::précarité}} relative touchant plusieurs millions d'habitants."
+    back: ""
+
+  - id: c4-hg-repartition-de-la-richesse-et-de-la-pauvrete-dans-le-monde-c0015
+    concept_id: "inegalites-internes-aux-etats"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Quel contraste spatial majeur s'observe à l'échelle nationale à l'intérieur des grandes puissances émergentes comme la **Chine**, l'**Inde** ou le **Brésil** ?"
+    back: "Un écart marqué entre les **littoraux et grandes métropoles** bien intégrés à la mondialisation (plus riches) et les **régions rurales de l'intérieur** restées plus pauvres."
+
+  - id: c4-hg-repartition-de-la-richesse-et-de-la-pauvrete-dans-le-monde-c0016
+    concept_id: "inegalites-internes-aux-etats"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Quelle est la différence entre l'**extrême pauvreté** (mesurée à l'échelle mondiale) et la **pauvreté relative** mesurée dans un pays développé comme la France ?"
+    back: "L'**extrême pauvreté** fixe un seuil vital absolu (environ \\(2\\) dollars par jour), tandis que la **pauvreté relative** compare le revenu d'un ménage au **niveau de vie médian de son propre pays**."
+
+  - id: c4-hg-repartition-de-la-richesse-et-de-la-pauvrete-dans-le-monde-c0017
+    concept_id: "fractures-socio-spatiales-metropoles"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Qu'appelle-t-on des **inégalités socio-spatiales** en géographie ?"
+    back: "Ce sont des écarts de revenus et d'accès aux services essentiels entre groupes sociaux qui se traduisent par des **contrastes visibles entre territoires ou quartiers**."
+
+  - id: c4-hg-repartition-de-la-richesse-et-de-la-pauvrete-dans-le-monde-c0018
+    concept_id: "fractures-socio-spatiales-metropoles"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Sur cette photographie prise à **Mumbai** (Inde), quel type de quartier précaire auto-construit (pointé au premier plan par **`?`**) fait directement face aux immeubles modernes de l'arrière-plan ?"
+    back: "Un **bidonville** (ici celui de **Dharavi**, appelé *slum* en Inde)."
+    explanation: "À l'échelle locale des grandes métropoles, la proximité immédiate entre tours modernes et bidonvilles sous-équipés illustre la vigueur des inégalités socio-spatiales."
+    asset_id: "contraste-urbain-mumbai"
+    asset_role: "front_occluded"
+    occlusions:
+      - id: "occ-dharavi-bidonville"
+        x: 28.0
+        y: 80.0
+        from_x: 15.0
+        from_y: 49.0
+        role: "pointer"
+        badge: "?"
+
+  - id: c4-hg-repartition-de-la-richesse-et-de-la-pauvrete-dans-le-monde-c0019
+    concept_id: "fractures-socio-spatiales-metropoles"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Un **bidonville** (appelé {{c1::favela::terme brésilien}} au Brésil ou *slum* en Inde) est un quartier d'habitat {{c2::précaire::auto-construit}} souvent privé d'eau courante, d'égouts et de collecte des déchets."
+    back: ""
+
+  - id: c4-hg-repartition-de-la-richesse-et-de-la-pauvrete-dans-le-monde-c0020
+    concept_id: "fractures-socio-spatiales-metropoles"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Qu'est-ce qu'une **résidence fermée** (*gated community*), et que révèle sa multiplication dans de nombreuses métropoles américaines, émergentes ou africaines ?"
+    back: "Un quartier privé aisé entouré de **murs, grilles et gardiens**, traduisant une **ségrégation urbaine** (mise à l'écart volontaire des plus riches face à la pauvreté environnante)."
+
+  - id: c4-hg-repartition-de-la-richesse-et-de-la-pauvrete-dans-le-monde-c0021
+    concept_id: "reduire-pauvrete-inegalites-odd"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Dans l'**Agenda 2030** de l'ONU, l'**ODD 1** vise à éliminer la {{c1::pauvreté}} sous toutes ses formes et l'**ODD 10** cherche à réduire les {{c2::inégalités}} dans les pays et d'un État à l'autre."
+    back: ""
+
+  - id: c4-hg-repartition-de-la-richesse-et-de-la-pauvrete-dans-le-monde-c0022
+    concept_id: "reduire-pauvrete-inegalites-odd"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Pourquoi l'**ODD 4** (*Éducation de qualité*) et l'**ODD 5** (*Égalité entre les sexes*) sont-ils des leviers essentiels pour faire reculer durablement la pauvreté ?"
+    back: "L'instruction et l'autonomie des **filles et des femmes** améliorent l'accès à un emploi qualifié, la santé des enfants et le revenu des familles sur plusieurs générations."
+
+  - id: c4-hg-repartition-de-la-richesse-et-de-la-pauvrete-dans-le-monde-c0023
+    concept_id: "reduire-pauvrete-inegalites-odd"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Par quels moyens concrets un **État** peut-il réduire la pauvreté et les inégalités socio-spatiales sur son territoire ?"
+    back: "En prélevant des **impôts redistributifs**, en finançant la **protection sociale** (aides, retraites, santé) et en équipant les territoires en **services publics** (écoles, hôpitaux, transports)."
+
+  - id: c4-hg-repartition-de-la-richesse-et-de-la-pauvrete-dans-le-monde-c0024
+    concept_id: "reduire-pauvrete-inegalites-odd"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Quels acteurs internationaux et associatifs agissent aux côtés des États pour soutenir les populations les plus démunies dans le monde ?"
+    back: "Les **organisations internationales** (**ONU**, PNUD, UNICEF, Banque mondiale) par l'aide au développement, ainsi que les **ONG** humanitaires et associations de solidarité."
