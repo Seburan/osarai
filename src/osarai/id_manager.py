@@ -10,7 +10,7 @@ from typing import Any, Literal
 from ruamel.yaml import YAML
 
 from osarai import ExitCode, OsaraiError
-from osarai.schemas import CARD_ID_RE, QUIZ_ID_RE, ThemeMeta
+from osarai.schemas import CARD_ID_RE, LATEST_THEME_SCHEMA_VERSION, QUIZ_ID_RE, ThemeMeta
 from osarai.yaml_io import dump_yaml_roundtrip, load_yaml
 
 
@@ -206,7 +206,7 @@ def check_immutable_ids_against_git(repo_root: Path, git_ref: str) -> list[Valid
     """Vérifie la non-suppression de thèmes et l'immuabilité des ID contre `merge-base`."""
     base_sha = resolve_merge_base(repo_root, git_ref)
     ls_proc = _run_git(repo_root, ["ls-tree", "-r", "--name-only", base_sha, "--", "content/"])
-    if ls_proc.returncode != 0 or not ls_proc.stdout.strip():
+    if ls_proc.returncode != 0:
         return []
 
     historic_themes: set[str] = set()
@@ -216,6 +216,30 @@ def check_immutable_ids_against_git(repo_root: Path, git_ref: str) -> list[Valid
             historic_themes.add("/".join(parts[:4]))
 
     issues: list[ValidationIssue] = []
+
+    # Tout nouveau thème absent de `git_ref` doit utiliser directement `LATEST_THEME_SCHEMA_VERSION`
+    content_root = repo_root / "content"
+    if content_root.is_dir():
+        for meta_file in sorted(content_root.glob("*/*/*/meta.yaml")):
+            rel_theme = meta_file.parent.relative_to(repo_root).as_posix()
+            if rel_theme not in historic_themes:
+                new_meta = load_yaml(meta_file)
+                if isinstance(new_meta, dict):
+                    new_schema = int(new_meta.get("schema_version", 1) or 1)
+                    if new_schema < LATEST_THEME_SCHEMA_VERSION:
+                        issues.append(
+                            ValidationIssue(
+                                severity="error",
+                                code="NEW_THEME_MUST_USE_LATEST_SCHEMA",
+                                file=f"{rel_theme}/meta.yaml",
+                                line=1,
+                                message=(
+                                    f"Le nouveau thème `{rel_theme}` doit cibler "
+                                    f"`schema_version: {LATEST_THEME_SCHEMA_VERSION}` "
+                                    f"(reçu : `{new_schema}`)."
+                                ),
+                            )
+                        )
     for theme_rel in sorted(historic_themes):
         theme_dir = repo_root / theme_rel
         curr_meta_path = theme_dir / "meta.yaml"
@@ -250,6 +274,22 @@ def check_immutable_ids_against_git(repo_root: Path, git_ref: str) -> list[Valid
 
         if not isinstance(curr_meta, dict):
             continue
+
+        old_schema_ver = int(old_meta.get("schema_version", 1) or 1)
+        curr_schema_ver = int(curr_meta.get("schema_version", 1) or 1)
+        if curr_schema_ver < old_schema_ver:
+            issues.append(
+                ValidationIssue(
+                    severity="error",
+                    code="SCHEMA_VERSION_DOWNGRADED",
+                    file=f"{theme_rel}/meta.yaml",
+                    line=1,
+                    message=(
+                        f"`schema_version` rétrogradée ({curr_schema_ver} < {old_schema_ver} "
+                        f"dans `{git_ref}`)."
+                    ),
+                )
+            )
 
         old_last_card = int(old_meta.get("last_card_seq", 0) or 0)
         old_last_quiz = int(old_meta.get("last_quiz_seq", 0) or 0)

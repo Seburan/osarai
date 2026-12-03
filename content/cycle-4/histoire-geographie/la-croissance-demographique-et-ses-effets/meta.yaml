@@ -1,4 +1,4 @@
-schema_version: 1
+schema_version: 2
 cycle: "cycle-4"
 subject: "histoire-geographie"
 subject_code: "hg"
@@ -11,6 +11,7 @@ scope_exclusions:
   - "Thèses démographiques malthusiennes ou néo-malthusiennes catastrophistes."
   - "Opposition binaire figée d'une limite unique Nord / Sud sans nuances internes aux États."
   - "Géographie approfondie des flux migratoires transnationaux (programme de Géographie 4ème)."
+curriculum_sha256: "952421c5502e08726daa2f3b97c96e5b6a370543d0c523995081b645b9dc5955"
 qa_status: "hitl_verified"
 key_concepts:
   - concept_id: "croissance-population-mondiale"
@@ -61,5 +62,5 @@ sources_used:
     license_url: https://creativecommons.org/licenses/by-sa/3.0/
     revision_or_date: '2556115'
 last_card_seq: 24
-last_quiz_seq: 12
+last_quiz_seq: 18
 retired_ids: []

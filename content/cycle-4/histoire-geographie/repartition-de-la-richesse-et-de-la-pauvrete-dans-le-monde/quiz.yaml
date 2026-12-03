@@ -181,3 +181,83 @@ questions:
       - "Elle interdit aux ONG et à l'ONU d'intervenir dans les campagnes rurales."
     answer_index: 1
     explanation: "L'éducation et l'autonomisation des femmes agissent simultanément sur les trois dimensions du développement humain : qualification économique, santé et recul des inégalités."
+
+  - id: c4-hg-repartition-de-la-richesse-et-de-la-pauvrete-dans-le-monde-q0013
+    concept_id: "mesurer-richesse-developpement-pauvrete"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Pourquoi deux États affichant un **PIB par habitant** proche peuvent-ils présenter des conditions de vie réelles et un **IDH** très différents ?"
+    choices:
+      - "Parce que le PIB par habitant est une simple moyenne qui ne dit ni comment les revenus sont partagés entre riches et pauvres, ni combien l'État investit dans la santé et l'école."
+      - "Parce que le PIB par habitant mesure uniquement la superficie agricole d'un pays sans tenir compte des activités industrielles ou de services."
+      - "Parce que l'IDH est attribué par tirage au sort par l'ONU sans utiliser de données sur la scolarisation ou l'espérance de vie."
+      - "Parce que deux pays ayant le même PIB par habitant comptent obligatoirement le même nombre exact d'habitants."
+    answer_index: 0
+    explanation: "Un PIB par habitant moyen peut masquer de très fortes inégalités sociales internes ou un sous-investissement dans les hôpitaux et les écoles, que l'IDH permet justement de repérer."
+
+  - id: c4-hg-repartition-de-la-richesse-et-de-la-pauvrete-dans-le-monde-q0014
+    concept_id: "contrastes-mondiaux-developpes-emergents-pma"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Parmi les profils suivants, lequel correspond à la définition d'un **pays moins avancé (PMA)** selon l'ONU, à ne pas confondre avec une puissance émergente ?"
+    choices:
+      - "Un État géant comme le Brésil ou la Chine, doté d'une puissante industrie exportatrice et d'une classe moyenne nombreuse malgré de forts écarts internes."
+      - "Un État cumulant un faible revenu par habitant, un IDH faible (\\(< 0,55\\)) lié aux retards de santé et de scolarisation, et une forte vulnérabilité économique, comme le Niger ou le Mali."
+      - "Un État pétrolier du Moyen-Orient disposant d'un PIB par habitant supérieur à \\(30\\,000\\) dollars grâce à l'exportation d'hydrocarbures."
+      - "Un État d'Asie orientale comme la Corée du Sud ayant rejoint le groupe des pays développés à IDH très élevé (\\(\\ge 0,8\\))."
+    answer_index: 1
+    explanation: "Les PMA (une quarantaine d'États, dont près des trois quarts en Afrique subsaharienne) cumulent pauvreté économique, fragilité face aux crises et accès encore incomplet à l'eau potable, aux soins et à l'école."
+
+  - id: c4-hg-repartition-de-la-richesse-et-de-la-pauvrete-dans-le-monde-q0015
+    concept_id: "lecture-planispheres-richesse-idh"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "En comparant les planisphères mondiaux du **PIB par habitant** et de l'**IDH**, quel grand ensemble régional concentre simultanément la majorité des **IDH faibles** (\\(< 0,55\\)) et des revenus moyens inférieurs à \\(1\\,000\\) dollars par an ?"
+    choices:
+      - "L'Europe du Nord et de l'Ouest."
+      - "L'Amérique du Nord et l'Australie."
+      - "L'Afrique subsaharienne."
+      - "Le littoral oriental de la Chine et l'archipel japonais."
+    answer_index: 2
+    explanation: "La confrontation des deux planisphères met en évidence la situation de l'Afrique subsaharienne, qui rassemble la majorité des PMA et demeure le principal foyer mondial d'extrême pauvreté."
+
+  - id: c4-hg-repartition-de-la-richesse-et-de-la-pauvrete-dans-le-monde-q0016
+    concept_id: "inegalites-internes-aux-etats"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "À l'intérieur de grandes puissances émergentes comme la **Chine** ou le **Brésil**, quels espaces concentrent prioritairement les emplois qualifiés, les investissements et les niveaux de vie les plus élevés ?"
+    choices:
+      - "Les régions rurales enclavées les plus éloignées des routes et des ports."
+      - "Les grandes métropoles et les façades littorales intégrées aux échanges mondiaux, comme le littoral chinois ou le Sudeste brésilien."
+      - "Uniquement les hautes montagnes et les déserts faiblement peuplés."
+      - "Toutes les régions à parts strictement égales, sans aucun écart entre villes et campagnes."
+    answer_index: 1
+    explanation: "Dans les pays émergents, l'ouverture au commerce mondial enrichit d'abord les métropoles et les façades maritimes bien connectées, creusant d'importants écarts avec les campagnes de l'intérieur."
+
+  - id: c4-hg-repartition-de-la-richesse-et-de-la-pauvrete-dans-le-monde-q0017
+    concept_id: "fractures-socio-spatiales-metropoles"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "À **Mumbai**, capitale économique de l'Inde, quel contraste paysager illustre directement les fractures socio-spatiales à l'échelle locale d'une grande métropole émergente ?"
+    choices:
+      - "L'absence totale d'immeubles de bureaux et d'activités économiques dans le centre-ville."
+      - "Le face-à-face direct entre les toits précaires du vaste bidonville de Dharavi et les tours résidentielles et d'affaires modernes de l'arrière-plan."
+      - "Le remplacement complet de tous les logements urbains par des fermes agricoles extensives."
+      - "Une hauteur et un confort strictement identiques de tous les bâtiments dans l'ensemble des quartiers."
+    answer_index: 1
+    explanation: "À Mumbai, les habitations basses et précaires de Dharavi jouxtent immédiatement les immeubles modernes et quartiers d'affaires de la métropole."
+    asset_id: "contraste-urbain-mumbai"
+    asset_role: "explanation_reference"
+
+  - id: c4-hg-repartition-de-la-richesse-et-de-la-pauvrete-dans-le-monde-q0018
+    concept_id: "reduire-pauvrete-inegalites-odd"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Quels acteurs agissent conjointement, du niveau local au niveau mondial, pour faire reculer durablement la pauvreté et réduire les inégalités ?"
+    choices:
+      - "Les États (impôts redistributifs, protection sociale, écoles et hôpitaux publics), les organisations internationales comme l'ONU et les ONG sur le terrain."
+      - "Uniquement les agences de tourisme de luxe, sans aucune intervention des États ni des collectivités locales."
+      - "Aucun acteur, car l'Agenda 2030 interdit toute aide publique ou associative dans les pays en développement."
+      - "Les seules bourses financières privées, par la suppression des services publics d'éducation et de santé."
+    answer_index: 0
+    explanation: "La réduction des inégalités associe les politiques publiques des États et collectivités (redistribution, écoles, soins), les programmes de l'ONU (PNUD, UNICEF, Banque mondiale) et l'action de terrain des ONG."

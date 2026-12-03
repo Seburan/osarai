@@ -1,4 +1,4 @@
-schema_version: 1
+schema_version: 2
 cycle: "cycle-4"
 subject: "histoire-geographie"
 subject_code: "hg"
@@ -9,6 +9,7 @@ reperes_levels:
 scope_exclusions:
   - "Calcul économétrique du coefficient de Gini, courbes de Lorenz et parité de pouvoir d'achat (SES Lycée)."
   - "Vision figée d'une coupure Nord / Sud ignorant l'essor des pays émergents et la pauvreté dans les pays développés."
+curriculum_sha256: "3e100151852617c6fc8bcd849e3b2bc788642f01327804d6657460fb6b83a1a3"
 qa_status: "hitl_verified"
 key_concepts:
   - concept_id: "mesurer-richesse-developpement-pauvrete"
@@ -87,5 +88,5 @@ sources_used:
     license_url: https://creativecommons.org/licenses/by-sa/4.0/deed.fr
     revision_or_date: '241606322'
 last_card_seq: 24
-last_quiz_seq: 12
+last_quiz_seq: 18
 retired_ids: []

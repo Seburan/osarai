@@ -46,7 +46,7 @@ Choisissez avec validation humaine (HITL) l'une des deux actions suivantes :
      - Ne modifiez **jamais** `type` (`basic` ↔ `cloze`) sur un `id` existant.
 2. **Cas B — Retrait définitif (si la question est hors-programme ou doit changer de `type`)** :
    - Supprimez l'entrée de `flashcards.yaml` ou `quiz.yaml`.
-   - Ajoutez l'`id` parent (sans suffixe `#cK`) à `meta.yaml -> retired_ids`, **sans décrémenter** `last_card_seq` ni `last_quiz_seq` (tout en veillant à respecter le minimum de `20` cartes et `10` QCM du thème ; si vous ajoutez un élément de remplacement, laissez son `id` vide puis lancez `uv run osarai assign-ids --theme <chemin>`).
+   - Ajoutez l'`id` parent (sans suffixe `#cK`) à `meta.yaml -> retired_ids`, **sans décrémenter** `last_card_seq` ni `last_quiz_seq` (tout en veillant à maintenir les quotas du thème : `>= 3` cartes et `>= 3` QCM par `concept_id` en `schema_version: 2`, ou `20..50` cartes et `10..20` QCM en `schema_version: 1` ; si vous ajoutez un élément de remplacement, laissez son `id` vide puis lancez `uv run osarai assign-ids --theme <chemin>`).
 
 ---
 

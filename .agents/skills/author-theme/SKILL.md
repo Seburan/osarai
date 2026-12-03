@@ -18,7 +18,7 @@ Lisez au préalable `AGENTS.md` et la tranche du thème visé dans `curriculum/<
 ### 1.1 Cadrage sur le programme officiel et squelette initial
 1. Lisez uniquement l'entrée `theme_slug` correspondante dans `curriculum/<cycle>/<matiere>.yaml` (`title`, `macro_theme_bo`, `reperes_levels`, `attendus_bo`, `scope_exclusions`).
 2. Créez le dossier `content/<cycle>/<matiere>/<theme_slug>/` et initialisez :
-   - le squelette de `meta.yaml` (`schema_version: 1`, `cycle`, `subject`, `subject_code`, `theme_slug`, `title` identique à `curriculum/`, `reperes_levels`, `scope_exclusions`, `qa_status: "hitl_verified"`, `key_concepts`, `sources_used: []`, `last_card_seq: 0`, `last_quiz_seq: 0`, `retired_ids: []`),
+   - le squelette de `meta.yaml` (`schema_version: 2`, `cycle`, `subject`, `subject_code`, `theme_slug`, `title` identique à `curriculum/`, `reperes_levels`, `scope_exclusions`, `curriculum_sha256` récupéré via `uv run osarai audit-themes --theme content/<cycle>/<matiere>/<theme_slug> --json`, `qa_status: "hitl_verified"`, `key_concepts` comprenant `3` à `15` notions clés, `sources_used: []`, `last_card_seq: 0`, `last_quiz_seq: 0`, `retired_ids: []`),
    - `assets.yaml` vide (`schema_version: 1` et `assets: []`),
    - `resources.yaml` temporairement vide (`schema_version: 1` et `resources: []`).
 
@@ -53,15 +53,15 @@ Lisez au préalable `AGENTS.md` et la tranche du thème visé dans `curriculum/<
      4. `## Pièges fréquents au contrôle`
    - Si le thème couvre plusieurs années dans `reperes_levels`, isolez les notions des années supérieures sous `### Approfondissement 4ème` / `### Approfondissement 3ème`.
    - Respectez strictement `scope_exclusions` et utilisez `\(...\)` / `\[...\]` avec `\text{...}` (jamais `\ce{...}` ni HTML brut).
-2. **`flashcards.yaml`** (`20` à `50` cartes, calibrées autour de `1,5×` à `2×` le nombre de `key_concepts` et couvrant `100 %` des `concept_id` de `meta.yaml`) :
+2. **`flashcards.yaml`** (**`3` à `5` cartes mémoire par `key_concept`** en `schema_version: 2`, plancher bloquant `3`, tolérance `6` en avertissement, `>= 7` bloquant) :
    - **N'écrivez aucun champ `id` à la main** (ils seront attribués par `assign-ids`).
    - Respectez le principe d'**atomicité** (une seule notion ou question précise par carte, aucun énoncé en doublon) et diversifiez les **4 angles pédagogiques** : *Définition*, *Repère chronologique ou spatial*, *Formule ou mécanisme*, *Piège fréquent au contrôle*.
    - Ciblez une répartition d'environ **~70 % `priority: "essentiel"`** (socle exigible du contrôle) et **~30 % `priority: "approfondissement"`** (maîtrise complète sans jamais déborder du programme).
    - Variez cartes `type: "basic"` (définitions actives, relations cause-conséquence, lecture de schémas légendés via `role: "target"` / `"mask"` ou de cartes muettes via `role: "pointer"` sous `asset_role: "front_occluded"`) et cartes `type: "cloze"` (`back: ""`, balises `{{c1::réponse}}` contiguës `1..K`, **jamais** couplées à `front_occluded`). Sur une carte `cloze`, **omettez `::indice` par défaut** en plaçant le contexte dans la phrase autour du trou ; n'utilisez `{{cN::réponse::indice}}` que pour préciser le format attendu (`sigle`, `nombre`, `pourcentage`, `date`, `unité`, `formule`, ou choix `X ou Y ?`), et **n'écrivez jamais un synonyme ou une périphrase** dans `::indice` (`❌ {{c1::pauvreté::précarité}}`).
    - Dans les chaînes YAML entre guillemets doubles (`"..."`), doublez systématiquement les antislashs LaTeX (`"\\(\\text{CO}_2\\)"`) pour éviter toute altération en caractère de contrôle (`\t`, `\f`, `\b`), et gardez des réponses concises (`<= 250` caractères recommandés, plafond `500`).
-3. **`quiz.yaml`** (`10` à `20` QCM à 4 choix distincts) :
+3. **`quiz.yaml`** (**`3` à `5` QCM à 4 choix distincts par `key_concept`** en `schema_version: 2`, plancher bloquant `3`, tolérance `6` en avertissement, `>= 7` bloquant) :
    - **N'écrivez aucun champ `id` à la main**.
-   - Couvrez `100 %` des `concept_id` de `meta.yaml` par au moins une question (dès que `len(key_concepts) <= len(questions)`) et panachez les niveaux `difficulty` (`facile`, `moyen`, `difficile`).
+   - Couvrez chaque `concept_id` de `meta.yaml` par `3` à `5` questions complémentaires et panachez les niveaux `difficulty` (`facile`, `moyen`, `difficile`).
    - Rédigez 3 distracteurs plausibles inspirés des confusions fréquentes d'élèves en contrôle (sans proposition caricaturale ni indice de longueur ou de grammaire trahissant la bonne réponse), et fournissez une `explanation` claire pour chaque question.
 
 ### 1.5 Attribution des ID, aperçus d'occultation HITL et verrouillage de Phase 1
@@ -79,8 +79,9 @@ Lisez au préalable `AGENTS.md` et la tranche du thème visé dans `curriculum/<
 4. **Point de contrôle HITL de fin de Phase 1** :
    - Présentez les aperçus d'illustrations et le résumé des notions couvertes à l'humain.
    - Après validation visuelle, passez `hitl_verified: true` sur chaque entrée de `assets.yaml`.
-5. Exécutez la validation hors-ligne de Phase 1 jusqu'à obtenir `0` erreur :
+5. Exécutez l'audit de conformité et la validation hors-ligne de Phase 1 jusqu'à obtenir `needs_update: false` et `0` erreur :
    ```bash
+   uv run osarai audit-themes --theme content/<cycle>/<matiere>/<theme_slug> --json
    uv run osarai validate --theme content/<cycle>/<matiere>/<theme_slug> --allow-empty-resources --json
    ```
 

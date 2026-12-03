@@ -1,4 +1,4 @@
-schema_version: 1
+schema_version: 2
 cycle: "cycle-4"
 subject: "svt"
 subject_code: "svt"
@@ -11,6 +11,7 @@ scope_exclusions:
   - "Pressions partielles des gaz respiratoires, loi de Fick et courbes de dissociation de l'oxyhémoglobine."
   - "Étude intracellulaire de la fibre musculaire et mécanisme moléculaire de sa contraction."
   - "Régulation nerveuse bulbaire de la ventilation et contrôle de la pression artérielle à l'effort (classe de Seconde)."
+curriculum_sha256: "caee862fa27178d9fc2e75a6631d893f26d5c40568a5c5ed67410e5f7b9345c7"
 qa_status: "hitl_verified"
 key_concepts:
   - concept_id: "besoins-cellulaires-et-effort"
@@ -54,5 +55,5 @@ sources_used:
     license_url: https://creativecommons.org/licenses/by-sa/4.0/deed.fr
     revision_or_date: '238406977'
 last_card_seq: 24
-last_quiz_seq: 12
+last_quiz_seq: 18
 retired_ids: []

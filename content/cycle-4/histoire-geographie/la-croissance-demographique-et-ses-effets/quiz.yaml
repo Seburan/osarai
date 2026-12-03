@@ -181,3 +181,85 @@ questions:
       - "Uniquement le taux de natalité et la densité de population au kilomètre carré."
     answer_index: 1
     explanation: "Créé par le PNUD (ONU), l'IDH varie de 0 (très faible) à 1 (très élevé) en associant richesse par habitant, santé et éducation."
+
+  - id: c4-hg-la-croissance-demographique-et-ses-effets-q0013
+    concept_id: "croissance-population-mondiale"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Depuis les années 1960, le **taux d'accroissement annuel** mondial est passé de plus de \\(2\\,\\%\\) à moins de \\(1\\,\\%\\) par an. Que signifie cette évolution pour la population mondiale ?"
+    choices:
+      - "L'effectif total de l'humanité diminue déjà chaque année sur l'ensemble des continents depuis les années 1960."
+      - "Les naissances et les décès sont devenus strictement égaux dans toutes les régions développées et en développement."
+      - "La population mondiale va continuer de doubler tous les vingt ans sans jamais ralentir d'ici la fin du siècle."
+      - "L'effectif mondial continue d'augmenter car ce taux reste positif, mais moins vite, vers environ 10,2 milliards d'habitants en 2100."
+    answer_index: 3
+    explanation: "Un taux annuel plus faible (environ \\(+0,8\\,\\%\\) par an) demeure positif : l'humanité continue donc de croître chaque année, mais à un rythme ralenti grâce aux progrès de l'éducation, de la santé et de la contraception."
+    asset_id: "evolution-population"
+    asset_role: "explanation_reference"
+
+  - id: c4-hg-la-croissance-demographique-et-ses-effets-q0014
+    concept_id: "etudes-de-cas-emergents-afrique"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "En **Afrique subsaharienne** (comme au **Nigeria**), quelle combinaison démographique explique à la fois une croissance supérieure à \\(2\\,\\%\\) par an et la grande **jeunesse** de la population ?"
+    choices:
+      - "Un recul de la mortalité (notamment infantile) grâce aux progrès sanitaires, associé à une natalité encore élevée."
+      - "Un effondrement rapide des naissances accompagné d'une forte hausse de la mortalité dans les campagnes et les villes."
+      - "Une fécondité passée sous un enfant par femme et une part majoritaire d'habitants âgés de plus de 65 ans."
+      - "Une stagnation complète des naissances et des décès maintenant l'effectif total inchangé depuis les années 1950."
+    answer_index: 0
+    explanation: "En Afrique subsaharienne, la baisse de la mortalité infantile permet à davantage d'enfants de survivre tandis que la natalité demeure soutenue : près de la moitié des habitants du Nigeria ont ainsi moins de 18 ans."
+    asset_id: "croissance-mondiale"
+    asset_role: "explanation_reference"
+
+  - id: c4-hg-la-croissance-demographique-et-ses-effets-q0015
+    concept_id: "vieillissement-pays-developpes"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Pourquoi la part des personnes âgées (\\(65\\) ans et plus) augmente-t-elle fortement en **Europe** ainsi qu'en Asie orientale (comme au Japon et désormais en **Chine**) ?"
+    choices:
+      - "Parce que l'espérance de vie diminue rapidement tandis que la fécondité dépasse quatre enfants par femme."
+      - "À cause de l'allongement de l'espérance de vie conjugué à une faible fécondité, sous le seuil d'environ \\(2,1\\) enfants par femme."
+      - "Parce que ces États connaissent la natalité la plus élevée du monde et une mortalité infantile en hausse."
+      - "Parce que les moins de 18 ans représentent désormais plus de la moitié de la population de ces pays."
+    answer_index: 1
+    explanation: "Lorsque les habitants vivent plus longtemps grâce aux progrès sanitaires alors que les générations de nouveau-nés sont moins nombreuses (fécondité sous \\(2,1\\) enfants par femme), la proportion de seniors s'accroît."
+
+  - id: c4-hg-la-croissance-demographique-et-ses-effets-q0016
+    concept_id: "defis-besoins-essentiels"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Dans les pays en forte croissance démographique, pourquoi la **scolarisation des filles** joue-t-elle un rôle décisif sur le développement et la fécondité ?"
+    choices:
+      - "Elle provoque l'abandon des services de santé maternelle et ralentit la formation professionnelle dans les villes."
+      - "Elle réduit l'espérance de vie à la naissance en limitant l'accès des familles rurales à l'eau potable et aux soins."
+      - "Elle favorise l'accès des femmes à l'emploi qualifié, aux soins et à la contraception, réduisant durablement la fécondité."
+      - "Elle entraîne mécaniquement un triplement immédiat du taux annuel de natalité dans l'ensemble des campagnes."
+    answer_index: 2
+    explanation: "L'instruction des filles (ODD 4) renforce l'autonomie des femmes, fait reculer la mortalité infantile et facilite la maîtrise des naissances, ralentissant durablement la croissance démographique."
+
+  - id: c4-hg-la-croissance-demographique-et-ses-effets-q0017
+    concept_id: "developpement-durable-et-odd"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Pourquoi la géographie considère-t-elle qu'une forte croissance démographique est un **défi majeur**, mais **pas un obstacle fatal** au développement durable ?"
+    choices:
+      - "Parce qu'une population plus nombreuse réduit automatiquement la consommation d'eau potable, d'énergie et de terres agricoles."
+      - "Parce qu'aucun pays émergent ayant connu une forte croissance démographique n'a réussi à faire progresser son IDH depuis 1950."
+      - "Parce que le développement durable vise uniquement la croissance industrielle immédiate sans protéger les ressources futures."
+      - "Parce que des politiques publiques d'éducation, de santé et d'aménagement durable (États, ONU, ONG) permettent d'améliorer le niveau de vie."
+    answer_index: 3
+    explanation: "Sans tomber dans le catastrophisme, l'investissement dans l'éducation, la santé, les infrastructures et la transition écologique permet de répondre aux besoins présents sans compromettre ceux des générations futures."
+
+  - id: c4-hg-la-croissance-demographique-et-ses-effets-q0018
+    concept_id: "lecture-cartes-et-indicateurs"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Lorsqu'on étudie un tableau ou une carte d'indicateurs démographiques, que mesure l'**espérance de vie à la naissance** d'un pays ?"
+    choices:
+      - "La durée de vie moyenne qu'un nouveau-né peut atteindre si les conditions sanitaires et de mortalité du moment restent stables."
+      - "L'âge maximal atteint par l'habitant le plus âgé recensé dans le pays depuis le début du XIXe siècle."
+      - "La différence annuelle entre le nombre total de naissances et le nombre total de décès sur le territoire."
+      - "La richesse économique moyenne produite par habitant et par an, exprimée en dollars courants."
+    answer_index: 0
+    explanation: "Reflet direct de l'accès aux soins, à l'alimentation et à l'eau potable, l'espérance de vie à la naissance constitue l'indicateur de santé intégré dans le calcul de l'IDH."

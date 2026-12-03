@@ -30,14 +30,14 @@ Au collège français (11–15 ans), les élèves et parents font face à des pl
 ```mermaid
 flowchart TD
     subgraph Authoring["1. Rédaction HITL Locale ou Manuelle"]
-        Skills["Compétences .agents/skills/* (init-curriculum, author-theme, fix-flagged-cards)"]
+        Skills["Compétences .agents/skills/* (init-curriculum, author-theme, update-theme, fix-flagged-cards)"]
         Manual["Contribution manuelle par Pull Request (sans agent IA)"]
     end
 
     subgraph CLI["2. CLI Python Déterministe sans Appel LLM (uv run osarai)"]
         Sync["sync-bo / fetch-grounding / fetch-commons / probe-links"]
-        Preview["preview-occlusions (Aperçus plein format et 320px hors Git)"]
-        Validate["assign-ids + validate (Schémas YAML 1.2, Cloze, LaTeX, TASL)"]
+        Preview["preview-occlusions (Aperçus plein format, mobile 800px et loupe hors Git)"]
+        Validate["assign-ids + audit-themes + validate (Schémas v1/v2, Cloze, LaTeX, TASL)"]
         Build["build-site (Jinja2 + markdown-it-py + KaTeX local)"]
     end
 
@@ -67,7 +67,7 @@ Déployé sur **GitHub Pages** sans compte utilisateur, sans cookie et sans requ
 
 1. **Fiche de Synthèse** : résumé structuré du cours, définitions clés, formules rendues par KaTeX auto-hébergé et pièges fréquents au contrôle.
 2. **Cartes Mémoire en Ligne** : cartes question/réponse, textes à trous *Cloze* dépliés par indice et schémas occultés zoomables sur mobile, avec filtre *Essentielles / À revoir uniquement*, mélange aléatoire de la pile et raccourcis clavier d'étude.
-3. **Quiz QCM Interactif** : 10 à 20 questions à 4 choix avec filtre par difficulté (*Facile / Moyen / Difficile*), mode *Mélanger* sur l'ensemble du QCM, raccourcis clavier, explication immédiate et reprise des erreurs mémorisées.
+3. **Quiz QCM Interactif** : `3` à `5` questions à 4 choix par notion clé (`schema_version: 2`) avec filtre par difficulté (*Facile / Moyen / Difficile*), bouton *Passer (pas encore vu)*, mode *Mélanger* sur l'ensemble du QCM, raccourcis clavier, explication immédiate et reprise des erreurs mémorisées.
 4. **Ressources Externes Vérifiées** : sélection de liens contrôlés (*Lumni*, *Lelivrescolaire.fr*, *Vikidia*, *CoopMaths*, chaînes YouTube éducatives autorisées).
 5. **Quarantaine Locale et Signalement** : tout élément signalé est immédiatement écarté de la séance dans `localStorage` et exportable au format `osarai-feedback-v1` (partage mobile ou GitHub Issue) ainsi qu'en sauvegarde locale `osarai-backup-v1.json`.
 
@@ -80,7 +80,7 @@ L'architecture couvre les **8 disciplines fondamentales du Collège** (`Cycle 3`
 | Discipline (`subject` / `code`) | Statut Actuel | Thèmes Publiés / Programme | Couverture Collège Cible |
 | :--- | :---: | :--- | :---: |
 | **SVT** (`svt`) | Pilote 5ème actif | *La respiration*, *La digestion* (programme Cycle 4 découpé : 13 thèmes) | Cycle 3 (6ème) & Cycle 4 (5ème–3ème) |
-| **Histoire-Géographie** (`histoire-geographie` / `hg`) | Pilote 5ème actif | *La croissance démographique et ses effets* (programme Cycle 4 découpé : 19 thèmes) | Cycle 3 (6ème) & Cycle 4 (5ème–3ème) |
+| **Histoire-Géographie** (`histoire-geographie` / `hg`) | Pilote 5ème actif | *La croissance démographique et ses effets*, *Répartition de la richesse et de la pauvreté dans le monde* (programme Cycle 4 découpé : 19 thèmes) | Cycle 3 (6ème) & Cycle 4 (5ème–3ème) |
 | **Enseignement Moral et Civique — EMC** (`emc`) | Socle configuré | À initialiser via `init-curriculum` | Cycle 3 (6ème) & Cycle 4 (5ème–3ème) |
 | **Mathématiques** (`mathematiques` / `maths`) | Socle configuré | À initialiser via `init-curriculum` | Cycle 3 (6ème) & Cycle 4 (5ème–3ème) |
 | **Français** (`francais` / `fr`) | Socle configuré | À initialiser via `init-curriculum` | Cycle 3 (6ème) & Cycle 4 (5ème–3ème) |
@@ -110,7 +110,7 @@ osarai/
 ├── sources.yaml                        # Politique déclarative des domaines et licences
 ├── docs/designs/
 │   └── osarai-mvp-architecture.md      # Spécification d'architecture MVP de référence
-├── .agents/skills/                     # Compétences portables (init-curriculum, author-theme, fix-flagged-cards)
+├── .agents/skills/                     # Compétences portables (init-curriculum, author-theme, update-theme, fix-flagged-cards)
 ├── .claude/skills/                     # Liens symboliques vers ../../.agents/skills/*
 ├── curriculum/                         # Manifeste BO Éduscol et découpages thématiques par matière
 ├── content/                            # Dossiers de thèmes validés (YAML + Markdown + WebP)
@@ -159,6 +159,7 @@ uv run python -m http.server -d .osarai_tmp/gh_pages_sim 8000
 
 ### 4. Principales commandes métier (`uv run osarai --help`)
 - `uv run osarai assign-ids --theme <chemin>` : attribue les identifiants permanents monotones manquants.
+- `uv run osarai audit-themes [--outdated-only]` : inventorie la conformité des thèmes (`schema_version`, quotas `3..5` par concept clé et dérive éventuelle du programme `curriculum/`).
 - `uv run osarai preview-occlusions --theme <chemin>` : génère dans `.osarai_tmp/previews/` les aperçus `--full.png`, `--mobile-800w.png` (Retina mobile `800 px`) et `--zoom.png` (loupe sur les flèches `pointer`).
 - `uv run osarai validate --against-ref origin/main` : valide hors-ligne les schémas YAML 1.2, LaTeX/Cloze, TASL et l'immuabilité Git.
 - `uv run osarai check-urls` : vérifie les liens externes de `resources.yaml` (`oEmbed` YouTube et détection Soft-404).

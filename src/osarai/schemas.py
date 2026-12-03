@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import hashlib
+import json
 import math
 import re
 import unicodedata
@@ -11,6 +13,8 @@ from typing import Annotated, Literal
 from urllib.parse import parse_qs, urlparse
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationInfo, field_validator, model_validator
+
+LATEST_THEME_SCHEMA_VERSION = 2
 
 CYCLE_CODE_MAP: dict[str, str] = {
     "cycle-3": "c3",
@@ -494,6 +498,22 @@ class CurriculumTheme(StrictModel):
     scope_exclusions: list[str] = Field(min_length=1)
 
 
+def compute_curriculum_theme_sha256(curriculum_theme: CurriculumTheme) -> str:
+    """Calcule l'empreinte SHA-256 canonique de l'entrée officielle `curriculum_theme`."""
+    canonical = {
+        "title": WHITESPACE_RE.sub(" ", curriculum_theme.title).strip(),
+        "reperes_levels": sorted(set(curriculum_theme.reperes_levels)),
+        "attendus_bo": [
+            WHITESPACE_RE.sub(" ", item).strip() for item in curriculum_theme.attendus_bo
+        ],
+        "scope_exclusions": [
+            WHITESPACE_RE.sub(" ", item).strip() for item in curriculum_theme.scope_exclusions
+        ],
+    }
+    raw = json.dumps(canonical, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+
+
 class CurriculumFile(StrictModel):
     """Contrat de `curriculum/<cycle>/<matiere>.yaml` (`§3.2`)."""
 
@@ -557,7 +577,7 @@ class TextSourceCredit(StrictModel):
 class ThemeMeta(StrictModel):
     """Contrat de `content/<cycle>/<matiere>/<theme_slug>/meta.yaml` (`§3.3.1`)."""
 
-    schema_version: Literal[1]
+    schema_version: Literal[1, 2]
     cycle: CycleName
     subject: SubjectName
     subject_code: SubjectCode
@@ -566,6 +586,7 @@ class ThemeMeta(StrictModel):
     reperes_levels: list[GradeLevel] = Field(min_length=1)
     scope_exclusions: list[str] = Field(min_length=1)
     qa_status: QaStatus
+    curriculum_sha256: str | None = Field(default=None, pattern=SHA256_RE)
     key_concepts: list[ConceptEntry] = Field(min_length=1)
     sources_used: list[TextSourceCredit] = Field(default_factory=list)
     last_card_seq: int = Field(ge=0)
@@ -583,6 +604,11 @@ class ThemeMeta(StrictModel):
         if self.subject_code != expected_code:
             raise ValueError(
                 f"`subject_code` invalide pour {self.subject!r} : attendu {expected_code!r}."
+            )
+        if self.schema_version >= 2 and not (3 <= len(self.key_concepts) <= 15):
+            raise ValueError(
+                f"En `schema_version: 2`, `key_concepts` doit compter entre 3 et 15 notions "
+                f"(reçu : {len(self.key_concepts)})."
             )
         seen_concepts: set[str] = set()
         for concept in self.key_concepts:
@@ -907,10 +933,10 @@ class Flashcard(StrictModel):
 
 
 class FlashcardsFile(StrictModel):
-    """Contrat de `flashcards.yaml` (`20..50` cartes)."""
+    """Contrat de `flashcards.yaml` (bornes exactes `v1` vs `v2` vérifiées par `validator.py`)."""
 
     schema_version: Literal[1]
-    cards: list[Flashcard] = Field(min_length=20, max_length=50)
+    cards: list[Flashcard] = Field(min_length=1, max_length=105)
 
 
 class QuizQuestion(StrictModel):
@@ -985,10 +1011,10 @@ class QuizQuestion(StrictModel):
 
 
 class QuizFile(StrictModel):
-    """Contrat de `quiz.yaml` (`10..20` QCM)."""
+    """Contrat de `quiz.yaml` (bornes exactes `v1` vs `v2` vérifiées par `validator.py`)."""
 
     schema_version: Literal[1]
-    questions: list[QuizQuestion] = Field(min_length=10, max_length=20)
+    questions: list[QuizQuestion] = Field(min_length=1, max_length=105)
 
 
 class ResourceEntry(StrictModel):

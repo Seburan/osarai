@@ -181,3 +181,85 @@ questions:
       - "Remplacer l'activité physique régulière par le tabagisme passif."
     answer_index: 1
     explanation: "L'absence de tabagisme, l'aération quotidienne des espaces clos et l'adaptation de l'activité lors des pics de pollution préservent la muqueuse bronchique et les alvéoles."
+
+  - id: c4-svt-la-respiration-q0013
+    concept_id: "besoins-cellulaires-et-effort"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "On place un petit animal (ou un fragment de muscle frais) dans une enceinte fermée reliée à un **oxymètre** et contenant un récipient d'**eau de chaux** limpide, en parallèle d'une enceinte témoin vide. Qu'observe-t-on après vingt minutes avec l'être vivant ?"
+    choices:
+      - "La teneur en \\(\\text{O}_2\\) augmente nettement tandis que l'eau de chaux reste parfaitement limpide comme dans le témoin."
+      - "La teneur en \\(\\text{O}_2\\) reste constante et l'eau de chaux absorbe la totalité du diazote (\\(\\text{N}_2\\)) de l'air."
+      - "La teneur en \\(\\text{O}_2\\) diminue, mais l'eau de chaux ne se trouble que dans l'enceinte témoin dépourvue d'être vivant."
+      - "La teneur en \\(\\text{O}_2\\) baisse et l'eau de chaux se trouble, prouvant un prélèvement de \\(\\text{O}_2\\) et un rejet de \\(\\text{CO}_2\\)."
+    answer_index: 3
+    explanation: "Par comparaison avec l'enceinte témoin où rien ne varie, la baisse mesurée à l'oxymètre prouve la consommation de \\(\\text{O}_2\\) et le trouble de l'eau de chaux prouve le rejet de \\(\\text{CO}_2\\)."
+
+  - id: c4-svt-la-respiration-q0014
+    concept_id: "trajet-air-appareil-respiratoire"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Quel rôle joue le **diaphragme** dans l'appareil respiratoire humain, et pourquoi ne faut-il pas confondre **ventilation** et **respiration** ?"
+    choices:
+      - "C'est une glande qui filtre le \\(\\text{CO}_2\\) du sang, alors que les alvéoles se contractent seules comme des muscles."
+      - "Ce muscle assure la ventilation (entrée et sortie mécaniques d'air), tandis que la respiration désigne les échanges gazeux."
+      - "Ce conduit cartilagineux relie le larynx aux bronches et transporte directement le dioxygène dissous jusqu'aux muscles."
+      - "Ce sac alvéolaire stocke le diazote inspiré afin de maintenir les deux poumons gonflés pendant un effort prolongé."
+    answer_index: 1
+    explanation: "En se contractant et en se relâchant avec les muscles des côtes, le diaphragme assure la ventilation pulmonaire qui renouvelle l'air alvéolaire nécessaire aux échanges gazeux respiratoires."
+    asset_id: "appareil-respiratoire"
+    asset_role: "explanation_reference"
+
+  - id: c4-svt-la-respiration-q0015
+    concept_id: "echanges-gazeux-alveolaires"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Des mesures montrent que l'air inspiré et l'air expiré contiennent tous deux \\(78\\,\\%\\) de diazote (\\(\\text{N}_2\\)), alors que le sang sortant des alvéoles est plus riche en \\(\\text{O}_2\\) et plus pauvre en \\(\\text{CO}_2\\) que le sang entrant. Que peut-on en déduire ?"
+    choices:
+      - "Le \\(\\text{N}_2\\) n'est pas utilisé par l'organisme, tandis que les alvéoles transfèrent du \\(\\text{O}_2\\) vers le sang et évacuent du \\(\\text{CO}_2\\)."
+      - "Le \\(\\text{N}_2\\) traverse les alvéoles en même quantité à l'aller et au retour pour nourrir les cellules musculaires."
+      - "Les alvéoles pulmonaires fabriquent elles-mêmes du \\(\\text{O}_2\\) à partir du \\(\\text{CO}_2\\) apporté par les vaisseaux sanguins."
+      - "Tout l'air inspiré (\\(\\text{N}_2\\), \\(\\text{O}_2\\) et \\(\\text{CO}_2\\)) passe sous forme de bulles gazeuses dans les capillaires."
+    answer_index: 0
+    explanation: "Au niveau des alvéoles, seuls le \\(\\text{O}_2\\) (de l'air vers le sang) et le \\(\\text{CO}_2\\) (du sang vers l'air) sont échangés ; le diazote n'est ni consommé ni produit par nos organes."
+    asset_id: "alveoles"
+    asset_role: "explanation_reference"
+
+  - id: c4-svt-la-respiration-q0016
+    concept_id: "caracteristiques-surface-echange"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Comment se nomment les vaisseaux sanguins microscopiques à paroi très fine qui tapissent la surface de chaque alvéole pulmonaire ?"
+    choices:
+      - "Les bronches principales entourées d'anneaux cartilagineux."
+      - "Les trachées respiratoires ouvertes sur l'extérieur du corps."
+      - "Les capillaires sanguins permettant les échanges avec le sang."
+      - "Les villosités intestinales absorbant le glucose après un repas."
+    answer_index: 2
+    explanation: "Entourant chaque alvéole comme un filet très serré, les capillaires sanguins possèdent une paroi microscopique accolée à la paroi alvéolaire, ce qui facilite le passage rapide du \\(\\text{O}_2\\) et du \\(\\text{CO}_2\\)."
+
+  - id: c4-svt-la-respiration-q0017
+    concept_id: "diversite-organes-respiratoires"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Chez un insecte aérien comme le **criquet**, comment le dioxygène de l'air parvient-il jusqu'aux organes actifs ?"
+    choices:
+      - "L'eau pénètre par la bouche et traverse des filaments branchiaux riches en vaisseaux sanguins."
+      - "L'air entre par des stigmates et circule dans des trachées ramifiées jusqu'aux organes, sans poumons."
+      - "L'air descend dans une trachée unique jusqu'à deux poumons remplis d'alvéoles pulmonaires."
+      - "Le dioxygène traverse uniquement la carapace épaisse et imperméable recouvrant tout l'abdomen."
+    answer_index: 1
+    explanation: "Contrairement aux mammifères dotés de poumons, les insectes possèdent un réseau de fines trachées ouvertes par des stigmates qui distribuent directement l'air au contact des organes."
+
+  - id: c4-svt-la-respiration-q0018
+    concept_id: "sante-appareil-respiratoire"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Outre les goudrons et la nicotine, la fumée de cigarette contient du **monoxyde de carbone**. Pourquoi ce gaz diminue-t-il rapidement les performances physiques d'un fumeur à l'effort ?"
+    choices:
+      - "Il solidifie immédiatement le diaphragme et bloque tout mouvement mécanique de la cage thoracique."
+      - "Il transforme le diazote de l'air inspiré en gouttelettes d'eau remplissant la trachée et le larynx."
+      - "Il détruit les enzymes digestives de l'intestin grêle avant l'absorption du glucose dans le sang."
+      - "Il traverse les alvéoles et se fixe sur les globules rouges à la place du \\(\\text{O}_2\\), réduisant l'oxygénation des muscles."
+    answer_index: 3
+    explanation: "En prenant la place du dioxygène sur les globules rouges du sang, le monoxyde de carbone limite le transport de \\(\\text{O}_2\\) vers les muscles, ce qui provoque un essoufflement précoce."

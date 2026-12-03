@@ -15,14 +15,18 @@ from osarai import ExitCode, OsaraiError, __version__
 from osarai.id_manager import assign_missing_ids
 from osarai.schemas import (
     BackupPayload,
+    CurriculumFile,
     FeedbackPayload,
     Flashcard,
     OcclusionBox,
     QuizQuestion,
     ResourceEntry,
+    ThemeMeta,
+    compute_curriculum_theme_sha256,
     normalize_search_text,
 )
 from osarai.validator import (
+    audit_themes,
     extract_changelog_section,
     validate_feedback_file,
     validate_target,
@@ -220,7 +224,7 @@ def test_validate_happy_path_and_empty_repo_tolerance(sample_repo: Path, tmp_pat
     report = validate_target(sample_repo)
     assert report.ok, [i.to_dict() for i in report.issues]
     assert report.checked_themes == 1
-    assert report.warnings == []
+    assert [w.code for w in report.warnings] == ["THEME_SCHEMA_OUTDATED"]
 
     # Jalon 1–3 : tolérance à l'absence de `curriculum/` et `content/`
     empty_repo = tmp_path / "empty_repo"
@@ -1157,14 +1161,209 @@ def test_changelog_extraction_and_release_metadata_validation(sample_repo: Path)
 
 
 def test_real_repository_themes_pass_validation() -> None:
-    """Confirme que tous les thèmes réels et CHANGELOG.md passent sans erreur."""
+    """Confirme que tous les thèmes réels (schema_version: 2) et CHANGELOG.md sont à jour."""
     real_root = Path(__file__).resolve().parents[1]
     report = validate_target(real_root)
     assert report.ok, [i.to_dict() for i in report.errors]
     assert report.checked_themes >= 4
     unexpected_warnings = [w for w in report.warnings if w.code != "ASSET_SIZE_WARNING"]
     assert unexpected_warnings == []
+
+    entries = audit_themes(real_root)
+    assert len(entries) >= 4
+    for entry in entries:
+        assert entry.schema_version == 2
+        assert entry.needs_update is False
+        assert entry.curriculum_status == "synced"
+    assert audit_themes(real_root, outdated_only=True) == []
+
     real_notes = extract_changelog_section(
         (real_root / "CHANGELOG.md").read_text(encoding="utf-8"), __version__
     )
     assert real_notes is not None and len(real_notes) > 150
+
+
+def test_schema_v2_per_concept_quotas_curriculum_drift_and_audit(git_sample_repo: Path) -> None:
+    """Vérifie `schema_version: 2`, quotas 3..5/concept, dérive BO, `audit_themes` et Git."""
+    theme_dir = git_sample_repo / "content" / "cycle-4" / "svt" / "la-respiration"
+    curr_path = git_sample_repo / "curriculum" / "cycle-4" / "svt.yaml"
+
+    # 1) En `schema_version: 2`, moins de 3 `key_concepts` dans `ThemeMeta` est rejeté
+    raw_meta = load_yaml(theme_dir / "meta.yaml")
+    raw_meta["schema_version"] = 2
+    with pytest.raises(ValidationError, match="entre 3 et 15"):
+        ThemeMeta.model_validate(raw_meta)
+
+    # 2) En `schema_version: 1`, `< 20` cartes ou `< 10` QCM reste bloquant
+    orig_cards = (theme_dir / "flashcards.yaml").read_text(encoding="utf-8")
+    orig_quiz = (theme_dir / "quiz.yaml").read_text(encoding="utf-8")
+    dump_yaml_roundtrip(theme_dir / "flashcards.yaml", lambda d: d["cards"].__delitem__(slice(5)))
+    dump_yaml_roundtrip(theme_dir / "quiz.yaml", lambda d: d["questions"].__delitem__(slice(3)))
+    v1_short = validate_target(git_sample_repo)
+    v1_codes = {e.code for e in v1_short.errors}
+    assert "V1_CARDS_COUNT_OUT_OF_RANGE" in v1_codes
+    assert "V1_QUIZ_COUNT_OUT_OF_RANGE" in v1_codes
+    (theme_dir / "flashcards.yaml").write_text(orig_cards, encoding="utf-8")
+    (theme_dir / "quiz.yaml").write_text(orig_quiz, encoding="utf-8")
+
+    # 3) Un NOUVEAU thème créé en `schema_version: 1` est bloqué par `--against-ref origin/main`
+    dump_yaml_roundtrip(
+        curr_path,
+        lambda d: d["themes"].append(
+            {
+                "theme_slug": "nouveau-theme",
+                "title": "Nouveau thème SVT",
+                "macro_theme_bo": "Le corps humain et la santé",
+                "reperes_levels": ["5eme"],
+                "attendus_bo": ["Attendu test."],
+                "scope_exclusions": ["Exclusion test."],
+            }
+        ),
+    )
+    new_dir = git_sample_repo / "content" / "cycle-4" / "svt" / "nouveau-theme"
+    shutil.copytree(theme_dir, new_dir)
+    for f_name in ("flashcards.yaml", "quiz.yaml", "assets.yaml"):
+        txt = (new_dir / f_name).read_text(encoding="utf-8")
+        (new_dir / f_name).write_text(
+            txt.replace("la-respiration", "nouveau-theme"), encoding="utf-8"
+        )
+    shutil.move(
+        new_dir / "assets" / "c4-svt-la-respiration--alveoles.webp",
+        new_dir / "assets" / "c4-svt-nouveau-theme--alveoles.webp",
+    )
+    (new_dir / "summary.md").write_text(
+        (new_dir / "summary.md")
+        .read_text(encoding="utf-8")
+        .replace("la-respiration", "nouveau-theme"),
+        encoding="utf-8",
+    )
+    dump_yaml_roundtrip(
+        new_dir / "meta.yaml",
+        lambda d: (
+            d.__setitem__("theme_slug", "nouveau-theme"),
+            d.__setitem__("title", "Nouveau thème SVT"),
+            d.__setitem__("scope_exclusions", ["Exclusion test."]),
+        ),
+    )
+    new_v1_rep = validate_target(git_sample_repo, against_ref="origin/main")
+    assert any(e.code == "NEW_THEME_MUST_USE_LATEST_SCHEMA" for e in new_v1_rep.errors)
+    shutil.rmtree(new_dir)
+    dump_yaml_roundtrip(curr_path, lambda d: d["themes"].pop())
+
+    # 4) Migration vers `schema_version: 2` : contrôle `MISSING_CURRICULUM_SHA256` et bornes
+    curr_model = CurriculumFile.model_validate(load_yaml(curr_path))
+    expected_sha = compute_curriculum_theme_sha256(curr_model.themes[0])
+
+    dump_yaml_roundtrip(
+        theme_dir / "meta.yaml",
+        lambda d: (
+            d.__setitem__("schema_version", 2),
+            d["key_concepts"].append(
+                {
+                    "concept_id": "effort-musculaire",
+                    "label": "Adaptation à l'effort",
+                    "reperes_level": "5eme",
+                }
+            ),
+        ),
+    )
+    missing_sha_rep = validate_target(git_sample_repo)
+    mis_codes = {e.code for e in missing_sha_rep.errors}
+    assert "MISSING_CURRICULUM_SHA256" in mis_codes
+    assert "CONCEPT_TOO_FEW_CARDS" in mis_codes
+    assert "CONCEPT_TOO_MANY_CARDS" in mis_codes
+    assert "CONCEPT_TOO_FEW_QUIZ" in mis_codes
+
+    # Test de `CONCEPT_TOO_MANY_QUIZ` (>= 7 sur un même concept)
+    dump_yaml_roundtrip(
+        theme_dir / "quiz.yaml",
+        lambda d: [q.__setitem__("concept_id", "echanges-alveolaires") for q in d["questions"]],
+    )
+    too_many_q_rep = validate_target(git_sample_repo)
+    assert any(e.code == "CONCEPT_TOO_MANY_QUIZ" for e in too_many_q_rep.errors)
+
+    # Rééquilibrer avec 1 concept à 6 cartes + 6 QCM (`CONCEPT_DENSITY_WARNING`) et les autres à 4/3
+    def _rebalance_cards(doc: dict) -> None:
+        # 20 cartes existantes : 6 sur c1, 5 sur c2, 5 sur c3, et retrait propre des 4 dernières
+        retired: list[str] = []
+        while len(doc["cards"]) > 16:
+            retired.append(doc["cards"].pop()["id"])
+        targets = ["echanges-alveolaires"] * 6 + ["besoins-organes"] * 5 + ["effort-musculaire"] * 5
+        for card_obj, cid in zip(doc["cards"], targets, strict=True):
+            card_obj["concept_id"] = cid
+        dump_yaml_roundtrip(
+            theme_dir / "meta.yaml",
+            lambda m: (
+                m.__setitem__("curriculum_sha256", expected_sha),
+                m.__setitem__("retired_ids", retired),
+            ),
+        )
+
+    def _rebalance_quiz(doc: dict) -> None:
+        # 10 existantes + 2 nouvelles -> 6 sur c1 (warning), 3 sur c2, 3 sur c3
+        for idx in (11, 12):
+            doc["questions"].append(
+                {
+                    "concept_id": "effort-musculaire",
+                    "reperes_level": "5eme",
+                    "difficulty": "moyen" if idx == 11 else "difficile",
+                    "question": f"Question QCM ajoutée {idx} sur l'effort musculaire ?",
+                    "choices": [f"Bonne {idx}", f"Faux A {idx}", f"Faux B {idx}", f"Faux C {idx}"],
+                    "answer_index": 0,
+                    "explanation": f"Explication {idx}.",
+                }
+            )
+        q_targets = (
+            ["echanges-alveolaires"] * 6 + ["besoins-organes"] * 3 + ["effort-musculaire"] * 3
+        )
+        for q_obj, cid in zip(doc["questions"], q_targets, strict=True):
+            q_obj["concept_id"] = cid
+
+    dump_yaml_roundtrip(theme_dir / "flashcards.yaml", _rebalance_cards)
+    dump_yaml_roundtrip(theme_dir / "quiz.yaml", _rebalance_quiz)
+    assign_missing_ids(theme_dir)
+
+    v2_ok = validate_target(git_sample_repo, against_ref="origin/main")
+    assert v2_ok.ok, [e.to_dict() for e in v2_ok.errors]
+    density_warns = [w for w in v2_ok.warnings if w.code == "CONCEPT_DENSITY_WARNING"]
+    assert len(density_warns) == 2
+
+    audit_clean = audit_themes(git_sample_repo)
+    assert len(audit_clean) == 1
+    assert audit_clean[0].needs_update is False
+    assert audit_clean[0].curriculum_status == "synced"
+    assert audit_themes(git_sample_repo, outdated_only=True) == []
+
+    # 5) Modification du BO dans `curriculum/` -> `CURRICULUM_DRIFT_WARNING` + `drift`
+    dump_yaml_roundtrip(
+        curr_path,
+        lambda d: d["themes"][0]["attendus_bo"].append("Nouvel attendu ministériel ajouté."),
+    )
+    drift_rep = validate_target(git_sample_repo)
+    assert drift_rep.ok
+    assert any(w.code == "CURRICULUM_DRIFT_WARNING" for w in drift_rep.warnings)
+    drift_audit = audit_themes(git_sample_repo, outdated_only=True)
+    assert len(drift_audit) == 1
+    assert drift_audit[0].curriculum_status == "drift"
+    assert drift_audit[0].needs_update is True
+
+    # 6) Rétrogradation `schema_version: 2` -> `1` interdite face à `origin/main`
+    new_sha = compute_curriculum_theme_sha256(
+        CurriculumFile.model_validate(load_yaml(curr_path)).themes[0]
+    )
+    dump_yaml_roundtrip(
+        theme_dir / "meta.yaml", lambda m: m.__setitem__("curriculum_sha256", new_sha)
+    )
+    subprocess.run(["git", "-C", str(git_sample_repo), "add", "."], check=True)
+    subprocess.run(
+        ["git", "-C", str(git_sample_repo), "commit", "-m", "upgrade to v2"],
+        check=True,
+        capture_output=True,
+    )
+    subprocess.run(
+        ["git", "-C", str(git_sample_repo), "update-ref", "refs/remotes/origin/main", "HEAD"],
+        check=True,
+    )
+    dump_yaml_roundtrip(theme_dir / "meta.yaml", lambda m: m.__setitem__("schema_version", 1))
+    downgrade_rep = validate_target(git_sample_repo, against_ref="origin/main")
+    assert any(e.code == "SCHEMA_VERSION_DOWNGRADED" for e in downgrade_rep.errors)

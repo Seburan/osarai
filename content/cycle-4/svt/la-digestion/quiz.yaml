@@ -181,3 +181,83 @@ questions:
       - "Pour ralentir l'absorption du dioxygène dans les poumons."
     answer_index: 1
     explanation: "Les politiques de prévention nutritionnelle s'appuient sur les connaissances scientifiques pour aider chacun à couvrir ses besoins sans excès ni carence."
+
+  - id: c4-svt-la-digestion-q0013
+    concept_id: "organisation-appareil-digestif"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Au cours d'un repas, comment le **foie** et le **pancréas** interviennent-ils dans la digestion alors qu'ils sont situés en dehors du tube digestif ?"
+    choices:
+      - "Les aliments avalés traversent successivement le foie puis le pancréas avant de poursuivre leur trajet dans l'intestin grêle."
+      - "Ces deux organes retiennent les fibres végétales non digérées afin de les transformer directement en urine vers les reins."
+      - "Ils aspirent l'air inspiré par la trachée afin de brasser mécaniquement les aliments stockés à l'intérieur de l'estomac."
+      - "Ce sont des glandes annexes qui déversent la bile et le suc pancréatique par des canaux dans l'intestin grêle, sans passage d'aliments."
+    answer_index: 3
+    explanation: "Situés hors du tube digestif, le foie (qui produit la bile) et le pancréas (qui produit le suc pancréatique) déversent leurs sécrétions au début de l'intestin grêle sans jamais être traversés par les aliments."
+    asset_id: "appareil-digestif"
+    asset_role: "explanation_reference"
+
+  - id: c4-svt-la-digestion-q0014
+    concept_id: "actions-mecaniques-et-enzymes"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Au XVIIIe siècle, **Réaumur** fait avaler à un rapace un petit tube métallique rigide et grillagé contenant de la viande. À la régurgitation du tube intact, la viande est dissoute. Que démontre cette expérience ?"
+    choices:
+      - "La digestion résulte uniquement du broyage mécanique exercé par les contractions de l'estomac."
+      - "Les aliments ne subissent aucune transformation dans l'estomac avant d'atteindre le gros intestin."
+      - "La digestion comporte une action chimique assurée par un liquide digestif capable d'agir sans broyage."
+      - "Le tube métallique empêche tout contact entre les sucs gastriques et le morceau de viande."
+    answer_index: 2
+    explanation: "Le tube rigide protégeait la viande de l'écrasement mécanique tout en laissant entrer le suc gastrique par ses orifices : sa dissolution prouve l'action chimique des sucs digestifs."
+
+  - id: c4-svt-la-digestion-q0015
+    concept_id: "aliments-et-nutriments"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Pourquoi l'**eau** et les **sels minéraux** traversent-ils la paroi de l'intestin grêle sans action d'enzymes, contrairement aux constituants complexes du pain ou de la viande ?"
+    choices:
+      - "Ce sont déjà de petits éléments simples et solubles (des nutriments), alors que les constituants complexes sont trop volumineux."
+      - "L'eau emprunte un conduit spécial reliant directement la bouche aux reins sans jamais passer par l'intestin grêle."
+      - "Les enzymes digestives détruisent systématiquement l'eau et les sels minéraux dès leur arrivée dans l'estomac."
+      - "Les constituants du pain et de la viande ne contiennent aucun nutriment utilisable par les organes humains."
+    answer_index: 0
+    explanation: "Seuls de petits éléments solubles franchissent la paroi intestinale : l'eau et les sels minéraux le sont déjà, tandis que les aliments complexes doivent d'abord être simplifiés par les enzymes."
+
+  - id: c4-svt-la-digestion-q0016
+    concept_id: "absorption-intestinale-villosites"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Après un repas, on mesure \\(0,8\\,\\text{g/L}\\) de glucose dans le sang **entrant** dans la paroi de l'intestin grêle et \\(1,6\\,\\text{g/L}\\) dans le sang qui en **ressort**. Que prouve cette mesure ?"
+    choices:
+      - "Les muscles de la paroi de l'intestin grêle fabriquent eux-mêmes du glucose à partir du dioxygène de l'air."
+      - "Le glucose présent dans le sang passe vers l'intérieur du gros intestin afin d'être éliminé dans les selles."
+      - "La digestion chimique des aliments ne commence qu'à l'intérieur des vaisseaux sanguins après le repas."
+      - "Les nutriments comme le glucose traversent la paroi des villosités de l'intestin grêle pour rejoindre le sang."
+    answer_index: 3
+    explanation: "L'enrichissement net du sang en glucose à la sortie de l'intestin grêle met en évidence l'absorption intestinale des nutriments à travers la paroi fine des villosités vers les capillaires."
+
+  - id: c4-svt-la-digestion-q0017
+    concept_id: "role-microbiote-intestinal"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Quelle habitude favorise concrètement l'équilibre et la diversité du **microbiote intestinal** au quotidien ?"
+    choices:
+      - "Prendre des antibiotiques à chaque rhume bénin afin de stériliser régulièrement l'intérieur du tube digestif."
+      - "Supprimer totalement les fruits, les légumes et les légumineuses pour éviter tout apport de fibres végétales."
+      - "Consommer une alimentation variée riche en fibres végétales et réserver les antibiotiques aux prescriptions médicales."
+      - "Boire uniquement des boissons très sucrées afin d'empêcher toute fermentation dans le côlon."
+    answer_index: 2
+    explanation: "Les fibres des fruits, légumes, légumineuses et céréales complètes nourrissent les bactéries bénéfiques du microbiote, tandis qu'un usage abusif d'antibiotiques appauvrit cette flore utile."
+
+  - id: c4-svt-la-digestion-q0018
+    concept_id: "besoins-et-equilibre-alimentaire"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Deux élèves de 5ème de même taille ont des activités très différentes (l'un est sédentaire, l'autre s'entraîne chaque jour), mais consomment la même ration très riche en produits sucrés et gras. Quel risque principal court l'élève sédentaire à long terme ?"
+    choices:
+      - "Ses apports dépassent ses dépenses : l'excédent énergétique est stocké en graisses, favorisant surpoids, diabète et troubles cardiovasculaires."
+      - "Son intestin grêle cesse immédiatement d'absorber les nutriments dès que les repas dépassent les besoins de ses muscles au repos."
+      - "Ses dépenses énergétiques s'alignent automatiquement sur ses repas sans aucune modification de sa masse corporelle ni de sa santé."
+      - "L'excès quotidien de sucres et de graisses est intégralement éliminé par les poumons sous forme de dioxyde de carbone au repos."
+    answer_index: 0
+    explanation: "Lorsque les apports énergétiques surpassent durablement les dépenses liées au métabolisme et à l'activité physique, l'organisme stocke l'excédent sous forme de réserves adipeuses."

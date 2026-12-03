@@ -9,6 +9,20 @@ Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) 
 
 ---
 
+## [0.3.0] - 2026-12-04
+
+### Ajouté & Modifié (Outillage CLI, Schémas & Compétences IA)
+- **Schéma de thème `schema_version: 2` — Calibrage proportionnel par `key_concept` (`3..5` cartes et `3..5` QCM)** : remplacement des anciennes bornes absolues de fichier (`20..50` cartes, `10..20` QCM) par un calibrage proportionnel exigeant **`3` à `5` cartes mémoire et `3` à `5` questions QCM par `concept_id`** (`< 3` bloquant, tolérance à `6` en avertissement `CONCEPT_DENSITY_WARNING`, `>= 7` bloquant invitant à scinder la notion), adapté aussi bien aux leçons synthétiques de 5ème qu'aux futurs chapitres denses de fin de Cycle 4 ou de Lycée.
+- **Coexistence non cassante `v1` / `v2` & Détection de dérive du programme officiel (`curriculum_sha256`)** : les thèmes déjà publiés en `schema_version: 1` restent `100 %` valides en intégration continue (`THEME_SCHEMA_OUTDATED` émis en simple avertissement), tout nouveau thème doit adopter `schema_version: 2` (`NEW_THEME_MUST_USE_LATEST_SCHEMA`), et l'empreinte canonique `curriculum_sha256` dans `meta.yaml` signale automatiquement toute évolution ultérieure des attendus ou exclusions dans `curriculum/` (`CURRICULUM_DRIFT_WARNING`).
+- **Nouvelle sous-commande CLI `uv run osarai audit-themes` (`--theme`, `--outdated-only`, `--json`)** : dresse instantanément l'inventaire de conformité de tous les thèmes publiés (`schema_version`, nombre de concepts, minimum/maximum de cartes et QCM par concept, statut `synced` / `drift` / `missing_hash` face au Bulletin Officiel et motifs précis de mise à niveau).
+- **Nouvelle compétence portable HITL `update-theme` (`.agents/skills/update-theme/SKILL.md`)** : procédure guidée sans contexte préalable permettant de migrer un thème existant vers `schema_version: 2` ou de l'aligner sur une mise à jour de `curriculum/` sans jamais altérer ni réattribuer les identifiants permanents (`cNNNN` / `qNNNN`) déjà utilisés par les élèves, et mise à jour d'`author-theme` vers `schema_version: 2`.
+
+### Contenus pédagogiques (`CC BY-SA 4.0`)
+- **Histoire-Géographie Cycle 4 (5ème) — Migration en `schema_version: 2` de `repartition-de-la-richesse-et-de-la-pauvrete-dans-le-monde` et `la-croissance-demographique-et-ses-effets`** : enrichissement des deux questionnaires QCM de `12` à **`18` questions chacun** (`q0013`–`q0018`, soit exactement `3` QCM équilibrés `facile` / `moyen` / `difficile` et `4` cartes mémoire sur chacun des `6` concepts clés de chaque chapitre), sans aucune altération des identifiants permanents existants (`c0001`–`c0024`, `q0001`–`q0012`) et avec verrouillage de `curriculum_sha256` face au Bulletin Officiel.
+- **SVT Cycle 4 (5ème) — Migration en `schema_version: 2` de `la-digestion` et `la-respiration`** : enrichissement des deux questionnaires QCM de `12` à **`18` questions chacun** (`q0013`–`q0018`, soit `3` QCM panachés `facile` / `moyen` / `difficile` et `4` cartes mémoire sur chacun des `6` concepts clés de chaque thème), préservation intégrale des identifiants existants et verrouillage de `curriculum_sha256` sur l'ensemble des `4` thèmes publiés du dépôt.
+
+---
+
 ## [0.2.2] - 2026-12-03
 
 ### Modifié & Corrigé (Portail Web & Outillage)

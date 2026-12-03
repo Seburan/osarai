@@ -6,9 +6,10 @@ import hashlib
 import json
 import re
 import tomllib
+from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 from PIL import Image, UnidentifiedImageError
 from pydantic import ValidationError
@@ -18,6 +19,7 @@ from osarai.id_manager import ValidationIssue, check_immutable_ids_against_git
 from osarai.schemas import (
     CARD_ID_RE,
     FENCED_CODE_RE,
+    LATEST_THEME_SCHEMA_VERSION,
     QUIZ_ID_RE,
     WHITESPACE_RE,
     AssetsFile,
@@ -31,6 +33,7 @@ from osarai.schemas import (
     ResourcesFile,
     SourcesPolicy,
     ThemeMeta,
+    compute_curriculum_theme_sha256,
     normalize_hostname,
     normalize_search_text,
     parse_cloze_tokens,
@@ -42,6 +45,15 @@ from osarai.yaml_io import get_yaml_line, load_yaml_with_lines
 ASSET_WARN_BYTES = 150 * 1024
 ASSET_MAX_BYTES = 300 * 1024
 MAX_FEEDBACK_BYTES = 256 * 1024
+
+V1_MIN_CARDS = 20
+V1_MAX_CARDS = 50
+V1_MIN_QUIZ = 10
+V1_MAX_QUIZ = 20
+
+MIN_ITEMS_PER_CONCEPT = 3
+TARGET_MAX_ITEMS_PER_CONCEPT = 5
+HARD_MAX_ITEMS_PER_CONCEPT = 6
 
 REQUIRED_SUMMARY_SECTIONS: tuple[str, ...] = (
     "## L'essentiel à retenir",
@@ -521,6 +533,22 @@ def _validate_single_theme(
                 )
             )
 
+    if meta.schema_version < LATEST_THEME_SCHEMA_VERSION:
+        issues.append(
+            ValidationIssue(
+                severity="warning",
+                code="THEME_SCHEMA_OUTDATED",
+                file=rel_meta,
+                line=get_yaml_line(raw_meta, "schema_version") or 1,
+                message=(
+                    f"Ce thème suit `schema_version: {meta.schema_version}` "
+                    f"(dernière version : `{LATEST_THEME_SCHEMA_VERSION}`) ; exécutez "
+                    "`uv run osarai audit-themes` ou la compétence `update-theme` pour le "
+                    "mettre à niveau (`3..5` cartes et QCM par concept)."
+                ),
+            )
+        )
+
     if curriculum_theme is not None:
         if meta.title != curriculum_theme.title:
             issues.append(
@@ -545,6 +573,43 @@ def _validate_single_theme(
                     message=(
                         f"`meta.reperes_levels` ({meta.reperes_levels}) diffère de "
                         f"`curriculum/` ({curriculum_theme.reperes_levels})."
+                    ),
+                )
+            )
+        expected_curr_sha = compute_curriculum_theme_sha256(curriculum_theme)
+        meta_exclusions_norm = {
+            WHITESPACE_RE.sub(" ", item).strip() for item in meta.scope_exclusions
+        }
+        curr_exclusions_norm = {
+            WHITESPACE_RE.sub(" ", item).strip() for item in curriculum_theme.scope_exclusions
+        }
+        missing_exclusions = curr_exclusions_norm - meta_exclusions_norm
+        if meta.schema_version >= 2 and meta.curriculum_sha256 is None:
+            issues.append(
+                ValidationIssue(
+                    severity="error",
+                    code="MISSING_CURRICULUM_SHA256",
+                    file=rel_meta,
+                    line=1,
+                    message=(
+                        "En `schema_version: 2`, renseignez "
+                        f'`curriculum_sha256: "{expected_curr_sha}"` dans `meta.yaml`.'
+                    ),
+                )
+            )
+        elif (
+            meta.curriculum_sha256 is not None and meta.curriculum_sha256 != expected_curr_sha
+        ) or missing_exclusions:
+            issues.append(
+                ValidationIssue(
+                    severity="warning",
+                    code="CURRICULUM_DRIFT_WARNING",
+                    file=rel_meta,
+                    line=get_yaml_line(raw_meta, "curriculum_sha256") or 1,
+                    message=(
+                        f"Le programme officiel de `{meta.theme_slug}` dans `curriculum/` a "
+                        f'évolué (attendu `curriculum_sha256: "{expected_curr_sha}"`) ; '
+                        "mettez le thème à jour avec la compétence `update-theme`."
                     ),
                 )
             )
@@ -819,6 +884,7 @@ def _validate_single_theme(
 
             seen_card_ids: set[str] = set()
             seen_card_prompts: set[tuple[Any, ...]] = set()
+            cards_per_concept: Counter[str] = Counter()
             for idx, card in enumerate(cards_file.cards):
                 card_line = _resolve_loc_line(raw_cards, ("cards", idx))
                 occ_sig = tuple(_occlusion_sig(b) for b in card.occlusions)
@@ -858,6 +924,7 @@ def _validate_single_theme(
                     )
                 else:
                     covered_concepts.add(card.concept_id)
+                    cards_per_concept[card.concept_id] += 1
                     expected_lvl = concept_levels[card.concept_id]
                     if card.reperes_level != expected_lvl:
                         issues.append(
@@ -1054,22 +1121,83 @@ def _validate_single_theme(
                                 )
                                 break
 
-            for concept in meta.key_concepts:
-                if concept.concept_id not in covered_concepts:
+            total_cards = len(cards_file.cards)
+            if meta.schema_version == 1:
+                if not (V1_MIN_CARDS <= total_cards <= V1_MAX_CARDS):
                     issues.append(
                         ValidationIssue(
                             severity="error",
-                            code="UNCOVERED_CONCEPT",
+                            code="V1_CARDS_COUNT_OUT_OF_RANGE",
                             file=rel_cards,
-                            line=None,
+                            line=1,
                             message=(
-                                f"Le concept clé `{concept.concept_id}` de `meta.yaml` n'est "
-                                "couvert par aucune carte dans `flashcards.yaml`."
+                                f"En `schema_version: 1`, `flashcards.yaml` doit compter entre "
+                                f"{V1_MIN_CARDS} et {V1_MAX_CARDS} cartes (trouvé : {total_cards})."
                             ),
                         )
                     )
+                for concept in meta.key_concepts:
+                    if concept.concept_id not in covered_concepts:
+                        issues.append(
+                            ValidationIssue(
+                                severity="error",
+                                code="UNCOVERED_CONCEPT",
+                                file=rel_cards,
+                                line=None,
+                                message=(
+                                    f"Le concept clé `{concept.concept_id}` de `meta.yaml` n'est "
+                                    "couvert par aucune carte dans `flashcards.yaml`."
+                                ),
+                            )
+                        )
+            else:
+                for concept in meta.key_concepts:
+                    c_cnt = cards_per_concept[concept.concept_id]
+                    if c_cnt < MIN_ITEMS_PER_CONCEPT:
+                        issues.append(
+                            ValidationIssue(
+                                severity="error",
+                                code="CONCEPT_TOO_FEW_CARDS",
+                                file=rel_cards,
+                                line=None,
+                                message=(
+                                    f"Le concept `{concept.concept_id}` ne possède que {c_cnt} "
+                                    f"carte(s) dans `flashcards.yaml` (minimum requis : "
+                                    f"{MIN_ITEMS_PER_CONCEPT}, cible : "
+                                    f"{MIN_ITEMS_PER_CONCEPT}..{TARGET_MAX_ITEMS_PER_CONCEPT})."
+                                ),
+                            )
+                        )
+                    elif c_cnt > HARD_MAX_ITEMS_PER_CONCEPT:
+                        issues.append(
+                            ValidationIssue(
+                                severity="error",
+                                code="CONCEPT_TOO_MANY_CARDS",
+                                file=rel_cards,
+                                line=None,
+                                message=(
+                                    f"Le concept `{concept.concept_id}` concentre {c_cnt} cartes "
+                                    f"(`> {HARD_MAX_ITEMS_PER_CONCEPT}`) : scindez cette notion "
+                                    "trop vaste en deux `key_concepts` distincts dans `meta.yaml`."
+                                ),
+                            )
+                        )
+                    elif c_cnt > TARGET_MAX_ITEMS_PER_CONCEPT:
+                        issues.append(
+                            ValidationIssue(
+                                severity="warning",
+                                code="CONCEPT_DENSITY_WARNING",
+                                file=rel_cards,
+                                line=None,
+                                message=(
+                                    f"Le concept `{concept.concept_id}` compte {c_cnt} cartes "
+                                    f"(cible recommandée : "
+                                    f"{MIN_ITEMS_PER_CONCEPT}..{TARGET_MAX_ITEMS_PER_CONCEPT}, "
+                                    f"tolérance max : {HARD_MAX_ITEMS_PER_CONCEPT})."
+                                ),
+                            )
+                        )
 
-            total_cards = len(cards_file.cards)
             if total_cards > 0:
                 essentiel_count = sum(1 for c in cards_file.cards if c.priority == "essentiel")
                 approf_count = total_cards - essentiel_count
@@ -1120,6 +1248,7 @@ def _validate_single_theme(
             seen_quiz_ids: set[str] = set()
             seen_quiz_prompts: set[tuple[Any, ...]] = set()
             quiz_covered_concepts: set[str] = set()
+            quiz_per_concept: Counter[str] = Counter()
             for idx, question in enumerate(quiz_file.questions):
                 q_line = _resolve_loc_line(raw_quiz, ("questions", idx))
                 q_occ_sig = tuple(_occlusion_sig(b) for b in question.occlusions)
@@ -1158,6 +1287,7 @@ def _validate_single_theme(
                     )
                 else:
                     quiz_covered_concepts.add(question.concept_id)
+                    quiz_per_concept[question.concept_id] += 1
                     expected_lvl = concept_levels[question.concept_id]
                     if question.reperes_level != expected_lvl:
                         issues.append(
@@ -1280,22 +1410,86 @@ def _validate_single_theme(
                             )
                         )
 
-            for concept in meta.key_concepts:
-                if concept.concept_id not in quiz_covered_concepts:
+            total_quiz = len(quiz_file.questions)
+            if meta.schema_version == 1:
+                if not (V1_MIN_QUIZ <= total_quiz <= V1_MAX_QUIZ):
                     issues.append(
                         ValidationIssue(
-                            severity="warning",
-                            code="UNCOVERED_CONCEPT_IN_QUIZ",
+                            severity="error",
+                            code="V1_QUIZ_COUNT_OUT_OF_RANGE",
                             file=rel_quiz,
-                            line=None,
+                            line=1,
                             message=(
-                                f"Le concept clé `{concept.concept_id}` de `meta.yaml` n'est "
-                                "couvert par aucune question dans `quiz.yaml`."
+                                f"En `schema_version: 1`, `quiz.yaml` doit compter entre "
+                                f"{V1_MIN_QUIZ} et {V1_MAX_QUIZ} questions "
+                                f"(trouvé : {total_quiz})."
                             ),
                         )
                     )
+                for concept in meta.key_concepts:
+                    if concept.concept_id not in quiz_covered_concepts:
+                        issues.append(
+                            ValidationIssue(
+                                severity="warning",
+                                code="UNCOVERED_CONCEPT_IN_QUIZ",
+                                file=rel_quiz,
+                                line=None,
+                                message=(
+                                    f"Le concept clé `{concept.concept_id}` de `meta.yaml` n'est "
+                                    "couvert par aucune question dans `quiz.yaml`."
+                                ),
+                            )
+                        )
+            else:
+                for concept in meta.key_concepts:
+                    q_cnt = quiz_per_concept[concept.concept_id]
+                    if q_cnt < MIN_ITEMS_PER_CONCEPT:
+                        issues.append(
+                            ValidationIssue(
+                                severity="error",
+                                code="CONCEPT_TOO_FEW_QUIZ",
+                                file=rel_quiz,
+                                line=None,
+                                message=(
+                                    f"Le concept `{concept.concept_id}` ne possède que {q_cnt} "
+                                    f"question(s) dans `quiz.yaml` (minimum requis : "
+                                    f"{MIN_ITEMS_PER_CONCEPT}, cible : "
+                                    f"{MIN_ITEMS_PER_CONCEPT}..{TARGET_MAX_ITEMS_PER_CONCEPT})."
+                                ),
+                            )
+                        )
+                    elif q_cnt > HARD_MAX_ITEMS_PER_CONCEPT:
+                        issues.append(
+                            ValidationIssue(
+                                severity="error",
+                                code="CONCEPT_TOO_MANY_QUIZ",
+                                file=rel_quiz,
+                                line=None,
+                                message=(
+                                    f"Le concept `{concept.concept_id}` concentre {q_cnt} "
+                                    f"questions QCM (`> {HARD_MAX_ITEMS_PER_CONCEPT}`) : scindez "
+                                    "cette notion trop vaste en deux `key_concepts` dans "
+                                    "`meta.yaml`."
+                                ),
+                            )
+                        )
+                    elif q_cnt > TARGET_MAX_ITEMS_PER_CONCEPT:
+                        issues.append(
+                            ValidationIssue(
+                                severity="warning",
+                                code="CONCEPT_DENSITY_WARNING",
+                                file=rel_quiz,
+                                line=None,
+                                message=(
+                                    f"Le concept `{concept.concept_id}` compte {q_cnt} questions "
+                                    f"QCM (cible recommandée : "
+                                    f"{MIN_ITEMS_PER_CONCEPT}..{TARGET_MAX_ITEMS_PER_CONCEPT}, "
+                                    f"tolérance max : {HARD_MAX_ITEMS_PER_CONCEPT})."
+                                ),
+                            )
+                        )
 
-            if len(quiz_file.questions) >= 2:
+            if total_quiz >= 2:
                 distinct_difficulties = {q.difficulty for q in quiz_file.questions}
                 if len(distinct_difficulties) < 2:
                     issues.append(
@@ -1607,3 +1801,230 @@ def validate_feedback_file(feedback_path: Path) -> FeedbackPayload:
                 ],
             },
         ) from exc
+
+
+@dataclass(slots=True)
+class ThemeAuditEntry:
+    """État de conformité d'un thème (`schema_version`, quotas par concept et dérive BO)."""
+
+    theme_path: str
+    schema_version: int
+    latest_schema_version: int
+    concepts_count: int
+    cards_total: int
+    cards_per_concept_min: int
+    cards_per_concept_max: int
+    quiz_total: int
+    quiz_per_concept_min: int
+    quiz_per_concept_max: int
+    curriculum_status: Literal["synced", "drift", "missing_hash", "unregistered"]
+    expected_curriculum_sha256: str | None
+    needs_update: bool
+    reasons: list[str] = field(default_factory=list)
+
+    @property
+    def cards_per_concept_min_max(self) -> str:
+        return f"{self.cards_per_concept_min}..{self.cards_per_concept_max}"
+
+    @property
+    def quiz_per_concept_min_max(self) -> str:
+        return f"{self.quiz_per_concept_min}..{self.quiz_per_concept_max}"
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "theme_path": self.theme_path,
+            "schema_version": self.schema_version,
+            "latest_schema_version": self.latest_schema_version,
+            "concepts_count": self.concepts_count,
+            "cards_total": self.cards_total,
+            "cards_per_concept_min": self.cards_per_concept_min,
+            "cards_per_concept_max": self.cards_per_concept_max,
+            "cards_per_concept_min_max": self.cards_per_concept_min_max,
+            "quiz_total": self.quiz_total,
+            "quiz_per_concept_min": self.quiz_per_concept_min,
+            "quiz_per_concept_max": self.quiz_per_concept_max,
+            "quiz_per_concept_min_max": self.quiz_per_concept_min_max,
+            "curriculum_status": self.curriculum_status,
+            "expected_curriculum_sha256": self.expected_curriculum_sha256,
+            "needs_update": self.needs_update,
+            "reasons": list(self.reasons),
+        }
+
+
+def audit_themes(
+    repo_root: Path,
+    theme_dir: Path | None = None,
+    outdated_only: bool = False,
+) -> list[ThemeAuditEntry]:
+    """Dresse l'inventaire des thèmes de `content/` (`schema_version`, quotas et dérive BO)."""
+    curriculum_index: dict[tuple[str, str, str], CurriculumTheme] = {}
+    curriculum_root = repo_root / "curriculum"
+    if curriculum_root.is_dir():
+        for curr_file_path in sorted(curriculum_root.glob("cycle-*/*.yaml")):
+            raw_curr = load_yaml_with_lines(curr_file_path)
+            try:
+                curr = CurriculumFile.model_validate(raw_curr)
+            except ValidationError as exc:
+                raise OsaraiError(
+                    f"Fichier curriculum invalide ({curr_file_path}) : {exc}",
+                    ExitCode.VALIDATION_ERROR,
+                    details={"file": _rel_str(curr_file_path, repo_root)},
+                ) from exc
+            for th in curr.themes:
+                curriculum_index[(curr.cycle, curr.subject, th.theme_slug)] = th
+
+    theme_dirs: list[Path] = []
+    if theme_dir is not None:
+        resolved_theme = theme_dir if theme_dir.is_absolute() else (repo_root / theme_dir)
+        if not resolved_theme.is_dir():
+            raise OsaraiError(
+                f"Dossier de thème introuvable : {resolved_theme}",
+                ExitCode.VALIDATION_ERROR,
+                details={"theme": str(theme_dir)},
+            )
+        theme_dirs.append(resolved_theme)
+    else:
+        content_root = repo_root / "content"
+        if content_root.is_dir():
+            for cycle_dir in sorted(content_root.iterdir()):
+                if not cycle_dir.is_dir() or cycle_dir.name.startswith("."):
+                    continue
+                for subject_dir in sorted(cycle_dir.iterdir()):
+                    if not subject_dir.is_dir() or subject_dir.name.startswith("."):
+                        continue
+                    for candidate_theme in sorted(subject_dir.iterdir()):
+                        if candidate_theme.is_dir() and not candidate_theme.name.startswith("."):
+                            theme_dirs.append(candidate_theme)
+
+    entries: list[ThemeAuditEntry] = []
+    for t_dir in theme_dirs:
+        rel_theme = _rel_str(t_dir, repo_root)
+        meta_path = t_dir / "meta.yaml"
+        raw_meta = load_yaml_with_lines(meta_path)
+        try:
+            meta = ThemeMeta.model_validate(raw_meta)
+        except ValidationError as exc:
+            raise OsaraiError(
+                f"`meta.yaml` invalide dans `{rel_theme}` : {exc}",
+                ExitCode.VALIDATION_ERROR,
+                details={"file": _rel_str(meta_path, repo_root)},
+            ) from exc
+
+        cards_per_concept: Counter[str] = Counter()
+        cards_total = 0
+        cards_path = t_dir / "flashcards.yaml"
+        if cards_path.is_file():
+            raw_cards = load_yaml_with_lines(cards_path)
+            try:
+                cards_file = FlashcardsFile.model_validate(raw_cards)
+            except ValidationError as exc:
+                raise OsaraiError(
+                    f"`flashcards.yaml` invalide dans `{rel_theme}` : {exc}",
+                    ExitCode.VALIDATION_ERROR,
+                    details={"file": _rel_str(cards_path, repo_root)},
+                ) from exc
+            cards_total = len(cards_file.cards)
+            for card in cards_file.cards:
+                cards_per_concept[card.concept_id] += 1
+
+        quiz_per_concept: Counter[str] = Counter()
+        quiz_total = 0
+        quiz_path = t_dir / "quiz.yaml"
+        if quiz_path.is_file():
+            raw_quiz = load_yaml_with_lines(quiz_path)
+            try:
+                quiz_file = QuizFile.model_validate(raw_quiz)
+            except ValidationError as exc:
+                raise OsaraiError(
+                    f"`quiz.yaml` invalide dans `{rel_theme}` : {exc}",
+                    ExitCode.VALIDATION_ERROR,
+                    details={"file": _rel_str(quiz_path, repo_root)},
+                ) from exc
+            quiz_total = len(quiz_file.questions)
+            for question in quiz_file.questions:
+                quiz_per_concept[question.concept_id] += 1
+
+        c_counts = [cards_per_concept[c.concept_id] for c in meta.key_concepts]
+        q_counts = [quiz_per_concept[c.concept_id] for c in meta.key_concepts]
+        c_min = min(c_counts, default=0)
+        c_max = max(c_counts, default=0)
+        q_min = min(q_counts, default=0)
+        q_max = max(q_counts, default=0)
+
+        curr_theme = curriculum_index.get((meta.cycle, meta.subject, meta.theme_slug))
+        expected_sha: str | None = None
+        curriculum_status: Literal["synced", "drift", "missing_hash", "unregistered"]
+        if curr_theme is None:
+            curriculum_status = "unregistered"
+        else:
+            expected_sha = compute_curriculum_theme_sha256(curr_theme)
+            meta_excl = {WHITESPACE_RE.sub(" ", item).strip() for item in meta.scope_exclusions}
+            curr_excl = {
+                WHITESPACE_RE.sub(" ", item).strip() for item in curr_theme.scope_exclusions
+            }
+            structural_drift = (
+                meta.title != curr_theme.title
+                or set(meta.reperes_levels) != set(curr_theme.reperes_levels)
+                or bool(curr_excl - meta_excl)
+            )
+            if meta.curriculum_sha256 is None:
+                curriculum_status = "drift" if structural_drift else "missing_hash"
+            elif meta.curriculum_sha256 != expected_sha or structural_drift:
+                curriculum_status = "drift"
+            else:
+                curriculum_status = "synced"
+
+        reasons: list[str] = []
+        if meta.schema_version < LATEST_THEME_SCHEMA_VERSION:
+            reasons.append(f"schema_version {meta.schema_version} < {LATEST_THEME_SCHEMA_VERSION}")
+        if len(meta.key_concepts) < 3:
+            reasons.append(f"{len(meta.key_concepts)} concept(s) clé(s) (< 3 requis en v2)")
+
+        low_cards = sum(1 for n in c_counts if n < MIN_ITEMS_PER_CONCEPT)
+        if low_cards > 0:
+            reasons.append(
+                f"{low_cards} concept(s) ont < {MIN_ITEMS_PER_CONCEPT} cartes (min={c_min})"
+            )
+        high_cards = sum(1 for n in c_counts if n > HARD_MAX_ITEMS_PER_CONCEPT)
+        if high_cards > 0:
+            reasons.append(
+                f"{high_cards} concept(s) dépassent {HARD_MAX_ITEMS_PER_CONCEPT} cartes "
+                f"(max={c_max})"
+            )
+
+        low_quiz = sum(1 for n in q_counts if n < MIN_ITEMS_PER_CONCEPT)
+        if low_quiz > 0:
+            reasons.append(f"{low_quiz} concept(s) ont < {MIN_ITEMS_PER_CONCEPT} QCM (min={q_min})")
+        high_quiz = sum(1 for n in q_counts if n > HARD_MAX_ITEMS_PER_CONCEPT)
+        if high_quiz > 0:
+            reasons.append(
+                f"{high_quiz} concept(s) dépassent {HARD_MAX_ITEMS_PER_CONCEPT} QCM (max={q_max})"
+            )
+
+        if curriculum_status == "drift":
+            reasons.append("dérive détectée vis-à-vis de curriculum/")
+        elif curriculum_status == "missing_hash" and meta.schema_version >= 2:
+            reasons.append("curriculum_sha256 manquant en schema_version >= 2")
+        elif curriculum_status == "unregistered":
+            reasons.append("thème absent de curriculum/")
+
+        entry = ThemeAuditEntry(
+            theme_path=rel_theme,
+            schema_version=meta.schema_version,
+            latest_schema_version=LATEST_THEME_SCHEMA_VERSION,
+            concepts_count=len(meta.key_concepts),
+            cards_total=cards_total,
+            cards_per_concept_min=c_min,
+            cards_per_concept_max=c_max,
+            quiz_total=quiz_total,
+            quiz_per_concept_min=q_min,
+            quiz_per_concept_max=q_max,
+            curriculum_status=curriculum_status,
+            expected_curriculum_sha256=expected_sha,
+            needs_update=bool(reasons),
+            reasons=reasons,
+        )
+        if not outdated_only or entry.needs_update:
+            entries.append(entry)
+
+    return entries

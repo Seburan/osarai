@@ -1,4 +1,4 @@
-schema_version: 1
+schema_version: 2
 cycle: "cycle-4"
 subject: "svt"
 subject_code: "svt"
@@ -11,6 +11,7 @@ scope_exclusions:
   - "Structure tridimensionnelle des protéines enzymatiques, site actif et cinétique enzymatique (spécialité SVT Lycée)."
   - "Mémorisation exhaustive de toutes les glandes digestives annexes et classification figée des groupes d'aliments."
   - "Étude médicale des troubles des comportements alimentaires (boulimie, anorexie mentale)."
+curriculum_sha256: "4ba8b5482971ad2db52a503bb2f6ec94303a0cb8cd94b170602fa226685687ff"
 qa_status: "hitl_verified"
 key_concepts:
   - concept_id: "organisation-appareil-digestif"
@@ -61,5 +62,5 @@ sources_used:
     license_url: https://creativecommons.org/licenses/by-sa/4.0/deed.fr
     revision_or_date: '215260727'
 last_card_seq: 24
-last_quiz_seq: 12
+last_quiz_seq: 18
 retired_ids: []

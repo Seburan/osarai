@@ -19,6 +19,7 @@ Référence d'architecture faisant foi : [`docs/designs/osarai-mvp-architecture.
      - `uv run osarai preview-occlusions`
      - `uv run osarai probe-links`
      - `uv run osarai assign-ids`
+     - `uv run osarai audit-themes`
      - `uv run osarai validate`
      - `uv run osarai check-urls`
      - `uv run osarai build-site`
@@ -46,6 +47,7 @@ Référence d'architecture faisant foi : [`docs/designs/osarai-mvp-architecture.
    - Ne renommez, ne réattribuez et ne supprimez **jamais** silencieusement un `id` existant (`c4-svt-la-respiration-c0001`, `...-q0001`), et ne changez jamais le `type` (`basic` ↔ `cloze`) d'une carte existante.
    - Pour retirer un élément obsolète ou irrécupérable : supprimez-le de `flashcards.yaml` / `quiz.yaml` et ajoutez son `id` dans `meta.yaml -> retired_ids` **sans jamais décrémenter** `last_card_seq` ni `last_quiz_seq`.
    - Ne supprimez jamais un dossier de thème publié sous `content/`.
+   - Tout nouveau thème (`author-theme`) ou thème migré (`update-theme`) utilise **`schema_version: 2`** dans `meta.yaml` (`3..15` `key_concepts`, `curriculum_sha256` synchronisé avec `curriculum/`, et un calibrage proportionnel de **`3..5` cartes mémoire et `3..5` QCM par `concept_id`** : `< 3` bloquant, `6` toléré en `warning`, `>= 7` bloquant). Les thèmes historiques déjà publiés en `schema_version: 1` restent valides en CI (`THEME_SCHEMA_OUTDATED` en `warning`) et sont inventoriés par `uv run osarai audit-themes`.
 2. **Norme YAML 1.2, formules mathématiques et Cloze** :
    - Tous les fichiers YAML respectent la norme **YAML 1.2** (`ruamel.yaml`).
    - Utilisez exclusivement `\(...\)` (en ligne) et `\[...\]` (bloc). La macro `\ce{...}` et tout HTML brut hors spans de code sont interdits (écrivez `\text{CO}_2`, `\text{O}_2`, `\text{H}_2\text{O}`).

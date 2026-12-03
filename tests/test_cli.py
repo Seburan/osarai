@@ -56,8 +56,11 @@ def test_cli_validate_text_and_json_modes(sample_repo: Path) -> None:
     warn_payload = json.loads(warn_cli.stdout)
     assert warn_payload["ok"] is True
     assert warn_payload["error_count"] == 0
-    assert warn_payload["warning_count"] == 1
-    assert warn_payload["issues"][0]["code"] == "ASSET_SIZE_WARNING"
+    assert warn_payload["warning_count"] == 2
+    assert {i["code"] for i in warn_payload["issues"]} == {
+        "THEME_SCHEMA_OUTDATED",
+        "ASSET_SIZE_WARNING",
+    }
 
 
 def test_cli_assign_ids_and_validate_failure_exit_code_2(sample_repo: Path) -> None:
@@ -81,7 +84,8 @@ def test_cli_assign_ids_and_validate_failure_exit_code_2(sample_repo: Path) -> N
     assert fail_res.exit_code == 2
     fail_payload = json.loads(fail_res.stdout)
     assert fail_payload["ok"] is False
-    assert fail_payload["issues"][0]["expected_id"] == "c4-svt-la-respiration-c0021"
+    missing_issue = next(i for i in fail_payload["issues"] if i["code"] == "MISSING_CARD_ID")
+    assert missing_issue["expected_id"] == "c4-svt-la-respiration-c0021"
 
     assign_res = runner.invoke(app, ["assign-ids", "--theme", str(theme_dir), "--json"])
     assert assign_res.exit_code == 0
@@ -414,3 +418,27 @@ def test_cli_build_site_text_and_json(sample_repo: Path, tmp_path: Path) -> None
     )
     assert res_txt.exit_code == 0
     assert "Portail statique compilé" in res_txt.stdout
+
+
+def test_cli_audit_themes_text_json_and_errors(sample_repo: Path, tmp_path: Path) -> None:
+    res_txt = runner.invoke(app, ["audit-themes", "--repo-root", str(sample_repo)])
+    assert res_txt.exit_code == 0
+    assert "À METTRE À JOUR" in res_txt.stdout
+    assert "schema=v1/v2" in res_txt.stdout
+
+    res_json = runner.invoke(
+        app,
+        ["audit-themes", "--repo-root", str(sample_repo), "--outdated-only", "--json"],
+    )
+    assert res_json.exit_code == 0
+    payload = json.loads(res_json.stdout)
+    assert payload["ok"] is True
+    assert payload["latest_schema_version"] == 2
+    assert payload["needs_update_count"] == 1
+    assert payload["themes"][0]["needs_update"] is True
+
+    missing_res = runner.invoke(
+        app,
+        ["audit-themes", "--repo-root", str(sample_repo), "--theme", str(tmp_path / "absent")],
+    )
+    assert missing_res.exit_code == 2

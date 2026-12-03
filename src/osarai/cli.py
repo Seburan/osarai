@@ -16,10 +16,10 @@ from osarai.commons_fetcher import fetch_commons_image, search_commons
 from osarai.grounding_fetcher import fetch_grounding, search_grounding
 from osarai.id_manager import assign_missing_ids
 from osarai.occlusion_preview import generate_occlusion_previews
-from osarai.schemas import SourcesPolicy
+from osarai.schemas import LATEST_THEME_SCHEMA_VERSION, SourcesPolicy
 from osarai.site_builder import build_site
 from osarai.url_checker import check_repository_urls, probe_urls
-from osarai.validator import validate_feedback_file, validate_target
+from osarai.validator import audit_themes, validate_feedback_file, validate_target
 from osarai.yaml_io import load_yaml
 
 app = typer.Typer(
@@ -537,6 +537,62 @@ def cmd_validate(
 
     _emit(report.to_dict(), as_json=as_json, human_lines=human_lines)
     raise typer.Exit(code=int(ExitCode.OK if report.ok else ExitCode.VALIDATION_ERROR))
+
+
+@app.command("audit-themes")
+def cmd_audit_themes(
+    theme: Annotated[
+        Path | None,
+        typer.Option("--theme", help="Auditer uniquement ce dossier de thème."),
+    ] = None,
+    outdated_only: Annotated[
+        bool,
+        typer.Option(
+            "--outdated-only",
+            help="N'afficher que les thèmes nécessitant une mise à niveau (`needs_update=true`).",
+        ),
+    ] = False,
+    repo_root: RepoRootOpt = Path("."),
+    as_json: JsonOpt = False,
+) -> None:
+    """Inventorie la conformité des thèmes (`schema_version`, quotas par concept et dérive BO)."""
+    try:
+        entries = audit_themes(
+            repo_root=repo_root,
+            theme_dir=theme,
+            outdated_only=outdated_only,
+        )
+    except OsaraiError as exc:
+        _handle_error(exc, as_json=as_json)
+        return
+
+    needs_update_count = sum(1 for e in entries if e.needs_update)
+    payload = {
+        "ok": True,
+        "latest_schema_version": LATEST_THEME_SCHEMA_VERSION,
+        "total_checked": len(entries),
+        "needs_update_count": needs_update_count,
+        "themes": [e.to_dict() for e in entries],
+    }
+
+    human_lines = [
+        f"Inventaire des thèmes (dernière schema_version={LATEST_THEME_SCHEMA_VERSION}, "
+        f"affichés={len(entries)}, à mettre à jour={needs_update_count}) :"
+    ]
+    for entry in entries:
+        badge = "À METTRE À JOUR" if entry.needs_update else "À JOUR"
+        line = (
+            f"- [{badge}] {entry.theme_path} | schema=v{entry.schema_version}/"
+            f"v{entry.latest_schema_version} | concepts={entry.concepts_count} | "
+            f"cartes={entry.cards_total} ({entry.cards_per_concept_min_max}/concept) | "
+            f"QCM={entry.quiz_total} ({entry.quiz_per_concept_min_max}/concept) | "
+            f"BO={entry.curriculum_status}"
+        )
+        human_lines.append(line)
+        if entry.reasons:
+            human_lines.append(f"    motifs : {'; '.join(entry.reasons)}")
+    _emit(payload, as_json=as_json, human_lines=human_lines)
+    raise typer.Exit(code=int(ExitCode.OK))
 
 
 @app.command("build-site")
