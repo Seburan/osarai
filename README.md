@@ -167,7 +167,7 @@ uv run python -m http.server -d .osarai_tmp/gh_pages_sim 8000
 
 ## Contribuer & Documentation
 
-Consultez le [Guide de Contribution (`CONTRIBUTING.md`)](CONTRIBUTING.md) et la [Spécification d'Architecture MVP (`docs/designs/osarai-mvp-architecture.md`)](docs/designs/osarai-mvp-architecture.md).
+Consultez le [Journal des Versions (`CHANGELOG.md`)](CHANGELOG.md), le [Guide de Contribution (`CONTRIBUTING.md`)](CONTRIBUTING.md) et la [Spécification d'Architecture MVP (`docs/designs/osarai-mvp-architecture.md`)](docs/designs/osarai-mvp-architecture.md).
 
 ---
 

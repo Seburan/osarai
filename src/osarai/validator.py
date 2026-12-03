@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import tomllib
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -18,6 +19,7 @@ from osarai.schemas import (
     CARD_ID_RE,
     FENCED_CODE_RE,
     QUIZ_ID_RE,
+    WHITESPACE_RE,
     AssetsFile,
     BoManifest,
     CurriculumFile,
@@ -50,6 +52,172 @@ REQUIRED_SUMMARY_SECTIONS: tuple[str, ...] = (
 
 MD_IMAGE_RE = re.compile(r"!\[([^\]]*)\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 FEEDBACK_BLOCK_RE = re.compile(r"```osarai-feedback-v1[ \t]*\r?\n([\s\S]*?)\r?\n```")
+INIT_VERSION_RE = re.compile(r'^__version__\s*=\s*["\']([^"\']+)["\']\s*$', re.MULTILINE)
+UV_LOCK_OSARAI_RE = re.compile(r'^name = "osarai"\r?\nversion = "([^"]+)"', re.MULTILINE)
+STRUCTURED_CHANGELOG_BULLET_RE = re.compile(r"^- \*\*[^*\r\n]+\*\*\s*:\s*\S+", re.MULTILINE)
+
+
+def extract_changelog_section(changelog_text: str, version: str) -> str | None:
+    """Extrait le corps Markdown détaillé de la section `## [<version>] - YYYY-MM-DD`."""
+    clean_ver = version.strip()
+    if not clean_ver:
+        return None
+    header_re = re.compile(
+        rf"^## \[{re.escape(clean_ver)}\]\s*-\s*\d{{4}}-\d{{2}}-\d{{2}}\s*$",
+        re.MULTILINE,
+    )
+    match = header_re.search(changelog_text)
+    if match is None:
+        return None
+    rest = changelog_text[match.end() :]
+    next_header = re.search(r"^## \[", rest, re.MULTILINE)
+    raw_body = rest[: next_header.start()] if next_header is not None else rest
+    body = re.sub(r"(?:\r?\n)+\s*---\s*$", "", raw_body).strip()
+    return body or None
+
+
+def _validate_release_metadata(repo_root: Path) -> list[ValidationIssue]:
+    """Vérifie la cohérence `pyproject.toml` / `__init__.py` / `uv.lock` / `CHANGELOG.md`."""
+    pyproject_path = repo_root / "pyproject.toml"
+    if not pyproject_path.is_file():
+        return []
+
+    issues: list[ValidationIssue] = []
+    try:
+        pyproject_data = tomllib.loads(pyproject_path.read_text(encoding="utf-8"))
+    except (OSError, tomllib.TOMLDecodeError) as exc:
+        issues.append(
+            ValidationIssue(
+                severity="error",
+                code="INVALID_PYPROJECT_TOML",
+                file="pyproject.toml",
+                line=None,
+                message=f"`pyproject.toml` illisible : {exc}",
+            )
+        )
+        return issues
+
+    proj_version = str(pyproject_data.get("project", {}).get("version") or "").strip()
+    if not proj_version:
+        issues.append(
+            ValidationIssue(
+                severity="error",
+                code="VERSION_MISMATCH",
+                file="pyproject.toml",
+                line=None,
+                message="Champ `[project].version` manquant ou vide dans `pyproject.toml`.",
+            )
+        )
+        return issues
+
+    init_path = repo_root / "src" / "osarai" / "__init__.py"
+    if init_path.is_file():
+        init_match = INIT_VERSION_RE.search(init_path.read_text(encoding="utf-8"))
+        init_ver = init_match.group(1).strip() if init_match else ""
+        if init_ver != proj_version:
+            issues.append(
+                ValidationIssue(
+                    severity="error",
+                    code="VERSION_MISMATCH",
+                    file="src/osarai/__init__.py",
+                    line=None,
+                    message=(
+                        f"`__version__` ({init_ver!r}) diffère de `pyproject.toml` "
+                        f"({proj_version!r})."
+                    ),
+                )
+            )
+
+    uv_lock_path = repo_root / "uv.lock"
+    if uv_lock_path.is_file():
+        lock_match = UV_LOCK_OSARAI_RE.search(uv_lock_path.read_text(encoding="utf-8"))
+        lock_ver = lock_match.group(1).strip() if lock_match else ""
+        if lock_ver != proj_version:
+            issues.append(
+                ValidationIssue(
+                    severity="error",
+                    code="VERSION_MISMATCH",
+                    file="uv.lock",
+                    line=None,
+                    message=(
+                        f"L'entrée `osarai` de `uv.lock` ({lock_ver!r}) diffère de "
+                        f"`pyproject.toml` ({proj_version!r})."
+                    ),
+                )
+            )
+
+    changelog_path = repo_root / "CHANGELOG.md"
+    if not changelog_path.is_file():
+        issues.append(
+            ValidationIssue(
+                severity="error",
+                code="CHANGELOG_MISSING_VERSION",
+                file="CHANGELOG.md",
+                line=None,
+                message=(
+                    f"`CHANGELOG.md` introuvable : documentez la version `{proj_version}` "
+                    f"sous `## [{proj_version}] - YYYY-MM-DD`."
+                ),
+            )
+        )
+        return issues
+
+    changelog_text = changelog_path.read_text(encoding="utf-8")
+    section = extract_changelog_section(changelog_text, proj_version)
+    if section is None or not STRUCTURED_CHANGELOG_BULLET_RE.search(section):
+        issues.append(
+            ValidationIssue(
+                severity="error",
+                code="CHANGELOG_MISSING_VERSION",
+                file="CHANGELOG.md",
+                line=None,
+                message=(
+                    f"Section `## [{proj_version}] - YYYY-MM-DD` absente ou sans puce détaillée "
+                    "`- **Titre** : description` dans `CHANGELOG.md`."
+                ),
+            )
+        )
+
+    return issues
+
+
+ALLOWED_CLOZE_META_HINTS: frozenset[str] = frozenset(
+    {
+        "sigle",
+        "acronyme",
+        "nombre",
+        "chiffre",
+        "ordre de grandeur",
+        "pourcentage",
+        "date",
+        "annee",
+        "siecle",
+        "unite",
+        "formule",
+        "symbole",
+        "gaz",
+        "continent",
+        "pays",
+        "etat",
+        "ocean",
+        "mer",
+        "fleuve",
+        "desert",
+        "ville",
+        "organe",
+        "verbe",
+    }
+)
+
+
+def _is_allowed_cloze_hint(hint: str) -> bool:
+    cleaned = WHITESPACE_RE.sub(" ", hint).strip()
+    if not cleaned:
+        return True
+    norm = normalize_search_text(cleaned)
+    if norm in ALLOWED_CLOZE_META_HINTS:
+        return True
+    return len(cleaned) <= 30 and cleaned.endswith("?") and " ou " in norm
 
 
 @dataclass
@@ -837,6 +1005,23 @@ def _validate_single_theme(
                                     ),
                                 )
                             )
+                        if tok.hint is not None and not _is_allowed_cloze_hint(tok.hint):
+                            issues.append(
+                                ValidationIssue(
+                                    severity="warning",
+                                    code="CLOZE_HINT_WARNING",
+                                    file=rel_cards,
+                                    line=card_line,
+                                    message=(
+                                        f"Indice Cloze `{tok.hint}` déconseillé sur "
+                                        f"`c{tok.index}` (`{card.id or f'carte #{idx + 1}'}`) : "
+                                        "omettez l'indice par défaut ou utilisez une "
+                                        "méta-catégorie de format (`sigle`, `nombre`, "
+                                        "`pourcentage`, `date`, `formule`, ou choix "
+                                        "`X ou Y ?`), jamais un synonyme."
+                                    ),
+                                )
+                            )
                     by_index: dict[int, list[str]] = {}
                     for tok in tokens:
                         by_index.setdefault(tok.index, []).append(tok.answer)
@@ -1200,6 +1385,9 @@ def validate_target(
     except ValidationError as exc:
         report.issues.extend(_pydantic_issues(exc, raw_sources, "sources.yaml"))
         return report
+
+    if theme_dir is None:
+        report.issues.extend(_validate_release_metadata(repo_root))
 
     # Validation optionnelle de `curriculum/sources/bo_manifest.yaml`
     bo_manifest_path = repo_root / "curriculum" / "sources" / "bo_manifest.yaml"

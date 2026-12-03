@@ -1264,13 +1264,29 @@ code {
 
 .cloze-blank {
   display: inline-block;
-  padding: 0.08em 0.5em;
-  margin-inline: 0.12em;
+  min-inline-size: 2.8ch;
+  padding: 0.08em 0.52em;
+  margin-inline: 0.14em;
   border-radius: 6px;
   background-color: var(--bg-warn-soft);
-  border: 1px solid var(--color-amber);
+  border: 1.5px dashed var(--color-amber);
+  border-block-end: 2px solid var(--color-amber);
   color: var(--color-amber);
   font-weight: 700;
+  text-align: center;
+}
+
+.cloze-hint {
+  font-weight: 500;
+  font-style: italic;
+  font-size: 0.9em;
+}
+
+@media (forced-colors: active) {
+  .cloze-blank {
+    border-color: LinkText;
+    color: LinkText;
+  }
 }
 
 .cloze-answer {
@@ -1581,6 +1597,12 @@ code {
   margin: 0;
   font-size: 0.82rem;
   color: var(--text-muted);
+}
+
+.footer-release-link {
+  display: inline-block;
+  padding-block: 0.25rem;
+  min-block-size: 24px;
 }
 
 /* Fenêtres modales natives <dialog> (confinement du scroll sans toucher à html/body) */

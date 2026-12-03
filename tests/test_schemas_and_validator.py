@@ -11,7 +11,7 @@ import pytest
 from PIL import Image
 from pydantic import ValidationError
 
-from osarai import ExitCode, OsaraiError
+from osarai import ExitCode, OsaraiError, __version__
 from osarai.id_manager import assign_missing_ids
 from osarai.schemas import (
     BackupPayload,
@@ -22,7 +22,11 @@ from osarai.schemas import (
     ResourceEntry,
     normalize_search_text,
 )
-from osarai.validator import validate_feedback_file, validate_target
+from osarai.validator import (
+    extract_changelog_section,
+    validate_feedback_file,
+    validate_target,
+)
 from osarai.yaml_io import (
     card_canonical_fields,
     compute_content_hash,
@@ -745,12 +749,13 @@ def test_validator_cross_file_invariants_and_warnings(sample_repo: Path) -> None
     """Exerce les contrôles croisés de `validator.py` (avertissements Cloze/longueur, conflits)."""
     theme_dir = sample_repo / "content" / "cycle-4" / "svt" / "la-respiration"
 
-    # Avertissements non bloquants : réponse > 250 car. et auto-divulgation Cloze dans `front`
+    # Avertissements non bloquants : réponse > 250 car., auto-divulgation et synonyme Cloze
     def _inject_warnings(doc: dict) -> None:
         doc["cards"][2]["back"] = "x" * 260
         doc["cards"][1]["front"] = (
-            "Le dioxygène est vital : un muscle consomme {{c1::dioxygène}} "
-            "et rejette {{c2::" + ("y" * 255) + "}}."
+            "Le dioxygène est vital : un muscle consomme {{c1::dioxygène::synonyme interdit}} "
+            "et rejette {{c2::" + ("y" * 255) + "::   }} "
+            "({{c3::enrichi::enrichi ou appauvri ?}})."
         )
 
     dump_yaml_roundtrip(theme_dir / "flashcards.yaml", _inject_warnings)
@@ -759,6 +764,10 @@ def test_validator_cross_file_invariants_and_warnings(sample_repo: Path) -> None
     warn_codes = {w.code for w in warn_rep.warnings}
     assert "ANSWER_LENGTH_WARNING" in warn_codes
     assert "CLOZE_SELF_DISCLOSURE_WARNING" in warn_codes
+    assert "CLOZE_HINT_WARNING" in warn_codes
+    hint_warns = [w for w in warn_rep.warnings if w.code == "CLOZE_HINT_WARNING"]
+    assert len(hint_warns) == 1
+    assert "synonyme interdit" in hint_warns[0].message
 
     # Conflits bloquants : `active_ids ∩ retired_ids`, concept non couvert, licence interdite
     dump_yaml_roundtrip(
@@ -1080,11 +1089,82 @@ def test_pointer_occlusion_validation_and_unlabeled_asset_warning(sample_repo: P
     assert len(unlabeled_warns) == 2
 
 
+def test_changelog_extraction_and_release_metadata_validation(sample_repo: Path) -> None:
+    """Vérifie `extract_changelog_section` et la cohérence des 4 fichiers de version."""
+    assert extract_changelog_section("", "0.2.2") is None
+    assert extract_changelog_section("## [0.2.2] - 2026-12-03\n", "") is None
+
+    sample_cl = (
+        "# Journal\n\n"
+        "## [0.2.2] - 2026-12-03\n\n"
+        "### Ajouté\n"
+        "- **Portail Web — Zoom** : détail complet de la version.\n\n"
+        "---\n\n"
+        "## [0.1.0] - 2026-11-24\n\n"
+        "### Ajouté\n"
+        "- **MVP — Socle initial** : livraison fondatrice.\n"
+    )
+    sec_022 = extract_changelog_section(sample_cl, "0.2.2")
+    assert sec_022 is not None
+    assert "**Portail Web — Zoom**" in sec_022
+    assert "---" not in sec_022
+
+    sec_010 = extract_changelog_section(sample_cl, "0.1.0")
+    assert sec_010 is not None
+    assert "**MVP — Socle initial**" in sec_010
+    assert extract_changelog_section(sample_cl, "9.9.9") is None
+
+    # 1) `pyproject.toml` mal formé -> INVALID_PYPROJECT_TOML
+    pyproject = sample_repo / "pyproject.toml"
+    pyproject.write_text("project = [\n", encoding="utf-8")
+    bad_toml = validate_target(sample_repo)
+    assert any(e.code == "INVALID_PYPROJECT_TOML" for e in bad_toml.errors)
+
+    # 2) Version vide -> VERSION_MISMATCH
+    pyproject.write_text('[project]\nname = "osarai"\n', encoding="utf-8")
+    empty_ver = validate_target(sample_repo)
+    assert any(e.code == "VERSION_MISMATCH" for e in empty_ver.errors)
+
+    # 3) Désynchronisation `__init__.py` / `uv.lock` et `CHANGELOG.md` manquant
+    pyproject.write_text('[project]\nname = "osarai"\nversion = "0.5.0"\n', encoding="utf-8")
+    init_file = sample_repo / "src" / "osarai" / "__init__.py"
+    init_file.parent.mkdir(parents=True, exist_ok=True)
+    init_file.write_text('__version__ = "0.4.0"\n', encoding="utf-8")
+    uv_lock = sample_repo / "uv.lock"
+    uv_lock.write_text('name = "osarai"\nversion = "0.4.0"\n', encoding="utf-8")
+
+    mismatch_rep = validate_target(sample_repo)
+    err_files = {(e.code, e.file) for e in mismatch_rep.errors}
+    assert ("VERSION_MISMATCH", "src/osarai/__init__.py") in err_files
+    assert ("VERSION_MISMATCH", "uv.lock") in err_files
+    assert ("CHANGELOG_MISSING_VERSION", "CHANGELOG.md") in err_files
+
+    # 4) Section CHANGELOG télégraphique sans puce `- **Titre** : ...` -> rejetée
+    init_file.write_text('__version__ = "0.5.0"\n', encoding="utf-8")
+    uv_lock.write_text('name = "osarai"\nversion = "0.5.0"\n', encoding="utf-8")
+    changelog_file = sample_repo / "CHANGELOG.md"
+    changelog_file.write_text("## [0.5.0] - 2026-12-03\n\n- Trop court.\n", encoding="utf-8")
+    short_cl_rep = validate_target(sample_repo)
+    assert any(e.code == "CHANGELOG_MISSING_VERSION" for e in short_cl_rep.errors)
+
+    # 5) Synchronisation complète des 4 fichiers -> OK
+    changelog_file.write_text(
+        "## [0.5.0] - 2026-12-03\n\n- **Domaine — Nouveauté** : explication complète.\n",
+        encoding="utf-8",
+    )
+    ok_rep = validate_target(sample_repo)
+    assert ok_rep.ok, [e.to_dict() for e in ok_rep.errors]
+
+
 def test_real_repository_themes_pass_validation() -> None:
-    """Confirme que tous les thèmes réels passent sans erreur (`ASSET_SIZE_WARNING` admis)."""
+    """Confirme que tous les thèmes réels et CHANGELOG.md passent sans erreur."""
     real_root = Path(__file__).resolve().parents[1]
     report = validate_target(real_root)
     assert report.ok, [i.to_dict() for i in report.errors]
     assert report.checked_themes >= 4
     unexpected_warnings = [w for w in report.warnings if w.code != "ASSET_SIZE_WARNING"]
     assert unexpected_warnings == []
+    real_notes = extract_changelog_section(
+        (real_root / "CHANGELOG.md").read_text(encoding="utf-8"), __version__
+    )
+    assert real_notes is not None and len(real_notes) > 150

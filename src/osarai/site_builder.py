@@ -301,9 +301,12 @@ def expand_flashcard_for_web(
             if tok.index == active_k:
                 if tok.hint is not None and tok.hint.strip():
                     hint_rendered = md.renderInline(tok.hint.strip())
-                    front_parts.append(f'<span class="cloze-blank">[{hint_rendered}]</span>')
+                    front_parts.append(
+                        f'<span class="cloze-blank">… '
+                        f'<span class="cloze-hint">({hint_rendered})</span></span>'
+                    )
                 else:
-                    front_parts.append('<span class="cloze-blank">[...]</span>')
+                    front_parts.append('<span class="cloze-blank">[…]</span>')
                 back_parts.append(f'<strong class="cloze-answer">{answer_rendered}</strong>')
             else:
                 front_parts.append(answer_rendered)

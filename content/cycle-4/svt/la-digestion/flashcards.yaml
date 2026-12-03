@@ -75,7 +75,7 @@ cards:
     reperes_level: "5eme"
     priority: "essentiel"
     type: "cloze"
-    front: "Les sucs digestifs contiennent des substances actives appelées {{c1::enzymes digestives::substances}}, qui transforment chimiquement les aliments en {{c2::nutriments}} à \\(37\\,^\\circ\\text{C}\\)."
+    front: "Les sucs digestifs contiennent des substances chimiques actives appelées {{c1::enzymes digestives}}, qui transforment les aliments en {{c2::nutriments}} à \\(37\\,^\\circ\\text{C}\\)."
     back: ""
 
   - id: c4-svt-la-digestion-c0007
@@ -118,7 +118,7 @@ cards:
     reperes_level: "5eme"
     priority: "essentiel"
     type: "cloze"
-    front: "À l'issue de la digestion, les aliments sont simplifiés en {{c1::nutriments::éléments solubles}} qui passent dans le {{c2::sang}} pour approvisionner tous les organes."
+    front: "À l'issue de la digestion, les aliments sont simplifiés en petites molécules solubles appelées {{c1::nutriments}}, qui passent dans le {{c2::sang}} pour approvisionner tous les organes."
     back: ""
 
   - id: c4-svt-la-digestion-c0011
@@ -192,7 +192,7 @@ cards:
     reperes_level: "5eme"
     priority: "essentiel"
     type: "cloze"
-    front: "La paroi interne de l'intestin grêle forme des millions de {{c1::villosités intestinales::replis microscopiques}} à paroi très {{c2::fine}} et riches en {{c3::capillaires sanguins}}."
+    front: "La paroi interne de l'intestin grêle forme des millions de replis microscopiques appelés {{c1::villosités intestinales}}, à paroi très {{c2::fine}} et riches en {{c3::capillaires sanguins}}."
     back: ""
 
   - id: c4-svt-la-digestion-c0016
@@ -224,7 +224,7 @@ cards:
     reperes_level: "5eme"
     priority: "approfondissement"
     type: "cloze"
-    front: "Une alimentation variée riche en {{c1::fibres::composants végétaux}} favorise la diversité du {{c2::microbiote intestinal}}, tandis qu'une prise répétée et inutile d'antibiotiques peut l'appauvrir."
+    front: "Une alimentation variée riche en {{c1::fibres}} d'origine végétale favorise la diversité du {{c2::microbiote intestinal}}, tandis qu'une prise répétée et inutile d'antibiotiques peut l'appauvrir."
     back: ""
 
   - id: c4-svt-la-digestion-c0020
@@ -265,7 +265,7 @@ cards:
     reperes_level: "5eme"
     priority: "essentiel"
     type: "cloze"
-    front: "Une alimentation équilibrée ajuste les apports {{c1::quantitatifs::énergie}} aux dépenses physiques de l'organisme et assure des apports {{c2::qualitatifs::variété}} diversifiés."
+    front: "Une alimentation équilibrée ajuste les apports {{c1::quantitatifs}} (en énergie) aux dépenses physiques de l'organisme et assure des apports {{c2::qualitatifs}} variés (toutes les familles d'aliments)."
     back: ""
 
   - id: c4-svt-la-digestion-c0023

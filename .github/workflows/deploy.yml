@@ -1,4 +1,4 @@
-name: Déploiement GitHub Pages
+name: Déploiement GitHub Pages & Release
 
 on:
   push:
@@ -8,8 +8,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: "pages"
@@ -20,6 +18,10 @@ jobs:
     name: Validation et compilation du portail statique
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     steps:
       - name: Récupération du dépôt
         uses: actions/checkout@v7
@@ -34,7 +36,7 @@ jobs:
       - name: Synchronisation verrouillée de l'environnement Python
         run: uv sync --frozen
 
-      - name: Validation hors-ligne des contenus et schémas
+      - name: Validation hors-ligne des contenus, schémas et CHANGELOG
         run: uv run osarai validate
 
       - name: Compilation du portail statique dist/
@@ -50,6 +52,9 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -61,3 +66,48 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v5
 
+  release:
+    name: Publication de la Release GitHub (si nouvelle version)
+    needs: deploy
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Récupération du dépôt
+        uses: actions/checkout@v7
+
+      - name: Installation de uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+
+      - name: Synchronisation verrouillée de l'environnement Python
+        run: uv sync --frozen
+
+      - name: Création du tag et de la GitHub Release si absents
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="$(uv run python -c 'import osarai; print(osarai.__version__)')"
+          TAG="v${VERSION}"
+          if gh release view "${TAG}" >/dev/null 2>&1; then
+            echo "La release ${TAG} existe déjà sur GitHub — aucune création nécessaire."
+            exit 0
+          fi
+          NOTES_FILE="${RUNNER_TEMP}/release-notes.md"
+          uv run python - "${NOTES_FILE}" <<'PY'
+          import sys
+          from pathlib import Path
+          import osarai
+          from osarai.validator import extract_changelog_section
+
+          text = Path("CHANGELOG.md").read_text(encoding="utf-8")
+          notes = extract_changelog_section(text, osarai.__version__)
+          if not notes:
+              raise SystemExit(f"Section CHANGELOG introuvable pour {osarai.__version__}")
+          Path(sys.argv[1]).write_text(notes + "\n", encoding="utf-8")
+          PY
+          gh release create "${TAG}" \
+            --target "${GITHUB_SHA}" \
+            --title "Osarai ${TAG}" \
+            --notes-file "${NOTES_FILE}"

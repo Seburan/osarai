@@ -14,7 +14,7 @@ cards:
     reperes_level: "5eme"
     priority: "essentiel"
     type: "cloze"
-    front: "Lors d'un effort physique, les muscles consomment davantage de {{c1::dioxygène::gaz}} et rejettent davantage de {{c2::dioxyde de carbone::déchet gazeux}} dans le sang."
+    front: "Lors d'un effort physique, les muscles prélèvent davantage de {{c1::dioxygène}} dans le sang et y rejettent davantage d'un déchet gazeux, le {{c2::dioxyde de carbone}}."
     back: ""
     explanation: "L'augmentation de l'activité musculaire accroît simultanément les besoins énergétiques et les rejets de déchets."
 
@@ -39,7 +39,7 @@ cards:
     reperes_level: "5eme"
     priority: "essentiel"
     type: "cloze"
-    front: "Lors de l'inspiration, l'air descend par la {{c1::trachée::conduit unique}}, se divise dans les deux {{c2::bronches}}, puis dans les fines {{c3::bronchioles}} avant d'atteindre les alvéoles pulmonaires."
+    front: "Lors de l'inspiration, l'air descend par un conduit unique appelé {{c1::trachée}}, se divise dans les deux {{c2::bronches}}, puis dans les fines {{c3::bronchioles}} avant d'atteindre les alvéoles pulmonaires."
     back: ""
     asset_id: "appareil-respiratoire"
     asset_role: "back_reference"
@@ -222,7 +222,7 @@ cards:
     reperes_level: "5eme"
     priority: "essentiel"
     type: "cloze"
-    front: "Les poissons respirent dans l'eau grâce à des {{c1::branchies::organes}}, tandis que les insectes respirent dans l'air grâce à un réseau de {{c2::trachées::conduits}}."
+    front: "Les poissons respirent dans l'eau grâce à des organes appelés {{c1::branchies}}, tandis que les insectes respirent dans l'air grâce à un réseau de conduits appelés {{c2::trachées}}."
     back: ""
 
   - id: c4-svt-la-respiration-c0018
@@ -262,7 +262,7 @@ cards:
     reperes_level: "5eme"
     priority: "essentiel"
     type: "cloze"
-    front: "Dans la fumée de cigarette, la {{c1::nicotine::substance}} entraîne une forte dépendance tandis que les {{c2::goudrons::substances}} sont les principaux responsables des cancers pulmonaires."
+    front: "Dans la fumée de cigarette, la {{c1::nicotine}} est la substance qui entraîne une forte dépendance, tandis que les {{c2::goudrons}} sont les principaux responsables des cancers pulmonaires."
     back: ""
 
   - id: c4-svt-la-respiration-c0023

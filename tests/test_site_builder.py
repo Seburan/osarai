@@ -75,6 +75,17 @@ def test_build_site_full_theme_csp_cloze_tasl_and_search(sample_repo: Path, tmp_
         + "\n| Gaz | Air inspiré |\n| :--- | :--- |\n| Dioxygène | 21 % |\n",
         encoding="utf-8",
     )
+    # Ajouter une carte Cloze sans indice (`[...]`) pour vérifier les deux variantes UI-A
+    dump_yaml_roundtrip(
+        theme_dir / "flashcards.yaml",
+        lambda d: d["cards"][3].update(
+            {
+                "type": "cloze",
+                "front": "Les alvéoles ont une paroi très {{c1::fine}}.",
+                "back": "",
+            }
+        ),
+    )
     dump_yaml_roundtrip(
         theme_dir / "meta.yaml",
         lambda d: (
@@ -167,10 +178,10 @@ def test_build_site_full_theme_csp_cloze_tasl_and_search(sample_repo: Path, tmp_
     ]
     assert cloze_items[0]["content_hash"] != cloze_items[1]["content_hash"]
 
-    # Non-échappement de <span class="cloze-blank"> et <strong class="cloze-answer">
+    # Non-échappement de <span class="cloze-blank"> et <strong class="cloze-answer"> (Option UI-A)
     c1_front = cloze_items[0]["front_html"]
     c1_back = cloze_items[0]["back_html"]
-    assert '<span class="cloze-blank">[gaz]</span>' in c1_front
+    assert '<span class="cloze-blank">… <span class="cloze-hint">(gaz)</span></span>' in c1_front
     assert "&lt;span" not in c1_front
     assert r"\(\text{CO}_2\)" in c1_front  # Le trou c2 non actif affiche sa réponse au recto de c1
     assert '<strong class="cloze-answer">du dioxygène</strong>' in c1_back
@@ -178,8 +189,15 @@ def test_build_site_full_theme_csp_cloze_tasl_and_search(sample_repo: Path, tmp_
     c2_front = cloze_items[1]["front_html"]
     c2_back = cloze_items[1]["back_html"]
     assert "du dioxygène" in c2_front
-    assert '<span class="cloze-blank">[formule]</span>' in c2_front
+    assert (
+        '<span class="cloze-blank">… <span class="cloze-hint">(formule)</span></span>' in c2_front
+    )
     assert r'<strong class="cloze-answer">\(\text{CO}_2\)</strong>' in c2_back
+
+    plain_cloze = next(
+        c for c in theme_data["flashcards"] if c["parent_id"] == "c4-svt-la-respiration-c0004"
+    )
+    assert '<span class="cloze-blank">[…]</span>' in plain_cloze["front_html"]
 
     # 5) Bascule de thème clair/sombre, en-tête Outils, icône SVG et conformité Modern Web Guidance
     assert '<meta name="color-scheme" content="light dark">' in html_text
@@ -210,6 +228,8 @@ def test_build_site_full_theme_csp_cloze_tasl_and_search(sample_repo: Path, tmp_
     assert 'id="app-version"' in html_text
     assert f"v{__version__}" in html_text
     assert summary.build_sha in html_text
+    assert 'href="https://github.com/Seburan/osarai/releases"' in html_text
+    assert "Notes de version" in html_text
     assert (
         'id="image-zoom-body" class="zoom-body" tabindex="0" '
         'role="region" aria-labelledby="image-zoom-title"'

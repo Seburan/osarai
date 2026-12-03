@@ -9,7 +9,7 @@ Merci de contribuer à **Osarai**, plateforme libre et statique de révisions sc
 Le dépôt Osarai distingue trois périmètres juridiques :
 
 1. **Code source, tests, gabarits, compétences IA et intégration continue (`Apache-2.0`)** :
-   Les répertoires et fichiers `src/`, `tests/`, `.agents/`, `.claude/`, `AGENTS.md`, `pyproject.toml`, `uv.lock`, `sources.yaml` et `.github/` sont régis par la licence [Apache License 2.0](LICENSE).
+   Les répertoires et fichiers `src/`, `tests/`, `.agents/`, `.claude/`, `AGENTS.md`, `CHANGELOG.md`, `pyproject.toml`, `uv.lock`, `sources.yaml` et `.github/` sont régis par la licence [Apache License 2.0](LICENSE).
    *(Exception ressources tierces embarquées : les fichiers de la bibliothèque KaTeX sous `src/osarai/web_assets/vendor/katex/` conservent leur licence `MIT` d'origine).*
 2. **Contenus pédagogiques et découpages de programmes (`CC BY-SA 4.0`)** :
    **Par dérogation expresse à la section 5 (*« 5. Submission of Contributions »*) de [`LICENSE`](LICENSE) (`Apache-2.0`)**, toute création, correction ou modification portant sur les fichiers situés sous `content/` et `curriculum/` est soumise exclusivement par son auteur sous la licence **[Creative Commons Attribution - Partage dans les Mêmes Conditions 4.0 International (`CC BY-SA 4.0`)](LICENSE-CONTENT)**.
@@ -105,9 +105,12 @@ uv run ruff format --check src/ tests/
 uv run pytest --cov
 # (équivalent explicite : uv run pytest --cov=src/osarai --cov-branch --cov-fail-under=85)
 
-# Validation complète des schémas, identifiants et contenus
+# Validation complète des schémas, identifiants, contenus et cohérence version / CHANGELOG.md
 uv run osarai validate --against-ref origin/main
 ```
+
+### Versionnage SemVer, `CHANGELOG.md` et GitHub Releases
+Lors d'une nouvelle version mise en ligne (**Majeure `X.0.0`**, **Mineure `0.Y.0`** pour une nouvelle fonctionnalité ou un nouveau thème/matière, **Corrective `0.Y.Z`** pour un correctif déployé), mettez à jour de concert `src/osarai/__init__.py`, `pyproject.toml`, `uv.lock` (`uv sync --frozen --reinstall-package osarai`) et ajoutez une section détaillée `## [X.Y.Z] - YYYY-MM-DD` en tête de [`CHANGELOG.md`](CHANGELOG.md). Dès le déploiement réussi sur `main`, le workflow GitHub Actions publie automatiquement le tag `vX.Y.Z` et la *GitHub Release* correspondante.
 
 ### Aperçu local et checklist navigateur (*DevTools*)
 1. **Aperçu racine (`http://localhost:8000`)** :

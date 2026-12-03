@@ -1,0 +1,53 @@
+# Journal des Versions (Changelog) — Osarai
+
+Toutes les évolutions notables de la plateforme **Osarai** (application web, outillage CLI Python et contenus pédagogiques du collège) sont documentées dans ce fichier.
+
+Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet suit la [Gestion sémantique de version (SemVer)](https://semver.org/lang/fr/) :
+- **Majeure (`X.0.0`)** : évolution d'architecture majeure ou rupture de schéma local (`osarai-backup`, répétition espacée, export Anki).
+- **Mineure (`0.Y.0`)** : ajout d'une fonctionnalité utilisateur, d'une nouvelle matière (`curriculum/`) ou d'un nouveau thème complet (`content/`).
+- **Corrective (`0.Y.Z`)** : amélioration ergonomique, accessibilité, outillage ou correction sur un thème existant mise en ligne.
+
+---
+
+## [0.2.2] - 2026-12-03
+
+### Modifié & Corrigé (Portail Web & Outillage)
+- **Cartes mémoire — Rendu visuel explicite des textes à trous (`Cloze`)** : remplacement de l'ancien affichage ambigu `[indice]` (qui faisait disparaître les points de suspension et donnait l'impression qu'un synonyme remplaçait le mot à deviner) par un encadré à bordure pointillée et soulignement plein affichant **`[…]`** sans indice et **`… (sigle)`** / **`… (pourcentage)`** lorsqu'une méta-catégorie de format est précisée (compatible mode clair, mode sombre et *Forced Colors*).
+- **Validation CLI — Garde-fou automatique `CLOZE_HINT_WARNING`** : `uv run osarai validate` détecte désormais automatiquement tout indice `{{cN::réponse::indice}}` qui ne relève pas d'une méta-catégorie de format attendue (`sigle`, `nombre`, `pourcentage`, `date`, `unité`, `formule`, `continent`, `pays`, ou choix binaire court `X ou Y ?`), empêchant l'introduction de synonymes ou de périphrases par un contributeur ou un agent IA.
+- **Suivi des versions & GitHub Releases automatisées** : ajout de `CHANGELOG.md`, d'un lien direct `Notes de version` dans le pied de page `#app-version`, du contrôle de cohérence version/`CHANGELOG.md` dans `osarai validate`, et de la publication automatique des *GitHub Releases* (`vX.Y.Z`) après chaque déploiement réussi sur GitHub Pages.
+
+### Contenus pédagogiques (`CC BY-SA 4.0`)
+- **Harmonisation sur place des cartes `Cloze` des 4 thèmes de 5ème** (*Répartition de la richesse et de la pauvreté dans le monde*, *La croissance démographique et ses effets*, *La digestion*, *La respiration*) : suppression de tous les indices synonymes ou substituts au profit d'un contexte explicite rédigé directement dans la phrase autour du trou, avec conservation à `100 %` des identifiants permanents (`cNNNN`).
+
+---
+
+## [0.2.1] - 2026-12-02
+
+### Contenus pédagogiques (`CC BY-SA 4.0`)
+- **Géographie 5ème — Nouveau thème complet `repartition-de-la-richesse-et-de-la-pauvrete-dans-le-monde`** : fiche de synthèse structurée en 4 sections, `24` cartes mémoire (`c0001`–`c0024`), `12` questions QCM (`q0001`–`q0012`), `3` illustrations Wikimedia Commons vérifiées (`idh-monde`, `pib-habitant-monde`, `contraste-urbain-mumbai`) et sélection de ressources externes vérifiées.
+
+### Ajouté & Corrigé (Portail Web & Outillage)
+- **Portail Web — Vrai zoom panoramique mobile dans `#image-zoom-dialog`** : sous `840 px` de largeur (smartphones et tablettes en portrait), le bouton *« Agrandir le schéma »* agrandit désormais réellement les planisphères et schémas à **`800 CSS px`** dans une zone `.zoom-body` défilable au doigt et au clavier (`tabindex="0"`, `role="region"`), centrée automatiquement à l'ouverture sur la cible `?` sans aucun débordement horizontal de la page arrière (WCAG 1.4.10 intact, scores Lighthouse `100`).
+- **Outil CLI `preview-occlusions` — Aperçus mobiles Retina `800 px`** : passage de `--mobile-320w.png` (`1x` non-Retina obsolète qui écrasait les légendes et le badge `?`) à **`<item_id>--mobile-800w.png`** (`2x` Retina mobile), avec redimensionnement LANCZOS de l'image source *avant* le tracé vectoriel des boîtes `target` / `mask` et des flèches `pointer`.
+- **Suite de tests `pytest` — Tolérance du palier d'avertissement `150–300 Ko`** : les illustrations comprises entre la cible de `150 Ko` et le plafond de `300 Ko` (`ASSET_SIZE_WARNING`, ex. photographies riches en détails) passent désormais `pytest` et `osarai validate` au code `0`, tandis que le dépassement de `300 Ko` (`ASSET_TOO_LARGE`) et les avertissements de défauts pédagogiques demeurent bloquants.
+
+---
+
+## [0.2.0] - 2026-12-01
+
+### Ajouté & Modifié (Retours Terrain d'Utilisation 5ème)
+- **QCM — Bouton « Passer (pas encore vu) » et raccourci `S`** : permet à l'élève d'écarter immédiatement une notion non encore étudiée en classe sans dévoiler la réponse, sans pénaliser le score et sans l'ajouter dans `missed_ids` (*À revoir*), avec décompte dédié en fin de série et bouton optionnel *« Voir les questions passées (Z) »*.
+- **Cartes mémoire — Ergonomie des boutons en 3 zones distinctes** : séparation nette entre la barre d'évaluation `.card-eval-bar` (`À revoir` à gauche | `Je connais` à droite, hauteur tactile `48 px`), la barre de navigation `.card-nav-bar` (`← Précédente` | `Suivante →`) et la ligne discrète `.study-flag-row` en retrait (`⚑ Signaler une erreur`) pour éliminer les erreurs de clic sur mobile.
+- **Navigation d'étude — Recadrage automatique en haut de la question (`scrollStudyTop`)** : retour automatique du viewport en haut de l'énoncé lors du passage à la carte ou question suivante après un long texte ou un schéma (respectant `prefers-reduced-motion`).
+- **Illustrations sans texte (`has_labels: false`) — Flèches vectorielles centrées `role: "pointer"`** : remplacement des masques rectangulaires opaques (qui cachaient le contour des pays sur les cartes muettes) par des flèches vectorielles pointant au **milieu géométrique** du pays ou de la zone à identifier, dotées d'un halo blanc `100 %` uniforme à angles arrondis, d'une loupe de contrôle `<item_id>--zoom.png` (`400 × 400 px`) et du garde-fou `UNLABELED_ASSET_MASK_WARNING`.
+- **Outils d'étude & Traçabilité** : ajout des filtres de difficulté QCM (*Facile*, *Moyen*, *Difficile*), du bouton *Mélanger* (cartes et QCM), de la reprise directe *« Revoir mes erreurs »*, du support de la discipline **EMC** dans les schémas, et de l'affichage du numéro de version `#app-version` (`Osarai vX.Y.Z · build <sha>`) en pied de page.
+
+---
+
+## [0.1.0] - 2026-11-24
+
+### Ajouté (MVP Initial — Jalons 1 à 4)
+- **Socle Content-as-Code & Gouvernance de Double Licence** : architecture `100 %` statique gérée sous Git et Python (`>= 3.12` via `uv`), séparant le code applicatif sous licence **`Apache-2.0`** et les contenus pédagogiques sous licence libre **`CC BY-SA 4.0`**, avec pare-feu strict de provenance documentaire (`sources.yaml`), identifiants monotones immuables (`assign-ids`, `retired_ids`) et validation déterministe hors-ligne (`osarai validate`).
+- **Outillage CLI filtré (`osarai`)** : synchronisation des programmes officiels Éduscol (`sync-bo`), extraction encyclopédique compatible `CC BY-SA` avec crédits *TASL* (`fetch-grounding`), import et conversion WebP `1280 px` depuis Wikimedia Commons avec grille graduée `0..100 %` (`fetch-commons`), génération d'aperçus d'occultation (`preview-occlusions`) et vérification des liens externes / `oEmbed` YouTube (`probe-links`, `check-urls`).
+- **Portail Web statique accessible & sobre** : compilateur `Jinja2` (`build-site`) embarquant localement `KaTeX v0.16.21` (`0` requête réseau externe, `Content-Security-Policy` stricte, `0` cookie/traceur), recherche instantanée tolérante aux accents et ligatures, filtrage par niveau (`6ème`–`3ème`), thème clair/sombre, quarantaine locale des signalements (`osarai-feedback-v1`), sauvegarde/import JSON (`osarai-backup-v1`) et scores Lighthouse à `100` (*Accessibility*, *Best Practices*, *SEO*, *Agentic Browsing*).
+- **Programmes Cycle 4 & 3 thèmes pilotes de 5ème validés HITL** : référentiels officiels *SVT* et *Histoire-Géographie* du Cycle 4, et publication des trois premiers thèmes complets (*La respiration*, *La digestion*, *La croissance démographique et ses effets*).

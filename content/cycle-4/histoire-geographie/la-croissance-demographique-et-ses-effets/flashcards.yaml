@@ -118,7 +118,7 @@ cards:
     reperes_level: "5eme"
     priority: "essentiel"
     type: "cloze"
-    front: "En **Europe** et aux **États-Unis**, la croissance démographique est {{c1::faible::rythme}} (voire négative dans certains États européens) et l'enjeu majeur est le {{c2::vieillissement}} de la population."
+    front: "En **Europe** et aux **États-Unis**, la croissance démographique est {{c1::faible}} (voire négative dans certains États européens) et l'enjeu majeur est le {{c2::vieillissement}} de la population."
     back: ""
 
   - id: c4-hg-la-croissance-demographique-et-ses-effets-c0011
@@ -185,7 +185,7 @@ cards:
     reperes_level: "5eme"
     priority: "essentiel"
     type: "cloze"
-    front: "Le **développement durable** repose sur l'équilibre entre trois piliers indissociables : le pilier {{c1::économique}}, le pilier {{c2::social}} et le pilier {{c3::environnemental::écologique}}."
+    front: "Le **développement durable** repose sur l'équilibre entre trois piliers indissociables : le pilier {{c1::économique}}, le pilier {{c2::social}} et le pilier {{c3::environnemental}}."
     back: ""
 
   - id: c4-hg-la-croissance-demographique-et-ses-effets-c0018
@@ -217,7 +217,7 @@ cards:
     reperes_level: "5eme"
     priority: "essentiel"
     type: "cloze"
-    front: "L'**Indice de développement humain** ({{c1::IDH::sigle}}), compris entre \\(0\\) et \\(1\\), combine trois dimensions : la {{c2::richesse::économie}} par habitant, l'{{c3::espérance de vie::santé}} et le niveau d'éducation."
+    front: "L'**Indice de développement humain** ({{c1::IDH::sigle}}), compris entre \\(0\\) et \\(1\\), combine trois dimensions : la {{c2::richesse}} par habitant (PIB/hab.), la {{c3::santé}} (espérance de vie) et le niveau d'éducation."
     back: ""
 
   - id: c4-hg-la-croissance-demographique-et-ses-effets-c0022

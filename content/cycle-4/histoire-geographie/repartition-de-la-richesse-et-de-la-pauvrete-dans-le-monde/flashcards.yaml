@@ -13,7 +13,7 @@ cards:
     reperes_level: "5eme"
     priority: "essentiel"
     type: "cloze"
-    front: "Compris entre \\(0\\) et \\(1\\), l'**Indice de développement humain** ({{c1::IDH::sigle}}) associe trois critères : le niveau de vie moyen, la {{c2::santé::espérance de vie}} et le niveau d'{{c3::éducation::scolarisation}}."
+    front: "Compris entre \\(0\\) et \\(1\\), l'**Indice de développement humain** ({{c1::IDH::sigle}}) combine trois critères : le niveau de vie par habitant, la {{c2::santé}} (mesurée par l'espérance de vie) et l'{{c3::éducation}} (durée de scolarisation)."
     back: ""
 
   - id: c4-hg-repartition-de-la-richesse-et-de-la-pauvrete-dans-le-monde-c0003
@@ -37,7 +37,7 @@ cards:
     reperes_level: "5eme"
     priority: "essentiel"
     type: "cloze"
-    front: "À l'échelle mondiale, les géographes distinguent trois grands ensembles d'États : les **pays développés**, les puissances {{c1::émergentes::en croissance rapide}} et les **pays les moins avancés** ({{c2::PMA::sigle ONU}})."
+    front: "À l'échelle mondiale, les géographes distinguent trois grands ensembles d'États : les **pays développés**, les puissances {{c1::émergentes}} (en croissance économique rapide, comme les BRICS) et les **pays les moins avancés** ({{c2::PMA::sigle}})."
     back: ""
 
   - id: c4-hg-repartition-de-la-richesse-et-de-la-pauvrete-dans-le-monde-c0006
@@ -159,7 +159,7 @@ cards:
     reperes_level: "5eme"
     priority: "essentiel"
     type: "cloze"
-    front: "Dans les **pays développés** comme la France ou les États-Unis, la richesse nationale élevée n'empêche pas la persistance d'une {{c1::pauvreté::précarité}} relative touchant plusieurs millions d'habitants."
+    front: "Dans les **pays développés** comme la France ou les États-Unis, un PIB par habitant élevé n'empêche pas la persistance d'une {{c1::pauvreté}} relative (ménages vivant nettement sous le niveau de vie médian du pays)."
     back: ""
 
   - id: c4-hg-repartition-de-la-richesse-et-de-la-pauvrete-dans-le-monde-c0015
@@ -210,7 +210,7 @@ cards:
     reperes_level: "5eme"
     priority: "essentiel"
     type: "cloze"
-    front: "Un **bidonville** (appelé {{c1::favela::terme brésilien}} au Brésil ou *slum* en Inde) est un quartier d'habitat {{c2::précaire::auto-construit}} souvent privé d'eau courante, d'égouts et de collecte des déchets."
+    front: "Un **bidonville** (appelé {{c1::favela}} au Brésil ou *slum* en Inde) est un quartier d'habitat {{c2::précaire}} bâti avec des matériaux de récupération et souvent privé d'eau courante, d'égouts et de collecte des déchets."
     back: ""
 
   - id: c4-hg-repartition-de-la-richesse-et-de-la-pauvrete-dans-le-monde-c0020
