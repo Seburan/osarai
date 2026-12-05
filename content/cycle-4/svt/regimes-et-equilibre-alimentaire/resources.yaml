@@ -1,0 +1,35 @@
+schema_version: 1
+resources:
+  - title: "Pourquoi avons-nous besoin de manger ? — SVT 5e (Les Bons Profs)"
+    url: "https://www.youtube.com/watch?v=z9KJFlxtl0k"
+    source_domain: "youtube.com"
+    type: "video"
+    channel_url: "https://www.youtube.com/@lesbonsprofs"
+    last_verified_at: 2026-12-05
+  - title: "C'est pas sorcier — La nutrition (intégrale)"
+    url: "https://www.youtube.com/watch?v=4C0_d6F-Juc"
+    source_domain: "youtube.com"
+    type: "video"
+    channel_url: "https://www.youtube.com/@Cestpassorcierofficiel"
+    last_verified_at: 2026-12-05
+  - title: "C'est pas sorcier — Les risques de l'obésité"
+    url: "https://www.youtube.com/watch?v=jTn_fYvM9kI"
+    source_domain: "youtube.com"
+    type: "video"
+    channel_url: "https://www.youtube.com/@Cestpassorcierofficiel"
+    last_verified_at: 2026-12-05
+  - title: "Bilan — Des aliments aux nutriments et besoins de l'organisme (Lelivrescolaire.fr)"
+    url: "https://www.lelivrescolaire.fr/page/16120882"
+    source_domain: "lelivrescolaire.fr"
+    type: "cours"
+    last_verified_at: 2026-12-05
+  - title: "Régime alimentaire — Encyclopédie Vikidia (8-13 ans)"
+    url: "https://fr.vikidia.org/wiki/R%C3%A9gime_alimentaire"
+    source_domain: "fr.vikidia.org"
+    type: "article"
+    last_verified_at: 2026-12-05
+  - title: "Nutri-score — Encyclopédie Wikipédia"
+    url: "https://fr.wikipedia.org/wiki/Nutri-score"
+    source_domain: "fr.wikipedia.org"
+    type: "article"
+    last_verified_at: 2026-12-05

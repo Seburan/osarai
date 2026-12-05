@@ -1,0 +1,345 @@
+schema_version: 1
+questions:
+  - id: c4-svt-nutrition-et-organisation-des-etres-vivants-q0001
+    concept_id: "prelevements-racines-et-stomates"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "De quels éléments une plante chlorophyllienne a-t-elle uniquement besoin dans son milieu pour fabriquer sa propre matière organique ?"
+    choices:
+      - "D'eau, de sels minéraux, de dioxyde de carbone et d'énergie lumineuse."
+      - "De glucose, de protéines dissoutes dans l'humus et d'obscurité complète."
+      - "Uniquement d'eau pure distillée et de chaleur, sans lumière ni gaz."
+      - "D'aliments solides broyés par les racines et de dioxygène uniquement."
+    answer_index: 0
+    explanation: "Autotrophe, la plante verte fabrique sa matière organique exclusivement à partir de matière minérale (eau, sels minéraux, \\(\\text{CO}_2\\)) grâce à l'énergie lumineuse."
+
+  - id: c4-svt-nutrition-et-organisation-des-etres-vivants-q0002
+    concept_id: "prelevements-racines-et-stomates"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Au laboratoire, on place trois jeunes plants de radis dans des tubes contenant de l'eau sous une couche d'huile : si la **zone pilifère** plonge dans l'huile plutôt que dans l'eau, la plante fane. Que démontre cette expérience ?"
+    choices:
+      - "Que l'huile remplace avantageusement la lumière solaire pour la croissance."
+      - "Que la plante absorbe toute son eau uniquement par l'écorce épaisse de sa tige."
+      - "Que la coiffe terminale de la racine sert uniquement à fabriquer de la chlorophylle."
+      - "Que l'eau et les sels minéraux sont absorbés spécifiquement au niveau des poils absorbants de la racine."
+    answer_index: 3
+    explanation: "Cette expérience historique (expérience de Rosène) prouve que l'absorption d'eau et de sels minéraux se fait dans la zone pilifère garnie de poils absorbants."
+
+  - id: c4-svt-nutrition-et-organisation-des-etres-vivants-q0003
+    concept_id: "prelevements-racines-et-stomates"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Quel est le rôle principal des **stomates** situés principalement sur la face inférieure des feuilles ?"
+    choices:
+      - "Absorber les sels minéraux et l'humus tombés sur le feuillage."
+      - "Assurer les échanges gazeux (\\(\\text{CO}_2\\), \\(\\text{O}_2\\)) et la sortie de vapeur d'eau entre la feuille et l'air."
+      - "Pomper activement le sang végétal à la manière de minuscules cœurs."
+      - "Fixer solidement la feuille aux particules minérales du sol."
+    answer_index: 1
+    explanation: "Les stomates sont des orifices microscopiques réglables permettant l'entrée du \\(\\text{CO}_2\\), les échanges de \\(\\text{O}_2\\) et la transpiration foliaire."
+
+  - id: c4-svt-nutrition-et-organisation-des-etres-vivants-q0004
+    concept_id: "prelevements-racines-et-stomates"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Pourquoi la majorité des plantes terrestres portent-elles beaucoup plus de **stomates** sur la **face inférieure** de leurs feuilles que sur leur face supérieure ?"
+    choices:
+      - "Parce que le dioxyde de carbone ne se trouve qu'au ras du sol et jamais au-dessus des feuilles."
+      - "Parce que la face supérieure des feuilles est entièrement dépourvue de cellules vivantes."
+      - "Pour protéger ces orifices du rayonnement solaire direct et limiter ainsi les pertes excessives d'eau par transpiration."
+      - "Afin que les gouttes de pluie entrent par le dessous des feuilles pour remplir les racines."
+    answer_index: 2
+    explanation: "Situés à l'ombre sous la feuille, les stomates permettent l'entrée du \\(\\text{CO}_2\\) tout en évitant un dessèchement trop rapide par évaporation au soleil."
+
+  - id: c4-svt-nutrition-et-organisation-des-etres-vivants-q0005
+    concept_id: "photosynthese-et-mise-en-reserve"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Sur ce schéma bilan de la photosynthèse à la lumière, quel gaz rejeté par les feuilles dans l'atmosphère correspond à la légende masquée par **`?`** (flèches bleues montantes) ?"
+    choices:
+      - "Le diazote (\\(\\text{N}_2\\))."
+      - "Le méthane."
+      - "Le dioxygène (\\(\\text{O}_2\\))."
+      - "Le monoxyde de carbone."
+    answer_index: 2
+    explanation: "En réalisant la photosynthèse à la lumière, les feuilles chlorophylliennes absorbent du dioxyde de carbone et rejettent du dioxygène (\\(\\text{O}_2\\))."
+    asset_id: "photosynthese"
+    asset_role: "front_occluded"
+    occlusions:
+      - id: "q-occ-oxygene"
+        x: 78.8
+        y: 46.8
+        w: 15.5
+        h: 3.6
+        role: "target"
+        badge: "?"
+      - id: "q-occ-co2-mask"
+        x: 14.5
+        y: 73.3
+        w: 34.0
+        h: 3.8
+        role: "mask"
+
+  - id: c4-svt-nutrition-et-organisation-des-etres-vivants-q0006
+    concept_id: "photosynthese-et-mise-en-reserve"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "On éclaire une feuille **panachée** de pélargonium (possédant un centre vert et un bord blanc dépourvu de chlorophylle), puis on la décolore et on la plonge dans l'**eau iodée**. Qu'observe-t-on ?"
+    choices:
+      - "Seule la zone initialement verte devient bleu-noir, prouvant que la chlorophylle est indispensable à la fabrication d'amidon."
+      - "Toute la feuille devient bleu-noir, y compris la bordure blanche."
+      - "Seule la bordure blanche devient bleu-noir car elle réfléchit mieux la lumière."
+      - "Aucune zone ne change de couleur car l'eau iodée ne réagit qu'avec les sels minéraux."
+    answer_index: 0
+    explanation: "L'eau iodée colore l'amidon en bleu-noir uniquement dans les cellules qui possédaient de la chlorophylle et ont reçu de la lumière."
+
+  - id: c4-svt-nutrition-et-organisation-des-etres-vivants-q0007
+    concept_id: "photosynthese-et-mise-en-reserve"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Comment un pied de pomme de terre ou un arbre à feuilles caduques peut-il former de nouvelles pousses au printemps alors qu'il n'a pas encore de feuilles vertes pour réaliser la photosynthèse ?"
+    choices:
+      - "Il puise directement du glucose déjà tout prêt dans les cailloux du sous-sol."
+      - "Ses racines réalisent temporairement la photosynthèse dans l'obscurité totale du sol."
+      - "Il attend l'été sans grandir jusqu'à ce que des insectes lui apportent des feuilles."
+      - "Il utilise les réserves de matière organique (comme l'amidon) stockées l'année précédente dans ses tubercules, ses racines ou son tronc."
+    answer_index: 3
+    explanation: "Les organes de réserve (tubercules, bulbes, graines, parenchymes du bois) stockent la matière organique produite à la belle saison pour alimenter la reprise de croissance."
+
+  - id: c4-svt-nutrition-et-organisation-des-etres-vivants-q0008
+    concept_id: "photosynthese-et-mise-en-reserve"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "On cultive pendant trois semaines deux lots identiques de lentilles d'eau à la lumière : le lot A dans une eau minéralisée normale, le lot B dans de l'eau déminéralisée (sans sels minéraux). Quel résultat obtient-on ?"
+    choices:
+      - "Les deux lots se multiplient identiquement car l'eau pure et la lumière suffisent."
+      - "Le lot A se développe normalement tandis que le lot B jaunit et cesse de grandir faute de sels minéraux."
+      - "Le lot B grandit deux fois plus vite car les sels minéraux freinent la photosynthèse."
+      - "Le lot A meurt immédiatement car les sels minéraux bouchent les stomates."
+    answer_index: 1
+    explanation: "Même en présence d'eau, de \\(\\text{CO}_2\\) et de lumière, la plante chlorophyllienne a besoin de sels minéraux pour fabriquer l'ensemble de sa matière organique et grandir."
+
+  - id: c4-svt-nutrition-et-organisation-des-etres-vivants-q0009
+    concept_id: "circulation-seve-brute-et-elaboree"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Quelle proposition compare exactement la composition et le trajet de la **sève brute** et de la **sève élaborée** ?"
+    choices:
+      - "La sève brute (eau + sels minéraux) monte des racines aux feuilles ; la sève élaborée (eau + sucres) part des feuilles vers tous les organes."
+      - "La sève brute (riche en sucres) descend des feuilles aux racines ; la sève élaborée (eau salée) monte des racines aux fleurs."
+      - "Une seule et même sève fait des allers-retours dans un tube unique grâce aux battements des racines."
+      - "La sève brute transporte le dioxygène des feuilles, et la sève élaborée transporte la terre vers les bourgeons."
+    answer_index: 0
+    explanation: "Les deux sèves ont des compositions et des trajets distincts : eau et sels minéraux des racines vers les feuilles pour la sève brute, sucres des feuilles vers les organes pour la sève élaborée."
+
+  - id: c4-svt-nutrition-et-organisation-des-etres-vivants-q0010
+    concept_id: "circulation-seve-brute-et-elaboree"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Sur cette coupe de feuille, quel tissu conducteur d'une nervure désigné par **`?`** exporte la **sève élaborée** riche en sucres vers le reste de la plante ?"
+    choices:
+      - "La cuticule cireuse."
+      - "Le phloème."
+      - "L'épiderme supérieur."
+      - "Le trichome."
+    answer_index: 1
+    explanation: "Situé sous le xylème dans le faisceau conducteur de la nervure, le phloème distribue la sève élaborée chargée des glucides issus de la photosynthèse."
+    asset_id: "coupe-feuille"
+    asset_role: "front_occluded"
+    occlusions:
+      - id: "q-occ-phloeme"
+        x: 24.1
+        y: 68.4
+        w: 9.0
+        h: 3.6
+        role: "target"
+        badge: "?"
+      - id: "q-occ-xyleme-mask"
+        x: 24.1
+        y: 64.6
+        w: 8.0
+        h: 3.5
+        role: "mask"
+
+  - id: c4-svt-nutrition-et-organisation-des-etres-vivants-q0011
+    concept_id: "circulation-seve-brute-et-elaboree"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Lorsqu'on plonge la base d'une tige feuillée de céleri blanc dans de l'eau colorée en bleu de méthylène pendant quelques heures, qu'observe-t-on en coupant la tige ?"
+    choices:
+      - "Toute la moelle et toute l'écorce sont uniformément teintées en bleu."
+      - "L'eau colorée ne monte jamais au-dessus d'un centimètre car il n'y a pas de cœur."
+      - "Seules les feuilles deviennent rouges par transformation chimique du colorant."
+      - "Seuls certains faisceaux précis sont colorés en bleu, mettant en évidence les vaisseaux conducteurs de sève brute."
+    answer_index: 3
+    explanation: "Le colorant emprunte exclusivement les vaisseaux du xylème, démontrant que la sève brute monte dans des conduits spécialisés jusqu'aux nervures des feuilles."
+
+  - id: c4-svt-nutrition-et-organisation-des-etres-vivants-q0012
+    concept_id: "circulation-seve-brute-et-elaboree"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Les pucerons plantent leur stylet buccal dans les tiges tendres des rosiers et rejettent un liquide collant très riche en sucres (le miellat). Dans quels vaisseaux prélèvent-ils leur nourriture ?"
+    choices:
+      - "Dans les vaisseaux du xylème, car la sève brute provenant du sol regorge de glucose."
+      - "Directement dans les stomates remplis d'amidon solide."
+      - "Dans les vaisseaux du phloème, où circule la sève élaborée riche en sucres issus des feuilles."
+      - "Dans des capillaires sanguins situés sous l'écorce du rosier."
+    answer_index: 2
+    explanation: "La sève brute du xylème ne contient pratiquement que de l'eau et des sels minéraux ; seuls les tubes du phloème transportent la sève élaborée sucrée."
+
+  - id: c4-svt-nutrition-et-organisation-des-etres-vivants-q0013
+    concept_id: "besoins-nutritifs-animaux-et-vegetaux"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Pourquoi qualifie-t-on une vache, un grillon ou un être humain d'êtres vivants **hétérotrophes**, contrairement au blé ou au chêne ?"
+    choices:
+      - "Parce qu'ils n'ont jamais besoin d'eau ni de sels minéraux pour vivre."
+      - "Parce qu'ils réalisent la photosynthèse uniquement pendant leur sommeil."
+      - "Parce que leurs cellules ne respirent pas de dioxygène."
+      - "Parce qu'ils doivent prélever de la matière organique déjà fabriquée par d'autres êtres vivants pour se nourrir."
+    answer_index: 3
+    explanation: "Les animaux (hétérotrophes) ne peuvent pas synthétiser leur matière organique à partir de matière minérale seule : ils doivent consommer des aliments d'origine végétale ou animale."
+
+  - id: c4-svt-nutrition-et-organisation-des-etres-vivants-q0014
+    concept_id: "besoins-nutritifs-animaux-et-vegetaux"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Un élève affirme : *« Il est dangereux de dormir avec une petite plante verte dans sa chambre, car le jour elle fabrique du dioxygène mais la nuit elle s'inverse et se met à respirer »*. Quelle correction scientifique faut-il apporter ?"
+    choices:
+      - "La plante respire jour et nuit comme tout être vivant (en quantité très modeste) ; seule la photosynthèse s'arrête la nuit faute de lumière."
+      - "La plante ne respire ni le jour ni la nuit : elle cesse tout échange gazeux dans l'obscurité."
+      - "La plante continue de produire beaucoup de dioxygène toute la nuit grâce à la lumière de la Lune."
+      - "La plante absorbe tout le diazote de la chambre pendant la nuit."
+    answer_index: 0
+    explanation: "Les cellules végétales respirent en permanence (24 h/24) ; la nuit, la photosynthèse s'interrompt simplement, laissant apparaître la faible respiration de la plante."
+
+  - id: c4-svt-nutrition-et-organisation-des-etres-vivants-q0015
+    concept_id: "besoins-nutritifs-animaux-et-vegetaux"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Quel rôle jouent les **décomposeurs du sol** (lombrics, bactéries, champignons saprotrophes) dans la nutrition des plantes vertes d'une forêt ?"
+    choices:
+      - "Ils injectent directement du glucose liquide à l'intérieur des feuilles des arbres."
+      - "Ils remplacent la lumière solaire pour permettre la photosynthèse en hiver."
+      - "Ils transforment progressivement la matière organique morte (feuilles tombées, bois mort) en sels minéraux assimilables par les racines."
+      - "Ils consomment tout le dioxyde de carbone de l'air afin d'empêcher les plantes de grandir."
+    answer_index: 2
+    explanation: "Les plantes ne pouvant pas absorber d'humus organique tel quel, le recyclage de la litière en sels minéraux par les décomposeurs est indispensable à leur nutrition minérale."
+
+  - id: c4-svt-nutrition-et-organisation-des-etres-vivants-q0016
+    concept_id: "besoins-nutritifs-animaux-et-vegetaux"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "On enferme des **racines non chlorophylliennes** (ou des champignons de couche) dans une enceinte close munie d'une sonde à dioxygène, d'abord à la lumière puis à l'obscurité. Que mesure la sonde dans les deux cas ?"
+    choices:
+      - "La teneur en \\(\\text{O}_2\\) augmente à la lumière puis diminue à l'obscurité."
+      - "La teneur en \\(\\text{O}_2\\) diminue aussi bien à la lumière qu'à l'obscurité, car ces organes sans chlorophylle ne font que respirer."
+      - "La teneur en \\(\\text{O}_2\\) reste strictement constante car seuls les poumons animaux consomment du dioxygène."
+      - "La teneur en \\(\\text{O}_2\\) augmente dans l'obscurité grâce aux réserves d'amidon."
+    answer_index: 1
+    explanation: "Dépourvus de chlorophylle, les racines et les champignons ne réalisent jamais la photosynthèse, même éclairés : leurs cellules respirent en continu en consommant du \\(\\text{O}_2\\)."
+
+  - id: c4-svt-nutrition-et-organisation-des-etres-vivants-q0017
+    concept_id: "comparaison-transports-internes-vivant"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Quel organe assure la mise en mouvement du **sang** dans le système de transport interne d'un mammifère, et a-t-il un équivalent musculaire chez les plantes ?"
+    choices:
+      - "L'estomac chez le mammifère, et le bulbe chez la plante."
+      - "Le cœur chez le mammifère, tandis que les plantes ne possèdent aucune pompe musculaire."
+      - "Les poumons chez le mammifère, et les stomates battants chez la plante."
+      - "Le foie chez le mammifère, et un cœur souterrain situé dans le pivot racinaire chez la plante."
+    answer_index: 1
+    explanation: "Chez les animaux, un cœur contractile propulse le sang ou l'hémolymphe, alors que chez les végétaux la circulation des sèves s'effectue sans pompe musculaire."
+
+  - id: c4-svt-nutrition-et-organisation-des-etres-vivants-q0018
+    concept_id: "comparaison-transports-internes-vivant"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Quelle association relie correctement, chez l'être humain puis chez une plante verte, l'organe d'approvisionnement en éléments nutritifs issus du milieu et le liquide qui les distribue aux cellules ?"
+    choices:
+      - "Alvéoles pulmonaires -> bile chez l'humain ; stomates -> hémolymphe chez la plante."
+      - "Œsophage -> urine chez l'humain ; écorce -> résine chez la plante."
+      - "Gros intestin -> salive chez l'humain ; fleurs -> sève brute chez la plante."
+      - "Villosités de l'intestin grêle -> sang chez l'humain ; feuilles (via les nervures) -> sève élaborée chez la plante."
+    answer_index: 3
+    explanation: "Les nutriments absorbés par les villosités intestinales passent dans le sang chez l'humain, tandis que la matière organique produite dans les feuilles est distribuée par la sève élaborée."
+
+  - id: c4-svt-nutrition-et-organisation-des-etres-vivants-q0019
+    concept_id: "comparaison-transports-internes-vivant"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Quelles caractéristiques anatomiques communes expliquent l'efficacité de toutes les grandes **surfaces d'échange** biologiques (alvéoles pulmonaires, villosités intestinales, poils absorbants) ?"
+    choices:
+      - "Une très grande surface de contact, une paroi extrêmement fine et la proximité immédiate d'un système de transport."
+      - "Une surface très réduite, une paroi épaisse et rigide, et l'absence totale de liquide à proximité."
+      - "La présence systématique de chlorophylle verte et d'enzymes digestives acides."
+      - "Une couche de cire imperméable empêchant tout passage d'eau ou de gaz."
+    answer_index: 0
+    explanation: "Chez les animaux comme chez les végétaux, l'immense surface cumulée et la finesse de la paroi facilitent le passage rapide des substances vers le sang ou les vaisseaux conducteurs."
+
+  - id: c4-svt-nutrition-et-organisation-des-etres-vivants-q0020
+    concept_id: "comparaison-transports-internes-vivant"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Comment l'approvisionnement en **dioxygène** et en **nutriments** des organes d'un **insecte** (comme le criquet) diffère-t-il de celui d'un **mammifère** ?"
+    choices:
+      - "Chez le criquet, des sèves brute et élaborée remplacent à la fois la respiration et la digestion."
+      - "Chez le criquet, le sang rouge riche en globules rouges circule uniquement dans des artères et des veines étanches."
+      - "Chez le criquet, des trachées ramifiées amènent directement l'air aux organes tandis que l'hémolymphe distribue les nutriments dans un système ouvert."
+      - "Chez le criquet, chaque patte fabrique ses propres sucres par photosynthèse à travers la cuticule."
+    answer_index: 2
+    explanation: "Contrairement au mammifère où le sang clos transporte à la fois \\(\\text{O}_2\\) et nutriments, l'insecte possède un réseau de trachées aériennes pour le \\(\\text{O}_2\\) et une hémolymphe en circuit ouvert pour les nutriments."
+
+  - id: c4-svt-nutrition-et-organisation-des-etres-vivants-q0021
+    concept_id: "symbioses-mycorhizes-et-nodosites"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "En forêt, les filaments souterrains du cèpe ou de la truffe s'associent aux racines des chênes pour former des **mycorhizes**. Pourquoi s'agit-il d'une **symbiose** ?"
+    choices:
+      - "Parce que le champignon détruit peu à peu les racines du chêne jusqu'à le faire mourir."
+      - "Parce que le chêne digère le champignon grâce à des enzymes racinaires."
+      - "Parce que l'échange est mutuellement bénéfique : le champignon aide l'arbre à puiser l'eau et les sels minéraux, et l'arbre lui fournit des sucres."
+      - "Parce que le champignon devient vert et réalise la photosynthèse à la place du feuillage."
+    answer_index: 2
+    explanation: "Champignon (hétérotrophe) et arbre (autotrophe) tirent chacun un avantage vital de la mycorhize : eau et minéraux du sol contre glucides issus de la photosynthèse."
+
+  - id: c4-svt-nutrition-et-organisation-des-etres-vivants-q0022
+    concept_id: "symbioses-mycorhizes-et-nodosites"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Quel avantage nutritif procurent les **bactéries *Rhizobium*** logées dans les **nodosités** racinaires des légumineuses (pois, lentille, trèfle, luzerne) ?"
+    choices:
+      - "Elles captent le diazote de l'air (\\(\\text{N}_2\\)) et le transforment en éléments azotés utilisables par la plante pour grandir."
+      - "Elles éclairent les racines sous terre afin d'y déclencher la photosynthèse."
+      - "Elles transforment les cailloux calcaires en dioxygène respirable pour les feuilles."
+      - "Elles fabriquent une toxine qui empêche toute entrée d'eau dans la racine."
+    answer_index: 0
+    explanation: "Les plantes ne savent pas utiliser directement le diazote gazeux \\(\\text{N}_2\\) de l'air : seules ces bactéries symbiotiques le convertissent en azote assimilable, en échange de sucres."
+
+  - id: c4-svt-nutrition-et-organisation-des-etres-vivants-q0023
+    concept_id: "symbioses-mycorhizes-et-nodosites"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Pourquoi de nombreux agriculteurs cultivent-ils du trèfle, de la luzerne ou des féveroles entre deux cultures de céréales (rotation des cultures) ?"
+    choices:
+      - "Pour assécher complètement le sol avant de semer le blé."
+      - "Pour stériliser la terre en éliminant tous les vers de terre et micro-organismes."
+      - "Pour empêcher définitivement la formation de mycorhizes dans le champ."
+      - "Pour enrichir naturellement le sol en composés azotés grâce aux nodosités et réduire ainsi l'épandage d'engrais chimiques."
+    answer_index: 3
+    explanation: "Les légumineuses à nodosités enrichissent durablement les sols agricoles en azote assimilable, ce qui limite les coûts et les pollutions liés aux engrais azotés de synthèse."
+
+  - id: c4-svt-nutrition-et-organisation-des-etres-vivants-q0024
+    concept_id: "symbioses-mycorhizes-et-nodosites"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Quel point commun fonctionnel relie les **mycorhizes / nodosités** d'une plante et le **microbiote intestinal** d'un mammifère herbivore comme la vache ?"
+    choices:
+      - "Ce sont des infections graves qu'il faut systématiquement éliminer avec des antibiotiques et des fongicides."
+      - "Ce sont des symbioses nutritionnelles où des micro-organismes rendent accessibles des ressources nutritives en échange d'un abri et de matière organique."
+      - "Ces micro-organismes remplacent entièrement le cœur chez la vache et le xylème chez la plante."
+      - "Ils transforment tous deux les animaux et les champignons en organismes autotrophes photosynthétiques."
+    answer_index: 1
+    explanation: "Tant au niveau des racines végétales que dans le tube digestif animal, la coopération symbiotique avec des micro-organismes améliore l'acquisition des éléments nutritifs."

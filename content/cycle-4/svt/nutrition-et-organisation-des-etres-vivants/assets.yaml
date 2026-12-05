@@ -1,0 +1,44 @@
+schema_version: 1
+assets:
+  - asset_id: photosynthese
+    filename: c4-svt-nutrition-et-organisation-des-etres-vivants--photosynthese.webp
+    width: 1280
+    height: 1778
+    sha256: 8a3c6be1ceb02a113c6841e8a9386e37b9a8d7a907513994a22439a4ace9621d
+    commons_title: File:Photosynthèse fr.svg
+    source_url: https://commons.wikimedia.org/wiki/File:Photosynth%C3%A8se_fr.svg
+    license_spdx: CC-BY-SA-4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0
+    author: 'At09kg : original Wattcle : vector graphics'
+    title: Photosynthèse fr
+    modifications_note: Rendu Wikimedia Commons (SVG langfr 1280 px) converti en WebP (qualité 85) sans modification éditoriale.
+    has_labels: true
+    hitl_verified: true
+  - asset_id: coupe-feuille
+    filename: c4-svt-nutrition-et-organisation-des-etres-vivants--coupe-feuille.webp
+    width: 1280
+    height: 854
+    sha256: 4a0e3b0627f73b0e865fc5316d451ba29d0b5b70e4287f0a87c2dd73f4333e57
+    commons_title: File:Leaf Structure-fr.svg
+    source_url: https://commons.wikimedia.org/wiki/File:Leaf_Structure-fr.svg
+    license_spdx: CC-BY-SA-3.0
+    license_url: https://creativecommons.org/licenses/by-sa/3.0
+    author: 'Leaf_Structure.svg: Zephyris derivative work: M0tty'
+    title: Leaf Structure-fr
+    modifications_note: Rendu Wikimedia Commons (SVG langfr 1280 px) converti en WebP (qualité 75) sans modification éditoriale.
+    has_labels: true
+    hitl_verified: true
+  - asset_id: nodosite-luzerne
+    filename: c4-svt-nutrition-et-organisation-des-etres-vivants--nodosite-luzerne.webp
+    width: 1280
+    height: 849
+    sha256: 09541be9a23180e8fe652aeba60a8d1d46244cd1b8167b6dca5946cad034bae4
+    commons_title: File:Bilobed root nodule on Medicago truncatula A17.JPG
+    source_url: https://commons.wikimedia.org/wiki/File:Bilobed_root_nodule_on_Medicago_truncatula_A17.JPG
+    license_spdx: CC-BY-SA-3.0
+    license_url: https://creativecommons.org/licenses/by-sa/3.0
+    author: Ninjatacoshell
+    title: Bilobed root nodule on Medicago truncatula A17
+    modifications_note: Rendu Wikimedia Commons (vignette 1280 px) converti en WebP (qualité 85) sans modification éditoriale.
+    has_labels: false
+    hitl_verified: true

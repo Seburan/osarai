@@ -1,0 +1,44 @@
+schema_version: 1
+assets:
+  - asset_id: grain-de-ble
+    filename: c4-svt-regimes-et-equilibre-alimentaire--grain-de-ble.webp
+    width: 1280
+    height: 1396
+    sha256: 78a8b80411aaeba8ba75d90c912a8d44cab8162a36fa20fa80db8e89cf4dbaf9
+    commons_title: File:Informations-nutritionnelles-grain-de-blé.svg
+    source_url: https://commons.wikimedia.org/wiki/File:Informations-nutritionnelles-grain-de-bl%C3%A9.svg
+    license_spdx: CC-BY-SA-3.0
+    license_url: https://creativecommons.org/licenses/by-sa/3.0
+    author: Jkwchui, Jon C
+    title: Informations-nutritionnelles-grain-de-blé
+    modifications_note: Rendu Wikimedia Commons (SVG langfr 1280 px) converti en WebP (qualité 85) sans modification éditoriale.
+    has_labels: true
+    hitl_verified: true
+  - asset_id: abaque-imc
+    filename: c4-svt-regimes-et-equilibre-alimentaire--abaque-imc.webp
+    width: 1280
+    height: 1024
+    sha256: 247250c43d2c47a7d6ac7f33c28544d893f216c4ea4b87235c69363a4880ddde
+    commons_title: File:Abaque, Indice de Masse Corporelle.png
+    source_url: https://commons.wikimedia.org/wiki/File:Abaque,_Indice_de_Masse_Corporelle.png
+    license_spdx: CC-PDM-1.0
+    license_url: https://creativecommons.org/publicdomain/mark/1.0/
+    author: Vi..Cult...
+    title: Abaque, Indice de Masse Corporelle
+    modifications_note: Rendu Wikimedia Commons (original 1280 px) converti en WebP (qualité 65) sans modification éditoriale.
+    has_labels: true
+    hitl_verified: true
+  - asset_id: nutri-score
+    filename: c4-svt-regimes-et-equilibre-alimentaire--nutri-score.webp
+    width: 1280
+    height: 694
+    sha256: 2a5d0381a127c4a9f503616134f07b802fbba8dd5bea4271ba39480d2b36846a
+    commons_title: File:Nutri-score-A.svg
+    source_url: https://commons.wikimedia.org/wiki/File:Nutri-score-A.svg
+    license_spdx: CC-PDM-1.0
+    license_url: https://creativecommons.org/publicdomain/mark/1.0/
+    author: https://fr.openfoodfacts.org/
+    title: Nutri-score-A
+    modifications_note: Rendu Wikimedia Commons (SVG langfr 1280 px) converti en WebP (qualité 85) sans modification éditoriale.
+    has_labels: true
+    hitl_verified: true

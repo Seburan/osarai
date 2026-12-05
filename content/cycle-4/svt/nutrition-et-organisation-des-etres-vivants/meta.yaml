@@ -1,0 +1,99 @@
+schema_version: 2
+cycle: "cycle-4"
+subject: "svt"
+subject_code: "svt"
+theme_slug: "nutrition-et-organisation-des-etres-vivants"
+title: "La nutrition des animaux et des plantes chlorophylliennes"
+reperes_levels:
+  - "5eme"
+scope_exclusions:
+  - "Phases photochimique et non photochimique de la photosynthèse, cycle de Calvin et structure fine des chloroplastes (Lycée)."
+  - "Potentiel hydrique et mécanismes moléculaires du chargement phloémien."
+curriculum_sha256: "94273470a3cc7bf7f7dd1651a0ba845718ac80b3673ef677e3656d0fae870fcd"
+qa_status: "hitl_verified"
+key_concepts:
+  - concept_id: "prelevements-racines-et-stomates"
+    label: "Prélèvements nutritifs de la plante : poils absorbants des racines et stomates des feuilles"
+    reperes_level: "5eme"
+  - concept_id: "photosynthese-et-mise-en-reserve"
+    label: "Production de matière organique par photosynthèse à la lumière et stockage dans des organes de réserve"
+    reperes_level: "5eme"
+  - concept_id: "circulation-seve-brute-et-elaboree"
+    label: "Transport interne chez les végétaux : sève brute et sève élaborée dans les vaisseaux conducteurs"
+    reperes_level: "5eme"
+  - concept_id: "besoins-nutritifs-animaux-et-vegetaux"
+    label: "Comparaison des besoins nutritifs des plantes chlorophylliennes et des animaux, et respiration cellulaire"
+    reperes_level: "5eme"
+  - concept_id: "comparaison-transports-internes-vivant"
+    label: "Comparaison des systèmes de transport internes chez les végétaux et chez les animaux"
+    reperes_level: "5eme"
+  - concept_id: "symbioses-mycorhizes-et-nodosites"
+    label: "Interactions nutritionnelles avec des micro-organismes : mycorhizes, nodosités et microbiotes"
+    reperes_level: "5eme"
+sources_used:
+  - title: Photosynthèse — Vikidia
+    url: https://fr.vikidia.org/wiki/Photosynth%C3%A8se
+    source_domain: fr.vikidia.org
+    authors_or_history_url: https://fr.vikidia.org/wiki/Special:History/Photosynth%C3%A8se
+    license_spdx: CC-BY-SA-3.0
+    license_url: https://creativecommons.org/licenses/by-sa/3.0/
+    revision_or_date: '2564398'
+  - title: Feuille — Vikidia
+    url: https://fr.vikidia.org/wiki/Feuille
+    source_domain: fr.vikidia.org
+    authors_or_history_url: https://fr.vikidia.org/wiki/Special:History/Feuille
+    license_spdx: CC-BY-SA-3.0
+    license_url: https://creativecommons.org/licenses/by-sa/3.0/
+    revision_or_date: '2553913'
+  - title: Racine (botanique) — Vikidia
+    url: https://fr.vikidia.org/wiki/Racine_(botanique)
+    source_domain: fr.vikidia.org
+    authors_or_history_url: https://fr.vikidia.org/wiki/Special:History/Racine_(botanique)
+    license_spdx: CC-BY-SA-3.0
+    license_url: https://creativecommons.org/licenses/by-sa/3.0/
+    revision_or_date: '2210434'
+  - title: Symbiose — Vikidia
+    url: https://fr.vikidia.org/wiki/Symbiose
+    source_domain: fr.vikidia.org
+    authors_or_history_url: https://fr.vikidia.org/wiki/Special:History/Symbiose
+    license_spdx: CC-BY-SA-3.0
+    license_url: https://creativecommons.org/licenses/by-sa/3.0/
+    revision_or_date: '2318033'
+  - title: Sève — Wikipédia
+    url: https://fr.wikipedia.org/wiki/S%C3%A8ve
+    source_domain: fr.wikipedia.org
+    authors_or_history_url: https://fr.wikipedia.org/wiki/Special:History/S%C3%A8ve
+    license_spdx: CC-BY-SA-4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0/deed.fr
+    revision_or_date: '240106517'
+  - title: Poil racinaire — Wikipédia
+    url: https://fr.wikipedia.org/wiki/Poil_racinaire
+    source_domain: fr.wikipedia.org
+    authors_or_history_url: https://fr.wikipedia.org/wiki/Special:History/Poil_racinaire
+    license_spdx: CC-BY-SA-4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0/deed.fr
+    revision_or_date: '220094073'
+  - title: Stomate — Wikipédia
+    url: https://fr.wikipedia.org/wiki/Stomate
+    source_domain: fr.wikipedia.org
+    authors_or_history_url: https://fr.wikipedia.org/wiki/Special:History/Stomate
+    license_spdx: CC-BY-SA-4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0/deed.fr
+    revision_or_date: '239038465'
+  - title: Nodosité — Wikipédia
+    url: https://fr.wikipedia.org/wiki/Nodosit%C3%A9
+    source_domain: fr.wikipedia.org
+    authors_or_history_url: https://fr.wikipedia.org/wiki/Special:History/Nodosit%C3%A9
+    license_spdx: CC-BY-SA-4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0/deed.fr
+    revision_or_date: '237712430'
+  - title: Système circulatoire — Wikipédia
+    url: https://fr.wikipedia.org/wiki/Syst%C3%A8me_circulatoire
+    source_domain: fr.wikipedia.org
+    authors_or_history_url: https://fr.wikipedia.org/wiki/Special:History/Syst%C3%A8me_circulatoire
+    license_spdx: CC-BY-SA-4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0/deed.fr
+    revision_or_date: '232368204'
+last_card_seq: 24
+last_quiz_seq: 24
+retired_ids: []

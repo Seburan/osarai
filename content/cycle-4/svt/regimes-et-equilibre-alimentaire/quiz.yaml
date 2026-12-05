@@ -1,0 +1,333 @@
+schema_version: 1
+questions:
+  - id: c4-svt-regimes-et-equilibre-alimentaire-q0001
+    concept_id: "constituants-et-roles-des-aliments"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Parmi les listes suivantes, laquelle regroupe uniquement des constituants alimentaires qui **fournissent de l'énergie** (en \\(\\text{kJ}\\)) à nos cellules ?"
+    choices:
+      - "Les glucides, les lipides et les protéines."
+      - "L'eau, les sels minéraux et la vitamine C."
+      - "Les fibres végétales, le calcium et l'eau pure."
+      - "Le fer, le sel de cuisine et les vitamines du groupe B."
+    answer_index: 0
+    explanation: "Seuls les trois macronutriments organiques (glucides, lipides, protéines) apportent de l'énergie ; l'eau, les vitamines, les sels minéraux et les fibres sont vitaux mais n'apportent pas de kilojoules."
+
+  - id: c4-svt-regimes-et-equilibre-alimentaire-q0002
+    concept_id: "constituants-et-roles-des-aliments"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Quel rôle principal jouent les aliments riches en **protéines** (œufs, poissons, lentilles, viandes) et en **calcium** (produits laitiers) chez une élève de 5ème en pleine croissance ?"
+    choices:
+      - "Un rôle uniquement hydratant remplaçant l'eau de boisson."
+      - "Un rôle de colorant naturel de la peau sans utilité pour les cellules."
+      - "Un rôle bâtisseur permettant de construire et renouveler les muscles, les cellules et les os."
+      - "Un rôle purement décoratif sans passage dans le sang lors de l'absorption."
+    answer_index: 2
+    explanation: "Les protéines fournissent les matériaux de construction des cellules et des muscles, tandis que le calcium (aidé par la vitamine D) minéralise et solidifie le squelette."
+
+  - id: c4-svt-regimes-et-equilibre-alimentaire-q0003
+    concept_id: "constituants-et-roles-des-aliments"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "D'après ce tableau nutritionnel du grain de blé (en \\(\\text{g}\\) pour \\(100\\,\\text{g}\\)), quel constituant énergétique majoritaire de l'**albumen** (\\(79\\,\\text{g}\\) pour \\(100\\,\\text{g}\\) de farine blanche) est masqué par **`?`** en tête de colonne ?"
+    choices:
+      - "Le chlorure de sodium (sel)."
+      - "Les glucides (principalement sous forme d'amidon)."
+      - "L'eau liquide."
+      - "La vitamine C."
+    answer_index: 1
+    explanation: "L'albumen du blé (qui donne la farine blanche) contient 79 g de glucides (amidon) pour 100 g, ce qui fait du pain et des pâtes des féculents à rôle énergétique durable."
+    asset_id: "grain-de-ble"
+    asset_role: "front_occluded"
+    occlusions:
+      - id: "q-occ-glucides"
+        x: 20.8
+        y: 68.4
+        w: 10.2
+        h: 3.2
+        role: "target"
+        badge: "?"
+
+  - id: c4-svt-regimes-et-equilibre-alimentaire-q0004
+    concept_id: "constituants-et-roles-des-aliments"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Sachant qu'\\(1\\,\\text{g}\\) de glucides ou de protéines fournit \\(17\\,\\text{kJ}\\) et qu'\\(1\\,\\text{g}\\) de lipides fournit \\(38\\,\\text{kJ}\\), quelle est la valeur énergétique approximative d'un yaourt nature contenant \\(5\\,\\text{g}\\) de glucides, \\(4\\,\\text{g}\\) de protéines et \\(3\\,\\text{g}\\) de lipides ?"
+    choices:
+      - "Environ \\(12\\,\\text{kJ}\\), car chaque gramme d'aliment apporte toujours \\(1\\,\\text{kJ}\\)."
+      - "Environ \\(456\\,\\text{kJ}\\), car tous les constituants valent \\(38\\,\\text{kJ/g}\\)."
+      - "Exactement \\(0\\,\\text{kJ}\\), car les produits laitiers ne contiennent que du calcium."
+      - "Environ \\(267\\,\\text{kJ}\\) (soit \\(5 \\times 17 + 4 \\times 17 + 3 \\times 38\\))."
+    answer_index: 3
+    explanation: "On additionne l'énergie des glucides (\\(85\\,\\text{kJ}\\)), des protéines (\\(68\\,\\text{kJ}\\)) et des lipides (\\(114\\,\\text{kJ}\\)), soit \\(267\\,\\text{kJ}\\) (environ \\(64\\,\\text{kcal}\\)) ; l'eau et le calcium restants valent \\(0\\,\\text{kJ}\\)."
+
+  - id: c4-svt-regimes-et-equilibre-alimentaire-q0005
+    concept_id: "familles-aliments-et-rythme-des-repas"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Quelle est la **seule boisson indispensable** dont l'organisme a besoin quotidiennement à volonté pour compenser ses pertes (urines, transpiration, respiration) ?"
+    choices:
+      - "Les sodas aux extraits végétaux."
+      - "Les boissons énergisantes sucrées."
+      - "L'eau."
+      - "Le sirop de fruits dilué."
+    answer_index: 2
+    explanation: "Seule l'eau pure hydrate l'organisme sans apporter ni sucres rapides superflus, ni acidité agressive pour l'émail dentaire, ni excitants."
+
+  - id: c4-svt-regimes-et-equilibre-alimentaire-q0006
+    concept_id: "familles-aliments-et-rythme-des-repas"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Parmi ces quatre propositions de **petit-déjeuner** avant une matinée de cours et d'EPS en 5ème, laquelle est la plus équilibrée et rassasiante ?"
+    choices:
+      - "Du pain complet avec un peu de beurre, un yaourt nature, une orange entière et un grand verre d'eau."
+      - "Un grand verre de soda glacé et trois poignées de bonbons gélifiés."
+      - "Rien du tout au réveil, puis deux paquets de chips grignotés en cachette à \\(10\\,\\text{h}\\)."
+      - "Trois croissants au beurre accompagnés d'un bol de pâte à tartiner chocolatée sans boisson."
+    answer_index: 0
+    explanation: "Ce repas réunit un féculent (énergie durable), un produit laitier (protéines et calcium), un fruit frais entier (vitamines et fibres) et de l'eau pour l'hydratation."
+
+  - id: c4-svt-regimes-et-equilibre-alimentaire-q0007
+    concept_id: "familles-aliments-et-rythme-des-repas"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Pourquoi les nutritionnistes déconseillent-ils le **grignotage fréquent** de produits sucrés ou gras entre les repas principaux ?"
+    choices:
+      - "Parce que l'estomac se ferme hermétiquement à clé en dehors de midi et de \\(20\\,\\text{h}\\)."
+      - "Parce que les vitamines des fruits deviennent toxiques si elles sont mangées à \\(16\\,\\text{h}\\)."
+      - "Parce que boire de l'eau entre les repas fait grossir immédiatement."
+      - "Parce qu'il ajoute des apports énergétiques superflus qui déséquilibrent la ration quotidienne et favorisent les caries dentaires."
+    answer_index: 3
+    explanation: "Le grignotage répété apporte souvent beaucoup de sucres rapides et de graisses cachées sans faim réelle et maintient une acidité buccale propice aux caries."
+
+  - id: c4-svt-regimes-et-equilibre-alimentaire-q0008
+    concept_id: "familles-aliments-et-rythme-des-repas"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Un élève pense bien faire en supprimant **toutes les matières grasses et tous les féculents** de ses repas pendant un mois. Pourquoi est-ce une erreur nutritionnelle ?"
+    choices:
+      - "Parce que les féculents sont l'unique source de vitamine C de notre alimentation."
+      - "Parce que l'organisme manquera d'énergie durable (amidon) et d'acides gras essentiels indispensables au cerveau et aux membranes cellulaires."
+      - "Parce que seuls le beurre et l'huile contiennent du calcium pour faire grandir les os."
+      - "Parce que sans féculents, l'eau ne peut plus traverser la paroi de l'intestin grêle."
+    answer_index: 1
+    explanation: "Équilibrer son alimentation ne consiste jamais à bannir une famille utile, mais à privilégier les féculents complets et des matières grasses végétales variées en quantité modérée."
+
+  - id: c4-svt-regimes-et-equilibre-alimentaire-q0009
+    concept_id: "besoins-energetiques-apports-et-depenses"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Deux jumelles de 5ème ont exactement le même âge et la même taille : Léa passe son mercredi assise devant un écran, tandis que Chloé fait deux heures de natation. Comment se comparent leurs **besoins énergétiques** ce jour-là ?"
+    choices:
+      - "Léa a besoin de plus d'énergie car réfléchir devant un écran consomme plus que nager."
+      - "Chloé a besoin de davantage d'énergie car l'effort musculaire augmente fortement ses dépenses énergétiques."
+      - "Leurs besoins sont strictement identiques puisqu'elles ont le même âge."
+      - "Chloé n'a besoin d'aucun aliment énergétique car l'eau de la piscine nourrit ses muscles."
+    answer_index: 1
+    explanation: "Lors d'un effort physique, les muscles consomment beaucoup plus de glucose et de dioxygène : la dépense énergétique quotidienne augmente donc nettement avec l'activité sportive."
+
+  - id: c4-svt-regimes-et-equilibre-alimentaire-q0010
+    concept_id: "besoins-energetiques-apports-et-depenses"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Pourquoi un adolescent de \\(15\\) ans a-t-il en moyenne des besoins énergétiques et protéiques plus élevés qu'un adulte sédentaire de \\(45\\) ans de même taille ?"
+    choices:
+      - "Parce que l'adulte ne respire plus de dioxygène la nuit."
+      - "Parce que les enzymes digestives d'un adolescent détruisent la moitié des aliments."
+      - "Parce que l'adolescent ne stocke jamais de réserves dans son foie."
+      - "Parce qu'en plus du fonctionnement de ses organes, l'adolescent construit de nouveaux tissus lors de sa croissance."
+    answer_index: 3
+    explanation: "La poussée de croissance à la puberté exige un supplément d'énergie et de matériaux bâtisseurs (protéines, calcium, fer) pour former les os et les muscles."
+
+  - id: c4-svt-regimes-et-equilibre-alimentaire-q0011
+    concept_id: "besoins-energetiques-apports-et-depenses"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Au cours d'une journée, un adulte sédentaire dépense \\(8\\,500\\,\\text{kJ}\\) et consomme des repas totalisant \\(11\\,500\\,\\text{kJ}\\). Si cette situation se répète chaque jour, que se passe-t-il ?"
+    choices:
+      - "Le surplus quotidien de \\(3\\,000\\,\\text{kJ}\\) est mis en réserve sous forme de graisses, entraînant une prise de masse corporelle."
+      - "Le surplus de \\(3\\,000\\,\\text{kJ}\\) s'évapore intégralement par la peau sans aucun effet sur le corps."
+      - "L'organisme détruit spontanément ses muscles pour compenser l'excès d'énergie."
+      - "La personne perd rapidement du poids car ses apports dépassent ses dépenses."
+    answer_index: 0
+    explanation: "Un bilan énergétique durablement positif (apports > dépenses) conduit au stockage de l'excédent énergétique dans le tissu adipeux."
+
+  - id: c4-svt-regimes-et-equilibre-alimentaire-q0012
+    concept_id: "besoins-energetiques-apports-et-depenses"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Lors d'une randonnée hivernale en montagne par \\(0\\,^\\circ\\text{C}\\), pourquoi les dépenses énergétiques d'un randonneur augmentent-elles doublement par rapport à une journée assise à \\(20\\,^\\circ\\text{C}\\) ?"
+    choices:
+      - "À cause du poids du sac uniquement, le froid diminuant au contraire les besoins du corps."
+      - "Parce que l'air froid contient deux fois moins de dioxygène qu'en plaine."
+      - "En raison à la fois du travail musculaire de la marche en pente et de la thermorégulation pour maintenir le corps à \\(37\\,^\\circ\\text{C}\\)."
+      - "Parce que la neige empêche toute absorption intestinale du glucose."
+    answer_index: 2
+    explanation: "L'organisme dépense de l'énergie supplémentaire à la fois pour contracter les muscles locomoteurs et pour produire de la chaleur afin de conserver sa température interne à \\(37\\,^\\circ\\text{C}\\)."
+
+  - id: c4-svt-regimes-et-equilibre-alimentaire-q0013
+    concept_id: "diversite-des-regimes-alimentaires"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Comment qualifie-t-on le régime alimentaire d'un animal comme le **renard**, l'**ours brun** ou l'**être humain**, capable de consommer des aliments d'origine végétale et animale ?"
+    choices:
+      - "Un régime autotrophe."
+      - "Un régime strictement herbivore."
+      - "Un régime strictement insectivore."
+      - "Un régime omnivore."
+    answer_index: 3
+    explanation: "Un omnivore consomme des aliments variés d'origine à la fois végétale et animale (tout en restant hétérotrophe, contrairement aux plantes vertes autotrophes)."
+
+  - id: c4-svt-regimes-et-equilibre-alimentaire-q0014
+    concept_id: "diversite-des-regimes-alimentaires"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Dans la cuisine indienne (*dhal* de lentilles et riz), mexicaine (haricots rouges et galette de maïs) ou maghrébine (pois chiches et semoule de blé), quel est l'intérêt nutritionnel d'associer **céréales et légumineuses** ?"
+    choices:
+      - "Supprimer totalement tout apport de glucides complexes au cours du repas."
+      - "Obtenir un apport complet en protéines végétales complémentaires tout en bénéficiant de fibres et de minéraux."
+      - "Fabriquer directement de la vitamine \\(\\text{B}_{12}\\) et de la vitamine D en grande quantité."
+      - "Remplacer intégralement le besoin quotidien de boire de l'eau."
+    answer_index: 1
+    explanation: "L'association d'une céréale et d'une légumineuse réunit l'ensemble des acides aminés indispensables et illustre comment des régimes culturels variés couvrent les mêmes besoins humains."
+
+  - id: c4-svt-regimes-et-equilibre-alimentaire-q0015
+    concept_id: "diversite-des-regimes-alimentaires"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Une personne adoptant un régime **végétalien strict** (sans viande, ni poisson, ni œufs, ni laitages) doit impérativement surveiller et compléter un micronutriment absent des végétaux. Lequel ?"
+    choices:
+      - "L'amidon."
+      - "Les fibres alimentaires."
+      - "La vitamine \\(\\text{B}_{12}\\) (ainsi que la vigilance sur le fer et le calcium)."
+      - "La vitamine C."
+    answer_index: 2
+    explanation: "Les végétaux sont riches en fibres, amidon et vitamine C, mais dépourvus de vitamine \\(\\text{B}_{12}\\) biodisponible, indispensable au système nerveux et à la formation des globules rouges."
+
+  - id: c4-svt-regimes-et-equilibre-alimentaire-q0016
+    concept_id: "diversite-des-regimes-alimentaires"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "En observant un crâne de mammifère muni d'incisives coupantes, d'une **barre sans canines** et de larges **molaires plates à crêtes d'émail**, quel régime alimentaire peut-on déduire ?"
+    choices:
+      - "Un régime phytophage (herbivore), adapté au broyage prolongé des herbes et feuilles."
+      - "Un régime strictement piscivore adapté à la capture de proies glissantes."
+      - "Un régime carnivore de félin chasseur."
+      - "Un régime hématophage (se nourrissant de sang)."
+    answer_index: 0
+    explanation: "L'absence de crocs (barre ou diastème) et la présence de larges molaires râpeuses caractérisent la denture broyeuse des mammifères herbivores (chevreuil, vache, lapin)."
+
+  - id: c4-svt-regimes-et-equilibre-alimentaire-q0017
+    concept_id: "carences-et-exces-alimentaires-sante"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Au XVIIIe siècle, le médecin écossais **James Lind** a guéri des marins atteints du **scorbut** (saignements des gencives, déchaussement des dents, grande fatigue) en ajoutant des citrons et des oranges à leur ration. Quelle était la cause de cette maladie ?"
+    choices:
+      - "Une carence en vitamine C liée à l'absence de fruits et légumes frais à bord."
+      - "Un excès d'eau potable et de protéines de poisson pendant la traversée."
+      - "Une allergie au sel marin présent dans l'air océanique."
+      - "Un manque d'obscurité empêchant les marins de faire la photosynthèse."
+    answer_index: 0
+    explanation: "Les biscuits secs et viandes salées embarqués sur les navires étaient dépourvus de vitamine C ; l'apport d'agrumes frais corrigeait cette carence."
+
+  - id: c4-svt-regimes-et-equilibre-alimentaire-q0018
+    concept_id: "carences-et-exces-alimentaires-sante"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Quelles conséquences majeures sur la santé sont directement associées à l'**obésité** et à la surconsommation chronique de produits très sucrés, gras et salés ?"
+    choices:
+      - "L'apparition du scorbut et du rachitisme par manque d'énergie."
+      - "Une augmentation de la taille des poumons et une disparition totale des bactéries buccales."
+      - "Un risque accru de diabète de type 2, d'hypertension artérielle et de maladies cardiovasculaires."
+      - "La transformation automatique des graisses en calcium dans les os."
+    answer_index: 2
+    explanation: "L'excès de masse grasse et les déséquilibres en sucres, graisses saturées et sel favorisent le diabète de type 2 ainsi que l'atteinte du cœur et des artères."
+
+  - id: c4-svt-regimes-et-equilibre-alimentaire-q0019
+    concept_id: "carences-et-exces-alimentaires-sante"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "En utilisant cet abaque de l'**IMC**, dans quelle catégorie (dont l'intitulé en vert clair est masqué par **`?`**) se situe un adulte mesurant **\\(1,75\\,\\text{m}\\)** pour une masse de **\\(70\\,\\text{kg}\\)** (\\(\\text{IMC} \\approx 23\\)) ?"
+    choices:
+      - "Obésité sévère."
+      - "Dénutrition."
+      - "Obésité modérée."
+      - "Corpulence normale."
+    answer_index: 3
+    explanation: "À l'intersection de la ligne 1,75 m et de la colonne 70 kg, on lit un IMC arrondi de 23 situé dans la bande verte correspondant à une corpulence normale (IMC entre 18,5 et 25)."
+    asset_id: "abaque-imc"
+    asset_role: "front_occluded"
+    occlusions:
+      - id: "q-occ-corpulence-normale"
+        x: 40.0
+        y: 90.8
+        w: 21.0
+        h: 4.0
+        role: "target"
+        badge: "?"
+
+  - id: c4-svt-regimes-et-equilibre-alimentaire-q0020
+    concept_id: "carences-et-exces-alimentaires-sante"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Les Indiens Pimas vivant traditionnellement d'agriculture physique au Mexique présentent très peu d'obésité et de diabète, alors que les Pimas d'Arizona ayant adopté une alimentation industrielle hypercalorique et un mode de vie sédentaire sont très touchés. Que montre cette comparaison ?"
+    choices:
+      - "Que le mode de vie (alimentation et activité physique) influence fortement l'apparition de l'obésité et du diabète."
+      - "Que l'obésité ne dépend jamais de l'alimentation ni de l'activité physique."
+      - "Que l'agriculture physique provoque systématiquement des carences mortelles en glucides."
+      - "Que boire de l'eau en Arizona suffit à déclencher le diabète de type 2."
+    answer_index: 0
+    explanation: "À patrimoine génétique très proche, le passage à une alimentation trop riche combinée à la sédentarité multiplie les cas d'obésité et de diabète : l'environnement et les habitudes de vie jouent un rôle déterminant."
+
+  - id: c4-svt-regimes-et-equilibre-alimentaire-q0021
+    concept_id: "etiquettes-nutritionnelles-et-prevention"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Que signifie un **Nutri-Score `A`** (vert foncé) affiché sur la face avant d'un emballage alimentaire par rapport à un produit similaire classé **`D`** ou **`E`** ?"
+    choices:
+      - "Que le produit A est garanti sans aucune calorie ni aucun glucide."
+      - "Que le produit A est un médicament vendu uniquement en pharmacie."
+      - "Que le produit A présente une meilleure qualité nutritionnelle globale pour \\(100\\,\\text{g}\\) (plus de fibres/fruits/protéines, moins de sucres, sel et graisses saturées)."
+      - "Que le produit A peut remplacer tous les autres aliments sans jamais varier ses repas."
+    answer_index: 2
+    explanation: "Le Nutri-Score synthétise l'équilibre nutritionnel pour 100 g afin d'aider à choisir le produit le plus favorable au sein d'un même rayon."
+
+  - id: c4-svt-regimes-et-equilibre-alimentaire-q0022
+    concept_id: "etiquettes-nutritionnelles-et-prevention"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Sur deux boîtes de céréales du petit-déjeuner, le paquet X affiche *« \\(9\\,\\text{g}\\) de sucres par portion de \\(30\\,\\text{g}\\) »* et le paquet Y affiche *« \\(16\\,\\text{g}\\) de sucres pour \\(100\\,\\text{g}\\) »*. Lequel est en réalité **le plus sucré** ?"
+    choices:
+      - "Le paquet X, car \\(9\\,\\text{g}\\) dans \\(30\\,\\text{g}\\) équivaut à environ \\(30\\,\\text{g}\\) de sucres pour \\(100\\,\\text{g}\\), soit presque le double du paquet Y !"
+      - "Le paquet Y, car le nombre \\(16\\) écrit sur la boîte est supérieur au nombre \\(9\\)."
+      - "Les deux paquets ont exactement la même teneur en sucres."
+      - "Il est impossible de comparer une portion de \\(30\\,\\text{g}\\) et une masse de \\(100\\,\\text{g}\\)."
+    answer_index: 0
+    explanation: "Ramené à 100 g, le paquet X contient environ 30 % de sucres contre 16 % pour le paquet Y : comparer « par portion » est trompeur si l'on ne revient pas à 100 g."
+
+  - id: c4-svt-regimes-et-equilibre-alimentaire-q0023
+    concept_id: "etiquettes-nutritionnelles-et-prevention"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Sur l'étiquette d'un pot de pâte à tartiner, la liste des ingrédients commence ainsi : *« Sucre, huile de palme, noisettes (\\(13\\,\\%\\)), lait écrémé en poudre, cacao maigre (\\(7,4\\,\\%\\))… »*. Que peut-on en conclure avec certitude ?"
+    choices:
+      - "Les noisettes et le cacao constituent plus des trois quarts de la masse du pot."
+      - "Le sucre puis l'huile de palme sont les deux ingrédients les plus abondants en masse dans ce produit."
+      - "Ce produit ne contient aucun lipide puisqu'il contient du lait écrémé."
+      - "Les ingrédients sont rangés par ordre alphabétique inversé."
+    answer_index: 1
+    explanation: "La réglementation impose de lister les ingrédients par ordre décroissant de poids : le sucre arrive premier et l'huile deuxième, loin devant les noisettes (13 %)."
+
+  - id: c4-svt-regimes-et-equilibre-alimentaire-q0024
+    concept_id: "etiquettes-nutritionnelles-et-prevention"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Quelle combinaison d'habitudes quotidiennes résume le mieux la prévention durable des déséquilibres nutritionnels à l'adolescence ?"
+    choices:
+      - "Sauter un repas sur deux, boire uniquement des sodas « zéro » et éviter tout effort physique."
+      - "Prendre des comprimés multivitaminés à la place des fruits et légumes tout en mangeant des plats ultra-transformés."
+      - "Peser chaque aliment au gramme près en supprimant définitivement le pain, le riz et les produits laitiers."
+      - "Prendre des repas variés et réguliers riches en produits bruts (fruits, légumes, féculents complets, légumineuses), boire de l'eau et bouger chaque jour."
+    answer_index: 3
+    explanation: "La santé nutritionnelle repose sur la variété alimentaire (aliments peu transformés), l'hydratation à l'eau, la régularité des repas et l'activité physique quotidienne."

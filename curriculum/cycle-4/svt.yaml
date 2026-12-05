@@ -58,6 +58,19 @@ themes:
       - "Mémorisation exhaustive de toutes les glandes digestives annexes et classification figée des groupes d'aliments."
       - "Étude médicale des troubles des comportements alimentaires (boulimie, anorexie mentale)."
 
+  - theme_slug: "regimes-et-equilibre-alimentaire"
+    title: "Régimes et équilibre alimentaire"
+    macro_theme_bo: "Le corps humain et la santé"
+    reperes_levels: ["5eme"]
+    attendus_bo:
+      - "Relier la nature et la composition des aliments (glucides, lipides, protéines, eau, sels minéraux, vitamines, fibres) à leurs rôles qualitatifs (bâtisseur, énergétique, fonctionnel) et à leurs apports quantitatifs en énergie pour couvrir les besoins nutritionnels de l'organisme."
+      - "Identifier les facteurs faisant varier les besoins énergétiques quotidiens (âge et croissance, sexe, activité physique) et comparer la diversité des régimes alimentaires (cultures du monde, régimes omnivore ou végétarien, régimes animaux)."
+      - "Expliquer les conséquences sur la santé des déséquilibres alimentaires par carence ou par excès (sous-alimentation, carences vitaminiques ou minérales, surpoids, obésité, maladies cardiovasculaires, diabète, caries) et exploiter les étiquettes nutritionnelles pour adopter des choix responsables."
+    scope_exclusions:
+      - "Mémorisation d'une classification figée unique des grands groupes d'aliments."
+      - "Étude médicale et psychiatrique des troubles des comportements alimentaires (TCA : boulimie, anorexie mentale)."
+      - "Formules chimiques développées des biomolécules, calcul biochimique du métabolisme basal et régulation hormonale de la glycémie par l'insuline et le glucagon (Lycée)."
+
   - theme_slug: "circulation-sanguine-et-effort-musculaire"
     title: "La circulation sanguine et l'adaptation à l'effort"
     macro_theme_bo: "Le corps humain et la santé"

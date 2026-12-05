@@ -33,3 +33,26 @@ subjects:
         doc_type: "ressource"
         publication_date: 2016-03-01
         sha256: a34b681ee66b554691250c942b796b1ea9634d1eb13ebbac169214faa8cfd1cf
+
+  - cycle: "cycle-3"
+    subject: "physique-chimie"
+    documents:
+      - title: "Annexe — Programme de sciences et technologie du cycle 3 (BO n° 25 du 22 juin 2023)"
+        url: "https://www.education.gouv.fr/sites/default/files/document/Annexe%20%E2%80%93%20Programme%20de%20sciences%20et%20technologie%20du%20cycle%203-365085.pdf"
+        doc_type: "programme"
+        publication_date: 2023-06-22
+        sha256: 828c6940dd35d0a1d1902a2bc064e6cb368713b05805d8d65c73a4b191f348e4
+
+  - cycle: "cycle-4"
+    subject: "physique-chimie"
+    documents:
+      - title: "Programme d'enseignement du cycle des approfondissements (cycle 4) — BO n° 31 du 30 juillet 2020"
+        url: "https://eduscol.education.gouv.fr/sites/default/files/document/programme-d-enseignement-du-cycle-4-67722.pdf"
+        doc_type: "programme"
+        publication_date: 2020-07-30
+        sha256: de42e9816d7d012fd5d6b3349171cf43dd038c1e50fa0fe9e664bcc8521194b9
+      - title: "Physique-Chimie Cycle 4 — Aide à la construction d'une progression en physique-chimie au cycle 4"
+        url: "https://eduscol.education.gouv.fr/sites/default/files/document/ra16c4phchaideconstructionprogression594860pdf-78099.pdf"
+        doc_type: "reperes"
+        publication_date: 2016-03-01
+        sha256: 278d6e79b2c4b569d3538aa66d5f6d8002119593b55860c2cc8f208070c1f667

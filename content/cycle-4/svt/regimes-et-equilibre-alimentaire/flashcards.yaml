@@ -1,0 +1,244 @@
+schema_version: 1
+cards:
+  - id: c4-svt-regimes-et-equilibre-alimentaire-c0001
+    concept_id: "constituants-et-roles-des-aliments"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Parmi les constituants alimentaires, seuls les {{c1::glucides}}, les {{c2::lipides}} et les {{c3::protéines}} fournissent de l'énergie à l'organisme, tandis que l'eau, les sels minéraux et les vitamines apportent \\(0\\,\\text{kJ}\\)."
+    back: ""
+
+  - id: c4-svt-regimes-et-equilibre-alimentaire-c0002
+    concept_id: "constituants-et-roles-des-aliments"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Quels sont les **trois grands rôles** des aliments dans l'organisme, avec un exemple de constituant pour chacun ?"
+    back: "1. **Rôle bâtisseur** (protéines et calcium pour grandir et renouveler muscles et os) ; 2. **Rôle énergétique** (glucides et lipides comme carburant) ; 3. **Rôle fonctionnel / protecteur** (vitamines, sels minéraux, fibres, eau)."
+
+  - id: c4-svt-regimes-et-equilibre-alimentaire-c0003
+    concept_id: "constituants-et-roles-des-aliments"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Sur ce schéma d'un grain de blé et son tableau nutritionnel pour \\(100\\,\\text{g}\\), quelle partie externe désignée par **`?`** concentre l'essentiel des **fibres** (\\(43\\,\\text{g}\\)) et du **fer**, conservés dans le pain complet ?"
+    back: "Les **enveloppes** du grain (le son)."
+    explanation: "Le blé complet conserve les enveloppes et le germe riches en fibres, fer et vitamines B, tandis que la farine blanche raffinée ne garde que l'albumen riche en amidon."
+    asset_id: "grain-de-ble"
+    asset_role: "front_occluded"
+    occlusions:
+      - id: "occ-enveloppes-schema"
+        x: 32.6
+        y: 52.2
+        w: 14.5
+        h: 3.4
+        role: "target"
+        badge: "?"
+      - id: "occ-enveloppes-tableau-mask"
+        x: 9.8
+        y: 74.4
+        w: 13.6
+        h: 3.2
+        role: "mask"
+
+  - id: c4-svt-regimes-et-equilibre-alimentaire-c0004
+    concept_id: "constituants-et-roles-des-aliments"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Pourquoi les **lipides** sont-ils les constituants les plus énergétiques à masse égale, et pourquoi ne faut-il pourtant pas les supprimer totalement ?"
+    back: "\\(1\\,\\text{g}\\) de lipides fournit **\\(38\\,\\text{kJ}\\)** (contre \\(17\\,\\text{kJ/g}\\) pour les glucides ou protéines), mais certains lipides (huiles végétales, poissons gras) sont indispensables aux cellules et au cerveau."
+
+  - id: c4-svt-regimes-et-equilibre-alimentaire-c0005
+    concept_id: "familles-aliments-et-rythme-des-repas"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "L'{{c1::eau}} est la seule boisson indispensable à volonté pour s'hydrater, alors que les sodas et boissons sucrées apportent beaucoup de {{c2::glucides}} simples sans rassasier."
+    back: ""
+
+  - id: c4-svt-regimes-et-equilibre-alimentaire-c0006
+    concept_id: "familles-aliments-et-rythme-des-repas"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Pourquoi est-il recommandé à un élève de 5ème de consommer des **féculents** (pain complet, flocons d'avoine) au **petit-déjeuner** plutôt que uniquement des biscuits très sucrés ?"
+    back: "Riches en **amidon** (glucide complexe), les féculents libèrent de l'**énergie durablement** toute la matinée, évitant la baisse d'attention et la faim vers \\(10\\,\\text{h}\\)."
+
+  - id: c4-svt-regimes-et-equilibre-alimentaire-c0007
+    concept_id: "familles-aliments-et-rythme-des-repas"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Comment répartir équilibrément ses prises alimentaires sur une journée scolaire, et quelle habitude faut-il éviter entre les repas ?"
+    back: "En **3 à 4 repas structurés** (**petit-déjeuner**, **déjeuner**, **goûter** éventuel, **dîner** plus léger), en évitant le **grignotage** continu de produits gras, sucrés ou salés."
+
+  - id: c4-svt-regimes-et-equilibre-alimentaire-c0008
+    concept_id: "familles-aliments-et-rythme-des-repas"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Quelle différence nutritionnelle importante distingue un **fruit entier croqué** d'un verre de **jus de fruits industriel**, même « 100 % pur jus » ?"
+    back: "Le fruit entier conserve ses **fibres alimentaires** qui rassasient et ralentissent l'absorption des sucres, tandis que le jus en est presque dépourvu et apporte des sucres rapides aussi concentrés qu'un soda."
+
+  - id: c4-svt-regimes-et-equilibre-alimentaire-c0009
+    concept_id: "besoins-energetiques-apports-et-depenses"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Sur les étiquettes alimentaires européennes, la valeur énergétique s'exprime officiellement en {{c1::kilojoules}} (\\(\\text{kJ}\\)), et couramment aussi en {{c2::kilocalories}} (\\(\\text{kcal}\\))."
+    back: ""
+
+  - id: c4-svt-regimes-et-equilibre-alimentaire-c0010
+    concept_id: "besoins-energetiques-apports-et-depenses"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Quels sont les principaux facteurs qui font varier les **besoins énergétiques quotidiens** d'un être humain ?"
+    back: "L'**âge** (croissance forte à l'adolescence), le **sexe**, la taille/masse corporelle, la température extérieure et surtout le niveau d'**activité physique**."
+
+  - id: c4-svt-regimes-et-equilibre-alimentaire-c0011
+    concept_id: "besoins-energetiques-apports-et-depenses"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "À quelle condition la **balance énergétique** (équilibre quantitatif) d'un individu est-elle respectée ?"
+    back: "Lorsque les **apports énergétiques** fournis par les repas compensent les **dépenses énergétiques** totales de l'organisme (repos + activités physiques)."
+
+  - id: c4-svt-regimes-et-equilibre-alimentaire-c0012
+    concept_id: "besoins-energetiques-apports-et-depenses"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Pourquoi l'organisme humain dépense-t-il encore de l'énergie pendant le **sommeil** ou l'immobilité complète ?"
+    back: "Pour assurer le **fonctionnement vital permanent** des organes (battements cardiaques, respiration, activité cérébrale, renouvellement cellulaire et maintien du corps à \\(37\\,^\\circ\\text{C}\\))."
+
+  - id: c4-svt-regimes-et-equilibre-alimentaire-c0013
+    concept_id: "diversite-des-regimes-alimentaires"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Dans le monde animal, un régime {{c1::phytophage}} ne comporte que des végétaux, un régime {{c2::zoophage}} que des aliments d'origine animale, et un régime {{c3::omnivore}} combine les deux."
+    back: ""
+
+  - id: c4-svt-regimes-et-equilibre-alimentaire-c0014
+    concept_id: "diversite-des-regimes-alimentaires"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Quelle différence sépare un régime humain **végétarien** d'un régime **végétalien**, et quel risque de carence majeur présente le végétalisme strict sans complémentation ?"
+    back: "Le **végétarien** exclut la chair animale mais consomme **œufs et laitages** ; le **végétalien** exclut **tout produit animal**, ce qui expose à une carence grave en **vitamine \\(\\text{B}_{12}\\)** sans supplémentation."
+
+  - id: c4-svt-regimes-et-equilibre-alimentaire-c0015
+    concept_id: "diversite-des-regimes-alimentaires"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Comment de nombreux plats traditionnels du monde (riz + soja en Asie, maïs + haricots rouges au Mexique, semoule + pois chiches au Maghreb) assurent-ils un bon apport en **protéines** avec peu de viande ?"
+    back: "En associant une **céréale** et une **légumineuse** (graine sèche), dont les protéines végétales se complètent pour couvrir tous les besoins bâtisseurs de l'organisme."
+
+  - id: c4-svt-regimes-et-equilibre-alimentaire-c0016
+    concept_id: "diversite-des-regimes-alimentaires"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Comment la **denture** d'un mammifère carnivore (chat, loup) et celle d'un herbivore (vache, lapin) sont-elles adaptées à leur régime alimentaire ?"
+    back: "Le carnivore possède des **canines (crocs) pointues** pour saisir la proie et des **molaires tranchantes** pour découper la chair, tandis que l'herbivore a de larges **molaires plates à crêtes** pour broyer longuement les végétaux."
+
+  - id: c4-svt-regimes-et-equilibre-alimentaire-c0017
+    concept_id: "carences-et-exces-alimentaires-sante"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Le **scorbut**, qui frappait autrefois les équipages en mer privés de fruits et légumes frais, est une maladie de {{c1::carence}} due au manque de {{c2::vitamine C}}."
+    back: ""
+
+  - id: c4-svt-regimes-et-equilibre-alimentaire-c0018
+    concept_id: "carences-et-exces-alimentaires-sante"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Quelles pathologies chroniques favorise à long terme un **excès durable des apports énergétiques** par rapport aux dépenses physiques ?"
+    back: "Le **surpoids** puis l'**obésité**, qui augmentent fortement le risque de **diabète de type 2** et de **maladies cardiovasculaires** (hypertension artérielle, infarctus)."
+
+  - id: c4-svt-regimes-et-equilibre-alimentaire-c0019
+    concept_id: "carences-et-exces-alimentaires-sante"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Sur cet abaque de l'Indice de Masse Corporelle (IMC) chez l'adulte, quelle catégorie de corpulence masquée par **`?`** dans la légende (zone beige clair, IMC entre \\(25\\) et \\(30\\)) se situe entre la corpulence normale et l'obésité ?"
+    back: "Le **surpoids** (surcharge pondérale)."
+    explanation: "Chez l'adulte, un IMC compris entre 18,5 et 25 correspond à une corpulence normale, entre 25 et 30 au surpoids, et à partir de 30 à l'obésité."
+    asset_id: "abaque-imc"
+    asset_role: "front_occluded"
+    occlusions:
+      - id: "occ-surpoids"
+        x: 4.8
+        y: 95.5
+        w: 11.5
+        h: 3.8
+        role: "target"
+        badge: "?"
+      - id: "occ-obesite-mask"
+        x: 23.5
+        y: 95.5
+        w: 19.0
+        h: 3.8
+        role: "mask"
+
+  - id: c4-svt-regimes-et-equilibre-alimentaire-c0020
+    concept_id: "carences-et-exces-alimentaires-sante"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "À quelle carence minérale fréquente à l'adolescence correspond l'**anémie** nutritionnelle (fatigue, pâleur, essoufflement), et quels aliments aident à la prévenir ?"
+    back: "À une **carence en fer** (indispensable au transport du dioxygène dans le sang), prévenue par les légumineuses (lentilles, pois chiches), viandes, poissons ou céréales complètes associés à des fruits riches en vitamine C."
+
+  - id: c4-svt-regimes-et-equilibre-alimentaire-c0021
+    concept_id: "etiquettes-nutritionnelles-et-prevention"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Pour comparer objectivement deux paquets de biscuits ou de céréales au supermarché, pourquoi faut-il toujours regarder la colonne **« pour \\(100\\,\\text{g}\\) »** plutôt que « par portion » ?"
+    back: "Parce que la masse d'une « portion » varie librement selon le fabricant (ex. \\(20\\,\\text{g}\\) contre \\(45\\,\\text{g}\\)), alors que la base fixe **pour \\(100\\,\\text{g}\\)** permet une comparaison exacte."
+
+  - id: c4-svt-regimes-et-equilibre-alimentaire-c0022
+    concept_id: "etiquettes-nutritionnelles-et-prevention"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Sur le logo officiel du **Nutri-Score**, quelle lettre masquée par **`?`** à l'extrémité droite (en rouge-orangé) signale les aliments les plus riches en sucres, graisses saturées, sel ou calories, à limiter ?"
+    back: "La lettre **`E`**."
+    explanation: "L'échelle du Nutri-Score va de A (vert foncé, meilleure qualité nutritionnelle) jusqu'à E (rouge-orangé, produits à consommer occasionnellement et en petite quantité)."
+    asset_id: "nutri-score"
+    asset_role: "front_occluded"
+    occlusions:
+      - id: "occ-nutriscore-e"
+        x: 81.2
+        y: 47.0
+        w: 12.2
+        h: 28.0
+        role: "target"
+        badge: "?"
+      - id: "occ-nutriscore-d-mask"
+        x: 62.5
+        y: 47.0
+        w: 13.8
+        h: 28.0
+        role: "mask"
+
+  - id: c4-svt-regimes-et-equilibre-alimentaire-c0023
+    concept_id: "etiquettes-nutritionnelles-et-prevention"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Dans quel ordre précis les composants d'un produit sont-ils obligatoirement rangés dans la **liste des ingrédients** d'un emballage alimentaire ?"
+    back: "Par **ordre décroissant de masse** (du plus abondant au moins présent) : si le sucre ou la matière grasse figure en 1re ou 2e position, c'est l'ingrédient principal du produit."
+
+  - id: c4-svt-regimes-et-equilibre-alimentaire-c0024
+    concept_id: "etiquettes-nutritionnelles-et-prevention"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Pourquoi l'Organisation mondiale de la santé recommande-t-elle aux collégiens au moins **\\(60\\) minutes d'activité physique par jour** en complément d'une alimentation équilibrée ?"
+    back: "L'activité physique augmente les **dépenses énergétiques** musculaires, aide à équilibrer la balance apports/dépenses face à la sédentarité (écrans), et renforce le cœur ainsi que le squelette en croissance."

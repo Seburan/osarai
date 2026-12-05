@@ -1,0 +1,257 @@
+schema_version: 1
+cards:
+  - id: c4-svt-nutrition-et-organisation-des-etres-vivants-c0001
+    concept_id: "prelevements-racines-et-stomates"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Pour se nourrir, une plante chlorophyllienne prélève uniquement des matières minérales : de l'{{c1::eau}} et des {{c2::sels minéraux}} dans le sol, ainsi que du {{c3::dioxyde de carbone}} dans l'air."
+    back: ""
+    asset_id: "photosynthese"
+    asset_role: "back_reference"
+
+  - id: c4-svt-nutrition-et-organisation-des-etres-vivants-c0002
+    concept_id: "prelevements-racines-et-stomates"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Quelles structures microscopiques situées près de l'extrémité des jeunes racines prélèvent l'eau et les sels minéraux du sol, et pourquoi sont-elles très efficaces ?"
+    back: "Les **poils absorbants** (dans la **zone pilifère**) : très nombreux, fins et allongés, ils offrent une **très grande surface d'échange** à paroi fine avec le sol."
+
+  - id: c4-svt-nutrition-et-organisation-des-etres-vivants-c0003
+    concept_id: "prelevements-racines-et-stomates"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Sur cette coupe de feuille, quel minuscule orifice réglable désigné par **`?`** sur l'épiderme inférieur permet l'entrée du \\(\\text{CO}_2\\) et la sortie de gaz ou de vapeur d'eau ?"
+    back: "Un **stomate**."
+    explanation: "Délimité par deux cellules de garde, chaque stomate s'ouvre ou se ferme pour assurer les échanges gazeux avec l'atmosphère et réguler la transpiration."
+    asset_id: "coupe-feuille"
+    asset_role: "front_occluded"
+    occlusions:
+      - id: "occ-stomate"
+        x: 83.0
+        y: 80.6
+        w: 9.0
+        h: 3.5
+        role: "target"
+        badge: "?"
+      - id: "occ-cellule-garde-mask"
+        x: 83.0
+        y: 76.8
+        w: 16.0
+        h: 3.6
+        role: "mask"
+
+  - id: c4-svt-nutrition-et-organisation-des-etres-vivants-c0004
+    concept_id: "prelevements-racines-et-stomates"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Pourquoi une plante ferme-t-elle ses **stomates** lors d'une forte chaleur ou d'un manque d'eau, et quelle en est la conséquence sur sa nutrition ?"
+    back: "Elle les ferme pour **limiter sa déshydratation** (pertes d'eau par transpiration), ce qui réduit temporairement l'entrée de \\(\\text{CO}_2\\) et ralentit la **photosynthèse**."
+
+  - id: c4-svt-nutrition-et-organisation-des-etres-vivants-c0005
+    concept_id: "photosynthese-et-mise-en-reserve"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Lors de la **photosynthèse**, les cellules vertes contenant de la {{c1::chlorophylle}} utilisent l'{{c2::énergie lumineuse}} pour fabriquer de la matière organique et rejeter du {{c3::dioxygène}}."
+    back: ""
+
+  - id: c4-svt-nutrition-et-organisation-des-etres-vivants-c0006
+    concept_id: "photosynthese-et-mise-en-reserve"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Sur ce schéma de la photosynthèse à la lumière, quel gaz de l'air désigné par **`?`** (flèches violettes) entre dans les feuilles pour produire la matière organique ?"
+    back: "Le **dioxyde de carbone** (\\(\\text{CO}_2\\))."
+    explanation: "À la lumière, les feuilles captent le dioxyde de carbone de l'air par leurs stomates et rejettent du dioxygène."
+    asset_id: "photosynthese"
+    asset_role: "front_occluded"
+    occlusions:
+      - id: "occ-dioxyde-carbone"
+        x: 14.5
+        y: 73.3
+        w: 34.0
+        h: 3.8
+        role: "target"
+        badge: "?"
+      - id: "occ-oxygene-mask"
+        x: 78.8
+        y: 46.8
+        w: 15.5
+        h: 3.6
+        role: "mask"
+
+  - id: c4-svt-nutrition-et-organisation-des-etres-vivants-c0007
+    concept_id: "photosynthese-et-mise-en-reserve"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Que prouve le test à l'**eau iodée (Lugol)** réalisé sur une feuille verte dont une bande a été recouverte d'un cache noir avant exposition à la lumière ?"
+    back: "Seule la partie **verte éclairée** se colore en **bleu-noir** car elle a produit de l'**amidon** (matière organique) : la **lumière est donc indispensable** à la photosynthèse."
+
+  - id: c4-svt-nutrition-et-organisation-des-etres-vivants-c0008
+    concept_id: "photosynthese-et-mise-en-reserve"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Dans quels **organes de stockage** une plante met-elle en réserve une partie de sa matière organique, et à quoi servent ces réserves ?"
+    back: "Dans des **tubercules** (pomme de terre), **bulbes** (oignon), **racines tubérisées** (carotte), **graines** ou **fruits**, pour passer l'hiver ou nourrir la jeune pousse lors de la germination."
+
+  - id: c4-svt-nutrition-et-organisation-des-etres-vivants-c0009
+    concept_id: "circulation-seve-brute-et-elaboree"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Dans les vaisseaux conducteurs d'une plante, la {{c1::sève brute}} transporte l'eau et les sels minéraux des racines vers les feuilles, tandis que la {{c2::sève élaborée}} distribue les sucres des feuilles vers tous les organes."
+    back: ""
+
+  - id: c4-svt-nutrition-et-organisation-des-etres-vivants-c0010
+    concept_id: "circulation-seve-brute-et-elaboree"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Sur cette coupe de feuille, quels vaisseaux conducteurs d'une nervure désignés par **`?`** apportent l'eau et les sels minéraux (**sève brute**) aux cellules foliaires ?"
+    back: "Les vaisseaux du **xylème**."
+    explanation: "Dans chaque nervure cohabitent le xylème (arrivée de la sève brute depuis les racines) et le phloème (départ de la sève élaborée riche en sucres)."
+    asset_id: "coupe-feuille"
+    asset_role: "front_occluded"
+    occlusions:
+      - id: "occ-xyleme"
+        x: 24.1
+        y: 64.6
+        w: 8.0
+        h: 3.5
+        role: "target"
+        badge: "?"
+      - id: "occ-phloeme-mask"
+        x: 24.1
+        y: 68.4
+        w: 9.0
+        h: 3.6
+        role: "mask"
+
+  - id: c4-svt-nutrition-et-organisation-des-etres-vivants-c0011
+    concept_id: "circulation-seve-brute-et-elaboree"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Pourquoi les **racines** et les **tubercules souterrains** (comme ceux de la pomme de terre) dépendent-ils obligatoirement de la **sève élaborée** issue des feuilles ?"
+    back: "Situés à l'**obscurité** dans le sol et dépourvus de chlorophylle, ils ne font **pas de photosynthèse** : ils reçoivent leurs sucres depuis les feuilles par les vaisseaux du **phloème**."
+
+  - id: c4-svt-nutrition-et-organisation-des-etres-vivants-c0012
+    concept_id: "circulation-seve-brute-et-elaboree"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Quel phénomène physique se déroulant au niveau des feuilles permet de faire monter la **sève brute** jusqu'au sommet d'un arbre sans aucune pompe musculaire ?"
+    back: "La **transpiration foliaire** : l'évaporation d'eau par les **stomates** des feuilles aspire continuellement la colonne de sève brute depuis les racines dans le xylème."
+
+  - id: c4-svt-nutrition-et-organisation-des-etres-vivants-c0013
+    concept_id: "besoins-nutritifs-animaux-et-vegetaux"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Quelle différence fondamentale oppose le régime nutritif d'une **plante chlorophyllienne** (**autotrophe**) à celui d'un **animal** (**hétérotrophe**) ?"
+    back: "La plante verte fabrique sa matière organique uniquement à partir de **matière minérale** et de lumière, tandis que l'animal doit **prélever de la matière organique** en mangeant d'autres êtres vivants."
+
+  - id: c4-svt-nutrition-et-organisation-des-etres-vivants-c0014
+    concept_id: "besoins-nutritifs-animaux-et-vegetaux"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Comme les cellules animales, les cellules d'une plante verte {{c1::respirent}} de jour comme de nuit en consommant du {{c2::dioxygène}} et en rejetant du {{c3::dioxyde de carbone}}."
+    back: ""
+
+  - id: c4-svt-nutrition-et-organisation-des-etres-vivants-c0015
+    concept_id: "besoins-nutritifs-animaux-et-vegetaux"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Les racines d'une plante verte puisent-elles directement la **matière organique** contenue dans l'humus ou les feuilles mortes du sol ? Justifie."
+    back: "**Non** : les racines n'absorbent que de l'**eau et des sels minéraux**. Ce sont d'abord les **décomposeurs du sol** qui transforment la matière organique morte en éléments minéraux."
+
+  - id: c4-svt-nutrition-et-organisation-des-etres-vivants-c0016
+    concept_id: "besoins-nutritifs-animaux-et-vegetaux"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Pourquoi une plante verte éclairée rejette-t-elle globalement du **dioxygène** (\\(\\text{O}_2\\)) dans la journée alors que toutes ses cellules respirent sans arrêt ?"
+    back: "Parce qu'à la lumière, le dégagement de \\(\\text{O}_2\\) par la **photosynthèse** est beaucoup plus important que la consommation de \\(\\text{O}_2\\) due à la **respiration** cellulaire."
+
+  - id: c4-svt-nutrition-et-organisation-des-etres-vivants-c0017
+    concept_id: "comparaison-transports-internes-vivant"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Quelles sont les **deux grandes différences** entre le système de transport interne d'un **vertébré** (comme l'être humain) et celui d'une **plante vasculaire** ?"
+    back: "Le vertébré possède **un seul liquide** (le **sang**) mis en mouvement par une pompe musculaire (le **cœur**), alors que la plante fait circuler **deux sèves distinctes** dans deux réseaux de vaisseaux **sans cœur**."
+
+  - id: c4-svt-nutrition-et-organisation-des-etres-vivants-c0018
+    concept_id: "comparaison-transports-internes-vivant"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Chez les animaux comme chez les plantes, les organes de prélèvement forment des **surfaces d'échange** efficaces grâce à une {{c1::grande}} surface de contact et une paroi très {{c2::fine}}."
+    back: ""
+
+  - id: c4-svt-nutrition-et-organisation-des-etres-vivants-c0019
+    concept_id: "comparaison-transports-internes-vivant"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Quelle différence d'organisation distingue le **système circulatoire fermé** d'un mammifère ou d'un poisson du **système circulatoire ouvert** d'un insecte ?"
+    back: "Dans un circuit **fermé**, le **sang** reste toujours enfermé dans des vaisseaux (artères, capillaires, veines), tandis que chez l'insecte, l'**hémolymphe** sort du vaisseau dorsal et **baigne directement les organes**."
+
+  - id: c4-svt-nutrition-et-organisation-des-etres-vivants-c0020
+    concept_id: "comparaison-transports-internes-vivant"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Quel point commun fonctionnel rapproche les **poils absorbants** d'une racine végétale et les **villosités intestinales** d'un animal ?"
+    back: "Ce sont tous deux de **nombreux prolongements ou replis microscopiques à paroi très fine** qui démultiplient la surface d'absorption vers le système de transport interne."
+
+  - id: c4-svt-nutrition-et-organisation-des-etres-vivants-c0021
+    concept_id: "symbioses-mycorhizes-et-nodosites"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "On appelle {{c1::symbiose}} une association durable entre deux êtres vivants d'espèces différentes qui tirent chacun un {{c2::bénéfice}} réciproque de leur vie commune."
+    back: ""
+
+  - id: c4-svt-nutrition-et-organisation-des-etres-vivants-c0022
+    concept_id: "symbioses-mycorhizes-et-nodosites"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Qu'est-ce qu'une **mycorhize**, et qu'échangent les deux partenaires associés au niveau des racines ?"
+    back: "C'est une symbiose entre les **racines d'une plante** et les filaments d'un **champignon** : le champignon apporte davantage d'**eau et de sels minéraux** à la plante, qui lui fournit en retour des **sucres**."
+
+  - id: c4-svt-nutrition-et-organisation-des-etres-vivants-c0023
+    concept_id: "symbioses-mycorhizes-et-nodosites"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Sur cette photographie de racine de luzerne (légumineuse), comment se nomme le renflement rosé pointé par la flèche **`?`**, et quels micro-organismes abrite-t-il ?"
+    back: "Une **nodosité** racinaire, qui héberge des **bactéries symbiotiques fixatrices d'azote** (*Rhizobium*)."
+    explanation: "Ces bactéries transforment le diazote de l'air en éléments azotés utilisables par la plante, qui leur fournit en échange de la matière organique issue de la photosynthèse."
+    asset_id: "nodosite-luzerne"
+    asset_role: "front_occluded"
+    occlusions:
+      - id: "occ-nodosite"
+        x: 45.2
+        y: 50.8
+        from_x: 35.0
+        from_y: 75.0
+        role: "pointer"
+        badge: "?"
+
+  - id: c4-svt-nutrition-et-organisation-des-etres-vivants-c0024
+    concept_id: "symbioses-mycorhizes-et-nodosites"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Quel est l'intérêt agronomique et écologique de cultiver des **légumineuses à nodosités** (pois, trèfle, luzerne), et quel équivalent existe dans la digestion animale ?"
+    back: "Leurs bactéries symbiotiques enrichissent naturellement la plante et le sol en **azote** sans recourir à des **engrais chimiques** excessifs, tout comme le **microbiote intestinal** aide les animaux à digérer."
