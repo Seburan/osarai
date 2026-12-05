@@ -16,7 +16,7 @@ Lisez au préalable `AGENTS.md` et la tranche du thème visé dans `curriculum/<
 > **Règle d'étanchéité de Phase 1** : durant toute la Phase 1, n'interrogez **aucun** site externe hors `fetch-grounding` (*Vikidia FR*, *Wikipédia FR*) et `fetch-commons` (*Wikimedia Commons*). N'exécutez pas `probe-links` avant que la validation de Phase 1 n'ait retourné le code `0`.
 
 ### 1.1 Cadrage sur le programme officiel et squelette initial
-1. Lisez uniquement l'entrée `theme_slug` correspondante dans `curriculum/<cycle>/<matiere>.yaml` (`title`, `macro_theme_bo`, `reperes_levels`, `attendus_bo`, `scope_exclusions`).
+1. Identifiez si besoin le chemin exact `content/<cycle>/<matiere>/<theme_slug>` parmi les thèmes restant à rédiger via `uv run osarai audit-coverage --missing-only` (ou `--grade 5eme`), puis lisez uniquement l'entrée `theme_slug` correspondante dans `curriculum/<cycle>/<matiere>.yaml` (`title`, `macro_theme_bo`, `reperes_levels`, `attendus_bo`, `scope_exclusions`).
 2. Créez le dossier `content/<cycle>/<matiere>/<theme_slug>/` et initialisez :
    - le squelette de `meta.yaml` (`schema_version: 2`, `cycle`, `subject`, `subject_code`, `theme_slug`, `title` identique à `curriculum/`, `reperes_levels`, `scope_exclusions`, `curriculum_sha256` récupéré via `uv run osarai audit-themes --theme content/<cycle>/<matiere>/<theme_slug> --json`, `qa_status: "hitl_verified"`, `key_concepts` comprenant `3` à `15` notions clés, `sources_used: []`, `last_card_seq: 0`, `last_quiz_seq: 0`, `retired_ids: []`),
    - `assets.yaml` vide (`schema_version: 1` et `assets: []`),

@@ -7,7 +7,7 @@ description: Initialiser et découper en thèmes officiels le programme d'une ma
 
 Utilisez cette procédure séquentielle avec validation humaine (*Human-in-the-Loop*, HITL) une seule fois par couple `(<cycle>, <matiere>)` afin de créer ou mettre à jour `curriculum/sources/bo_manifest.yaml` et `curriculum/<cycle>/<matiere>.yaml`.
 
-Lisez au préalable `AGENTS.md` et `sources.yaml`.
+Lisez au préalable `AGENTS.md` et `sources.yaml` (et exécutez `uv run osarai audit-coverage --missing-only` pour visualiser les couples `curriculum/<cycle>/<matiere>.yaml` restant à initialiser).
 
 ---
 

@@ -442,3 +442,66 @@ def test_cli_audit_themes_text_json_and_errors(sample_repo: Path, tmp_path: Path
         ["audit-themes", "--repo-root", str(sample_repo), "--theme", str(tmp_path / "absent")],
     )
     assert missing_res.exit_code == 2
+
+
+def test_cli_audit_coverage_emojis_paths_json_and_errors(sample_repo: Path) -> None:
+    dump_yaml_roundtrip(
+        sample_repo / "curriculum" / "cycle-4" / "svt.yaml",
+        lambda d: d["themes"].append(
+            {
+                "theme_slug": "la-digestion",
+                "title": "La digestion",
+                "macro_theme_bo": "Le corps humain et la santé",
+                "reperes_levels": ["5eme"],
+                "attendus_bo": ["Expliquer la digestion."],
+                "scope_exclusions": ["Biochimie avancée."],
+            }
+        ),
+    )
+
+    res_all = runner.invoke(
+        app, ["audit-coverage", "--repo-root", str(sample_repo), "--grade", "5eme"]
+    )
+    assert res_all.exit_code == 0
+    assert "📊 Couverture Osarai" in res_all.stdout
+    assert "✅ [5eme] content/cycle-4/svt/la-respiration" in res_all.stdout
+    assert "❌ [5eme] content/cycle-4/svt/la-digestion" in res_all.stdout
+    assert "❌ curriculum/cycle-4/emc.yaml" in res_all.stdout
+
+    res_mis = runner.invoke(
+        app,
+        [
+            "audit-coverage",
+            "--repo-root",
+            str(sample_repo),
+            "--grade",
+            "5eme",
+            "--missing-only",
+        ],
+    )
+    assert res_mis.exit_code == 0
+    assert "content/cycle-4/svt/la-respiration" not in res_mis.stdout
+    assert "❌ [5eme] content/cycle-4/svt/la-digestion" in res_mis.stdout
+
+    res_json = runner.invoke(
+        app,
+        ["audit-coverage", "--repo-root", str(sample_repo), "--subject", "svt", "--json"],
+    )
+    assert res_json.exit_code == 0
+    payload = json.loads(res_json.stdout)
+    assert payload["ok"] is True
+    assert payload["curricula_expected"] == 2  # svt en cycle-3 et cycle-4
+
+    err_res = runner.invoke(
+        app,
+        [
+            "audit-coverage",
+            "--repo-root",
+            str(sample_repo),
+            "--cycle",
+            "cycle-3",
+            "--grade",
+            "5eme",
+        ],
+    )
+    assert err_res.exit_code == 2

@@ -19,6 +19,7 @@ Référence d'architecture faisant foi : [`docs/designs/osarai-mvp-architecture.
      - `uv run osarai preview-occlusions`
      - `uv run osarai probe-links`
      - `uv run osarai assign-ids`
+     - `uv run osarai audit-coverage`
      - `uv run osarai audit-themes`
      - `uv run osarai validate`
      - `uv run osarai check-urls`

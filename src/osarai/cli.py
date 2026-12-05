@@ -19,7 +19,7 @@ from osarai.occlusion_preview import generate_occlusion_previews
 from osarai.schemas import LATEST_THEME_SCHEMA_VERSION, SourcesPolicy
 from osarai.site_builder import build_site
 from osarai.url_checker import check_repository_urls, probe_urls
-from osarai.validator import audit_themes, validate_feedback_file, validate_target
+from osarai.validator import audit_coverage, audit_themes, validate_feedback_file, validate_target
 from osarai.yaml_io import load_yaml
 
 app = typer.Typer(
@@ -592,6 +592,124 @@ def cmd_audit_themes(
         if entry.reasons:
             human_lines.append(f"    motifs : {'; '.join(entry.reasons)}")
     _emit(payload, as_json=as_json, human_lines=human_lines)
+    raise typer.Exit(code=int(ExitCode.OK))
+
+
+@app.command("audit-coverage")
+def cmd_audit_coverage(
+    cycle: Annotated[
+        str | None,
+        typer.Option("--cycle", help="Filtrer sur un cycle (`cycle-3` ou `cycle-4`)."),
+    ] = None,
+    subject: Annotated[
+        str | None,
+        typer.Option("--subject", help="Filtrer sur une matière officielle (ex. `svt`, `emc`)."),
+    ] = None,
+    grade: Annotated[
+        str | None,
+        typer.Option("--grade", help="Filtrer sur un niveau (`6eme`, `5eme`, `4eme`, `3eme`)."),
+    ] = None,
+    missing_only: Annotated[
+        bool,
+        typer.Option(
+            "--missing-only",
+            help=(
+                "Masquer les curriculums et thèmes déjà publiés (`✅`) "
+                "pour ne lister que le reste à faire."
+            ),
+        ),
+    ] = False,
+    repo_root: RepoRootOpt = Path("."),
+    as_json: JsonOpt = False,
+) -> None:
+    """Inventorie les programmes (`curriculum/`) et thèmes (`content/`) publiés ou manquants."""
+    try:
+        cov = audit_coverage(
+            repo_root=repo_root,
+            cycle=cycle,
+            subject=subject,
+            grade=grade,
+            missing_only=missing_only,
+        )
+    except OsaraiError as exc:
+        _handle_error(exc, as_json=as_json)
+        return
+
+    active_filters: list[str] = []
+    if cycle is not None:
+        active_filters.append(cycle)
+    if subject is not None:
+        active_filters.append(subject)
+    if grade is not None:
+        active_filters.append(grade)
+    if missing_only:
+        active_filters.append("manquants uniquement")
+    filter_tag = f" [filtre: {', '.join(active_filters)}]" if active_filters else ""
+
+    inc_note = f", {cov.themes_incomplete} 🚧" if cov.themes_incomplete else ""
+    human_lines = [
+        f"📊 Couverture Osarai{filter_tag} — "
+        f"Curriculums : {cov.curricula_initialized}/{cov.curricula_expected} initialisés "
+        f"({cov.curricula_missing} ❌) | "
+        f"Thèmes : {cov.themes_published}/{cov.themes_expected} publiés "
+        f"({cov.themes_missing} ❌{inc_note})"
+    ]
+
+    prev_had_themes = True
+    for subj_entry in cov.subjects:
+        if not subj_entry.curriculum_initialized:
+            if prev_had_themes:
+                human_lines.append("")
+            prev_had_themes = False
+            bo_hint = (
+                "bo_manifest: déclaré → sync-bo puis /init-curriculum"
+                if subj_entry.bo_manifest_declared
+                else "bo_manifest: non déclaré → /init-curriculum"
+            )
+            human_lines.append(f"❌ {subj_entry.curriculum_path} — Curriculum manquant ({bo_hint})")
+            continue
+
+        human_lines.append("")
+        prev_had_themes = bool(subj_entry.themes)
+
+        remaining = subj_entry.themes_missing + subj_entry.themes_incomplete
+        subj_icon = "✅" if (subj_entry.themes_total > 0 and remaining == 0) else "🚧"
+        label = subj_entry.subject_label or subj_entry.subject
+        if missing_only:
+            inc_part = (
+                f", {subj_entry.themes_incomplete} incomplet(s)"
+                if subj_entry.themes_incomplete
+                else ""
+            )
+            human_lines.append(
+                f"{subj_icon} {subj_entry.curriculum_path} — {label} : "
+                f"{subj_entry.themes_missing} manquant(s){inc_part} sur {subj_entry.themes_total}"
+            )
+        else:
+            inc_part = (
+                f", {subj_entry.themes_incomplete} incomplet(s)"
+                if subj_entry.themes_incomplete
+                else ""
+            )
+            human_lines.append(
+                f"{subj_icon} {subj_entry.curriculum_path} — {label} : "
+                f"{subj_entry.themes_published}/{subj_entry.themes_total} publié(s), "
+                f"{subj_entry.themes_missing} manquant(s){inc_part}"
+            )
+
+        for th in subj_entry.themes:
+            lvls = "/".join(th.reperes_levels)
+            if th.status == "published":
+                human_lines.append(f"   ✅ [{lvls}] {th.theme_path} — {th.title}")
+            elif th.status == "incomplete":
+                miss_f = ", ".join(th.missing_files)
+                human_lines.append(
+                    f"   🚧 [{lvls}] {th.theme_path} — {th.title} (manque : {miss_f})"
+                )
+            else:
+                human_lines.append(f"   ❌ [{lvls}] {th.theme_path} — {th.title}")
+
+    _emit(cov.to_dict(), as_json=as_json, human_lines=human_lines)
     raise typer.Exit(code=int(ExitCode.OK))
 
 

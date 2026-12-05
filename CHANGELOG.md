@@ -9,6 +9,13 @@ Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) 
 
 ---
 
+## [0.3.1] - 2026-12-05
+
+### Ajouté (Outillage CLI & Compétences IA)
+- **Nouvelle sous-commande CLI `uv run osarai audit-coverage` (`--cycle`, `--subject`, `--grade`, `--missing-only`, `--json`)** : inventorie instantanément sur l'ensemble de la matrice officielle du Collège (`7` disciplines au `cycle-3`, `8` disciplines au `cycle-4`) les programmes `curriculum/<cycle>/<matiere>.yaml` initialisés ou manquants ainsi que les thèmes publiés (`✅`), incomplets (`🚧`) ou restant à rédiger (`❌`), en affichant directement les chemins complets `content/<cycle>/<matiere>/<theme_slug>` prêts à copier-coller dans la compétence `/author-theme`.
+
+---
+
 ## [0.3.0] - 2026-12-04
 
 ### Ajouté & Modifié (Outillage CLI, Schémas & Compétences IA)

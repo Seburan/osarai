@@ -52,6 +52,33 @@ SubjectName = Literal[
 ]
 SubjectCode = Literal["svt", "hg", "emc", "maths", "pc", "fr", "en", "techno"]
 GradeLevel = Literal["6eme", "5eme", "4eme", "3eme"]
+
+CYCLE_GRADES: dict[CycleName, tuple[GradeLevel, ...]] = {
+    "cycle-3": ("6eme",),
+    "cycle-4": ("5eme", "4eme", "3eme"),
+}
+
+EXPECTED_SUBJECTS_BY_CYCLE: dict[CycleName, tuple[SubjectName, ...]] = {
+    "cycle-3": (
+        "svt",
+        "histoire-geographie",
+        "emc",
+        "mathematiques",
+        "physique-chimie",
+        "francais",
+        "anglais",
+    ),
+    "cycle-4": (
+        "svt",
+        "histoire-geographie",
+        "emc",
+        "mathematiques",
+        "physique-chimie",
+        "francais",
+        "anglais",
+        "technologie",
+    ),
+}
 QaStatus = Literal["hitl_verified", "field_tested"]
 CardPriority = Literal["essentiel", "approfondissement"]
 CardType = Literal["basic", "cloze"]

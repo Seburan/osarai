@@ -26,6 +26,7 @@ from osarai.schemas import (
     normalize_search_text,
 )
 from osarai.validator import (
+    audit_coverage,
     audit_themes,
     extract_changelog_section,
     validate_feedback_file,
@@ -1367,3 +1368,93 @@ def test_schema_v2_per_concept_quotas_curriculum_drift_and_audit(git_sample_repo
     dump_yaml_roundtrip(theme_dir / "meta.yaml", lambda m: m.__setitem__("schema_version", 1))
     downgrade_rep = validate_target(git_sample_repo, against_ref="origin/main")
     assert any(e.code == "SCHEMA_VERSION_DOWNGRADED" for e in downgrade_rep.errors)
+
+
+def test_audit_coverage_filters_incomplete_and_validation_errors(sample_repo: Path) -> None:
+    """Vérifie `audit_coverage` (matrice Collège, `incomplete`, `missing_only`, erreurs)."""
+    full = audit_coverage(sample_repo)
+    assert full.curricula_expected == 15  # 7 en cycle-3 + 8 en cycle-4
+    assert full.curricula_initialized == 1
+    assert full.curricula_missing == 14
+    assert full.themes_expected == 1
+    assert full.themes_published == 1
+
+    # Ajouter 2 thèmes (1 en 5eme incomplet, 1 en 4eme manquant) et déclarer `emc` dans bo_manifest
+    curr_path = sample_repo / "curriculum" / "cycle-4" / "svt.yaml"
+    dump_yaml_roundtrip(
+        curr_path,
+        lambda d: d["themes"].extend(
+            [
+                {
+                    "theme_slug": "la-digestion",
+                    "title": "La digestion",
+                    "macro_theme_bo": "Le corps humain et la santé",
+                    "reperes_levels": ["5eme"],
+                    "attendus_bo": ["Expliquer la digestion."],
+                    "scope_exclusions": ["Biochimie enzymatique avancée."],
+                },
+                {
+                    "theme_slug": "tectonique",
+                    "title": "Séismes et tectonique",
+                    "macro_theme_bo": "La planète Terre",
+                    "reperes_levels": ["4eme"],
+                    "attendus_bo": ["Expliquer les séismes."],
+                    "scope_exclusions": ["Sismologie du manteau profond."],
+                },
+            ]
+        ),
+    )
+    inc_dir = sample_repo / "content" / "cycle-4" / "svt" / "la-digestion"
+    inc_dir.mkdir(parents=True, exist_ok=True)
+    (inc_dir / "meta.yaml").write_text("schema_version: 2\n", encoding="utf-8")
+
+    dump_yaml_roundtrip(
+        sample_repo / "curriculum" / "sources" / "bo_manifest.yaml",
+        lambda d: d["subjects"].append(
+            {
+                "cycle": "cycle-4",
+                "subject": "emc",
+                "documents": [
+                    {
+                        "title": "BO EMC",
+                        "url": "https://eduscol.education.gouv.fr/document/99/download",
+                        "doc_type": "programme",
+                        "publication_date": "2024-06-13",
+                        "sha256": "b" * 64,
+                    }
+                ],
+            }
+        ),
+    )
+
+    cov_5e = audit_coverage(sample_repo, grade="5eme")
+    assert cov_5e.curricula_expected == 8
+    assert cov_5e.themes_expected == 2
+    assert cov_5e.themes_published == 1
+    assert cov_5e.themes_incomplete == 1
+    assert cov_5e.themes_missing == 0
+    emc_entry = next(s for s in cov_5e.subjects if s.subject == "emc")
+    assert emc_entry.bo_manifest_declared is True
+    assert emc_entry.curriculum_path == "curriculum/cycle-4/emc.yaml"
+
+    svt_missing = audit_coverage(
+        sample_repo, cycle="cycle-4", subject="svt", missing_only=True
+    ).to_dict()
+    assert svt_missing["themes_expected"] == 3
+    assert svt_missing["themes_published"] == 1
+    svt_themes = svt_missing["subjects"][0]["themes"]
+    assert [t["status"] for t in svt_themes] == ["incomplete", "missing"]
+    assert svt_themes[0]["theme_path"] == "content/cycle-4/svt/la-digestion"
+    assert "quiz.yaml" in svt_themes[0]["missing_files"]
+    assert svt_themes[1]["theme_path"] == "content/cycle-4/svt/tectonique"
+
+    for bad_kwargs in [
+        {"cycle": "cycle-2"},
+        {"subject": "latin"},
+        {"grade": "2nde"},
+        {"cycle": "cycle-3", "grade": "5eme"},
+        {"cycle": "cycle-3", "subject": "technologie"},
+    ]:
+        with pytest.raises(OsaraiError) as exc_info:
+            audit_coverage(sample_repo, **bad_kwargs)
+        assert exc_info.value.exit_code == ExitCode.VALIDATION_ERROR

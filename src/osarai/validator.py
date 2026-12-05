@@ -18,9 +18,14 @@ from osarai import ExitCode, OsaraiError
 from osarai.id_manager import ValidationIssue, check_immutable_ids_against_git
 from osarai.schemas import (
     CARD_ID_RE,
+    CYCLE_CODE_MAP,
+    CYCLE_GRADES,
+    EXPECTED_SUBJECTS_BY_CYCLE,
     FENCED_CODE_RE,
+    GRADE_ORDER,
     LATEST_THEME_SCHEMA_VERSION,
     QUIZ_ID_RE,
+    SUBJECT_CODE_MAP,
     WHITESPACE_RE,
     AssetsFile,
     BoManifest,
@@ -60,6 +65,15 @@ REQUIRED_SUMMARY_SECTIONS: tuple[str, ...] = (
     "## Définitions clés",
     "## Schémas et repères",
     "## Pièges fréquents au contrôle",
+)
+
+REQUIRED_THEME_FILENAMES: tuple[str, ...] = (
+    "meta.yaml",
+    "assets.yaml",
+    "summary.md",
+    "flashcards.yaml",
+    "quiz.yaml",
+    "resources.yaml",
 )
 
 MD_IMAGE_RE = re.compile(r"!\[([^\]]*)\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
@@ -2028,3 +2042,307 @@ def audit_themes(
             entries.append(entry)
 
     return entries
+
+
+@dataclass(slots=True)
+class ThemeCoverageEntry:
+    """État de publication d'un thème officiel issu de `curriculum/`."""
+
+    theme_path: str
+    cycle: str
+    subject: str
+    theme_slug: str
+    title: str
+    macro_theme_bo: str
+    reperes_levels: list[str]
+    status: Literal["published", "incomplete", "missing"]
+    missing_files: list[str] = field(default_factory=list)
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "theme_path": self.theme_path,
+            "cycle": self.cycle,
+            "subject": self.subject,
+            "theme_slug": self.theme_slug,
+            "title": self.title,
+            "macro_theme_bo": self.macro_theme_bo,
+            "reperes_levels": list(self.reperes_levels),
+            "status": self.status,
+            "missing_files": list(self.missing_files),
+        }
+
+
+@dataclass(slots=True)
+class SubjectCoverageEntry:
+    """Couverture d'un couple `(cycle, subject)` dans `curriculum/` et `content/`."""
+
+    curriculum_path: str
+    cycle: str
+    subject: str
+    subject_code: str
+    curriculum_initialized: bool
+    bo_manifest_declared: bool
+    subject_label: str | None
+    themes_total: int
+    themes_published: int
+    themes_incomplete: int
+    themes_missing: int
+    themes: list[ThemeCoverageEntry] = field(default_factory=list)
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "curriculum_path": self.curriculum_path,
+            "cycle": self.cycle,
+            "subject": self.subject,
+            "subject_code": self.subject_code,
+            "curriculum_initialized": self.curriculum_initialized,
+            "bo_manifest_declared": self.bo_manifest_declared,
+            "subject_label": self.subject_label,
+            "themes_total": self.themes_total,
+            "themes_published": self.themes_published,
+            "themes_incomplete": self.themes_incomplete,
+            "themes_missing": self.themes_missing,
+            "themes": [t.to_dict() for t in self.themes],
+        }
+
+
+@dataclass(slots=True)
+class CoverageReport:
+    """Rapport global d'avancement des programmes (`curriculum/`) et des thèmes (`content/`)."""
+
+    cycle_filter: str | None
+    subject_filter: str | None
+    grade_filter: str | None
+    missing_only: bool
+    curricula_expected: int
+    curricula_initialized: int
+    curricula_missing: int
+    themes_expected: int
+    themes_published: int
+    themes_incomplete: int
+    themes_missing: int
+    subjects: list[SubjectCoverageEntry] = field(default_factory=list)
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "ok": True,
+            "filters": {
+                "cycle": self.cycle_filter,
+                "subject": self.subject_filter,
+                "grade": self.grade_filter,
+                "missing_only": self.missing_only,
+            },
+            "curricula_expected": self.curricula_expected,
+            "curricula_initialized": self.curricula_initialized,
+            "curricula_missing": self.curricula_missing,
+            "themes_expected": self.themes_expected,
+            "themes_published": self.themes_published,
+            "themes_incomplete": self.themes_incomplete,
+            "themes_missing": self.themes_missing,
+            "subjects": [s.to_dict() for s in self.subjects],
+        }
+
+
+def audit_coverage(
+    repo_root: Path,
+    *,
+    cycle: str | None = None,
+    subject: str | None = None,
+    grade: str | None = None,
+    missing_only: bool = False,
+) -> CoverageReport:
+    """Inventorie les programmes (`curriculum/`) et thèmes (`content/`) publiés ou manquants."""
+    if cycle is not None and cycle not in CYCLE_CODE_MAP:
+        allowed_c = ", ".join(CYCLE_CODE_MAP)
+        raise OsaraiError(
+            f"`--cycle` invalide ({cycle!r}) ; valeurs attendues : {allowed_c}.",
+            ExitCode.VALIDATION_ERROR,
+            details={"cycle": cycle},
+        )
+    if subject is not None and subject not in SUBJECT_CODE_MAP:
+        allowed_s = ", ".join(SUBJECT_CODE_MAP)
+        raise OsaraiError(
+            f"`--subject` invalide ({subject!r}) ; valeurs attendues : {allowed_s}.",
+            ExitCode.VALIDATION_ERROR,
+            details={"subject": subject},
+        )
+    if grade is not None and grade not in GRADE_ORDER:
+        allowed_g = ", ".join(GRADE_ORDER)
+        raise OsaraiError(
+            f"`--grade` invalide ({grade!r}) ; valeurs attendues : {allowed_g}.",
+            ExitCode.VALIDATION_ERROR,
+            details={"grade": grade},
+        )
+
+    if grade is not None:
+        grade_cycle = next(c for c, gs in CYCLE_GRADES.items() if grade in gs)
+        if cycle is not None and cycle != grade_cycle:
+            raise OsaraiError(
+                f"Le niveau `{grade}` relève de `{grade_cycle}` "
+                f"(incompatible avec `--cycle {cycle}`).",
+                ExitCode.VALIDATION_ERROR,
+                details={"cycle": cycle, "grade": grade},
+            )
+        target_cycles = [grade_cycle]
+    elif cycle is not None:
+        target_cycles = [cycle]
+    else:
+        target_cycles = list(CYCLE_CODE_MAP)
+
+    if (
+        subject is not None
+        and len(target_cycles) == 1
+        and subject not in EXPECTED_SUBJECTS_BY_CYCLE[target_cycles[0]]  # type: ignore[index]
+    ):
+        raise OsaraiError(
+            f"La matière `{subject}` n'est pas une discipline autonome de `{target_cycles[0]}`.",
+            ExitCode.VALIDATION_ERROR,
+            details={"cycle": target_cycles[0], "subject": subject},
+        )
+
+    bo_declared_pairs: set[tuple[str, str]] = set()
+    bo_manifest_path = repo_root / "curriculum" / "sources" / "bo_manifest.yaml"
+    if bo_manifest_path.is_file():
+        raw_manifest = load_yaml_with_lines(bo_manifest_path)
+        try:
+            manifest = BoManifest.model_validate(raw_manifest)
+        except ValidationError as exc:
+            raise OsaraiError(
+                f"`bo_manifest.yaml` invalide ({bo_manifest_path}) : {exc}",
+                ExitCode.VALIDATION_ERROR,
+                details={"file": _rel_str(bo_manifest_path, repo_root)},
+            ) from exc
+        for b_subj in manifest.subjects:
+            bo_declared_pairs.add((b_subj.cycle, b_subj.subject))
+
+    curricula_expected = 0
+    curricula_initialized = 0
+    curricula_missing = 0
+    themes_expected = 0
+    themes_published = 0
+    themes_incomplete = 0
+    themes_missing = 0
+    subjects_out: list[SubjectCoverageEntry] = []
+
+    for cyc in target_cycles:
+        expected_subjects = EXPECTED_SUBJECTS_BY_CYCLE[cyc]  # type: ignore[index]
+        for subj in expected_subjects:
+            if subject is not None and subj != subject:
+                continue
+
+            curricula_expected += 1
+            curr_rel = f"curriculum/{cyc}/{subj}.yaml"
+            curr_path = repo_root / "curriculum" / cyc / f"{subj}.yaml"
+            bo_declared = (cyc, subj) in bo_declared_pairs
+
+            if not curr_path.is_file():
+                curricula_missing += 1
+                subjects_out.append(
+                    SubjectCoverageEntry(
+                        curriculum_path=curr_rel,
+                        cycle=cyc,
+                        subject=subj,
+                        subject_code=SUBJECT_CODE_MAP[subj],
+                        curriculum_initialized=False,
+                        bo_manifest_declared=bo_declared,
+                        subject_label=None,
+                        themes_total=0,
+                        themes_published=0,
+                        themes_incomplete=0,
+                        themes_missing=0,
+                        themes=[],
+                    )
+                )
+                continue
+
+            curricula_initialized += 1
+            raw_curr = load_yaml_with_lines(curr_path)
+            try:
+                curr = CurriculumFile.model_validate(raw_curr)
+            except ValidationError as exc:
+                raise OsaraiError(
+                    f"Fichier curriculum invalide ({curr_path}) : {exc}",
+                    ExitCode.VALIDATION_ERROR,
+                    details={"file": curr_rel},
+                ) from exc
+
+            scoped_themes = [
+                th for th in curr.themes if grade is None or grade in th.reperes_levels
+            ]
+            s_pub = 0
+            s_inc = 0
+            s_mis = 0
+            theme_entries: list[ThemeCoverageEntry] = []
+
+            for th in scoped_themes:
+                t_rel = f"content/{cyc}/{subj}/{th.theme_slug}"
+                t_dir = repo_root / "content" / cyc / subj / th.theme_slug
+                missing_files: list[str] = []
+                status: Literal["published", "incomplete", "missing"]
+                if not t_dir.is_dir():
+                    status = "missing"
+                    s_mis += 1
+                else:
+                    missing_files = [
+                        fn for fn in REQUIRED_THEME_FILENAMES if not (t_dir / fn).is_file()
+                    ]
+                    if missing_files:
+                        status = "incomplete"
+                        s_inc += 1
+                    else:
+                        status = "published"
+                        s_pub += 1
+
+                if not missing_only or status != "published":
+                    theme_entries.append(
+                        ThemeCoverageEntry(
+                            theme_path=t_rel,
+                            cycle=cyc,
+                            subject=subj,
+                            theme_slug=th.theme_slug,
+                            title=th.title,
+                            macro_theme_bo=th.macro_theme_bo,
+                            reperes_levels=list(th.reperes_levels),
+                            status=status,
+                            missing_files=missing_files,
+                        )
+                    )
+
+            s_tot = len(scoped_themes)
+            themes_expected += s_tot
+            themes_published += s_pub
+            themes_incomplete += s_inc
+            themes_missing += s_mis
+
+            if not missing_only or (s_inc + s_mis) > 0:
+                subjects_out.append(
+                    SubjectCoverageEntry(
+                        curriculum_path=curr_rel,
+                        cycle=cyc,
+                        subject=subj,
+                        subject_code=SUBJECT_CODE_MAP[subj],
+                        curriculum_initialized=True,
+                        bo_manifest_declared=bo_declared,
+                        subject_label=curr.subject_label,
+                        themes_total=s_tot,
+                        themes_published=s_pub,
+                        themes_incomplete=s_inc,
+                        themes_missing=s_mis,
+                        themes=theme_entries,
+                    )
+                )
+
+    return CoverageReport(
+        cycle_filter=cycle,
+        subject_filter=subject,
+        grade_filter=grade,
+        missing_only=missing_only,
+        curricula_expected=curricula_expected,
+        curricula_initialized=curricula_initialized,
+        curricula_missing=curricula_missing,
+        themes_expected=themes_expected,
+        themes_published=themes_published,
+        themes_incomplete=themes_incomplete,
+        themes_missing=themes_missing,
+        subjects=subjects_out,
+    )
