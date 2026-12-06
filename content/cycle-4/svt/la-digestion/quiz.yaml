@@ -47,13 +47,13 @@ questions:
       - "Transporter le dioxygène dans les globules rouges."
       - "Rendre la paroi de l'intestin totalement imperméable."
     answer_index: 1
-    explanation: "Les enzymes digestives agissent chimiquement (à environ \\(37\\,^\\circ\\text{C}\\)) pour simplifier les aliments en nutriments capables de passer dans le sang."
+    explanation: "Les enzymes digestives agissent chimiquement (à environ \\(37\\,\\text{°C}\\)) pour simplifier les aliments en nutriments capables de passer dans le sang."
 
   - id: c4-svt-la-digestion-q0004
     concept_id: "actions-mecaniques-et-enzymes"
     reperes_level: "5eme"
     difficulty: "difficile"
-    question: "Au laboratoire, on place à \\(37\\,^\\circ\\text{C}\\) deux tubes contenant de l'eau et une enzyme digestive : le tube A contient un cube entier de blanc d'œuf cuit, le tube B contient la même masse finement hachée. Qu'observe-t-on après une heure ?"
+    question: "Au laboratoire, on place à \\(37\\,\\text{°C}\\) deux tubes contenant de l'eau et une enzyme digestive : le tube A contient un cube entier de blanc d'œuf cuit, le tube B contient la même masse finement hachée. Qu'observe-t-on après une heure ?"
     choices:
       - "Aucun des deux tubes n'est digéré car il manque la lumière solaire."
       - "Le tube A est digéré plus vite car le cube entier retient mieux la chaleur."

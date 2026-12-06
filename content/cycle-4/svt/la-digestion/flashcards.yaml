@@ -75,7 +75,7 @@ cards:
     reperes_level: "5eme"
     priority: "essentiel"
     type: "cloze"
-    front: "Les sucs digestifs contiennent des substances chimiques actives appelées {{c1::enzymes digestives}}, qui transforment les aliments en {{c2::nutriments}} à \\(37\\,^\\circ\\text{C}\\)."
+    front: "Les sucs digestifs contiennent des substances chimiques actives appelées {{c1::enzymes digestives}}, qui transforment les aliments en {{c2::nutriments}} à \\(37\\,\\text{°C}\\)."
     back: ""
 
   - id: c4-svt-la-digestion-c0007

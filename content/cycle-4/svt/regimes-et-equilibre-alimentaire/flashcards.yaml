@@ -111,7 +111,7 @@ cards:
     priority: "approfondissement"
     type: "basic"
     front: "Pourquoi l'organisme humain dépense-t-il encore de l'énergie pendant le **sommeil** ou l'immobilité complète ?"
-    back: "Pour assurer le **fonctionnement vital permanent** des organes (battements cardiaques, respiration, activité cérébrale, renouvellement cellulaire et maintien du corps à \\(37\\,^\\circ\\text{C}\\))."
+    back: "Pour assurer le **fonctionnement vital permanent** des organes (battements cardiaques, respiration, activité cérébrale, renouvellement cellulaire et maintien du corps à \\(37\\,\\text{°C}\\))."
 
   - id: c4-svt-regimes-et-equilibre-alimentaire-c0013
     concept_id: "diversite-des-regimes-alimentaires"

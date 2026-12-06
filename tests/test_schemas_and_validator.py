@@ -24,6 +24,7 @@ from osarai.schemas import (
     ThemeMeta,
     compute_curriculum_theme_sha256,
     normalize_search_text,
+    validate_latex_fragment,
 )
 from osarai.validator import (
     audit_coverage,
@@ -1458,3 +1459,11 @@ def test_audit_coverage_filters_incomplete_and_validation_errors(sample_repo: Pa
         with pytest.raises(OsaraiError) as exc_info:
             audit_coverage(sample_repo, **bad_kwargs)
         assert exc_info.value.exit_code == ExitCode.VALIDATION_ERROR
+
+
+def test_validate_latex_rejects_katex_spacing_before_script() -> None:
+    """Rejette `\\,^\\circ` (incompatible KaTeX) et autorise `\\,\\text{°C}` ou `\\,{}^\\circ`."""
+    with pytest.raises(ValueError, match="Exposant ou indice sans atome de base"):
+        validate_latex_fragment(r"Température de \(37\,^\circ\text{C}\).")
+
+    validate_latex_fragment(r"Températures : \(0\,\text{°C}\) et \(37\,{}^\circ\text{C}\).")

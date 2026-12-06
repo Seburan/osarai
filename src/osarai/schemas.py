@@ -112,6 +112,7 @@ YOUTUBE_WATCH_RE = re.compile(r"^https://www\.youtube\.com/watch\?v=([A-Za-z0-9_
 RAW_HTML_TAG_RE = re.compile(r"</?[a-zA-Z][a-zA-Z0-9-]*(?:\s[^<>]*)?>|<!--")
 FORBIDDEN_CONTROL_CHAR_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
 CE_MACRO_RE = re.compile(r"\\ce\s*\{")
+KATEX_SPACING_SCRIPT_RE = re.compile(r"\\(?:[,;:! ]|quad\b|qquad\b)\s*[\^_]")
 INLINE_CODE_RE = re.compile(r"(`+)([^`]*?)\1")
 FENCED_CODE_RE = re.compile(r"```[\s\S]*?```")
 WHITESPACE_RE = re.compile(r"\s+")
@@ -205,6 +206,13 @@ def _check_latex_braces_balanced(expr: str) -> None:
             "Caractère tabulation (`\\t`) détecté dans une formule mathématique "
             "(probable macro LaTeX `\\text`, `\\times` ou `\\theta` non doublée dans une chaîne "
             'YAML entre guillemets doubles : écrivez `"\\\\text{...}"`).'
+        )
+    if KATEX_SPACING_SCRIPT_RE.search(expr):
+        raise ValueError(
+            f"Exposant ou indice sans atome de base après un espacement LaTeX dans `{expr}` "
+            "(incompatible KaTeX `Got group of unknown type: 'internal'`) : "
+            "écrivez par exemple `37\\,\\text{°C}` ou `37\\,{}^\\circ\\text{C}` "
+            "au lieu de `37\\,^\\circ\\text{C}`."
         )
     depth = 0
     i = 0

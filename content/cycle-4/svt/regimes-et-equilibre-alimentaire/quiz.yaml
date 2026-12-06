@@ -157,14 +157,14 @@ questions:
     concept_id: "besoins-energetiques-apports-et-depenses"
     reperes_level: "5eme"
     difficulty: "difficile"
-    question: "Lors d'une randonnée hivernale en montagne par \\(0\\,^\\circ\\text{C}\\), pourquoi les dépenses énergétiques d'un randonneur augmentent-elles doublement par rapport à une journée assise à \\(20\\,^\\circ\\text{C}\\) ?"
+    question: "Lors d'une randonnée hivernale en montagne par \\(0\\,\\text{°C}\\), pourquoi les dépenses énergétiques d'un randonneur augmentent-elles doublement par rapport à une journée assise à \\(20\\,\\text{°C}\\) ?"
     choices:
       - "À cause du poids du sac uniquement, le froid diminuant au contraire les besoins du corps."
       - "Parce que l'air froid contient deux fois moins de dioxygène qu'en plaine."
-      - "En raison à la fois du travail musculaire de la marche en pente et de la thermorégulation pour maintenir le corps à \\(37\\,^\\circ\\text{C}\\)."
+      - "En raison à la fois du travail musculaire de la marche en pente et de la thermorégulation pour maintenir le corps à \\(37\\,\\text{°C}\\)."
       - "Parce que la neige empêche toute absorption intestinale du glucose."
     answer_index: 2
-    explanation: "L'organisme dépense de l'énergie supplémentaire à la fois pour contracter les muscles locomoteurs et pour produire de la chaleur afin de conserver sa température interne à \\(37\\,^\\circ\\text{C}\\)."
+    explanation: "L'organisme dépense de l'énergie supplémentaire à la fois pour contracter les muscles locomoteurs et pour produire de la chaleur afin de conserver sa température interne à \\(37\\,\\text{°C}\\)."
 
   - id: c4-svt-regimes-et-equilibre-alimentaire-q0013
     concept_id: "diversite-des-regimes-alimentaires"
@@ -248,21 +248,21 @@ questions:
     concept_id: "carences-et-exces-alimentaires-sante"
     reperes_level: "5eme"
     difficulty: "moyen"
-    question: "En utilisant cet abaque de l'**IMC**, dans quelle catégorie (dont l'intitulé en vert clair est masqué par **`?`**) se situe un adulte mesurant **\\(1,75\\,\\text{m}\\)** pour une masse de **\\(70\\,\\text{kg}\\)** (\\(\\text{IMC} \\approx 23\\)) ?"
+    question: "En utilisant cet abaque de l'**IMC** (masse en abscisses, taille en ordonnées), dans quelle catégorie — masquée par **`?`** en face du **carré blanc** (1re case de la légende) — se situe un adulte mesurant **\\(1,90\\,\\text{m}\\)** pour une masse de **\\(55\\,\\text{kg}\\)** ?"
     choices:
-      - "Obésité sévère."
-      - "Dénutrition."
+      - "Surpoids."
       - "Obésité modérée."
       - "Corpulence normale."
+      - "Dénutrition."
     answer_index: 3
-    explanation: "À l'intersection de la ligne 1,75 m et de la colonne 70 kg, on lit un IMC arrondi de 23 situé dans la bande verte correspondant à une corpulence normale (IMC entre 18,5 et 25)."
+    explanation: "À l'intersection de la ligne \\(1,90\\,\\text{m}\\) et de la colonne \\(55\\,\\text{kg}\\), on lit un IMC arrondi de \\(15\\) situé dans la zone blanche non colorée en haut à gauche, correspondant à un état de dénutrition."
     asset_id: "abaque-imc"
     asset_role: "front_occluded"
     occlusions:
-      - id: "q-occ-corpulence-normale"
-        x: 40.0
+      - id: "q-occ-denutrition"
+        x: 4.5
         y: 90.8
-        w: 21.0
+        w: 13.5
         h: 4.0
         role: "target"
         badge: "?"

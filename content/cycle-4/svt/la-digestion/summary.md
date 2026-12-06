@@ -8,7 +8,7 @@ L'**appareil digestif humain** comprend :
 
 Au fil de leur progression (assurée par des contractions musculaires appelées **péristaltisme**), les aliments subissent deux actions complémentaires :
 1. une **action mécanique** : **mastication** par les dents dans la bouche et **brassage** par les contractions de la paroi de l'estomac et de l'intestin, qui fragmentent les aliments et facilitent le contact avec les liquides digestifs ;
-2. une **action chimique** : comme l'ont démontré les expériences historiques de **Réaumur** (tube métallique perforé) et de **Spallanzani** (digestion *in vitro* à \(37\,^\circ\text{C}\)), les **sucs digestifs** (salive, suc gastrique, suc pancréatique, suc intestinal) contiennent des substances actives appelées **enzymes digestives** qui transforment chimiquement les aliments en **nutriments**.
+2. une **action chimique** : comme l'ont démontré les expériences historiques de **Réaumur** (tube métallique perforé) et de **Spallanzani** (digestion *in vitro* à \(37\,\text{°C}\)), les **sucs digestifs** (salive, suc gastrique, suc pancréatique, suc intestinal) contiennent des substances actives appelées **enzymes digestives** qui transforment chimiquement les aliments en **nutriments**.
 
 Dans l'**intestin grêle**, les nutriments (ainsi que l'eau et les sels minéraux) traversent la paroi intestinale pour rejoindre le sang : c'est l'**absorption intestinale**. L'intestin grêle est une **surface d'échange** remarquable grâce à ses nombreux replis couverts de millions de **villosités intestinales** à paroi très fine et richement irriguées par des **capillaires sanguins**.
 
@@ -18,7 +18,7 @@ Ce qui n'est pas digéré (comme certaines fibres végétales) passe dans le **g
 
 - **Tube digestif** : conduit ouvert aux deux extrémités (de la bouche à l'anus) dans lequel circulent et sont transformés les aliments.
 - **Suc digestif** : liquide sécrété par un organe ou une glande digestive (salive, suc gastrique, suc pancréatique, suc intestinal) contenant des enzymes digestives.
-- **Enzyme digestive** : substance présente dans un suc digestif, capable d'assurer à \(37\,^\circ\text{C}\) la transformation chimique d'aliments complexes en nutriments solubles.
+- **Enzyme digestive** : substance présente dans un suc digestif, capable d'assurer à \(37\,\text{°C}\) la transformation chimique d'aliments complexes en nutriments solubles.
 - **Nutriments** : éléments simples et solubles (glucose, acides aminés, etc., ainsi que l'eau, les vitamines et les sels minéraux) issus de la digestion et capables de passer dans le sang pour nourrir les cellules.
 - **Absorption intestinale** : passage des nutriments depuis l'intérieur (lumière) de l'intestin grêle vers le sang des capillaires sanguins à travers la paroi intestinale.
 - **Villosité intestinale** : minuscule repli microscopique (de \(0,5\) à \(1,5\,\text{mm}\)) tapissant la paroi interne de l'intestin grêle, à paroi très fine et riche en capillaires, qui démultiplie la surface d'absorption.

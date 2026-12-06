@@ -9,6 +9,14 @@ Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) 
 
 ---
 
+## [0.4.1] - 2026-12-06
+
+### Corrigé (Validation CLI & Contenus pédagogiques)
+- **Rendu KaTeX des températures (`°C`) & Garde-fou `schemas.py`** : suite à un signalement élève (`osarai-feedback-v1`) sur `c4-svt-regimes-et-equilibre-alimentaire-q0012`, remplacement de toutes les séquences `\,^\circ\text{C}` (rejetées par KaTeX avec `Got group of unknown type: 'internal'` faute d'atome de base entre l'espace fine `\,` et l'exposant `^`) par `\,\text{°C}` sur `regimes-et-equilibre-alimentaire` (`c0012`, `q0012`) ainsi que sur `la-digestion` (`summary.md`, `c0006`, `q0003`, `q0004`), et ajout d'un contrôle bloquant hors-ligne dans `validate_latex_fragment` interdisant tout exposant ou indice placé immédiatement après un espacement LaTeX.
+- **SVT 5ème (`regimes-et-equilibre-alimentaire`) — Suppression de l'ambiguïté chromatique sur `q0019` (`abaque-imc`)** : remplacement sur place de la lecture de la case *Corpulence Normale* (dont le vert clair `RGB 212,255,215` était visuellement trop proche de celui de *Maigreur* `RGB 231,255,236`) par une lecture croisée sur la 1re zone **blanche** univoque (*Dénutrition*, \(1,90\,\text{m}\) et \(55\,\text{kg}\)), en conservant l'identifiant permanent `q0019` et en renouvelant automatiquement son `content_hash` pour lever la quarantaine locale sur l'appareil de l'élève.
+
+---
+
 ## [0.4.0] - 2026-12-05
 
 ### Contenus pédagogiques (`CC BY-SA 4.0`)
