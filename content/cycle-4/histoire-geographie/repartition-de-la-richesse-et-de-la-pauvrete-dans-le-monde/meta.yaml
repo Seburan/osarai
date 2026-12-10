@@ -15,21 +15,27 @@ key_concepts:
   - concept_id: "mesurer-richesse-developpement-pauvrete"
     label: "Mesurer la richesse, le développement et la pauvreté (PIB par habitant, IDH, extrême pauvreté)"
     reperes_level: "5eme"
+    attendus_indices: [1]
   - concept_id: "contrastes-mondiaux-developpes-emergents-pma"
     label: "Contrastes mondiaux : pays développés, puissances émergentes (BRICS) et pays les moins avancés (PMA)"
     reperes_level: "5eme"
+    attendus_indices: [1]
   - concept_id: "lecture-planispheres-richesse-idh"
     label: "Lecture et comparaison de planisphères thématiques de la richesse et de l'IDH"
     reperes_level: "5eme"
+    attendus_indices: [1]
   - concept_id: "inegalites-internes-aux-etats"
     label: "Inégalités socio-spatiales à l'intérieur des États (pays développés et émergents, écarts villes/campagnes)"
     reperes_level: "5eme"
+    attendus_indices: [2]
   - concept_id: "fractures-socio-spatiales-metropoles"
     label: "Inégalités socio-spatiales à l'échelle locale des métropoles (quartiers d'affaires, résidences fermées, bidonvilles)"
     reperes_level: "5eme"
+    attendus_indices: [2]
   - concept_id: "reduire-pauvrete-inegalites-odd"
     label: "Réduire la pauvreté et les inégalités : acteurs et Objectifs de développement durable (ODD 1, 4, 5 et 10)"
     reperes_level: "5eme"
+    attendus_indices: [2]
 sources_used:
   - title: Inégalités de richesse entre pays — Vikidia
     url: https://fr.vikidia.org/wiki/In%C3%A9galit%C3%A9s_de_richesse_entre_pays

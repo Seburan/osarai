@@ -13,6 +13,7 @@ from pydantic import ValidationError
 from osarai import ExitCode, OsaraiError, __version__
 from osarai.bo_sync import discover_eduscol_pdfs, sync_and_extract_bo
 from osarai.commons_fetcher import fetch_commons_image, search_commons
+from osarai.curriculum_auditor import audit_curricula
 from osarai.grounding_fetcher import fetch_grounding, search_grounding
 from osarai.id_manager import assign_missing_ids
 from osarai.occlusion_preview import generate_occlusion_previews
@@ -710,6 +711,102 @@ def cmd_audit_coverage(
                 human_lines.append(f"   ❌ [{lvls}] {th.theme_path} — {th.title}")
 
     _emit(cov.to_dict(), as_json=as_json, human_lines=human_lines)
+    raise typer.Exit(code=int(ExitCode.OK))
+
+
+@app.command("audit-curriculum")
+def cmd_audit_curriculum(
+    cycle: Annotated[
+        str | None,
+        typer.Option("--cycle", help="Filtrer sur un cycle (`cycle-3` ou `cycle-4`)."),
+    ] = None,
+    subject: Annotated[
+        str | None,
+        typer.Option("--subject", help="Filtrer sur une matière officielle (ex. `svt`)."),
+    ] = None,
+    grade: Annotated[
+        str | None,
+        typer.Option("--grade", help="Filtrer la sonde de ressources sur un niveau (`5eme`…)."),
+    ] = None,
+    missing_only: Annotated[
+        bool,
+        typer.Option(
+            "--missing-only",
+            help="Avec `--probe-resources`, ne sonder que les thèmes non encore publiés.",
+        ),
+    ] = False,
+    probe_resources: Annotated[
+        bool,
+        typer.Option(
+            "--probe-resources",
+            help="Sonder en direct Vikidia FR, Wikipédia FR et Wikimedia Commons par thème.",
+        ),
+    ] = False,
+    repo_root: RepoRootOpt = Path("."),
+    as_json: JsonOpt = False,
+) -> None:
+    """Audite la fidélité au BO des `curriculum/*.yaml` et la disponibilité des ressources."""
+    try:
+        sources = _load_sources_policy(repo_root) if probe_resources else None
+        audits = audit_curricula(
+            repo_root=repo_root,
+            cycle=cycle,
+            subject=subject,
+            grade=grade,
+            missing_only=missing_only,
+            probe_resources=probe_resources,
+            sources=sources,
+        )
+    except OsaraiError as exc:
+        _handle_error(exc, as_json=as_json)
+        return
+
+    total_issues = sum(len(a.issues) for a in audits)
+    payload = {
+        "ok": True,
+        "curricula_audited": len(audits),
+        "issue_count": total_issues,
+        "probe_resources": probe_resources,
+        "subjects": [a.to_dict() for a in audits],
+    }
+
+    human_lines = [
+        f"📚 Audit des programmes ({len(audits)} curriculum(s) analysé(s), "
+        f"{total_issues} alerte(s) BO)"
+    ]
+    readiness_icons = {
+        "ready": "🟢",
+        "partial_resources": "🟡",
+        "bo_gap_or_missing_grounding": "🔴",
+    }
+    for aud in audits:
+        human_lines.append("")
+        icon = "✅" if not aud.issues else "⚠️"
+        bo_stat = (
+            f"énoncés BO couverts={aud.bo_statements_covered}/{aud.bo_statements_checked} "
+            f"({(aud.bo_recall_ratio or 0) * 100:.0f} %)"
+            if aud.bo_texts_status == "audited"
+            else "BO brut=non extrait (sync-bo requis)"
+        )
+        human_lines.append(
+            f"{icon} {aud.curriculum_path} — {aud.subject_label} "
+            f"({aud.themes_count} thèmes | {bo_stat})"
+        )
+        for iss in aud.issues:
+            human_lines.append(f"   ⚠️ [{iss.code}] {iss.message}")
+        for probe in aud.resource_probes:
+            r_icon = readiness_icons[probe.readiness]
+            lvls = "/".join(probe.reperes_levels)
+            human_lines.append(
+                f"   {r_icon} [{lvls}] {probe.theme_path} | "
+                f"Vikidia={probe.vikidia_hits} ({probe.vikidia_words} mots) | "
+                f"Wikipédia={probe.wikipedia_hits} ({probe.wikipedia_words} mots) | "
+                f"Commons={probe.commons_diagrams} SVG/PNG + {probe.commons_photos} photo(s)"
+            )
+            for note in probe.notes:
+                human_lines.append(f"      ↳ {note}")
+
+    _emit(payload, as_json=as_json, human_lines=human_lines)
     raise typer.Exit(code=int(ExitCode.OK))
 
 

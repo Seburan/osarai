@@ -39,7 +39,7 @@ themes:
     macro_theme_bo: "Organisation et transformations de la matière"
     reperes_levels: ["5eme"]
     attendus_bo:
-      - "Distinguer espèce chimique, corps pur et mélange (homogène ou hétérogène), caractériser expérimentalement la miscibilité de deux liquides et mobiliser les techniques de séparation (décantation, filtration, distillation, évaporation) en lien avec la purification, la dépollution et la désalinisation des eaux."
+      - "Distinguer espèce chimique, corps pur et mélange (homogène ou hétérogène), caractériser expérimentalement la miscibilité de deux liquides, exploiter la mesure de masse et de volume (conversions L/mL et dm³/cm³, masse de 1 L d'eau liquide, proportionnalité masse-volume permettant de prévoir la superposition de deux liquides non miscibles) et mobiliser les techniques de séparation (décantation, filtration, distillation, évaporation) en lien avec la purification, la dépollution et la désalinisation des eaux."
       - "Estimer expérimentalement une valeur de solubilité d'un solide dans l'eau (masse maximale dissoute par litre d'eau) et vérifier la conservation de la masse totale lors d'une dissolution."
       - "Mettre en œuvre le test caractéristique de reconnaissance de l'eau (sulfate de cuivre anhydre) afin de montrer qu'un liquide limpide et incolore n'est pas nécessairement de l'eau pure."
       - "Identifier le caractère acide, neutre ou basique d'une solution aqueuse par mesure de pH (papier indicateur ou pH-mètre), observer un premier exemple macroscopique de transformation chimique (action d'un acide alimentaire sur le calcaire avec mise en évidence du gaz formé) et appliquer les règles de sécurité liées aux produits corrosifs et à leur dilution."
@@ -82,7 +82,7 @@ themes:
     reperes_levels: ["5eme"]
     attendus_bo:
       - "Distinguer une source primaire de lumière (objet lumineux) d'un objet diffusant, énoncer les conditions de visibilité directe d'un objet par l'œil d'un observateur et appliquer les règles de sécurité relatives aux sources lumineuses intenses (faisceau laser, observation du Soleil)."
-      - "Exploiter expérimentalement la propagation rectiligne de la lumière dans le vide et dans un milieu transparent homogène et utiliser le modèle du rayon lumineux orienté pour tracer le trajet de la lumière et délimiter un faisceau."
+      - "Exploiter expérimentalement la propagation rectiligne de la lumière dans le vide et dans un milieu transparent homogène, utiliser le modèle du rayon lumineux orienté pour tracer le trajet de la lumière, délimiter un faisceau et modéliser la réflexion de la lumière sur un miroir plan."
       - "Expliquer à l'aide du modèle du rayon lumineux la formation des zones d'ombre (ombre propre, cône d'ombre, ombre portée, pénombre) et modéliser les phases de la Lune ainsi que les éclipses de Soleil et de Lune dans le système Soleil-Terre-Lune."
     scope_exclusions:
       - "Valeur numérique de la vitesse de la lumière dans le vide et calcul de conversion de l'année-lumière en kilomètres par les puissances de dix (réservés à la classe de 4ème)."

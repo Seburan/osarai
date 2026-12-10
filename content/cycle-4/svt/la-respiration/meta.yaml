@@ -17,21 +17,27 @@ key_concepts:
   - concept_id: "besoins-cellulaires-et-effort"
     label: "Besoins des organes en dioxygène et adaptation à l'effort"
     reperes_level: "5eme"
+    attendus_indices: [1]
   - concept_id: "trajet-air-appareil-respiratoire"
     label: "Trajet de l'air dans l'appareil respiratoire humain"
     reperes_level: "5eme"
+    attendus_indices: [2]
   - concept_id: "echanges-gazeux-alveolaires"
     label: "Échanges gazeux entre l'air des alvéoles et le sang"
     reperes_level: "5eme"
+    attendus_indices: [3]
   - concept_id: "caracteristiques-surface-echange"
     label: "Caractéristiques d'une surface d'échange efficace"
     reperes_level: "5eme"
+    attendus_indices: [3]
   - concept_id: "diversite-organes-respiratoires"
     label: "Diversité des organes respiratoires chez les animaux (poumons, trachées, branchies)"
     reperes_level: "5eme"
+    attendus_indices: [4]
   - concept_id: "sante-appareil-respiratoire"
     label: "Effets du tabac et de la pollution sur l'appareil respiratoire"
     reperes_level: "5eme"
+    attendus_indices: [4]
 sources_used:
   - title: Appareil respiratoire humain — Vikidia
     url: https://fr.vikidia.org/wiki/Appareil_respiratoire_humain

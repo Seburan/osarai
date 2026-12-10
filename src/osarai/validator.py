@@ -39,12 +39,14 @@ from osarai.schemas import (
     SourcesPolicy,
     ThemeMeta,
     compute_curriculum_theme_sha256,
+    extract_pedagogical_stems,
     normalize_hostname,
     normalize_search_text,
     parse_cloze_tokens,
     validate_latex_fragment,
     validate_no_raw_html,
 )
+from osarai.site_builder import create_markdown_renderer
 from osarai.yaml_io import get_yaml_line, load_yaml_with_lines
 
 ASSET_WARN_BYTES = 150 * 1024
@@ -342,11 +344,39 @@ def _sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
+def _count_md_math_tokens(tokens: list[Any]) -> tuple[int, int]:
+    """Compte récursivement `(math_inline, math_block)` dans les jetons `markdown-it-py`."""
+    inline_cnt = 0
+    block_cnt = 0
+    for tok in tokens:
+        if tok.type == "math_inline":
+            inline_cnt += 1
+        elif tok.type in ("math_block", "math_block_eqno"):
+            block_cnt += 1
+        if tok.children:
+            sub_inline, sub_block = _count_md_math_tokens(tok.children)
+            inline_cnt += sub_inline
+            block_cnt += sub_block
+    return inline_cnt, block_cnt
+
+
+def _check_inline_math_parity(md: Any, text: str) -> tuple[int, int] | None:
+    """Retourne `(attendu, rendu)` si `md.parseInline` perd un délimiteur `\\(...\\)`."""
+    expected_inline, _ = validate_latex_fragment(text, allow_block=False)
+    if expected_inline == 0:
+        return None
+    rendered_inline, _ = _count_md_math_tokens(md.parseInline(text, {}))
+    if rendered_inline != expected_inline:
+        return expected_inline, rendered_inline
+    return None
+
+
 def _validate_summary_markdown(
     summary_path: Path,
     rel_file: str,
     meta: ThemeMeta,
     declared_asset_filenames: set[str],
+    md: Any | None = None,
 ) -> list[ValidationIssue]:
     issues: list[ValidationIssue] = []
     if not summary_path.is_file():
@@ -431,7 +461,9 @@ def _validate_summary_markdown(
         )
 
     try:
-        validate_latex_fragment(text, allow_block=True, allow_fenced=True)
+        expected_inline, expected_block = validate_latex_fragment(
+            text, allow_block=True, allow_fenced=True
+        )
     except ValueError as exc:
         issues.append(
             ValidationIssue(
@@ -442,6 +474,32 @@ def _validate_summary_markdown(
                 message=str(exc),
             )
         )
+    else:
+        if expected_inline > 0 or expected_block > 0:
+            renderer = md if md is not None else create_markdown_renderer()
+            rendered_inline, rendered_block = _count_md_math_tokens(renderer.parse(text))
+            if (rendered_inline, rendered_block) != (expected_inline, expected_block):
+                block_line: int | None = None
+                if rendered_block < expected_block:
+                    for l_idx, l_txt in enumerate(text.splitlines(), start=1):
+                        if "\\[" in l_txt:
+                            block_line = l_idx
+                            break
+                issues.append(
+                    ValidationIssue(
+                        severity="error",
+                        code="SUMMARY_MATH_NOT_RENDERED",
+                        file=rel_file,
+                        line=block_line,
+                        message=(
+                            "Formule mathématique altérée par Markdown dans `summary.md` "
+                            f"(source : {expected_inline} en ligne, {expected_block} bloc ; "
+                            f"rendu AST : {rendered_inline} en ligne, {rendered_block} bloc) : "
+                            "encadrez chaque bloc `\\[...\\]` par une ligne vide avant et après "
+                            "(et utilisez `\\(...\\)` dans les paragraphes ou tableaux)."
+                        ),
+                    )
+                )
 
     for match in MD_IMAGE_RE.finditer(stripped_fences):
         alt_text, target = match.group(1).strip(), match.group(2).strip()
@@ -627,6 +685,61 @@ def _validate_single_theme(
                     ),
                 )
             )
+
+        if meta.schema_version >= 2:
+            total_attendus = len(curriculum_theme.attendus_bo)
+            covered_attendus: set[int] = set()
+            missing_att_concepts: list[str] = []
+            for c_idx, concept in enumerate(meta.key_concepts):
+                c_line = _resolve_loc_line(raw_meta, ("key_concepts", c_idx))
+                if concept.attendus_indices is None:
+                    missing_att_concepts.append(concept.concept_id)
+                else:
+                    for att_i in concept.attendus_indices:
+                        if att_i < 1 or att_i > total_attendus:
+                            issues.append(
+                                ValidationIssue(
+                                    severity="error",
+                                    code="ATTENDU_INDEX_OUT_OF_RANGE",
+                                    file=rel_meta,
+                                    line=c_line,
+                                    message=(
+                                        f"`attendus_indices` sur `{concept.concept_id}` contient "
+                                        f"`{att_i}`, hors de `1..{total_attendus}`."
+                                    ),
+                                )
+                            )
+                        else:
+                            covered_attendus.add(att_i)
+            if missing_att_concepts:
+                issues.append(
+                    ValidationIssue(
+                        severity="error",
+                        code="MISSING_ATTENDUS_INDICES",
+                        file=rel_meta,
+                        line=get_yaml_line(raw_meta, "key_concepts") or 1,
+                        message=(
+                            "En `schema_version: 2`, renseignez `attendus_indices` (`1.."
+                            f"{total_attendus}`) sur chaque `key_concept` de `meta.yaml` "
+                            f"(manquant sur : {', '.join(missing_att_concepts)})."
+                        ),
+                    )
+                )
+            else:
+                for att_i in range(1, total_attendus + 1):
+                    if att_i not in covered_attendus:
+                        issues.append(
+                            ValidationIssue(
+                                severity="error",
+                                code="UNCOVERED_ATTENDU_BO",
+                                file=rel_meta,
+                                line=get_yaml_line(raw_meta, "key_concepts") or 1,
+                                message=(
+                                    f"L'attendu officiel #{att_i} de `curriculum/` n'est rattaché "
+                                    "à aucun `key_concept` via `attendus_indices` dans `meta.yaml`."
+                                ),
+                            )
+                        )
 
     # Contrôle hors-ligne de `meta.yaml -> sources_used` contre `sources.yaml`
     allowed_licenses = set(sources.allowed_licenses)
@@ -854,6 +967,8 @@ def _validate_single_theme(
                             )
                         )
 
+    md = create_markdown_renderer()
+
     # Validation de `summary.md`
     issues.extend(
         _validate_summary_markdown(
@@ -861,6 +976,7 @@ def _validate_single_theme(
             _rel_str(summary_path, repo_root),
             meta,
             set(declared_assets.values()),
+            md=md,
         )
     )
 
@@ -868,6 +984,8 @@ def _validate_single_theme(
     covered_concepts: set[str] = set()
     retired_set = set(meta.retired_ids)
     prefix = meta.id_prefix
+    cards_file: FlashcardsFile | None = None
+    quiz_file: QuizFile | None = None
 
     # Validation de `flashcards.yaml`
     if cards_path.is_file():
@@ -1055,6 +1173,40 @@ def _validate_single_theme(
                                 ),
                             )
                         )
+
+                card_inline_segments: list[str] = []
+                if card.type == "basic":
+                    card_inline_segments.extend([card.front, card.back])
+                else:
+                    c_tokens = parse_cloze_tokens(card.front)
+                    c_pos = 0
+                    for c_tok in c_tokens:
+                        card_inline_segments.append(card.front[c_pos : c_tok.start])
+                        card_inline_segments.append(c_tok.answer)
+                        if c_tok.hint is not None:
+                            card_inline_segments.append(c_tok.hint)
+                        c_pos = c_tok.end
+                    card_inline_segments.append(card.front[c_pos:])
+                if card.explanation is not None:
+                    card_inline_segments.append(card.explanation)
+                for seg in card_inline_segments:
+                    parity_err = _check_inline_math_parity(md, seg)
+                    if parity_err is not None:
+                        exp_i, got_i = parity_err
+                        issues.append(
+                            ValidationIssue(
+                                severity="error",
+                                code="CARD_MATH_NOT_RENDERED",
+                                file=rel_cards,
+                                line=card_line,
+                                message=(
+                                    f"Formule `\\(...\\)` altérée par Markdown sur "
+                                    f"`{card.id or f'carte #{idx + 1}'}` "
+                                    f"(attendu : {exp_i}, rendu : {got_i})."
+                                ),
+                            )
+                        )
+                        break
 
                 # Avertissements non bloquants (longueur > 250 et répétition Cloze dans `front`)
                 if card.type == "basic" and len(card.back) > 250:
@@ -1285,6 +1437,25 @@ def _validate_single_theme(
                         )
                     )
                 seen_quiz_prompts.add(q_prompt_sig)
+
+                for q_seg in (question.question, *question.choices, question.explanation):
+                    parity_err = _check_inline_math_parity(md, q_seg)
+                    if parity_err is not None:
+                        exp_i, got_i = parity_err
+                        issues.append(
+                            ValidationIssue(
+                                severity="error",
+                                code="QUIZ_MATH_NOT_RENDERED",
+                                file=rel_quiz,
+                                line=q_line,
+                                message=(
+                                    f"Formule `\\(...\\)` altérée par Markdown sur "
+                                    f"`{question.id or f'question #{idx + 1}'}` "
+                                    f"(attendu : {exp_i}, rendu : {got_i})."
+                                ),
+                            )
+                        )
+                        break
 
                 if question.concept_id not in concept_levels:
                     issues.append(
@@ -1562,7 +1733,132 @@ def _validate_single_theme(
                         )
                     )
 
+    if curriculum_theme is not None and meta.schema_version >= 2:
+        issues.extend(
+            _validate_attendus_lexical_coverage(
+                meta=meta,
+                curriculum_theme=curriculum_theme,
+                summary_path=summary_path,
+                cards_file=cards_file,
+                quiz_file=quiz_file,
+                rel_meta=rel_meta,
+            )
+        )
+
     return issues
+
+
+def _validate_attendus_lexical_coverage(
+    *,
+    meta: ThemeMeta,
+    curriculum_theme: CurriculumTheme,
+    summary_path: Path,
+    cards_file: FlashcardsFile | None,
+    quiz_file: QuizFile | None,
+    rel_meta: str,
+) -> list[ValidationIssue]:
+    """Vérifie hors-ligne le recouvrement lexical des `attendus_bo` et l'équilibre du `title`."""
+    issues: list[ValidationIssue] = []
+    summary_text = summary_path.read_text(encoding="utf-8") if summary_path.is_file() else ""
+    summary_stems = extract_pedagogical_stems(summary_text)
+
+    cards_by_concept: dict[str, list[str]] = {}
+    all_exercise_stems: list[set[str]] = []
+    if cards_file is not None:
+        for card in cards_file.cards:
+            c_txt = f"{card.front} {card.back} {card.explanation or ''}"
+            cards_by_concept.setdefault(card.concept_id, []).append(c_txt)
+            all_exercise_stems.append(extract_pedagogical_stems(c_txt))
+
+    quiz_by_concept: dict[str, list[str]] = {}
+    if quiz_file is not None:
+        for question in quiz_file.questions:
+            q_txt = f"{question.question} {' '.join(question.choices)} {question.explanation}"
+            quiz_by_concept.setdefault(question.concept_id, []).append(q_txt)
+            all_exercise_stems.append(extract_pedagogical_stems(q_txt))
+
+    total_att = len(curriculum_theme.attendus_bo)
+    for att_idx, att_text in enumerate(curriculum_theme.attendus_bo, start=1):
+        att_stems = extract_pedagogical_stems(att_text)
+        if len(att_stems) < 4:
+            continue
+        linked_concepts = [
+            c.concept_id
+            for c in meta.key_concepts
+            if c.attendus_indices is not None and att_i_in(att_idx, c.attendus_indices, total_att)
+        ]
+        if not linked_concepts:
+            continue
+        linked_texts = [summary_text]
+        for cid in linked_concepts:
+            linked_texts.extend(cards_by_concept.get(cid, ()))
+            linked_texts.extend(quiz_by_concept.get(cid, ()))
+        corpus_stems = summary_stems | extract_pedagogical_stems(" ".join(linked_texts))
+        matched = att_stems & corpus_stems
+        recall = len(matched) / len(att_stems)
+        if recall < 0.25:
+            missing_sample = ", ".join(sorted(att_stems - corpus_stems)[:6])
+            issues.append(
+                ValidationIssue(
+                    severity="warning",
+                    code="ATTENDU_LEXICAL_GAP_WARNING",
+                    file=rel_meta,
+                    line=1,
+                    message=(
+                        f"Recouvrement lexical faible ({recall * 100:.0f} %) sur l'attendu "
+                        f"officiel #{att_idx} (radicaux absents du cours et des exercices liés : "
+                        f"{missing_sample})."
+                    ),
+                )
+            )
+
+    # Contrôle d'équilibre des pôles coordonnés d'un titre `X et Y`
+    if " et " in meta.title and len(all_exercise_stems) >= 12:
+        left_part, right_part = meta.title.split(" et ", 1)
+        left_pole = left_part.strip()
+        right_pole = right_part.strip()
+        if re.match(r"^(?:de|du|des|d['’]|à|au|aux)\b", right_pole, flags=re.IGNORECASE):
+            m_left = re.match(
+                r"^.+?\b(?:de|du|des|d['’]|à|au|aux)\s+(.+)$",
+                left_pole,
+                flags=re.IGNORECASE,
+            )
+            if m_left:
+                left_pole = m_left.group(1).strip()
+        left_stems = extract_pedagogical_stems(left_pole)
+        right_stems = extract_pedagogical_stems(right_pole)
+        only_left = left_stems - right_stems
+        only_right = right_stems - left_stems
+        if only_left and only_right:
+            total_ex = len(all_exercise_stems)
+            left_hits = sum(1 for ex_s in all_exercise_stems if ex_s & only_left)
+            right_hits = sum(1 for ex_s in all_exercise_stems if ex_s & only_right)
+            left_ratio = left_hits / total_ex
+            right_ratio = right_hits / total_ex
+            low_ratio = min(left_ratio, right_ratio)
+            high_ratio = max(left_ratio, right_ratio)
+            if low_ratio < 0.12 and high_ratio >= max(0.35, 4.0 * max(low_ratio, 0.01)):
+                weak_pole = left_pole if left_ratio <= right_ratio else right_pole
+                issues.append(
+                    ValidationIssue(
+                        severity="warning",
+                        code="TITLE_POLE_IMBALANCE_WARNING",
+                        file=rel_meta,
+                        line=1,
+                        message=(
+                            f"Déséquilibre marqué entre les deux volets du titre `{meta.title}` : "
+                            f"le volet `{weak_pole}` n'apparaît que dans "
+                            f"{min(left_hits, right_hits)}/{total_ex} exercices contre "
+                            f"{max(left_hits, right_hits)}/{total_ex} pour l'autre volet."
+                        ),
+                    )
+                )
+
+    return issues
+
+
+def att_i_in(att_idx: int, indices: list[int], total_att: int) -> bool:
+    return 1 <= att_idx <= total_att and att_idx in indices
 
 
 def validate_target(
@@ -2021,6 +2317,21 @@ def audit_themes(
             reasons.append("curriculum_sha256 manquant en schema_version >= 2")
         elif curriculum_status == "unregistered":
             reasons.append("thème absent de curriculum/")
+
+        if meta.schema_version >= 2 and curr_theme is not None:
+            tot_att = len(curr_theme.attendus_bo)
+            if any(c.attendus_indices is None for c in meta.key_concepts):
+                reasons.append("attendus_indices manquant sur au moins un key_concept")
+            else:
+                cov_att = {
+                    idx
+                    for c in meta.key_concepts
+                    for idx in (c.attendus_indices or [])
+                    if 1 <= idx <= tot_att
+                }
+                uncovered_cnt = tot_att - len(cov_att)
+                if uncovered_cnt > 0:
+                    reasons.append(f"{uncovered_cnt} attendu(s) BO non couvert(s) dans meta.yaml")
 
         entry = ThemeAuditEntry(
             theme_path=rel_theme,

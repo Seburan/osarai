@@ -44,6 +44,7 @@ Choisissez avec validation humaine (HITL) l'une des deux actions suivantes :
    - **Invariants stricts** :
      - Conservez **exactement le même `id`** (le changement du texte ou des coordonnées modifiera automatiquement `content_hash` lors du prochain `build-site`, levant la quarantaine locale sur l'appareil de l'élève).
      - Ne modifiez **jamais** `type` (`basic` ↔ `cloze`) sur un `id` existant.
+     - Respectez le contrat LaTeX / KaTeX en ligne : dans `flashcards.yaml` et `quiz.yaml`, seul `\(...\)` est autorisé (jamais `\[...\]` ni `\ce{...}` ni commande hors délimiteurs), sans exposant après espacement (`\(37\,\text{°C}\)`, jamais `\(37\,^\circ\text{C}\)`), avec antislashs doublés entre `"..."`.
 2. **Cas B — Retrait définitif (si la question est hors-programme ou doit changer de `type`)** :
    - Supprimez l'entrée de `flashcards.yaml` ou `quiz.yaml`.
    - Ajoutez l'`id` parent (sans suffixe `#cK`) à `meta.yaml -> retired_ids`, **sans décrémenter** `last_card_seq` ni `last_quiz_seq` (tout en veillant à maintenir les quotas du thème : `>= 3` cartes et `>= 3` QCM par `concept_id` en `schema_version: 2`, ou `20..50` cartes et `10..20` QCM en `schema_version: 1` ; si vous ajoutez un élément de remplacement, laissez son `id` vide puis lancez `uv run osarai assign-ids --theme <chemin>`).

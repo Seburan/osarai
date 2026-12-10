@@ -113,6 +113,13 @@ RAW_HTML_TAG_RE = re.compile(r"</?[a-zA-Z][a-zA-Z0-9-]*(?:\s[^<>]*)?>|<!--")
 FORBIDDEN_CONTROL_CHAR_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
 CE_MACRO_RE = re.compile(r"\\ce\s*\{")
 KATEX_SPACING_SCRIPT_RE = re.compile(r"\\(?:[,;:! ]|quad\b|qquad\b)\s*[\^_]")
+KATEX_DANGLING_SCRIPT_RE = re.compile(r"(?<!\\)[\^_]\s*(?:$|\})")
+KATEX_DOUBLE_SUP_RE = re.compile(r"(?<!\\)\^\s*(?:\{[^{}]*\}|\\[a-zA-Z]+|[A-Za-z0-9])\s*\^")
+KATEX_DOUBLE_SUB_RE = re.compile(r"(?<!\\)_\s*(?:\{[^{}]*\}|\\[a-zA-Z]+|[A-Za-z0-9])\s*_")
+KATEX_LEFT_DELIM_RE = re.compile(r"(?<!\\)\\left(?![a-zA-Z])")
+KATEX_RIGHT_DELIM_RE = re.compile(r"(?<!\\)\\right(?![a-zA-Z])")
+KATEX_ENV_TOKEN_RE = re.compile(r"(?<!\\)\\(begin|end)\s*\{\s*([a-zA-Z0-9*]+)\s*\}")
+UNWRAPPED_LATEX_CMD_RE = re.compile(r"\\[a-zA-Z]{2,}")
 INLINE_CODE_RE = re.compile(r"(`+)([^`]*?)\1")
 FENCED_CODE_RE = re.compile(r"```[\s\S]*?```")
 WHITESPACE_RE = re.compile(r"\s+")
@@ -149,6 +156,226 @@ def normalize_alnum_token(text: str) -> str:
     """Normalisation alphanumérique compacte utilisée pour l'anti-divulgation des badges."""
     folded = normalize_search_text(text)
     return re.sub(r"[^a-z0-9]+", "", folded)
+
+
+PEDAGOGICAL_STOPWORDS: frozenset[str] = frozenset(
+    {
+        "dans",
+        "pour",
+        "avec",
+        "sans",
+        "sous",
+        "vers",
+        "chez",
+        "entre",
+        "depuis",
+        "jusqu",
+        "autour",
+        "ainsi",
+        "comme",
+        "notamment",
+        "partir",
+        "cette",
+        "celui",
+        "celle",
+        "ceux",
+        "celles",
+        "leur",
+        "leurs",
+        "sont",
+        "etre",
+        "avoir",
+        "faire",
+        "peut",
+        "peuvent",
+        "plus",
+        "moins",
+        "tout",
+        "tous",
+        "toute",
+        "toutes",
+        "autre",
+        "autres",
+        "meme",
+        "memes",
+        "quelque",
+        "quelques",
+        "plusieurs",
+        "certain",
+        "certains",
+        "certaine",
+        "certaines",
+        "different",
+        "differents",
+        "differente",
+        "differentes",
+        "grand",
+        "grands",
+        "grande",
+        "grandes",
+        "petit",
+        "petite",
+        "nouveau",
+        "nouvelle",
+        "premier",
+        "premiere",
+        "relier",
+        "expliquer",
+        "identifier",
+        "decrire",
+        "comparer",
+        "distinguer",
+        "illustrer",
+        "argumenter",
+        "mettre",
+        "evidence",
+        "comprendre",
+        "connaitre",
+        "mobiliser",
+        "utiliser",
+        "determiner",
+        "resoudre",
+        "construire",
+        "representer",
+        "exploiter",
+        "adopter",
+        "interpreter",
+        "caracteriser",
+        "definir",
+        "nommer",
+        "reconnaitre",
+        "situer",
+        "analyser",
+        "etudier",
+        "observer",
+        "role",
+        "importance",
+        "fonctionnement",
+        "organisation",
+        "fonctionnel",
+        "fonctionnelle",
+        "echelle",
+        "echelles",
+        "niveau",
+        "niveaux",
+        "exemple",
+        "exemples",
+        "situation",
+        "situations",
+        "activite",
+        "activites",
+        "ressource",
+        "ressources",
+        "eleve",
+        "eleves",
+        "connaissance",
+        "connaissances",
+        "competence",
+        "competences",
+        "associe",
+        "associee",
+        "associes",
+        "associees",
+        "attendu",
+        "attendus",
+        "cycle",
+        "theme",
+        "themes",
+        "etude",
+        "notion",
+        "notions",
+        "principe",
+        "principes",
+        "consequence",
+        "consequences",
+        "facteur",
+        "facteurs",
+        "mesure",
+        "mesures",
+        "choix",
+        "responsable",
+        "responsables",
+        "diversite",
+        "evolution",
+        "influence",
+        "lien",
+        "liens",
+        "effet",
+        "effets",
+        "action",
+        "actions",
+        "origine",
+        "nature",
+        "mode",
+        "modes",
+        "type",
+        "types",
+        "forme",
+        "formes",
+        "simple",
+        "simples",
+    }
+)
+
+SHORT_DOMAIN_TOKENS: frozenset[str] = frozenset(
+    {
+        "adn",
+        "air",
+        "arn",
+        "atp",
+        "cbd",
+        "eau",
+        "fer",
+        "gaz",
+        "idh",
+        "imc",
+        "ion",
+        "ist",
+        "odd",
+        "ogm",
+        "onu",
+        "pib",
+        "pma",
+        "sol",
+    }
+)
+
+INVARIANT_S_WORDS: frozenset[str] = frozenset(
+    {"corps", "cours", "fois", "gaz", "mois", "os", "pays", "poids", "sens", "temps", "virus"}
+)
+
+
+def french_pedagogical_stem(token: str) -> str:
+    """Normalise un jeton français (singulier/pluriel, `-aux -> -al`) sans dépendance NLP."""
+    tok = token.strip().lower()
+    if len(tok) >= 5 and tok.endswith("eaux"):
+        return tok[:-1]
+    if len(tok) >= 5 and tok.endswith("aux"):
+        return tok[:-3] + "al"
+    if len(tok) >= 4 and tok.endswith(("s", "x")) and tok not in INVARIANT_S_WORDS:
+        if not tok.endswith(("is", "us", "as", "os")):
+            return tok[:-1]
+    return tok
+
+
+def extract_pedagogical_stems(text: str) -> set[str]:
+    """Extrait l'ensemble des radicaux disciplinaires distinctifs d'un énoncé français."""
+    folded = normalize_search_text(text)
+    raw_tokens = re.findall(r"[a-z0-9]+", folded)
+    stems: set[str] = set()
+    for tok in raw_tokens:
+        if tok.isdigit():
+            continue
+        if len(tok) < 4 and tok not in SHORT_DOMAIN_TOKENS:
+            continue
+        if tok in PEDAGOGICAL_STOPWORDS:
+            continue
+        stem = french_pedagogical_stem(tok)
+        if stem in PEDAGOGICAL_STOPWORDS:
+            continue
+        if len(stem) >= 4 or stem in SHORT_DOMAIN_TOKENS:
+            stems.add(stem)
+    return stems
 
 
 def normalize_hostname(url_or_domain: str) -> str:
@@ -231,11 +458,50 @@ def _check_latex_braces_balanced(expr: str) -> None:
     if depth != 0:
         raise ValueError(f"Accolades `{{...}}` déséquilibrées dans la formule `{expr}`.")
 
+    if KATEX_DANGLING_SCRIPT_RE.search(expr):
+        raise ValueError(
+            f"Exposant `^` ou indice `_` tronqué sans argument dans la formule `{expr}`."
+        )
+    if KATEX_DOUBLE_SUP_RE.search(expr) or KATEX_DOUBLE_SUB_RE.search(expr):
+        raise ValueError(
+            f"Double exposant ou double indice sans accolades de groupement dans `{expr}` "
+            "(ex. écrivez `x^{2^3}` au lieu de `x^2^3`)."
+        )
+    if len(KATEX_LEFT_DELIM_RE.findall(expr)) != len(KATEX_RIGHT_DELIM_RE.findall(expr)):
+        raise ValueError(
+            f"Délimiteurs `\\left` et `\\right` non appariés dans la formule `{expr}`."
+        )
+    env_stack: list[str] = []
+    for env_match in KATEX_ENV_TOKEN_RE.finditer(expr):
+        kind, env_name = env_match.group(1), env_match.group(2)
+        if kind == "begin":
+            env_stack.append(env_name)
+        else:
+            if not env_stack or env_stack[-1] != env_name:
+                raise ValueError(
+                    f"Environnement LaTeX `\\end{{{env_name}}}` non apparié dans `{expr}`."
+                )
+            env_stack.pop()
+    if env_stack:
+        raise ValueError(
+            f"Environnement LaTeX `\\begin{{{env_stack[-1]}}}` non refermé dans `{expr}`."
+        )
+
+
+def _check_no_unwrapped_latex(outside_text: str) -> None:
+    cleaned = outside_text.replace("\\\\", "")
+    match = UNWRAPPED_LATEX_CMD_RE.search(cleaned)
+    if match:
+        raise ValueError(
+            f"Commande LaTeX `{match.group(0)}` détectée hors délimiteurs mathématiques ; "
+            "entourez la formule de `\\(...\\)`."
+        )
+
 
 def validate_latex_fragment(
     text: str, *, allow_block: bool = True, allow_fenced: bool = False
-) -> None:
-    """Vérifie l'absence de `\\ce{...}` et l'équilibre de `\\(...\\)`, `\\[...\\]` et `{...}`."""
+) -> tuple[int, int]:
+    """Vérifie la syntaxe LaTeX/KaTeX et retourne `(nb_inline, nb_block)`."""
     target = _strip_code_spans(text, allow_fenced=allow_fenced)
     if CE_MACRO_RE.search(target):
         raise ValueError(
@@ -246,6 +512,9 @@ def validate_latex_fragment(
     i = 0
     mode: str | None = None
     math_start = 0
+    outside_start = 0
+    inline_count = 0
+    block_count = 0
     while i < len(target):
         two = target[i : i + 2]
         if two == "\\\\":
@@ -254,6 +523,7 @@ def validate_latex_fragment(
         if two == "\\(":
             if mode is not None:
                 raise ValueError("Délimiteur `\\(` imbriqué ou précédent délimiteur non refermé.")
+            _check_no_unwrapped_latex(target[outside_start:i])
             mode = "inline"
             math_start = i + 2
             i += 2
@@ -262,8 +532,10 @@ def validate_latex_fragment(
             if mode != "inline":
                 raise ValueError("Délimiteur fermant `\\)` sans `\\(` correspondant.")
             _check_latex_braces_balanced(target[math_start:i])
+            inline_count += 1
             mode = None
             i += 2
+            outside_start = i
             continue
         if two == "\\[":
             if not allow_block:
@@ -273,6 +545,7 @@ def validate_latex_fragment(
                 )
             if mode is not None:
                 raise ValueError("Délimiteur `\\[` imbriqué ou précédent délimiteur non refermé.")
+            _check_no_unwrapped_latex(target[outside_start:i])
             mode = "block"
             math_start = i + 2
             i += 2
@@ -281,8 +554,10 @@ def validate_latex_fragment(
             if mode != "block":
                 raise ValueError("Délimiteur fermant `\\]` sans `\\[` correspondant.")
             _check_latex_braces_balanced(target[math_start:i])
+            block_count += 1
             mode = None
             i += 2
+            outside_start = i
             continue
         i += 1
 
@@ -290,6 +565,9 @@ def validate_latex_fragment(
         raise ValueError("Délimiteur mathématique `\\(` non refermé par `\\)`.")
     if mode == "block":
         raise ValueError("Délimiteur mathématique `\\[` non refermé par `\\]`.")
+
+    _check_no_unwrapped_latex(target[outside_start:])
+    return inline_count, block_count
 
 
 def parse_cloze_tokens(text: str) -> list[ClozeToken]:
@@ -585,6 +863,23 @@ class ConceptEntry(StrictModel):
     concept_id: SlugStr
     label: str = Field(min_length=1)
     reperes_level: GradeLevel
+    attendus_indices: list[int] | None = None
+
+    @field_validator("attendus_indices")
+    @classmethod
+    def _check_attendus_indices(cls, value: list[int] | None) -> list[int] | None:
+        if value is None:
+            return None
+        if not value:
+            raise ValueError("`attendus_indices` ne peut pas être une liste vide.")
+        for idx in value:
+            if idx < 1:
+                raise ValueError(
+                    f"`attendus_indices` utilise une indexation à base 1 (>= 1, reçu : {idx})."
+                )
+        if len(set(value)) != len(value):
+            raise ValueError(f"Indices dupliqués dans `attendus_indices` : {value}.")
+        return sorted(value)
 
 
 class TextSourceCredit(StrictModel):
@@ -864,7 +1159,7 @@ class Flashcard(StrictModel):
         validate_no_raw_html(self.back)
         if self.explanation is not None:
             validate_no_raw_html(self.explanation)
-            validate_latex_fragment(self.explanation, allow_block=True)
+            validate_latex_fragment(self.explanation, allow_block=False)
 
         if self.asset_id is None:
             if self.asset_role != "none":
@@ -929,20 +1224,22 @@ class Flashcard(StrictModel):
                     raise ValueError(
                         f"Segment Cloze `c{tok.index}` trop long ({len(tok.answer)} > 500 car.)."
                     )
-                validate_latex_fragment(tok.answer, allow_block=False)
-                if tok.hint is not None:
-                    validate_latex_fragment(tok.hint, allow_block=False)
                 cursor = tok.end
             outside_parts.append(self.front[cursor:])
             visible_parts.append(self.front[cursor:])
 
             try:
                 for outside_seg in outside_parts:
-                    validate_latex_fragment(outside_seg, allow_block=True)
+                    validate_latex_fragment(outside_seg, allow_block=False)
             except ValueError as exc:
                 raise ValueError(
                     f"Délimiteur mathématique coupé par une balise Cloze ou invalide : {exc}"
                 ) from exc
+
+            for tok in tokens:
+                validate_latex_fragment(tok.answer, allow_block=False)
+                if tok.hint is not None:
+                    validate_latex_fragment(tok.hint, allow_block=False)
 
             plain_front = "".join(visible_parts)
             if len(plain_front) > 500:
@@ -960,8 +1257,8 @@ class Flashcard(StrictModel):
                 raise ValueError("Sur une carte `type: 'basic'`, `back` ne peut pas être vide.")
             if len(self.back) > 500:
                 raise ValueError(f"Champ `back` trop long ({len(self.back)} > 500 caractères).")
-            validate_latex_fragment(self.front, allow_block=True)
-            validate_latex_fragment(self.back, allow_block=True)
+            validate_latex_fragment(self.front, allow_block=False)
+            validate_latex_fragment(self.back, allow_block=False)
             _check_badge_anti_disclosure(self.occlusions, [self.back])
 
         return self
@@ -999,9 +1296,9 @@ class QuizQuestion(StrictModel):
     @model_validator(mode="after")
     def _validate_quiz(self) -> QuizQuestion:
         validate_no_raw_html(self.question)
-        validate_latex_fragment(self.question, allow_block=True)
+        validate_latex_fragment(self.question, allow_block=False)
         validate_no_raw_html(self.explanation)
-        validate_latex_fragment(self.explanation, allow_block=True)
+        validate_latex_fragment(self.explanation, allow_block=False)
 
         normalized_choices: set[str] = set()
         for choice in self.choices:

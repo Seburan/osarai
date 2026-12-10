@@ -39,7 +39,7 @@ themes:
       - "Mettre en évidence expérimentalement un critère permettant de prévoir la position respective de deux couches liquides non miscibles superposées en comparant leurs masses pour un même volume."
     scope_exclusions:
       - "Formalisation de la grandeur quotient « masse volumique » (masse divisée par le volume) et de la notion de densité (explicitement réservées au Cycle 4 par le Bulletin Officiel)."
-      - "Distinction entre le poids et la masse d'un corps, intensité de la pesanteur et relation algébrique entre poids et masse (programme de 3ème)."
+      - "Distinction entre le poids et la masse d'un corps, intensité de la pesanteur et relation algébrique entre poids et masse (programme du Cycle 4 — 4ème et 3ème)."
       - "Expression vectorielle ou quantitative de la poussée d'Archimède et équation d'état des gaz parfaits (programme de Lycée)."
 
   - theme_slug: "melanges-air-et-transformations-chimiques"
@@ -76,7 +76,7 @@ themes:
     macro_theme_bo: "Matière, mouvement, énergie et information"
     reperes_levels: ["6eme"]
     attendus_bo:
-      - "Classer des objets selon qu'ils sont transparents, translucides ou opaques à la lumière, distinguer ombre propre et ombre portée et associer la position des ombres à celles de la source lumineuse et de l'objet opaque (notamment dans le système Soleil-Terre-Lune)."
+      - "Classer des objets selon qu'ils sont transparents, translucides ou opaques à la lumière, distinguer ombre propre et ombre portée et associer la position des ombres et les phases de la Lune aux positions relatives dans le système Soleil-Terre-Lune."
       - "Associer la durée d'un jour au mouvement de rotation de la Terre autour de l'axe des pôles et interpréter l'alternance du jour et de la nuit du point de vue d'un observateur sur Terre en s'appuyant sur une modélisation."
       - "Associer la durée d'une année au mouvement de révolution de la Terre autour du Soleil décrit du point de vue héliocentrique."
       - "Associer l'alternance des saisons à la variation de l'inclinaison apparente du Soleil et de la durée du jour au cours de l'année pour un observateur situé à la surface de la Terre."

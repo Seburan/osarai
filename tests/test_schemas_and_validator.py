@@ -7,20 +7,25 @@ import shutil
 import subprocess
 from pathlib import Path
 
+import httpx
 import pytest
+import respx
 from PIL import Image
 from pydantic import ValidationError
 
 from osarai import ExitCode, OsaraiError, __version__
+from osarai.curriculum_auditor import audit_curricula
 from osarai.id_manager import assign_missing_ids
 from osarai.schemas import (
     BackupPayload,
+    ConceptEntry,
     CurriculumFile,
     FeedbackPayload,
     Flashcard,
     OcclusionBox,
     QuizQuestion,
     ResourceEntry,
+    SourcesPolicy,
     ThemeMeta,
     compute_curriculum_theme_sha256,
     normalize_search_text,
@@ -1252,7 +1257,17 @@ def test_schema_v2_per_concept_quotas_curriculum_drift_and_audit(git_sample_repo
     shutil.rmtree(new_dir)
     dump_yaml_roundtrip(curr_path, lambda d: d["themes"].pop())
 
-    # 4) Migration vers `schema_version: 2` : contrôle `MISSING_CURRICULUM_SHA256` et bornes
+    # 4) Migration vers `schema_version: 2` : contrôle `MISSING_CURRICULUM_SHA256`,
+    #    `attendus_indices` obligatoires et bornes 3..5/concept
+    assert ConceptEntry(
+        concept_id="c1", label="L", reperes_level="5eme", attendus_indices=[2, 1]
+    ).attendus_indices == [1, 2]
+    for bad_indices in ([], [0], [-1], [1, 1]):
+        with pytest.raises(ValidationError):
+            ConceptEntry(
+                concept_id="c1", label="L", reperes_level="5eme", attendus_indices=bad_indices
+            )
+
     curr_model = CurriculumFile.model_validate(load_yaml(curr_path))
     expected_sha = compute_curriculum_theme_sha256(curr_model.themes[0])
 
@@ -1272,9 +1287,28 @@ def test_schema_v2_per_concept_quotas_curriculum_drift_and_audit(git_sample_repo
     missing_sha_rep = validate_target(git_sample_repo)
     mis_codes = {e.code for e in missing_sha_rep.errors}
     assert "MISSING_CURRICULUM_SHA256" in mis_codes
+    assert "MISSING_ATTENDUS_INDICES" in mis_codes
     assert "CONCEPT_TOO_FEW_CARDS" in mis_codes
     assert "CONCEPT_TOO_MANY_CARDS" in mis_codes
     assert "CONCEPT_TOO_FEW_QUIZ" in mis_codes
+    assert any("attendus_indices manquant" in r for r in audit_themes(git_sample_repo)[0].reasons)
+
+    # Test de `ATTENDU_INDEX_OUT_OF_RANGE` et `UNCOVERED_ATTENDU_BO`
+    dump_yaml_roundtrip(
+        theme_dir / "meta.yaml",
+        lambda m: (
+            m["key_concepts"][0].__setitem__("attendus_indices", [1]),
+            m["key_concepts"][1].__setitem__("attendus_indices", [1]),
+            m["key_concepts"][2].__setitem__("attendus_indices", [99]),
+        ),
+    )
+    bad_att_rep = validate_target(git_sample_repo)
+    bad_att_codes = {e.code for e in bad_att_rep.errors}
+    assert "ATTENDU_INDEX_OUT_OF_RANGE" in bad_att_codes
+    assert "UNCOVERED_ATTENDU_BO" in bad_att_codes
+    assert any(
+        "attendu(s) BO non couvert(s)" in r for r in audit_themes(git_sample_repo)[0].reasons
+    )
 
     # Test de `CONCEPT_TOO_MANY_QUIZ` (>= 7 sur un même concept)
     dump_yaml_roundtrip(
@@ -1298,6 +1332,9 @@ def test_schema_v2_per_concept_quotas_curriculum_drift_and_audit(git_sample_repo
             lambda m: (
                 m.__setitem__("curriculum_sha256", expected_sha),
                 m.__setitem__("retired_ids", retired),
+                m["key_concepts"][0].__setitem__("attendus_indices", [2]),
+                m["key_concepts"][1].__setitem__("attendus_indices", [1]),
+                m["key_concepts"][2].__setitem__("attendus_indices", [1, 2]),
             ),
         )
 
@@ -1329,6 +1366,7 @@ def test_schema_v2_per_concept_quotas_curriculum_drift_and_audit(git_sample_repo
     assert v2_ok.ok, [e.to_dict() for e in v2_ok.errors]
     density_warns = [w for w in v2_ok.warnings if w.code == "CONCEPT_DENSITY_WARNING"]
     assert len(density_warns) == 2
+    assert any(w.code == "TITLE_POLE_IMBALANCE_WARNING" for w in v2_ok.warnings)
 
     audit_clean = audit_themes(git_sample_repo)
     assert len(audit_clean) == 1
@@ -1337,13 +1375,24 @@ def test_schema_v2_per_concept_quotas_curriculum_drift_and_audit(git_sample_repo
     assert audit_themes(git_sample_repo, outdated_only=True) == []
 
     # 5) Modification du BO dans `curriculum/` -> `CURRICULUM_DRIFT_WARNING` + `drift`
+    #    et test de `ATTENDU_LEXICAL_GAP_WARNING` lorsqu'un attendu lexicalement étranger est lié
     dump_yaml_roundtrip(
         curr_path,
-        lambda d: d["themes"][0]["attendus_bo"].append("Nouvel attendu ministériel ajouté."),
+        lambda d: d["themes"][0]["attendus_bo"].append(
+            "Caractériser la photosynthèse chlorophyllienne des chloroplastes végétaux foliaires."
+        ),
+    )
+    uncovered_drift = validate_target(git_sample_repo)
+    assert any(e.code == "UNCOVERED_ATTENDU_BO" for e in uncovered_drift.errors)
+    dump_yaml_roundtrip(
+        theme_dir / "meta.yaml",
+        lambda m: m["key_concepts"][2].__setitem__("attendus_indices", [1, 2, 3]),
     )
     drift_rep = validate_target(git_sample_repo)
     assert drift_rep.ok
-    assert any(w.code == "CURRICULUM_DRIFT_WARNING" for w in drift_rep.warnings)
+    drift_warn_codes = {w.code for w in drift_rep.warnings}
+    assert "CURRICULUM_DRIFT_WARNING" in drift_warn_codes
+    assert "ATTENDU_LEXICAL_GAP_WARNING" in drift_warn_codes
     drift_audit = audit_themes(git_sample_repo, outdated_only=True)
     assert len(drift_audit) == 1
     assert drift_audit[0].curriculum_status == "drift"
@@ -1466,4 +1515,319 @@ def test_validate_latex_rejects_katex_spacing_before_script() -> None:
     with pytest.raises(ValueError, match="Exposant ou indice sans atome de base"):
         validate_latex_fragment(r"Température de \(37\,^\circ\text{C}\).")
 
-    validate_latex_fragment(r"Températures : \(0\,\text{°C}\) et \(37\,{}^\circ\text{C}\).")
+    assert validate_latex_fragment(
+        r"Températures : \(0\,\text{°C}\) et \(37\,{}^\circ\text{C}\)."
+    ) == (
+        2,
+        0,
+    )
+
+
+def test_validate_latex_katex_errors_unwrapped_cmds_and_inline_only() -> None:
+    """Couvre les macros hors délimiteurs, erreurs KaTeX et l'interdiction de `\\[...\\]` inline."""
+    # Spans de code et blocs de code ne déclenchent aucun faux positif
+    assert validate_latex_fragment(r"Code `\text{CO}_2` et formule \(\text{O}_2\).") == (1, 0)
+
+    # Commande LaTeX oubliée hors délimiteurs
+    with pytest.raises(ValueError, match="hors délimiteurs mathématiques"):
+        validate_latex_fragment(r"Le gaz \text{CO}_2 est absorbé.")
+
+    # Erreurs KaTeX (exposant tronqué, double exposant/indice, \left/\right, \begin/\end)
+    for bad_katex in [
+        r"\(\text{CO}_\)",
+        r"\(\frac{x^}{2}\)",
+        r"\(x^2^3\)",
+        r"\(u_n_1\)",
+        r"\(\left( \frac{1}{2}\)",
+        r"\(\begin{aligned} x &= 1 \end{pmatrix}\)",
+        r"\(\begin{aligned} x &= 1\)",
+    ]:
+        with pytest.raises(ValueError):
+            validate_latex_fragment(bad_katex)
+
+    # Expressions valides combinant indice + exposant ou accolades imbriquées
+    assert validate_latex_fragment(r"\(x_n^2 + x^{2^3} + \left(\frac{1}{2}\right)\)") == (1, 0)
+
+    # Interdiction de \[...\] dans Flashcard et QuizQuestion (compilés par md.renderInline)
+    with pytest.raises(ValidationError, match="bloc"):
+        Flashcard(
+            concept_id="echanges-alveolaires",
+            reperes_level="5eme",
+            priority="essentiel",
+            type="basic",
+            front=r"Formule : \[x = 1\]",
+            back="1",
+        )
+    with pytest.raises(ValidationError, match="bloc"):
+        QuizQuestion(
+            concept_id="echanges-alveolaires",
+            reperes_level="5eme",
+            difficulty="facile",
+            question=r"Que vaut \[x = 1\] ?",
+            choices=["1", "2", "3", "4"],
+            answer_index=0,
+            explanation="Explication.",
+        )
+
+
+def test_summary_math_block_requires_blank_lines(sample_repo: Path) -> None:
+    """Reproduit le bogue `\\[...\\]` sans lignes vides dans une liste de `summary.md`."""
+    summary_path = sample_repo / "content/cycle-4/svt/la-respiration/summary.md"
+    original = summary_path.read_text(encoding="utf-8")
+
+    broken = original.replace(
+        "## Pièges fréquents au contrôle",
+        (
+            "1. Étape :\n   \\[A + B \\rightarrow C\\]\n"
+            "   Suite immédiate.\n\n## Pièges fréquents au contrôle"
+        ),
+    )
+    summary_path.write_text(broken, encoding="utf-8")
+    report_broken = validate_target(sample_repo)
+    assert not report_broken.ok
+    assert any(i.code == "SUMMARY_MATH_NOT_RENDERED" for i in report_broken.issues)
+
+    fixed = original.replace(
+        "## Pièges fréquents au contrôle",
+        (
+            "1. Étape :\n\n   \\[A + B \\rightarrow C\\]\n\n"
+            "   Suite isolée.\n\n## Pièges fréquents au contrôle"
+        ),
+    )
+    summary_path.write_text(fixed, encoding="utf-8")
+    report_fixed = validate_target(sample_repo)
+    assert report_fixed.ok
+
+
+@respx.mock
+def test_curriculum_auditor_svt_nutrition_retrospective_c3_and_resource_probes(
+    sample_repo: Path,
+) -> None:
+    """Reproduit le cas réel SVT 5e (nutrition animale omise) et teste C3 + `--probe-resources`."""
+    # 1) Sans `.osarai_tmp/bo_texts/` : `BO_TEXTS_NOT_EXTRACTED` et `MISSING_REPERES_DOC`
+    initial = audit_curricula(sample_repo)
+    assert len(initial) == 1
+    init_codes = {i.code for i in initial[0].issues}
+    assert "BO_TEXTS_NOT_EXTRACTED" in init_codes
+    assert "MISSING_REPERES_DOC" in init_codes
+    assert "EMPTY_GRADE_IN_CURRICULUM" in init_codes
+
+    # 2) Simulation rétrospective du bogue SVT 5e sur BO consolidé (> 50 pages) :
+    #    - `bo_manifest.yaml` avec document `ressource` partiel (1 seul macro-thème sur 2)
+    #    - thème composite ne gardant que le pôle végétal dans `attendus_bo`
+    #    - tableau BO combinant l'énoncé animal (microorganismes/ciliés/organes) et végétal
+    dump_yaml_roundtrip(
+        sample_repo / "curriculum" / "sources" / "bo_manifest.yaml",
+        lambda d: d["subjects"][0]["documents"].append(
+            {
+                "title": "Ressources d'accompagnement — Le corps humain et la santé",
+                "url": "https://eduscol.education.gouv.fr/document/55555/download",
+                "doc_type": "ressource",
+                "publication_date": "2020-09-01",
+                "sha256": "b" * 64,
+            }
+        ),
+    )
+    dump_yaml_roundtrip(
+        sample_repo / "curriculum" / "cycle-4" / "svt.yaml",
+        lambda d: d["themes"].extend(
+            [
+                {
+                    "theme_slug": "nutrition-incomplet",
+                    "title": "La nutrition des animaux et des plantes chlorophylliennes",
+                    "macro_theme_bo": "Le vivant et son évolution",
+                    "reperes_levels": ["5eme", "4eme"],
+                    "attendus_bo": [
+                        "Expliquer la photosynthèse des plantes chlorophylliennes à la lumière.",
+                        (
+                            "Décrire le prélèvement racinaire de l'eau et des sels "
+                            "minéraux par les plantes."
+                        ),
+                        (
+                            "Relier les stomates foliaires des plantes à l'absorption "
+                            "du dioxyde de carbone."
+                        ),
+                    ],
+                    "scope_exclusions": ["Cycle de Calvin biochimique (Lycée)."],
+                },
+                {
+                    "theme_slug": "theme-surcharge",
+                    "title": "Évolution biologique",
+                    "macro_theme_bo": "Le vivant et son évolution",
+                    "reperes_levels": ["3eme"],
+                    "attendus_bo": [f"Attendu génétique distinct numéro {k}." for k in range(1, 7)],
+                    "scope_exclusions": ["Génétique des populations (Lycée)."],
+                },
+            ]
+        ),
+    )
+
+    bo_svt_dir = sample_repo / ".osarai_tmp" / "bo_texts" / "cycle-4-svt"
+    bo_svt_dir.mkdir(parents=True, exist_ok=True)
+    pages_blocks = [f"## Page {p}\nAutre discipline avant SVT.\n" for p in range(1, 52)]
+    pages_blocks.append(
+        "## Page 52\nD'après le BOEN n° 31\nSciences de la vie et de la Terre\n"
+        "| Compétences travaillées | Domaines du socle |\n"
+        "| --- | --- |\n"
+        "| Pratiquer des démarches scientifiques complexes dans des laboratoires scolaires | 4 |\n"
+        "| Connaissances et compétences associées | Exemples de situations |\n"
+        "| --- | --- |\n"
+        "| Relier les besoins des cellules d'un organe et l'approvisionnement en dioxygène "
+        "par les alvéoles pulmonaires \uf0b7 Relier les besoins des cellules animales aux "
+        "fonctions des organes digestifs et symbiose avec les microorganismes ciliés du rumen "
+        "\uf0b7 Expliquer la photosynthèse des plantes chlorophylliennes à la lumière "
+        "et la production foliaire de matière organique |\n"
+    )
+    pages_blocks.append(
+        "## Page 53\nTechnologie\n| Connaissances et compétences associées | Ex |\n"
+    )
+    (bo_svt_dir / "01-programme-cycle-4.md").write_text("\n".join(pages_blocks), encoding="utf-8")
+
+    svt_aud = audit_curricula(sample_repo, cycle="cycle-4", subject="svt")[0]
+    assert svt_aud.bo_texts_status == "audited"
+    assert svt_aud.bo_statements_checked == 3
+    assert svt_aud.bo_statements_covered == 2
+    svt_codes = {i.code for i in svt_aud.issues}
+    assert "PARTIAL_BO_RESOURCES_WARNING" in svt_codes
+    assert "COMPOSITE_THEME_WARNING" in svt_codes
+    assert "OVERLOADED_THEME_WARNING" in svt_codes
+    assert "BO_STATEMENT_LOW_COVERAGE" in svt_codes
+
+    # 3) Découpage C3 `Sixième` (2e colonne) et sélection du PDF `programme` le plus récent
+    c3_curr = sample_repo / "curriculum" / "cycle-3"
+    c3_curr.mkdir(parents=True, exist_ok=True)
+    (c3_curr / "physique-chimie.yaml").write_text(
+        """schema_version: 1
+cycle: "cycle-3"
+subject: "physique-chimie"
+subject_code: "pc"
+subject_label: "Physique-Chimie (Sciences 6e)"
+bo_sources:
+  - title: "BO Sciences Cycle 3"
+    producer: "MEN"
+    publication_date: 2023-06-22
+    url: "https://eduscol.education.gouv.fr/document/777/download"
+    license_spdx: "Etalab-2.0"
+    license_url: "https://www.etalab.gouv.fr/licence-ouverte-open-licence/"
+    sha256: "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+themes:
+  - theme_slug: "melanges-et-etats"
+    title: "États et mélanges de la matière"
+    macro_theme_bo: "Matière, mouvement, énergie, information"
+    reperes_levels: ["6eme"]
+    attendus_bo:
+      - "Distinguer les mélanges homogènes et hétérogènes par filtration et décantation."
+    scope_exclusions:
+      - " Chromatographie sur couche mince."
+""",
+        encoding="utf-8",
+    )
+    c3_bo_dir = sample_repo / ".osarai_tmp" / "bo_texts" / "cycle-3-physique-chimie"
+    c3_bo_dir.mkdir(parents=True, exist_ok=True)
+    (c3_bo_dir / "01-ancien.md").write_text(
+        "## Page 1\nAncien programme abrogé.\n", encoding="utf-8"
+    )
+    (c3_bo_dir / "02-nouveau.md").write_text(
+        "## Page 1\nMatière, mouvement, énergie, information\n"
+        "| Attendus de fin de cours moyen | Attendus de fin de sixième |\n"
+        "| --- | --- |\n"
+        "| Connaissances CM1/CM2 non évaluées ici | Distinguer les mélanges homogènes et "
+        "hétérogènes par filtration et décantation |\n"
+        "Le vivant, sa diversité et les fonctions qui le caractérisent\n"
+        "| Attendus de fin de cours moyen | Attendus de fin de sixième |\n"
+        "| --- | --- |\n"
+        "| CM | Décrire le développement des insectes pollinisateurs et des amphibiens |\n",
+        encoding="utf-8",
+    )
+    dump_yaml_roundtrip(
+        sample_repo / "curriculum" / "sources" / "bo_manifest.yaml",
+        lambda d: d["subjects"].append(
+            {
+                "cycle": "cycle-3",
+                "subject": "physique-chimie",
+                "documents": [
+                    {
+                        "title": "Ancien BO C3",
+                        "url": "https://eduscol.education.gouv.fr/document/776/download",
+                        "doc_type": "programme",
+                        "publication_date": "2020-07-30",
+                        "sha256": "c" * 64,
+                    },
+                    {
+                        "title": "Nouveau BO C3 2023",
+                        "url": "https://eduscol.education.gouv.fr/document/777/download",
+                        "doc_type": "programme",
+                        "publication_date": "2023-06-22",
+                        "sha256": "c" * 64,
+                    },
+                ],
+            }
+        ),
+    )
+    c3_aud = audit_curricula(sample_repo, cycle="cycle-3", subject="physique-chimie")[0]
+    assert c3_aud.bo_statements_checked == 1
+    assert c3_aud.bo_statements_covered == 1
+    assert c3_aud.bo_recall_ratio == 1.0
+
+    # 4) Sonde `--probe-resources` mockée (`ready`, `partial_resources`, `bo_gap...`)
+    sources = SourcesPolicy.model_validate(load_yaml(sample_repo / "sources.yaml"))
+    respx.get("https://fr.vikidia.org/w/api.php").mock(
+        side_effect=lambda req: httpx.Response(
+            200,
+            json={
+                "query": {
+                    "search": (
+                        [{"title": "Évolution", "wordcount": 420, "snippet": "Génétique"}]
+                        if "Évolution" in str(req.url)
+                        else [{"title": "Ébauche", "wordcount": 40, "snippet": "Court"}]
+                    )
+                }
+            },
+        )
+    )
+    respx.get("https://fr.wikipedia.org/w/api.php").mock(
+        return_value=httpx.Response(
+            200,
+            json={
+                "query": {"search": [{"title": "Article", "wordcount": 900, "snippet": "Texte"}]}
+            },
+        )
+    )
+    respx.get("https://commons.wikimedia.org/w/api.php").mock(
+        return_value=httpx.Response(200, json={"query": {"pages": {}}})
+    )
+
+    probed = audit_curricula(
+        sample_repo,
+        cycle="cycle-4",
+        subject="svt",
+        missing_only=True,
+        probe_resources=True,
+        sources=sources,
+    )[0]
+    by_slug = {p.theme_slug: p for p in probed.resource_probes}
+    assert "la-respiration" not in by_slug  # masqué par `missing_only=True`
+    assert by_slug["nutrition-incomplet"].readiness == "bo_gap_or_missing_grounding"
+    assert by_slug["theme-surcharge"].readiness == "bo_gap_or_missing_grounding"
+
+    c3_probed = audit_curricula(
+        sample_repo,
+        cycle="cycle-3",
+        subject="physique-chimie",
+        probe_resources=True,
+        sources=sources,
+    )[0]
+    assert c3_probed.resource_probes[0].readiness == "partial_resources"
+    assert any("MISSING_COMMONS_DIAGRAMS" in n for n in c3_probed.resource_probes[0].notes)
+
+    # Erreurs de validation d'arguments
+    with pytest.raises(OsaraiError):
+        audit_curricula(sample_repo, probe_resources=True, sources=None)
+    for bad_kw in [
+        {"cycle": "cycle-9"},
+        {"subject": "astrologie"},
+        {"grade": "terminale"},
+        {"cycle": "cycle-3", "grade": "5eme"},
+    ]:
+        with pytest.raises(OsaraiError):
+            audit_curricula(sample_repo, **bad_kw)

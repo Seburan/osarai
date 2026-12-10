@@ -30,7 +30,7 @@ Au collège français (11–15 ans), les élèves et parents font face à des pl
 ```mermaid
 flowchart TD
     subgraph Authoring["1. Rédaction HITL Locale ou Manuelle"]
-        Skills["Compétences .agents/skills/* (init-curriculum, author-theme, update-theme, fix-flagged-cards)"]
+        Skills["Compétences .agents/skills/* (init-curriculum, audit-curriculum, author-theme, update-theme, fix-flagged-cards)"]
         Manual["Contribution manuelle par Pull Request (sans agent IA)"]
     end
 
@@ -82,7 +82,7 @@ L'architecture couvre les **8 disciplines fondamentales du Collège** (`Cycle 3`
 | **SVT** (`svt`) | Pilote 5ème actif | *La respiration*, *La digestion*, *Régimes et équilibre alimentaire*, *La nutrition des animaux et des plantes chlorophylliennes* (programme Cycle 4 découpé : 14 thèmes) | Cycle 3 (6ème) & Cycle 4 (5ème–3ème) |
 | **Histoire-Géographie** (`histoire-geographie` / `hg`) | Pilote 5ème actif | *La croissance démographique et ses effets*, *Répartition de la richesse et de la pauvreté dans le monde* (programme Cycle 4 découpé : 19 thèmes) | Cycle 3 (6ème) & Cycle 4 (5ème–3ème) |
 | **Enseignement Moral et Civique — EMC** (`emc`) | Socle configuré | À initialiser via `init-curriculum` | Cycle 3 (6ème) & Cycle 4 (5ème–3ème) |
-| **Mathématiques** (`mathematiques` / `maths`) | Socle configuré | À initialiser via `init-curriculum` | Cycle 3 (6ème) & Cycle 4 (5ème–3ème) |
+| **Mathématiques** (`mathematiques` / `maths`) | Programme Cycle 4 prêt | Programme Cycle 4 (5ème–3ème : 29 thèmes, BO mars 2026) découpé ; Cycle 3 à initialiser | Cycle 3 (6ème) & Cycle 4 (5ème–3ème) |
 | **Français** (`francais` / `fr`) | Socle configuré | À initialiser via `init-curriculum` | Cycle 3 (6ème) & Cycle 4 (5ème–3ème) |
 | **Physique-Chimie** (`physique-chimie` / `pc`) | Programmes Collège prêts | Programmes Cycle 3 (6ème : 7 thèmes) & Cycle 4 (5ème–3ème : 15 thèmes) découpés | Cycle 3 (6ème) & Cycle 4 (5ème–3ème) |
 | **Anglais — LV1** (`anglais` / `en`) | Socle configuré | À initialiser via `init-curriculum` | Cycle 3 (6ème) & Cycle 4 (5ème–3ème) |
@@ -110,7 +110,7 @@ osarai/
 ├── sources.yaml                        # Politique déclarative des domaines et licences
 ├── docs/designs/
 │   └── osarai-mvp-architecture.md      # Spécification d'architecture MVP de référence
-├── .agents/skills/                     # Compétences portables (init-curriculum, author-theme, update-theme, fix-flagged-cards)
+├── .agents/skills/                     # Compétences portables (init-curriculum, audit-curriculum, author-theme, update-theme, fix-flagged-cards)
 ├── .claude/skills/                     # Liens symboliques vers ../../.agents/skills/*
 ├── curriculum/                         # Manifeste BO Éduscol et découpages thématiques par matière
 ├── content/                            # Dossiers de thèmes validés (YAML + Markdown + WebP)
@@ -160,6 +160,7 @@ uv run python -m http.server -d .osarai_tmp/gh_pages_sim 8000
 ### 4. Principales commandes métier (`uv run osarai --help`)
 - `uv run osarai assign-ids --theme <chemin>` : attribue les identifiants permanents monotones manquants.
 - `uv run osarai audit-coverage [--grade 5eme] [--missing-only]` : inventorie les programmes (`curriculum/`) et thèmes (`content/`) déjà publiés ou restant à rédiger, avec leurs chemins complets.
+- `uv run osarai audit-curriculum [--grade 5eme] [--probe-resources]` : audite la fidélité des `curriculum/*.yaml` aux tableaux du Bulletin Officiel extrait et sonde à l'avance la disponibilité des ressources libres (*Vikidia*, *Wikipédia*, *Wikimedia Commons*).
 - `uv run osarai audit-themes [--outdated-only]` : inventorie la conformité des thèmes (`schema_version`, quotas `3..5` par concept clé et dérive éventuelle du programme `curriculum/`).
 - `uv run osarai preview-occlusions --theme <chemin>` : génère dans `.osarai_tmp/previews/` les aperçus `--full.png`, `--mobile-800w.png` (Retina mobile `800 px`) et `--zoom.png` (loupe sur les flèches `pointer`).
 - `uv run osarai validate --against-ref origin/main` : valide hors-ligne les schémas YAML 1.2, LaTeX/Cloze, TASL et l'immuabilité Git.

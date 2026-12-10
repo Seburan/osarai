@@ -9,7 +9,9 @@ Chez une plante chlorophyllienne, les échanges avec le milieu reposent sur des 
 1. Dans le sol, les **racines** portent près de leur extrémité une **zone pilifère** garnie de très nombreux **poils absorbants** microscopiques qui offrent une immense surface d'échange pour prélever l'**eau** et les **sels minéraux**.
 2. Dans l'air, les **feuilles** possèdent sur leur épiderme (surtout sur leur face inférieure) de minuscules orifices réglables appelés **stomates**, par lesquels entrent et sortent les gaz (\(\text{CO}_2\), \(\text{O}_2\)) ainsi que la vapeur d'eau (**transpiration foliaire**).
 3. À la **lumière**, dans les cellules vertes des feuilles contenant la **chlorophylle** (au sein des chloroplastes), se déroule la **photosynthèse** :
+
    \[\text{Eau} + \text{Sels minéraux} + \text{CO}_2 \xrightarrow{\text{Énergie lumineuse (chlorophylle)}} \text{Matière organique (glucides)} + \text{O}_2\]
+
    On met classiquement en évidence la fabrication d'**amidon** (un glucide) dans une feuille éclairée grâce à l'**eau iodée (Lugol)**, qui passe du jaune-brun au **bleu-noir** uniquement dans les zones vertes ayant reçu de la lumière. Comme les animaux, toutes les cellules de la plante **respirent jour et nuit** (elles consomment du \(\text{O}_2\) et rejettent du \(\text{CO}_2\)) ; le jour, les échanges liés à la photosynthèse masquent ceux de la respiration.
 4. Une partie de la matière organique produite est mise en réserve dans des **organes de stockage** (tubercules de pomme de terre, bulbes d'oignon, racines tubérisées de carotte, graines, fruits), permettant de passer l'hiver ou d'alimenter la germination au printemps.
 

@@ -17,21 +17,27 @@ key_concepts:
   - concept_id: "organisation-appareil-digestif"
     label: "Tube digestif et glandes digestives annexes"
     reperes_level: "5eme"
+    attendus_indices: [1]
   - concept_id: "actions-mecaniques-et-enzymes"
     label: "Transformations mécaniques et action chimique des enzymes digestives"
     reperes_level: "5eme"
+    attendus_indices: [2]
   - concept_id: "aliments-et-nutriments"
     label: "Simplification des aliments en nutriments solubles"
     reperes_level: "5eme"
+    attendus_indices: [2]
   - concept_id: "absorption-intestinale-villosites"
     label: "Absorption intestinale au niveau des villosités de l'intestin grêle"
     reperes_level: "5eme"
+    attendus_indices: [3]
   - concept_id: "role-microbiote-intestinal"
     label: "Rôle du microbiote intestinal dans la digestion et la santé"
     reperes_level: "5eme"
+    attendus_indices: [4]
   - concept_id: "besoins-et-equilibre-alimentaire"
     label: "Besoins nutritionnels des organes et équilibre alimentaire"
     reperes_level: "5eme"
+    attendus_indices: [4]
 sources_used:
   - title: Digestion — Vikidia
     url: https://fr.vikidia.org/wiki/Digestion

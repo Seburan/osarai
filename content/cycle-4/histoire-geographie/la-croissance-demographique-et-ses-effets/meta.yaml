@@ -17,21 +17,27 @@ key_concepts:
   - concept_id: "croissance-population-mondiale"
     label: "Évolution de la population mondiale et indicateurs démographiques"
     reperes_level: "5eme"
+    attendus_indices: [1, 3]
   - concept_id: "etudes-de-cas-emergents-afrique"
     label: "Trajectoires démographiques des puissances émergentes (Inde, Chine) et de l'Afrique (Nigeria)"
     reperes_level: "5eme"
+    attendus_indices: [1]
   - concept_id: "vieillissement-pays-developpes"
     label: "Ralentissement démographique et vieillissement en Europe et aux États-Unis"
     reperes_level: "5eme"
+    attendus_indices: [1, 2]
   - concept_id: "defis-besoins-essentiels"
     label: "Satisfaction des besoins essentiels : alimentation, santé, éducation et logement"
     reperes_level: "5eme"
+    attendus_indices: [2]
   - concept_id: "developpement-durable-et-odd"
     label: "Développement durable, équitable et Objectifs de développement durable (ODD)"
     reperes_level: "5eme"
+    attendus_indices: [2, 3]
   - concept_id: "lecture-cartes-et-indicateurs"
     label: "Lecture de cartes thématiques et d'indicateurs de développement (IDH, espérance de vie)"
     reperes_level: "5eme"
+    attendus_indices: [3]
 sources_used:
   - title: Croissance démographique — Wikipédia
     url: https://fr.wikipedia.org/wiki/Croissance_d%C3%A9mographique

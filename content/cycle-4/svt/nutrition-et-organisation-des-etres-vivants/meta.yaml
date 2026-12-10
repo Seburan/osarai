@@ -3,33 +3,39 @@ cycle: "cycle-4"
 subject: "svt"
 subject_code: "svt"
 theme_slug: "nutrition-et-organisation-des-etres-vivants"
-title: "La nutrition des animaux et des plantes chlorophylliennes"
+title: "La nutrition des plantes chlorophylliennes"
 reperes_levels:
   - "5eme"
 scope_exclusions:
   - "Phases photochimique et non photochimique de la photosynthèse, cycle de Calvin et structure fine des chloroplastes (Lycée)."
   - "Potentiel hydrique et mécanismes moléculaires du chargement phloémien."
-curriculum_sha256: "94273470a3cc7bf7f7dd1651a0ba845718ac80b3673ef677e3656d0fae870fcd"
+curriculum_sha256: "519721cc1dc0c2f72a8356106e19291a319b29fbc1fc7599de527ad1e57de80e"
 qa_status: "hitl_verified"
 key_concepts:
   - concept_id: "prelevements-racines-et-stomates"
     label: "Prélèvements nutritifs de la plante : poils absorbants des racines et stomates des feuilles"
     reperes_level: "5eme"
+    attendus_indices: [1]
   - concept_id: "photosynthese-et-mise-en-reserve"
     label: "Production de matière organique par photosynthèse à la lumière et stockage dans des organes de réserve"
     reperes_level: "5eme"
+    attendus_indices: [1]
   - concept_id: "circulation-seve-brute-et-elaboree"
     label: "Transport interne chez les végétaux : sève brute et sève élaborée dans les vaisseaux conducteurs"
     reperes_level: "5eme"
+    attendus_indices: [2]
   - concept_id: "besoins-nutritifs-animaux-et-vegetaux"
     label: "Comparaison des besoins nutritifs des plantes chlorophylliennes et des animaux, et respiration cellulaire"
     reperes_level: "5eme"
+    attendus_indices: [1, 2]
   - concept_id: "comparaison-transports-internes-vivant"
     label: "Comparaison des systèmes de transport internes chez les végétaux et chez les animaux"
     reperes_level: "5eme"
+    attendus_indices: [2]
   - concept_id: "symbioses-mycorhizes-et-nodosites"
     label: "Interactions nutritionnelles avec des micro-organismes : mycorhizes, nodosités et microbiotes"
     reperes_level: "5eme"
+    attendus_indices: [3]
 sources_used:
   - title: Photosynthèse — Vikidia
     url: https://fr.vikidia.org/wiki/Photosynth%C3%A8se

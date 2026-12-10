@@ -79,16 +79,17 @@ Aucune clé API ni abonnement d'agent IA n'est nécessaire pour corriger une err
 
 ## 4. Rédaction Assistée par Compétences d'Agents IA (Optionnel, HITL)
 
-Si vous utilisez un agent de code compatible avec le format portable `SKILL.md` (**Antigravity**, **Claude Code** ou **OpenAI Codex**), quatre compétences guidées avec validation humaine (*Human-in-the-Loop*, HITL) sont disponibles dans `.agents/skills/` (et liées dans `.claude/skills/`) :
+Si vous utilisez un agent de code compatible avec le format portable `SKILL.md` (**Antigravity**, **Claude Code** ou **OpenAI Codex**), cinq compétences guidées avec validation humaine (*Human-in-the-Loop*, HITL) sont disponibles dans `.agents/skills/` (et liées dans `.claude/skills/`) :
 
 - **`init-curriculum`** : téléchargement vérifié des PDF officiels Éduscol (*Licence Ouverte Etalab 2.0*) via `uv run osarai sync-bo` et découpage thématique dans `curriculum/<cycle>/<matiere>.yaml` (identifiable via `uv run osarai audit-coverage --missing-only`).
+- **`audit-curriculum`** : audit déterministe (`uv run osarai audit-curriculum --probe-resources`) et relecture contradictoire par sous-agent isolé confrontant les PDF ministériels au découpage `curriculum/*.yaml`, vérifiant la disponibilité préalable des ressources libres (*Vikidia*, *Wikipédia*, *Wikimedia Commons*) et contrôlant les thèmes rédigés sous « voile d'ignorance ».
 - **`author-theme`** : rédaction séquentielle en 2 phases d'un thème complet en `schema_version: 2` (`3` à `5` cartes mémoire et `3` à `5` QCM par `key_concept`, `curriculum_sha256` synchronisé ; Phase 1 : textes compatibles `CC BY-SA 4.0` via `fetch-grounding`, illustrations Wikimedia Commons `1280 px` via `fetch-commons`, contrôle visuel des masques d'occultation via `preview-occlusions` et `validate --allow-empty-resources` ; Phase 2 : vérification des liens externes via `probe-links`, écriture de `resources.yaml`, `validate` et `build-site`).
 - **`update-theme`** : mise à niveau sans rupture d'identifiants d'un thème existant signalé par `uv run osarai audit-themes` (migration `schema_version: 1` → `2` ou alignement suite à une évolution du programme dans `curriculum/`).
 - **`fix-flagged-cards`** : traitement sécurisé d'un signalement élève/parent (`osarai-feedback-v1`) après validation préalable par `uv run osarai validate --feedback <fichier>`.
 
 ### Règles impératives sur les sources et formules
 - Ne copiez et n'adaptez **jamais** de texte issu d'un manuel scolaire propriétaire ou sous licence non commerciale (`CC BY-NC-SA`, ex. *Lelivrescolaire.fr*, *Lumni*). Seuls les domaines marqués `allow_grounding: true` dans `sources.yaml` peuvent servir de source textuelle.
-- Délimitez toutes les formules mathématiques et chimiques avec `\(...\)` (en ligne) et `\[...\]` (bloc), en utilisant `\text{CO}_2` plutôt que la macro non standard `\ce{...}`.
+- Délimitez toutes les formules mathématiques et chimiques avec `\(...\)` (en ligne partout, et **seul délimiteur autorisé** dans `flashcards.yaml` et `quiz.yaml`) et `\[...\]` (bloc réservé à `summary.md`, **toujours précédé et suivi d'une ligne vide**). Utilisez `\text{CO}_2` (jamais `\ce{...}` ni commande LaTeX hors délimiteurs), écrivez `\(37\,\text{°C}\)` (jamais `\(37\,^\circ\text{C}\)`, incompatible avec KaTeX), et doublez systématiquement les antislashs dans les chaînes YAML entre guillemets doubles (`"\\(\\text{CO}_2\\)"`).
 
 ---
 

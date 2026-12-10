@@ -19,6 +19,11 @@ subjects:
         doc_type: "ressource"
         publication_date: 2016-03-01
         sha256: 071aa5d37f7104ac3cf8e8d2cbd3a6863ac4c4703777a9f9319e03a0ba366e3c
+      - title: "SVT Cycle 4 — Les idées-clés pour enseigner (La planète Terre ; Le vivant et son évolution ; Le corps humain et la santé)"
+        url: "https://cache.media.eduscol.education.fr/file/SVT/25/7/RA16_C4_SVT_inscr_enseig_id_cles_N.D_560257.pdf"
+        doc_type: "ressource"
+        publication_date: 2016-03-01
+        sha256: a22371eb5909e87b0abf01ed4212b847f65f4fe5f3f37320068a6533a1c7a77b
 
   - cycle: "cycle-4"
     subject: "histoire-geographie"
@@ -33,6 +38,21 @@ subjects:
         doc_type: "ressource"
         publication_date: 2016-03-01
         sha256: a34b681ee66b554691250c942b796b1ea9634d1eb13ebbac169214faa8cfd1cf
+      - title: "Géographie 5e — Thème 2 : Des ressources limitées, à gérer et à renouveler"
+        url: "https://cache.media.eduscol.education.fr/file/Geographie_(ok)/05/9/C4_GEO_5_Th2_Ressources_limitees_558059.pdf"
+        doc_type: "ressource"
+        publication_date: 2016-03-01
+        sha256: c7cdcfb565cb6cd28e732ecb1948ce230ae7dc016fa2ef58cc45ce61d98ff428
+      - title: "Géographie 5e — Thème 3 : L'environnement, du local au planétaire (Prévenir les risques)"
+        url: "https://cache.media.eduscol.education.fr/file/Geographie_(ok)/06/0/C4_GEO_5_Th3_Prevenir_les_risques_558060.pdf"
+        doc_type: "ressource"
+        publication_date: 2016-03-01
+        sha256: 513aed206d724e25392b7d798c5dd5f0c3ef481c3419e7a4a54214b1f28075d1
+      - title: "Histoire 5e — Thème 1 : Chrétientés et islam (VIe-XIIIe siècles), des mondes en contact"
+        url: "https://eduscol.education.gouv.fr/sites/default/files/document/c4his5th1chretientesetislam-dm593823pdf-78210.pdf"
+        doc_type: "ressource"
+        publication_date: 2016-03-01
+        sha256: 38832ba321cf876dfa209058e88b574103203e4eb08ca693cb93257603538c70
 
   - cycle: "cycle-3"
     subject: "physique-chimie"
@@ -56,3 +76,17 @@ subjects:
         doc_type: "reperes"
         publication_date: 2016-03-01
         sha256: 278d6e79b2c4b569d3538aa66d5f6d8002119593b55860c2cc8f208070c1f667
+
+  - cycle: "cycle-4"
+    subject: "mathematiques"
+    documents:
+      - title: "Annexe 2 — Programme de mathématiques pour le cycle 4 (BO n° 10 du 5 mars 2026)"
+        url: "https://www.education.gouv.fr/sites/default/files/document/Annexe%202%20%E2%80%93%20Programme%20de%20math%C3%A9matiques%20pour%20le%20cycle%204-480716.pdf"
+        doc_type: "programme"
+        publication_date: 2026-03-05
+        sha256: e20a05da6c68a08c4487fc63a3345c902f5249b4bf6e950765bfb9c2da0aadb9
+      - title: "Programme d'enseignement du cycle des approfondissements (cycle 4) — BO n° 31 du 30 juillet 2020"
+        url: "https://eduscol.education.gouv.fr/sites/default/files/document/programme-d-enseignement-du-cycle-4-67722.pdf"
+        doc_type: "programme"
+        publication_date: 2020-07-30
+        sha256: de42e9816d7d012fd5d6b3349171cf43dd038c1e50fa0fe9e664bcc8521194b9

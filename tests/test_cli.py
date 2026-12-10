@@ -505,3 +505,93 @@ def test_cli_audit_coverage_emojis_paths_json_and_errors(sample_repo: Path) -> N
         ],
     )
     assert err_res.exit_code == 2
+
+
+@respx.mock
+def test_cli_audit_curriculum_text_json_probes_and_errors(sample_repo: Path) -> None:
+    respx.get("https://fr.vikidia.org/w/api.php").mock(
+        return_value=httpx.Response(
+            200,
+            json={
+                "query": {"search": [{"title": "Respiration", "wordcount": 500, "snippet": "O2"}]}
+            },
+        )
+    )
+    respx.get("https://fr.wikipedia.org/w/api.php").mock(
+        return_value=httpx.Response(
+            200,
+            json={
+                "query": {"search": [{"title": "Respiration", "wordcount": 1200, "snippet": "O2"}]}
+            },
+        )
+    )
+    respx.get("https://commons.wikimedia.org/w/api.php").mock(
+        return_value=httpx.Response(
+            200,
+            json={
+                "query": {
+                    "pages": {
+                        "1": {
+                            "title": "File:Alveoles.svg",
+                            "imageinfo": [
+                                {
+                                    "url": "https://upload.wikimedia.org/Alveoles.svg",
+                                    "descriptionurl": "https://commons.wikimedia.org/wiki/File:Alveoles.svg",
+                                    "mime": "image/svg+xml",
+                                    "width": 800,
+                                    "height": 600,
+                                    "extmetadata": {
+                                        "LicenseShortName": {"value": "CC0"},
+                                        "LicenseUrl": {
+                                            "value": "https://creativecommons.org/publicdomain/zero/1.0/"
+                                        },
+                                        "Artist": {"value": "Auteur"},
+                                        "ObjectName": {"value": "Schéma alvéoles"},
+                                    },
+                                }
+                            ],
+                        }
+                    }
+                }
+            },
+        )
+    )
+
+    res_txt = runner.invoke(
+        app,
+        [
+            "audit-curriculum",
+            "--repo-root",
+            str(sample_repo),
+            "--grade",
+            "5eme",
+            "--probe-resources",
+        ],
+    )
+    assert res_txt.exit_code == 0
+    assert "📚 Audit des programmes" in res_txt.stdout
+    assert "🟢 [5eme] content/cycle-4/svt/la-respiration" in res_txt.stdout
+
+    res_json = runner.invoke(
+        app,
+        ["audit-curriculum", "--repo-root", str(sample_repo), "--subject", "svt", "--json"],
+    )
+    assert res_json.exit_code == 0
+    payload = json.loads(res_json.stdout)
+    assert payload["ok"] is True
+    assert payload["curricula_audited"] == 1
+    assert payload["subjects"][0]["subject"] == "svt"
+
+    bad_res = runner.invoke(
+        app,
+        [
+            "audit-curriculum",
+            "--repo-root",
+            str(sample_repo),
+            "--cycle",
+            "cycle-3",
+            "--grade",
+            "5eme",
+        ],
+    )
+    assert bad_res.exit_code == 2

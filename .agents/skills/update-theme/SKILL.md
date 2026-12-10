@@ -42,8 +42,8 @@ Si `curriculum_status` vaut `"drift"` (ou si `CURRICULUM_DRIFT_WARNING` apparaî
 
 ## Étape 3 — Volet B : Mise à niveau vers `schema_version: 2` (`3..5` cartes et QCM par `key_concept`)
 
-1. **Vérification du découpage `key_concepts` (`3..15` concepts clés)** :
-   - Vérifiez que `meta.yaml -> key_concepts` compte au moins `3` concepts clés (et au plus `15`).
+1. **Vérification du découpage `key_concepts` (`3..15` concepts clés) et de `attendus_indices`** :
+   - Vérifiez que `meta.yaml -> key_concepts` compte entre `3` et `15` concepts clés et que leurs listes `attendus_indices` (`1..len(attendus_bo)`) couvrent `100 %` des `attendus_bo` du thème dans `curriculum/`.
    - Si un concept existant concentre `>= 7` cartes ou QCM, scindez-le en deux `concept_id` distincts dans `meta.yaml` et répartissez le champ `concept_id` sur les cartes/questions existantes correspondantes (**en gardant leurs `id` intacts**).
 2. **Invariants d'immuabilité absolus sur l'existant** :
    - Ne renommez, ne réattribuez et ne supprimez **jamais** silencieusement un `id` existant (`cNNNN`, `qNNNN`).
@@ -54,7 +54,7 @@ Si `curriculum_status` vaut `"drift"` (ou si `CURRICULUM_DRIFT_WARNING` apparaî
    - Respectez les standards pédagogiques et techniques d'`AGENTS.md` :
      - **Atomicité et variété** : aucune question en doublon, ~70 % `priority: "essentiel"` / ~30 % `approfondissement` sur les cartes, et panachage équilibré `facile` / `moyen` / `difficile` sur chaque concept au QCM avec 3 distracteurs plausibles et une `explanation` précise.
      - **Cloze sans synonyme** : omettez `::indice` par défaut (`{{c1::réponse}}`) en plaçant le contexte dans la phrase autour du trou ; réservez `::indice` aux seules méta-catégories de format (`sigle`, `nombre`, `pourcentage`, `date`, `unité`, `formule`, `continent`, `pays`, ou `X ou Y ?`).
-     - **LaTeX en YAML 1.2** : utilisez `\(...\)` / `\[...\]` avec `\text{...}` (jamais `\ce{...}`) et doublez toujours les antislashs dans les chaînes entre guillemets doubles (`"\\(\\text{CO}_2\\)"`).
+     - **LaTeX / KaTeX en YAML 1.2** : dans `flashcards.yaml` et `quiz.yaml`, utilisez **exclusivement `\(...\)`** en ligne (`\[...\]` y est interdit et réservé à `summary.md` encadré par une ligne vide avant et après) avec `\text{...}` (jamais `\ce{...}` ni commande LaTeX hors délimiteurs), ne placez jamais `^` ou `_` juste après un espacement LaTeX (`\(37\,\text{°C}\)`, jamais `\(37\,^\circ\text{C}\)`), groupez tout exposant/indice multiple (`x^{2^3}`) et doublez toujours les antislashs dans les chaînes entre guillemets doubles (`"\\(\\text{CO}_2\\)"`).
 4. **Attribution monotone des identifiants et empreinte `curriculum_sha256`** :
    - Attribuez automatiquement les nouveaux identifiants séquentiels :
      ```bash

@@ -154,14 +154,19 @@ def _fetch_eduscol_bytes(
     current = url.strip()
     for _hop in range(MAX_REDIRECTS + 1):
         _assert_eduscol_bo_url(current, sources)
-        try:
-            resp = client.get(current)
-        except httpx.HTTPError as exc:
-            raise OsaraiError(
-                f"Erreur réseau sur {current} : {exc}",
-                ExitCode.UPSTREAM_NOT_FOUND,
-                details={"url": current},
-            ) from exc
+        resp: httpx.Response | None = None
+        for attempt in range(3):
+            try:
+                resp = client.get(current)
+                break
+            except httpx.HTTPError as exc:
+                if attempt == 2:
+                    raise OsaraiError(
+                        f"Erreur réseau sur {current} : {exc}",
+                        ExitCode.UPSTREAM_NOT_FOUND,
+                        details={"url": current},
+                    ) from exc
+        assert resp is not None
 
         if resp.status_code in REDIRECT_STATUSES:
             location = resp.headers.get("location", "").strip()

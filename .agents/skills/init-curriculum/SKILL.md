@@ -45,7 +45,8 @@ Lisez au préalable `AGENTS.md` et `sources.yaml` (et exécutez `uv run osarai a
    - **Références `bo_sources`** : reportez les URL officielles, dates, `license_spdx: "Etalab-2.0"`, `license_url` et les empreintes `sha256` exactes calculées à l'Étape 2.
 2. **Point de contrôle HITL n°2** :
    - Demandez à l'humain de confirmer le découpage thématique (en particulier la bonne répartition des colonnes `5e` / `4e` / `3e` par rapport au PDF officiel et la pertinence des `scope_exclusions`).
-3. Écrivez `curriculum/<cycle>/<matiere>.yaml` et validez hors-ligne jusqu'au code `0` :
+3. Écrivez `curriculum/<cycle>/<matiere>.yaml`, validez hors-ligne au code `0`, puis exécutez systématiquement l'audit de fidélité au BO et la sonde préalable des ressources (ainsi que la relecture contradictoire par sous-agent décrite dans `.agents/skills/audit-curriculum/SKILL.md`) :
    ```bash
    uv run osarai validate --json
+   uv run osarai audit-curriculum --cycle <cycle> --subject <matiere> --probe-resources --json
    ```

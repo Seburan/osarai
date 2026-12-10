@@ -19,6 +19,27 @@ bo_sources:
     license_spdx: "Etalab-2.0"
     license_url: "https://www.etalab.gouv.fr/licence-ouverte-open-licence/"
     sha256: "a34b681ee66b554691250c942b796b1ea9634d1eb13ebbac169214faa8cfd1cf"
+  - title: "Géographie 5e — Thème 2 : Des ressources limitées, à gérer et à renouveler"
+    producer: "Ministère de l'Éducation nationale (Éduscol)"
+    publication_date: 2016-03-01
+    url: "https://cache.media.eduscol.education.fr/file/Geographie_(ok)/05/9/C4_GEO_5_Th2_Ressources_limitees_558059.pdf"
+    license_spdx: "Etalab-2.0"
+    license_url: "https://www.etalab.gouv.fr/licence-ouverte-open-licence/"
+    sha256: "c7cdcfb565cb6cd28e732ecb1948ce230ae7dc016fa2ef58cc45ce61d98ff428"
+  - title: "Géographie 5e — Thème 3 : L'environnement, du local au planétaire (Prévenir les risques)"
+    producer: "Ministère de l'Éducation nationale (Éduscol)"
+    publication_date: 2016-03-01
+    url: "https://cache.media.eduscol.education.fr/file/Geographie_(ok)/06/0/C4_GEO_5_Th3_Prevenir_les_risques_558060.pdf"
+    license_spdx: "Etalab-2.0"
+    license_url: "https://www.etalab.gouv.fr/licence-ouverte-open-licence/"
+    sha256: "513aed206d724e25392b7d798c5dd5f0c3ef481c3419e7a4a54214b1f28075d1"
+  - title: "Histoire 5e — Thème 1 : Chrétientés et islam (VIe-XIIIe siècles), des mondes en contact"
+    producer: "Ministère de l'Éducation nationale (Éduscol)"
+    publication_date: 2016-03-01
+    url: "https://eduscol.education.gouv.fr/sites/default/files/document/c4his5th1chretientesetislam-dm593823pdf-78210.pdf"
+    license_spdx: "Etalab-2.0"
+    license_url: "https://www.etalab.gouv.fr/licence-ouverte-open-licence/"
+    sha256: "38832ba321cf876dfa209058e88b574103203e4eb08ca693cb93257603538c70"
 
 themes:
   - theme_slug: "la-croissance-demographique-et-ses-effets"
@@ -46,65 +67,121 @@ themes:
       - "Calcul économétrique du coefficient de Gini, courbes de Lorenz et parité de pouvoir d'achat (SES Lycée)."
       - "Vision figée d'une coupure Nord / Sud ignorant l'essor des pays émergents et la pauvreté dans les pays développés."
 
-  - theme_slug: "des-ressources-limitees-a-gerer-et-a-renouveler"
-    title: "Des ressources limitées, à gérer et à renouveler (eau, énergie, alimentation)"
+  - theme_slug: "l-energie-et-l-eau-des-ressources-a-menager"
+    title: "L'énergie et l'eau : des ressources à ménager et à mieux utiliser"
     macro_theme_bo: "Géographie 5e — Thème 2 : Des ressources limitées, à gérer et à renouveler"
     reperes_levels: ["5eme"]
     attendus_bo:
-      - "Identifier les tensions liées à l'inégale disponibilité et à la consommation croissante de l'eau douce et de l'énergie, et expliquer les choix d'aménagement durable et de transition vers les énergies renouvelables (ODD 6 et ODD 7)."
-      - "Expliquer comment nourrir durablement une humanité en croissance aux besoins alimentaires accrus tout en luttant contre la sous-alimentation, la malnutrition et le gaspillage (ODD 2 et ODD 12)."
+      - "Identifier les tensions liées à l'inégale disponibilité, à la consommation croissante et à la surexploitation de l'eau douce (stress hydrique, accès à l'eau potable et à l'assainissement — ODD 6) et des ressources énergétiques."
+      - "Expliquer les choix d'aménagement pour ménager et mieux utiliser l'eau douce, favoriser la sobriété énergétique et la transition vers les énergies renouvelables (ODD 7), et préserver durablement les mers, océans et ressources marines (ODD 14)."
     scope_exclusions:
       - "Géopolitique détaillée des marchés financiers des matières premières et fonctionnement technique des centrales nucléaires ou réseaux électriques (Lycée)."
+
+  - theme_slug: "l-alimentation-nourrir-une-humanite-en-croissance"
+    title: "L'alimentation : nourrir durablement une humanité en croissance"
+    macro_theme_bo: "Géographie 5e — Thème 2 : Des ressources limitées, à gérer et à renouveler"
+    reperes_levels: ["5eme"]
+    attendus_bo:
+      - "Expliquer l'enjeu de la sécurité alimentaire face à la croissance démographique et à l'évolution des régimes alimentaires, en soulignant la persistance de la sous-alimentation, de la malnutrition et de l'obésité dans le monde (ODD 2 et ODD 3)."
+      - "Montrer le rôle essentiel des espaces ruraux et agricoles dans la fourniture de ressources alimentaires et comparer les solutions pour promouvoir une agriculture et des modes de production et de consommation durables en limitant le gaspillage (ODD 12)."
+    scope_exclusions:
+      - "Politiques agricoles détaillées (PAC, cours boursiers agricoles internationaux) et agronomie biochimique des rendements (Lycée)."
 
   - theme_slug: "changement-climatique-et-prevention-des-risques"
     title: "Le changement global climatique et la prévention des risques"
     macro_theme_bo: "Géographie 5e — Thème 3 : L'environnement, du local au planétaire"
     reperes_levels: ["5eme"]
     attendus_bo:
-      - "Identifier les principaux effets géographiques régionaux du changement climatique global et les politiques locales, nationales ou internationales d'atténuation et d'adaptation (ODD 13 et ODD 15)."
-      - "Distinguer aléa, vulnérabilité et risque (industriel, technologique, sanitaire ou climatique) à partir d'études de cas pour comprendre les mesures de prévention et la résilience des sociétés."
+      - "Identifier les principaux effets géographiques régionaux du changement climatique global et les politiques locales, nationales ou internationales d'atténuation, d'adaptation et de préservation des écosystèmes (ODD 13 et ODD 15)."
+      - "Distinguer aléa, vulnérabilité et risque (industriel, technologique, sanitaire ou lié au changement climatique) à partir d'études de cas pour comprendre les principes de prévention et de précaution, la résilience des sociétés et des infrastructures durables (ODD 9)."
     scope_exclusions:
       - "Physique radiative de l'effet de serre et droit technique des plans de prévention des risques technologiques."
 
-  - theme_slug: "chretientes-et-islam-des-mondes-en-contact"
-    title: "Chrétientés et islam (VIe-XIIIe siècles), des mondes en contact"
+  - theme_slug: "byzance-et-l-europe-carolingienne"
+    title: "Byzance et l'Europe carolingienne : deux empires chrétiens (VIe-XIe siècles)"
     macro_theme_bo: "Histoire 5e — Thème 1 : Chrétientés et islam (VIe-XIIIe siècles), des mondes en contact"
     reperes_levels: ["5eme"]
     attendus_bo:
-      - "Situer dans le temps et l'espace l'Empire byzantin (Justinien, basileus, schisme de 1054), l'Empire carolingien (Charlemagne, sacre de 800) et le monde musulman de la naissance de l'islam au VIIe siècle jusqu'à la prise de Bagdad en 1258."
-      - "Caractériser les relations entre pouvoirs politiques, militaires et religieux (basileus, empereur, calife) ainsi que la variété des contacts en Méditerranée (affrontements, croisades, commerce et échanges scientifiques et culturels)."
+      - "Situer dans le temps et l'espace l'Empire byzantin (Justinien, Constantinople, Sainte-Sophie) et caractériser l'exercice du pouvoir par le basileus ainsi que l'affirmation du christianisme orthodoxe jusqu'au schisme de 1054."
+      - "Retracer la construction et le fonctionnement de l'Empire carolingien sous Charlemagne (sacre impérial de 800, administration par les comtes et missi dominici, renaissance carolingienne) jusqu'à son morcellement au partage de Verdun (843)."
+      - "Comparer les facteurs d'unité et de division des chrétientés byzantine et occidentale (rôle du christianisme, relations entre pouvoirs politiques, militaires et religieux)."
     scope_exclusions:
-      - "Querelles théologiques dogmatiques détaillées des conciles œcuméniques et généalogies dynastiques exhaustives des califats."
+      - "Querelles théologiques dogmatiques détaillées des conciles œcuméniques et crise iconoclaste approfondie."
 
-  - theme_slug: "societe-eglise-et-pouvoir-dans-l-occident-feodal"
-    title: "Société, Église et pouvoir politique dans l'Occident féodal (XIe-XVe siècles)"
+  - theme_slug: "naissance-et-essor-de-l-islam-et-contacts-mediterraneens"
+    title: "Naissance et essor de l'islam (VIIe-XIIIe siècles) et contacts en Méditerranée"
+    macro_theme_bo: "Histoire 5e — Thème 1 : Chrétientés et islam (VIe-XIIIe siècles), des mondes en contact"
+    reperes_levels: ["5eme"]
+    attendus_bo:
+      - "Situer la naissance de l'islam en Arabie au VIIe siècle (Hégire en 622), l'expansion rapide des conquêtes et l'évolution des califats (de Damas à Bagdad jusqu'à la prise de Bagdad par les Mongols en 1258) en définissant le rôle politique, militaire et religieux du calife."
+      - "Décrire l'unité religieuse, culturelle et urbaine de la civilisation médiévale musulmane (mosquée, souk, routes commerciales, rayonnement scientifique, littéraire et artistique)."
+      - "Analyser la variété des contacts entre mondes chrétiens et monde musulman autour de la Méditerranée : affrontements militaires (croisades, Reconquista), échanges marchands et circulations scientifiques et culturelles (Sicile, al-Andalous)."
+    scope_exclusions:
+      - "Généalogies dynastiques exhaustives des califats et débats théologiques juridiques des écoles de jurisprudence islamique."
+
+  - theme_slug: "ordre-seigneurial-eglise-et-essor-urbain"
+    title: "Seigneurie rurale, Église et essor urbain dans l'Occident médiéval (XIe-XVe siècles)"
     macro_theme_bo: "Histoire 5e — Thème 2 : Société, Église et pouvoir politique dans l'Occident féodal (XIe-XVe siècles)"
     reperes_levels: ["5eme"]
     attendus_bo:
-      - "Expliquer l'organisation de la seigneurie rurale (réserve, tenures, redevances, corvées), l'encadrement religieux des fidèles par l'Église et l'essor des villes marchandes à partir du XIIe siècle."
-      - "Retracer l'affirmation progressive de l'État monarchique en France sous les Capétiens et les Valois (extension du domaine royal, administration, guerre de Cent Ans) face aux grands seigneurs féodaux."
+      - "Expliquer l'organisation et l'exploitation des campagnes dans le cadre de la seigneurie rurale (grands défrichements et conquête des terres, réserve, tenures, redevances, corvées et banalités) sous la domination des seigneurs laïques et ecclésiastiques."
+      - "Montrer comment l'Église encadre la vie quotidienne, les croyances et la société chrétienne médiévale (paroisses, monastères, pèlerinages, art roman et gothique)."
+      - "Décrire l'émergence d'une nouvelle société urbaine à partir du XIIe siècle (essor démographique, commerce, foires, artisanat, bourgeoisie et chartes de communes)."
     scope_exclusions:
-      - "Droit coutumier féodal spécialisé et chronologie militaire exhaustive des batailles de la guerre de Cent Ans."
+      - "Droit coutumier seigneurial spécialisé et histoire architecturale technique détaillée des voûtes gothiques."
 
-  - theme_slug: "transformations-de-l-europe-et-ouverture-sur-le-monde"
-    title: "Transformations de l'Europe et ouverture sur le monde (XVIe-XVIIe siècles)"
+  - theme_slug: "feodalite-et-affirmation-de-l-etat-monarchique-en-france"
+    title: "Féodalité et affirmation de l'État monarchique en France (XIe-XVe siècles)"
+    macro_theme_bo: "Histoire 5e — Thème 2 : Société, Église et pouvoir politique dans l'Occident féodal (XIe-XVe siècles)"
+    reperes_levels: ["5eme"]
+    attendus_bo:
+      - "Expliquer la féodalité et les liens féodo-vassaliques qui structurent le pouvoir politique et militaire dans l'Occident médiéval (hommage, fief, obligations réciproques entre suzerain et vassal, chevalerie)."
+      - "Retracer l'affirmation progressive de l'État monarchique dans le royaume de France sous les Capétiens et les Valois (sacre royal, extension du domaine royal de Philippe Auguste à Bouvines en 1214 jusqu'à Louis IX et Philippe IV le Bel, développement de l'administration, de la justice et de l'impôt)."
+      - "Expliquer comment la monarchie française surmonte la crise de la guerre de Cent Ans (rôle de Charles VII et de Jeanne d'Arc) pour poser les bases d'un État moderne."
+    scope_exclusions:
+      - "Chronologie militaire exhaustive des batailles de la guerre de Cent Ans et droit féodal successoral détaillé."
+
+  - theme_slug: "grandes-decouvertes-humanisme-renaissance-et-reformes"
+    title: "Ouverture sur le monde, Humanisme, Renaissance et Réformes (XVe-XVIe siècles)"
     macro_theme_bo: "Histoire 5e — Thème 3 : Transformations de l'Europe et ouverture sur le monde aux XVIe et XVIIe siècles"
     reperes_levels: ["5eme"]
     attendus_bo:
-      - "Caractériser la première mondialisation aux XVe-XVIe siècles (grandes découvertes maritimes, empires ibériques, empire ottoman de Soliman le Magnifique face à Charles Quint)."
-      - "Relier l'humanisme, la Renaissance artistique et scientifique, l'imprimerie et les Réformes protestante et catholique aux conflits religieux européens."
-      - "Expliquer le passage du prince de la Renaissance (François Ier) à la pacification religieuse (Henri IV, édit de Nantes) puis à la monarchie absolue (Louis XIV à Versailles)."
+      - "Caractériser la première mondialisation aux XVe-XVIe siècles : grandes découvertes maritimes, constitution des empires coloniaux ibériques et recomposition de l'espace méditerranéen au temps de Charles Quint et de Soliman le Magnifique."
+      - "Expliquer les bouleversements intellectuels, scientifiques et artistiques de l'Humanisme et de la Renaissance en Europe (diffusion par l'imprimerie, remise en cause des savoirs anciens avec Copernic et Galilée, renouvellement artistique)."
+      - "Relier les critiques adressées à l'Église catholique à la naissance des Réformes protestantes (Luther, Calvin), à la Réforme catholique et aux conflits religieux qui divisent l'Europe."
     scope_exclusions:
       - "Histoire diplomatique détaillée de la guerre de Trente Ans et doctrines théologiques approfondies de la prédestination."
 
-  - theme_slug: "expansions-lumieres-et-revolutions-au-xviiie-siecle"
-    title: "Le XVIIIe siècle : expansions, Lumières et Révolution française"
+  - theme_slug: "du-prince-de-la-renaissance-au-roi-absolu"
+    title: "Du prince de la Renaissance au roi absolu en France (XVIe-XVIIe siècles)"
+    macro_theme_bo: "Histoire 5e — Thème 3 : Transformations de l'Europe et ouverture sur le monde aux XVIe et XVIIe siècles"
+    reperes_levels: ["5eme"]
+    attendus_bo:
+      - "Analyser l'affirmation du pouvoir royal et le mécénat culturel du prince de la Renaissance sous François Ier (ordonnance de Villers-Cotterêts de 1539, châteaux de la Loire)."
+      - "Expliquer comment Henri IV restaure l'autorité royale et rétablit la paix civile au terme des guerres de Religion par l'édit de Nantes (1598)."
+      - "Caractériser la monarchie absolue de droit divin sous Louis XIV (centralisation administrative et fiscale, contrôle de la noblesse à la cour de Versailles, mise en scène du pouvoir par les arts et révocation de l'édit de Nantes en 1685)."
+    scope_exclusions:
+      - "Théories juridiques détaillées de la souveraineté chez Jean Bodin et fiscalité détaillée des intendants de l'Ancien Régime."
+
+  - theme_slug: "commerce-atlantique-esclavage-et-europe-des-lumieres"
+    title: "Commerce atlantique, traites négrières, esclavage et Europe des Lumières (XVIIIe siècle)"
     macro_theme_bo: "Histoire 4e — Thème 1 : Le XVIIIe siècle. Expansions, Lumières et révolutions"
     reperes_levels: ["4eme"]
     attendus_bo:
-      - "Relier l'essor du grand commerce maritime européen et des ports atlantiques au XVIIIe siècle à l'économie de plantation coloniale, aux traites négrières et à l'esclavage."
-      - "Expliquer la diffusion de l'esprit scientifique et des idées des philosophes des Lumières contestant l'absolutisme et la société d'ordres."
-      - "Identifier les ruptures politiques et sociales majeures de la Révolution française et de l'Empire (1789, DDHC, Ire République, Code civil) en France et en Europe."
+      - "Relier l'essor du grand commerce maritime européen et des bourgeoisies marchandes des ports atlantiques au XVIIIe siècle au développement de l'économie de plantation coloniale, aux traites négrières (traite atlantique et traites en Afrique) et à l'esclavage dans les colonies."
+      - "Expliquer la diffusion de l'esprit scientifique et des idées des philosophes des Lumières (raison, tolérance, liberté, séparation des pouvoirs, Encyclopédie) ainsi que l'émergence de l'opinion publique dans les salons, cafés et gazettes."
+      - "Comparer la contestation de l'absolutisme et de la société d'ordres avec les expériences de despotisme éclairé en Europe."
+    scope_exclusions:
+      - "Analyse philosophique comparée approfondie des traités de Montesquieu, Rousseau et Kant (Lycée)."
+
+  - theme_slug: "la-revolution-francaise-et-l-empire-1789-1815"
+    title: "La Révolution française et l'Empire (1789-1815) : France et Europe"
+    macro_theme_bo: "Histoire 4e — Thème 1 : Le XVIIIe siècle. Expansions, Lumières et révolutions"
+    reperes_levels: ["4eme"]
+    attendus_bo:
+      - "Identifier les ruptures politiques, économiques et sociales fondatrices de 1789 (fin de la société d'ordres et des privilèges, souveraineté nationale, Déclaration des droits de l'homme et du citoyen, monarchie constitutionnelle) et les replacer dans le contexte des révolutions atlantiques."
+      - "Expliquer la naissance et les crises de la Première République (1792, abolition de l'esclavage de 1794, Terreur, guerres révolutionnaires) ainsi que la place nouvelle prise par les citoyens et les citoyennes."
+      - "Caractériser l'ordre politique, administratif et social instauré par Napoléon Bonaparte sous le Consulat et l'Empire (Code civil, préfets, lycées) et mesurer l'impact des conquêtes impériales sur la diffusion des idées révolutionnaires et l'éveil des nationalités en Europe."
     scope_exclusions:
       - "Historiographie universitaire des factions révolutionnaires et détail des campagnes militaires napoléoniennes (Première générale)."
 
@@ -113,8 +190,8 @@ themes:
     macro_theme_bo: "Histoire 4e — Thème 2 : L'Europe et le monde au XIXe siècle"
     reperes_levels: ["4eme"]
     attendus_bo:
-      - "Expliquer les transformations économiques, spatiales et sociales liées à l'industrialisation européenne (charbon, machine à vapeur, chemin de fer, salariat ouvrier, bourgeoisie, émigration et nouvelles idéologies)."
-      - "Caractériser les logiques de la colonisation européenne au XIXe siècle, le fonctionnement inégalitaire d'une société coloniale et l'abolition définitive de l'esclavage (1848 en France)."
+      - "Expliquer les transformations économiques, spatiales et sociales liées à l'industrialisation européenne fondée sur la révolution énergétique charbon-pétrole-électricité (machine à vapeur, chemin de fer, urbanisation, essor du salariat et question sociale ouvrière, émigration européenne, nouvelles idéologies politiques et révolutions de 1848)."
+      - "Caractériser les logiques des conquêtes coloniales européennes au XIXe siècle (exemple de l'empire colonial français), le fonctionnement inégalitaire d'une société coloniale, l'aboutissement de l'abolition de l'esclavage (1848 en France) et l'essor d'une pensée scientifique autonome (ex. théorie de l'évolution de Darwin)."
     scope_exclusions:
       - "Cycles économiques de Kondratiev et histoire diplomatique exhaustive du partage colonial."
 
@@ -123,8 +200,9 @@ themes:
     macro_theme_bo: "Histoire 4e — Thème 3 : Société, culture et politique dans la France du XIXe siècle"
     reperes_levels: ["4eme"]
     attendus_bo:
-      - "Retracer l'apprentissage du suffrage universel masculin (1848) à travers les régimes politiques de 1815 à 1870, puis l'enracinement de la IIIe République (école gratuite, laïque et obligatoire, libertés, loi de séparation de 1905) malgré les crises (affaire Dreyfus)."
-      - "Décrire l'évolution de la condition des femmes au XIXe siècle, leur place économique et sociale et leurs revendications face à leur exclusion politique."
+      - "Retracer la conquête et l'apprentissage du vote de 1815 à 1870 (du suffrage censitaire au suffrage universel masculin de 1848) à travers les bouleversements politiques successifs jusqu'à la crise de 1870-1871."
+      - "Expliquer comment la Troisième République enracine une culture républicaine progressiste et laïque dans la société française (école gratuite, laïque et obligatoire, municipalité, caserne, libertés publiques, loi de séparation des Églises et de l'État de 1905) malgré les contestations (affaire Dreyfus)."
+      - "Décrire les mutations de la société et de la condition des femmes au XIXe siècle (ouvrières, paysannes, bourgeoises), leur place économique et culturelle ainsi que leurs revendications face à leur exclusion politique."
     scope_exclusions:
       - "Histoire parlementaire ministérielle détaillée de la Monarchie de Juillet et de la IIIe République (Première générale)."
 
@@ -148,44 +226,76 @@ themes:
     scope_exclusions:
       - "Droit international détaillé de l'asile et économie financière des multinationales touristiques."
 
-  - theme_slug: "des-espaces-transformes-par-la-mondialisation"
-    title: "Mers et océans, États-Unis et Afrique dans la mondialisation"
+  - theme_slug: "mers-et-oceans-un-monde-maritimise"
+    title: "Mers et océans : un monde maritimisé"
     macro_theme_bo: "Géographie 4e — Thème 3 : Des espaces transformés par la mondialisation"
     reperes_levels: ["4eme"]
     attendus_bo:
-      - "Expliquer le rôle stratégique des mers, océans et littoraux dans le commerce maritime mondial, l'exploitation des ressources et les enjeux environnementaux."
-      - "Caractériser les dynamiques territoriales des États-Unis et d'un grand ensemble régional africain face à la mondialisation."
+      - "Expliquer le rôle majeur des mers, océans, façades maritimes et détroits stratégiques dans les échanges mondiaux (conteneurisation, grandes routes maritimes, littoralisation des populations et des activités)."
+      - "Identifier les ressources exploitées dans les espaces maritimes (pêche, hydrocarbures, énergies marines), les rivalités d'intérêts qu'ils suscitent et les enjeux de préservation de ces milieux fragiles et régulateurs climatiques."
     scope_exclusions:
-      - "Géopolitique juridique détaillée de la convention de Montego Bay (ZEE, plateau continental étendu — Terminale)."
+      - "Géopolitique juridique détaillée de la convention de Montego Bay (plateau continental étendu, droit international de la mer — Terminale)."
 
-  - theme_slug: "l-europe-theatre-majeur-des-guerres-totales-1914-1945"
-    title: "L'Europe, un théâtre majeur des guerres totales (1914-1945)"
+  - theme_slug: "etats-unis-et-afrique-dans-la-mondialisation"
+    title: "Les États-Unis et l'Afrique dans la mondialisation"
+    macro_theme_bo: "Géographie 4e — Thème 3 : Des espaces transformés par la mondialisation"
+    reperes_levels: ["4eme"]
+    attendus_bo:
+      - "Expliquer comment le territoire des États-Unis s'adapte aux nouvelles conditions économiques et sociales de la mondialisation (attractivité migratoire et économique, façades littorales et métropoles intégrées, reconversions industrielles)."
+      - "Analyser les dynamiques spatiales, les potentiels de développement et les fragilités d'un grand ensemble géographique africain (au choix : Afrique de l'Ouest, Afrique orientale ou Afrique australe) face à la mondialisation."
+    scope_exclusions:
+      - "Analyse macroéconomique détaillée des accords commerciaux nord-américains et géopolitique exhaustive de tous les États africains (Lycée)."
+
+  - theme_slug: "premiere-guerre-mondiale-et-europe-de-l-entre-deux-guerres"
+    title: "Première Guerre mondiale, démocraties fragilisées et régimes totalitaires (1914-1939)"
     macro_theme_bo: "Histoire 3e — Thème 1 : L'Europe, un théâtre majeur des guerres totales (1914-1945)"
     reperes_levels: ["3eme"]
     attendus_bo:
-      - "Caractériser la Première Guerre mondiale comme guerre totale mobilisant civils et militaires et marquée par des violences de masse (tranchées, génocide des Arméniens en 1915, révolutions russes de 1917)."
-      - "Expliquer la fragilisation des démocraties (crise des années 1930, Front populaire) et la mise en place des régimes totalitaires stalinien et nazi dans l'entre-deux-guerres."
-      - "Analyser la Seconde Guerre mondiale comme guerre d'anéantissement planétaire (génocides des Juifs et des Tziganes) ainsi que la situation de la France occupée (régime de Vichy, collaboration, Résistance intérieure et France libre)."
+      - "Caractériser la Première Guerre mondiale comme une guerre totale mobilisant civils et militaires et marquée par des violences extrêmes (tranchées, génocide des Arméniens en 1915, révolutions russes de 1917 et bouleversements politiques après la paix de Versailles)."
+      - "Analyser l'installation et les caractéristiques des expériences totalitaires soviétique stalinienne et nazie dans l'entre-deux-guerres (idéologie, parti unique, propagande, encadrement de la société, terreur de masse)."
+      - "Expliquer la fragilisation des démocraties européennes face à la Grande Dépression des années 1930 et la réponse politique et sociale du Front populaire en France dans un contexte de montée des périls."
     scope_exclusions:
       - "Histoire diplomatique détaillée des traités de 1919-1920 et historiographie spécialisée des rouages administratifs totalitaires (Terminale)."
 
-  - theme_slug: "le-monde-depuis-1945"
-    title: "Le monde depuis 1945 : décolonisation, guerre froide, Europe et nouveaux enjeux"
+  - theme_slug: "seconde-guerre-mondiale-et-france-occupee-1939-1945"
+    title: "Seconde Guerre mondiale, guerre d'anéantissement et France occupée (1939-1945)"
+    macro_theme_bo: "Histoire 3e — Thème 1 : L'Europe, un théâtre majeur des guerres totales (1914-1945)"
+    reperes_levels: ["3eme"]
+    attendus_bo:
+      - "Caractériser la Seconde Guerre mondiale comme une guerre planétaire totale et une guerre d'anéantissement marquée par des violences de masse inédites."
+      - "Expliquer le processus d'extermination des Juifs et des Tziganes (Shoah, persécutions, ghettos, Einsatzgruppen, camps d'extermination) ainsi que la persécution d'autres minorités."
+      - "Analyser la situation de la France défaite et occupée de 1940 à 1944 : effondrement de la République, régime autoritaire et collaboration d'État de Vichy, organisation de la Résistance intérieure civile et militaire et de la France libre autour du général de Gaulle."
+    scope_exclusions:
+      - "Chronologie opérationnelle exhaustive des fronts du Pacifique et d'Europe orientale (Terminale)."
+
+  - theme_slug: "guerre-froide-et-decolonisation-1945-1991"
+    title: "Décolonisation, nouveaux États et monde bipolaire de la guerre froide (1945-1991)"
     macro_theme_bo: "Histoire 3e — Thème 2 : Le monde depuis 1945"
     reperes_levels: ["3eme"]
     attendus_bo:
-      - "Expliquer les processus d'indépendance des colonies asiatiques et africaines et l'émergence du tiers-monde."
-      - "Caractériser l'affrontement bipolaire américano-soviétique de la guerre froide (1947-1991), les grandes étapes et réalisations concrètes de la construction européenne, puis la conflictualité multipolaire du monde après 1989."
+      - "Expliquer la décolonisation après 1945 (effondrement rapide des empires coloniaux, modalités d'accès à l'indépendance des colonies asiatiques et africaines à partir d'un exemple) et l'émergence politique du Tiers-Monde remettant en cause la bipolarisation."
+      - "Caractériser l'affrontement idéologique, culturel, politique et indirect entre les États-Unis et l'URSS durant la guerre froide (1947-1991) à travers des crises emblématiques (Berlin, Cuba) jusqu'à la chute du mur de Berlin et la disparition de l'URSS."
     scope_exclusions:
-      - "Doctrines nucléaires stratégiques détaillées et traités institutionnels européens exhaustifs (Terminale)."
+      - "Doctrines nucléaires stratégiques détaillées et histoire diplomatique exhaustive de tous les conflits périphériques (Terminale)."
+
+  - theme_slug: "construction-europeenne-et-monde-depuis-1989"
+    title: "Construction européenne et enjeux du monde depuis 1989"
+    macro_theme_bo: "Histoire 3e — Thème 2 : Le monde depuis 1945"
+    reperes_levels: ["3eme"]
+    attendus_bo:
+      - "Retracer les grandes étapes, les objectifs et des réalisations concrètes de l'affirmation et de la mise en œuvre du projet européen depuis 1945 (traité de Rome, marché unique, traité de Maastricht, élargissements, euro)."
+      - "Identifier la nature des rivalités et des conflits dans le monde multipolaire après 1989 ainsi que les enjeux, avancées et difficultés de la coopération internationale (ex. grande conférence mondiale pour le climat ou sommet mondial pour le développement durable)."
+    scope_exclusions:
+      - "Droit institutionnel européen approfondi et géométrie détaillée des traités post-Maastricht (Terminale)."
 
   - theme_slug: "francaises-et-francais-dans-une-republique-repensee"
     title: "Françaises et Français dans une République repensée depuis 1944"
     macro_theme_bo: "Histoire 3e — Thème 3 : Françaises et Français dans une République repensée"
     reperes_levels: ["3eme"]
     attendus_bo:
-      - "Expliquer la refondation républicaine et sociale à la Libération (1944-1947 : droit de vote des femmes, programme du CNR, Sécurité sociale)."
-      - "Caractériser les institutions et l'évolution politique de la Ve République fondée en 1958 (renforcement de l'exécutif, alternance, cohabitation) ainsi que les mutations sociales et culturelles de la société française des années 1950 aux années 1980."
+      - "Expliquer la refondation républicaine et sociale à la Libération (1944-1947 : restauration de la légalité républicaine, droit de vote et intégration politique des femmes, programme du Conseil national de la Résistance, Sécurité sociale)."
+      - "Caractériser les institutions et l'évolution politique de la Ve République depuis 1958 (retour du général de Gaulle, renforcement du pouvoir exécutif, scrutin majoritaire, alternance et cohabitation)."
+      - "Analyser les transformations majeures de la société française des années 1950 aux années 1980 (place et droits des femmes, aspirations de la jeunesse, immigration, vieillissement démographique, montée du chômage) et les réponses législatives qui font évoluer le modèle social républicain."
     scope_exclusions:
       - "Droit constitutionnel comparé approfondi des IVe et Ve Républiques."
 
@@ -194,8 +304,9 @@ themes:
     macro_theme_bo: "Géographie 3e — Thème 1 : Dynamiques territoriales de la France contemporaine"
     reperes_levels: ["3eme"]
     attendus_bo:
-      - "Décrire l'organisation et l'influence des aires urbaines en France (ville-centre, banlieue, couronne périurbaine, mobilités quotidiennes)."
-      - "Analyser les mutations des espaces productifs français (industriels, agricoles, touristiques et de services) dans la mondialisation ainsi que la diversité et les atouts des espaces de faible densité."
+      - "Décrire l'organisation et l'influence croissante des aires urbaines dans une France urbanisée et mondialisée (espaces centraux, péricentraux, suburbains et périurbains, mobilités quotidiennes)."
+      - "Analyser les mutations et la localisation des espaces productifs français (industriels, agricoles, touristiques et d'affaires/services) sous l'effet de la mondialisation et de l'urbanisation."
+      - "Caractériser la diversité des espaces de faible densité (espaces ruraux, montagnes, secteurs touristiques peu urbanisés) en mettant en évidence leurs dynamiques et leurs atouts productifs, résidentiels ou environnementaux."
     scope_exclusions:
       - "Zonages statistiques INSEE spécialisés (bassins de vie, zones d'emploi) hors définition scolaire de l'aire urbaine."
 
@@ -214,7 +325,7 @@ themes:
     macro_theme_bo: "Géographie 3e — Thème 3 : La France et l'Union européenne"
     reperes_levels: ["3eme"]
     attendus_bo:
-      - "Situer et caractériser le territoire de l'Union européenne (contrastes de richesse et de peuplement, mégalopole européenne, politiques régionales de cohésion)."
-      - "Identifier les facteurs et limites du rayonnement mondial de la France et de l'Union européenne (présence ultramarine et ZEE, poids économique, culturel, diplomatique et francophonie)."
+      - "Situer et caractériser le territoire de l'Union européenne (contrastes de richesse et de peuplement, mégalopole européenne, politiques régionales de cohésion) en incluant la position de la France et l'étude d'une région transfrontalière."
+      - "Identifier les facteurs et limites du rayonnement mondial de la France et de l'Union européenne (présence ultramarine et ZEE, poids économique, culturel, géopolitique et francophonie)."
     scope_exclusions:
       - "Mécanismes budgétaires techniques des fonds structurels européens (Première/Terminale)."

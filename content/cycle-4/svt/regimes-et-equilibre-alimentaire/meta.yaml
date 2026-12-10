@@ -16,21 +16,27 @@ key_concepts:
   - concept_id: "constituants-et-roles-des-aliments"
     label: "Composition des aliments (glucides, lipides, protéines, eau, minéraux, vitamines, fibres) et rôles dans l'organisme"
     reperes_level: "5eme"
+    attendus_indices: [1]
   - concept_id: "familles-aliments-et-rythme-des-repas"
     label: "Variété qualitative des catégories d'aliments et répartition équilibrée des repas sur la journée"
     reperes_level: "5eme"
+    attendus_indices: [1]
   - concept_id: "besoins-energetiques-apports-et-depenses"
     label: "Besoins énergétiques quantitatifs (kJ / kcal), facteurs de variation et équilibre apports / dépenses"
     reperes_level: "5eme"
+    attendus_indices: [1, 2]
   - concept_id: "diversite-des-regimes-alimentaires"
     label: "Diversité des régimes alimentaires (cultures du monde, omnivore, végétarien, végétalien et régimes animaux)"
     reperes_level: "5eme"
+    attendus_indices: [2]
   - concept_id: "carences-et-exces-alimentaires-sante"
     label: "Conséquences des déséquilibres alimentaires sur la santé : carences (scorbut, anémie) et excès (obésité, diabète)"
     reperes_level: "5eme"
+    attendus_indices: [3]
   - concept_id: "etiquettes-nutritionnelles-et-prevention"
     label: "Lecture critique des étiquettes alimentaires (pour 100 g, Nutri-Score) et hygiène de vie au quotidien"
     reperes_level: "5eme"
+    attendus_indices: [3]
 sources_used:
   - title: Alimentation — Vikidia
     url: https://fr.vikidia.org/wiki/Alimentation
