@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import html
 import json
 import re
 import shutil
@@ -260,3 +261,156 @@ def test_build_site_search_index_does_not_truncate_keywords_on_long_themes(
     hay = search_index[0]["concepts_text_normalized"]
     for query in ("œsophage", "oesophage", "cæcum", "caecum", "alvéole", "alveole"):
         assert normalize_search_text(query) in hay
+
+
+def test_build_site_renders_unpublished_curriculum_themes_across_grades(
+    sample_repo: Path, tmp_path: Path
+) -> None:
+    """Vérifie l'affichage grisé sans lien mort des thèmes à venir sur 6ème, 5ème et 4ème."""
+    long_attendu = (
+        "Expliquer comment la mise en mouvement du sang à sens unique par le cœur cloisonné "
+        "dans un circuit fermé d'artères, capillaires et veines assure l'approvisionnement "
+        "permanent de tous les organes en dioxygène et en nutriments solubles."
+    )
+    dump_yaml_roundtrip(
+        sample_repo / "curriculum" / "cycle-4" / "svt.yaml",
+        lambda d: (
+            d["themes"].insert(
+                0,
+                {
+                    "theme_slug": "terre-systeme-solaire",
+                    "title": "La Terre dans le Système solaire",
+                    "macro_theme_bo": "La planète Terre, l'environnement et l'action humaine",
+                    "reperes_levels": ["5eme"],
+                    "attendus_bo": ["Situer la Terre parmi les planètes telluriques et gazeuses."],
+                    "scope_exclusions": ["Lois de Kepler (Lycée)."],
+                },
+            ),
+            d["themes"].append(
+                {
+                    "theme_slug": "circulation-sanguine",
+                    "title": "La circulation sanguine et l'effort",
+                    "macro_theme_bo": "Le corps humain et la santé",
+                    "reperes_levels": ["5eme"],
+                    "attendus_bo": [long_attendu],
+                    "scope_exclusions": ["Électrocardiogramme (Seconde)."],
+                }
+            ),
+            d["themes"].append(
+                {
+                    "theme_slug": "tectonique-des-plaques",
+                    "title": "Séismes, volcanisme et tectonique des plaques",
+                    "macro_theme_bo": "La planète Terre, l'environnement et l'action humaine",
+                    "reperes_levels": ["5eme", "4eme"],
+                    "attendus_bo": ["Relier séismes et volcans à la mobilité des plaques."],
+                    "scope_exclusions": ["Tomographie sismique (Lycée)."],
+                }
+            ),
+        ),
+    )
+
+    c3_dir = sample_repo / "curriculum" / "cycle-3"
+    c3_dir.mkdir(parents=True, exist_ok=True)
+    (c3_dir / "physique-chimie.yaml").write_text(
+        """schema_version: 1
+cycle: "cycle-3"
+subject: "physique-chimie"
+subject_code: "pc"
+subject_label: "Physique-Chimie"
+bo_sources:
+  - title: "BO Sciences Cycle 3"
+    producer: "MEN"
+    publication_date: 2023-06-22
+    url: "https://eduscol.education.gouv.fr/document/777/download"
+    license_spdx: "Etalab-2.0"
+    license_url: "https://www.etalab.gouv.fr/licence-ouverte-open-licence/"
+    sha256: "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+themes:
+  - theme_slug: "masse-et-volume"
+    title: "Masse et volume de la matière"
+    macro_theme_bo: "Matière, mouvement, énergie et information"
+    reperes_levels: ["6eme"]
+    attendus_bo:
+      - "Mesurer la masse et le volume d'un solide ou d'un liquide."
+    scope_exclusions:
+      - "Masse volumique (Cycle 4)."
+""",
+        encoding="utf-8",
+    )
+
+    dist_dir = tmp_path / "dist_unpublished"
+    summary = build_site(sample_repo, dist_dir, base_url="/osarai")
+
+    assert summary.subjects_count == 2
+    assert summary.themes_count == 1
+    assert summary.curriculum_themes_count == 5
+    assert summary.search_entries_count == 1
+
+    # 1) Zéro dossier généré sous `dist/` et zéro entrée dans `search-index.json` pour les manquants
+    assert (dist_dir / "cycle-4" / "svt" / "la-respiration" / "index.html").is_file()
+    assert not (dist_dir / "cycle-4" / "svt" / "terre-systeme-solaire").exists()
+    assert not (dist_dir / "cycle-4" / "svt" / "circulation-sanguine").exists()
+    assert not (dist_dir / "cycle-4" / "svt" / "tectonique-des-plaques").exists()
+    assert not (dist_dir / "cycle-3" / "physique-chimie" / "masse-et-volume").exists()
+
+    search_index = json.loads((dist_dir / "search-index.json").read_text(encoding="utf-8"))
+    assert [e["url"] for e in search_index] == ["/cycle-4/svt/la-respiration/"]
+
+    # 2) Ordre officiel du BO (O-1) et cartes grisées sans balise <a> sur `/cycle-4/svt/`
+    svt_html = (dist_dir / "cycle-4" / "svt" / "index.html").read_text(encoding="utf-8")
+    svt_unescaped = html.unescape(svt_html)
+    idx_terre = svt_unescaped.index("La Terre dans le Système solaire")
+    idx_resp = svt_unescaped.index("La respiration et les échanges gazeux")
+    idx_circ = svt_unescaped.index("La circulation sanguine et l'effort")
+    idx_tecto = svt_unescaped.index("Séismes, volcanisme et tectonique des plaques")
+    assert idx_terre < idx_resp < idx_circ < idx_tecto
+
+    unpublished_blocks = re.findall(
+        r'<article\s+class="theme-card theme-card--unpublished"[\s\S]*?</article>',
+        svt_html,
+    )
+    assert len(unpublished_blocks) == 3
+    for block in unpublished_blocks:
+        assert "<a " not in block and "<a>" not in block
+
+    assert svt_html.count("theme-card--unpublished") == 3
+    assert svt_html.count('data-published="false"') == 3
+    assert svt_html.count('data-published="true"') == 1
+    assert svt_html.count("status-badge--upcoming") == 3
+    assert "/osarai/cycle-4/svt/la-respiration/" in svt_html
+    assert "terre-systeme-solaire" not in svt_html
+    assert "circulation-sanguine" not in svt_html
+    assert "tectonique-des-plaques" not in svt_html
+    assert "…" in svt_html  # troncature propre de `long_attendu` > 175 car.
+
+    # 3) Page matière Cycle 3 (`6ème`) 100 % à venir + sélecteur unifié `Niveau` (<optgroup>)
+    c3_html = (dist_dir / "cycle-3" / "physique-chimie" / "index.html").read_text(encoding="utf-8")
+    assert "Masse et volume de la matière" in c3_html
+    assert "0 / 1 thème disponible" in c3_html
+    assert "niveaux couverts :" in c3_html and "<strong>6ème</strong>" in c3_html
+    assert 'data-switch-scope="6eme"' in c3_html
+    assert 'data-switch-scope="cycle-4"' in svt_html
+    assert "btn-show-all-grades" not in c3_html
+    assert "btn-show-all-grades" not in svt_html
+    assert '<optgroup label="Cycle 3">' in c3_html
+    assert '<optgroup label="Cycle 4">' in c3_html
+    assert '<optgroup label="Vue globale">' in c3_html
+    assert ">6ème</option>" in c3_html
+    assert ">4ème</option>" in c3_html
+    assert ">3ème (bientôt)</option>" in c3_html
+    assert '<option value="cycle-4" data-has-content="true">Cycle 4 (5e–3e)</option>' in c3_html
+    assert '<option value="all" data-has-content="true">Tout le collège</option>' in c3_html
+
+    # 4) Page d'accueil : niveaux complets `5eme,4eme` + compteurs JSON sans double comptage
+    home_html = (dist_dir / "index.html").read_text(encoding="utf-8")
+    home_unescaped = html.unescape(home_html)
+    assert "btn-show-all-grades" not in home_html
+    assert 'data-switch-scope="all"' in home_html
+    assert 'data-cycle="cycle-4"' in home_html
+    assert 'data-reperes-levels="5eme,4eme"' in home_html
+    assert 'data-reperes-levels="6eme"' in home_html
+    assert (
+        '{"all":[1,4],"cycle-3":[0,0],"cycle-4":[1,4],"6eme":[0,0],"5eme":[1,4],"4eme":[0,1],"3eme":[0,0]}'
+        in home_unescaped
+    )
+    assert "(à venir)" in home_html

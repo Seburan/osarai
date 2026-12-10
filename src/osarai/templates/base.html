@@ -50,15 +50,27 @@
 
       <div class="header-controls">
         <div class="grade-picker">
-          <label for="grade-select" class="grade-label">Classe</label>
+          <label for="grade-select" class="grade-label">Niveau</label>
           <select id="grade-select" class="grade-select">
-            {% for code in ["6eme", "5eme", "4eme", "3eme"] %}
-            <option
-              value="{{ code }}"
-              {% if code == "5eme" %}selected{% endif %}
-              {% if available_grades and code not in available_grades %}data-has-content="false"{% else %}data-has-content="true"{% endif %}
-            >{{ GRADE_LABELS[code] }}{% if available_grades and code not in available_grades %} (bientôt){% endif %}</option>
-            {% endfor %}
+            <optgroup label="Cycle 3">
+              <option
+                value="6eme"
+                {% if available_grades and "6eme" not in available_grades %}data-has-content="false"{% else %}data-has-content="true"{% endif %}
+              >{{ GRADE_LABELS["6eme"] }}{% if available_grades and "6eme" not in available_grades %} (bientôt){% endif %}</option>
+            </optgroup>
+            <optgroup label="Cycle 4">
+              {% for code in ["5eme", "4eme", "3eme"] %}
+              <option
+                value="{{ code }}"
+                {% if code == "5eme" %}selected{% endif %}
+                {% if available_grades and code not in available_grades %}data-has-content="false"{% else %}data-has-content="true"{% endif %}
+              >{{ GRADE_LABELS[code] }}{% if available_grades and code not in available_grades %} (bientôt){% endif %}</option>
+              {% endfor %}
+              <option value="cycle-4" data-has-content="true">Cycle 4 (5e–3e)</option>
+            </optgroup>
+            <optgroup label="Vue globale">
+              <option value="all" data-has-content="true">Tout le collège</option>
+            </optgroup>
           </select>
         </div>
 

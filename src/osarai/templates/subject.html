@@ -23,44 +23,73 @@
 
 <section aria-labelledby="themes-list-heading">
   <div class="section-header">
-    <h2 id="themes-list-heading">Thèmes du programme</h2>
-    <button type="button" id="btn-show-all-grades" class="btn btn-subtle" hidden>
-      Afficher tous les thèmes du cycle
-    </button>
+    <div class="section-header-title">
+      <h2 id="themes-list-heading">Thèmes du programme</h2>
+      <span class="coverage-pill" data-grade-counts="{{ subject.grade_counts_json }}">
+        {{ subject.default_published_count }} / {{ subject.default_total_count }} thème{% if subject.default_total_count > 1 %}s{% endif %} disponible{% if subject.default_total_count > 1 %}s{% endif %}
+      </span>
+    </div>
   </div>
 
   {% if subject.themes %}
   <div class="theme-list" id="subject-themes-list">
     {% for th in subject.themes %}
     <article
-      class="theme-card"
+      class="theme-card{% if not th.is_published %} theme-card--unpublished{% endif %}"
       data-reperes-levels="{{ th.reperes_levels | join(',') }}"
+      data-published="{{ 'true' if th.is_published else 'false' }}"{% if "5eme" not in th.reperes_levels %}
+      hidden{% endif %}
     >
       <div class="card-meta-row">
         <span class="macro-theme-tag">{{ th.macro_theme_bo }}</span>
         <div class="grade-badges">
+          {% if not th.is_published %}
+          <span class="status-badge status-badge--upcoming">À venir</span>
+          {% endif %}
           {% for lvl in th.reperes_levels %}
           <span class="grade-badge">{{ GRADE_LABELS.get(lvl, lvl) }}</span>
           {% endfor %}
         </div>
       </div>
       <h3>
+        {% if th.is_published %}
         <a class="stretched-link" href="{{ base_url }}{{ th.url }}">{{ th.title }}</a>
+        {% else %}
+        {{ th.title }}
+        {% endif %}
       </h3>
       <p class="theme-desc">{{ th.description }}</p>
       <div class="theme-metrics">
+        {% if th.is_published %}
         <span>{{ th.concepts_count }} notion{% if th.concepts_count > 1 %}s{% endif %} clé{% if th.concepts_count > 1 %}s{% endif %}</span>
         <span>·</span>
         <span>{{ th.cards_count }} cartes mémoire</span>
         <span>·</span>
         <span>{{ th.quiz_count }} questions QCM</span>
+        {% else %}
+        <span>Programme officiel ({{ th.attendus_count }} attendu{% if th.attendus_count > 1 %}s{% endif %} BO)</span>
+        <span>·</span>
+        <span>Contenu non encore rédigé</span>
+        {% endif %}
       </div>
     </article>
     {% endfor %}
   </div>
-  <p id="empty-grade-notice" class="empty-state" hidden>
-    Aucun thème de cette matière ne cible directement ce niveau. Activez « Afficher tous les thèmes du cycle » ou choisissez <strong>5ème</strong>.
-  </p>
+  <div id="empty-grade-notice" class="empty-state"{% if "5eme" in subject.reperes_levels %} hidden{% endif %}>
+    <p>
+      Aucun thème de cette matière ne concerne le niveau sélectionné (niveaux couverts :
+      <strong>{% for lvl in subject.reperes_levels %}{{ GRADE_LABELS.get(lvl, lvl) }}{% if not loop.last %}, {% endif %}{% endfor %}</strong>).
+    </p>
+    {% if subject.cycle == "cycle-3" %}
+    <button type="button" class="btn btn-outline" data-switch-scope="6eme">
+      Passer au niveau 6ème (Cycle 3)
+    </button>
+    {% else %}
+    <button type="button" class="btn btn-outline" data-switch-scope="cycle-4">
+      Afficher tout le Cycle 4 (5e–3e)
+    </button>
+    {% endif %}
+  </div>
   {% else %}
   <p class="empty-state">Aucun thème n'est encore publié pour cette discipline.</p>
   {% endif %}

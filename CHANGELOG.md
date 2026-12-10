@@ -9,6 +9,14 @@ Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) 
 
 ---
 
+## [0.6.0] - 2026-12-10
+
+### Ajouté & Modifié (Portail web & Accessibilité)
+- **Portail statique (`site_builder.py`, `home.html`, `subject.html`, `main.css`, `app.js`) — Visibilité complète des thèmes du programme officiel (grisés et non cliquables lorsqu'à venir) sur toutes les classes (`6ème`, `5ème`, `4ème`, `3ème`)** : affichage dans l'ordre officiel du Bulletin Officiel de l'ensemble des thèmes déclarés dans chaque `curriculum/<cycle>/<matiere>.yaml` existant afin de permettre aux élèves, parents et contributeurs d'identifier immédiatement les chapitres déjà disponibles et ceux restant à rédiger. Les thèmes non encore développés sont rendus sous forme de cartes grisées non cliquables et non focalisables au clavier (`<article class="theme-card theme-card--unpublished">` sans balise `<a>`, sans génération de page morte sous `dist/` ni entrée dans `search-index.json`), accompagnées d'un badge explicite `À venir`, d'un aperçu de leur premier attendu ministériel et de contrastes WCAG 2.2 AA `>= 6.5:1` en thèmes clair et sombre.
+- **Filtrage par niveau et par cycle (`base.html`, `home.html`, `subject.html`, `app.js`, `flashcards.js`, `quiz.js`) — Sélecteur d'en-tête unifié `Niveau` et suppression du bouton contradictoire `Afficher tous les thèmes du cycle`** : remplacement de l'ancien bouton local `#btn-show-all-grades` (qui créait un état éphémère contradictoire avec l'en-tête et se masquait sans retour direct vers `5ème`) par une source unique de vérité dans `#grade-select` structurée en `<optgroup>` natifs (`Cycle 3 : 6ème` · `Cycle 4 : 5ème, 4ème, 3ème, Cycle 4 (5e–3e)` · `Vue globale : Tout le collège`). Les compteurs `X / Y thèmes disponibles` (calculés par intersection sans double comptage des thèmes multi-niveaux), les aperçus d'accueil, les piles de cartes mémoire/QCM et les boutons d'aide inter-cycles (`data-switch-scope`) restent ainsi synchronisés à `100 %` et persistants d'une page à l'autre (`localStorage` + `osarai-backup-v1`).
+
+---
+
 ## [0.5.0] - 2026-12-06
 
 ### Ajouté & Corrigé (Validation CLI & Contenus pédagogiques)

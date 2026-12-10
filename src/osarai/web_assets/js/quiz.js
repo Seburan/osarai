@@ -3,8 +3,15 @@
 import { isItemQuarantined } from "./feedback.js";
 import { buildAssetFigure, hasOpenOverlay, scrollStudyTop, shuffleCopy } from "./flashcards.js";
 
-const GRADE_ORDER = { "6eme": 0, "5eme": 1, "4eme": 2, "3eme": 3 };
-const GRADE_LABELS = { "6eme": "6ème", "5eme": "5ème", "4eme": "4ème", "3eme": "3ème" };
+const GRADE_ORDER = { "6eme": 0, "5eme": 1, "4eme": 2, "3eme": 3, "cycle-4": 3, all: 3 };
+const GRADE_LABELS = {
+  "6eme": "6ème",
+  "5eme": "5ème",
+  "4eme": "4ème",
+  "3eme": "3ème",
+  "cycle-4": "3ème (Cycle 4)",
+  all: "3ème (Collège)",
+};
 const DIFFICULTY_LABELS = { facile: "Facile", moyen: "Moyen", difficile: "Difficile" };
 
 export function initQuiz({

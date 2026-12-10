@@ -3,8 +3,15 @@
 import { isItemQuarantined } from "./feedback.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
-const GRADE_ORDER = { "6eme": 0, "5eme": 1, "4eme": 2, "3eme": 3 };
-const GRADE_LABELS = { "6eme": "6ème", "5eme": "5ème", "4eme": "4ème", "3eme": "3ème" };
+const GRADE_ORDER = { "6eme": 0, "5eme": 1, "4eme": 2, "3eme": 3, "cycle-4": 3, all: 3 };
+const GRADE_LABELS = {
+  "6eme": "6ème",
+  "5eme": "5ème",
+  "4eme": "4ème",
+  "3eme": "3ème",
+  "cycle-4": "3ème (Cycle 4)",
+  all: "3ème (Collège)",
+};
 
 function createSvgEl(tagName, attrs = {}) {
   const el = document.createElementNS(SVG_NS, tagName);

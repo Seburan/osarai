@@ -18,9 +18,12 @@ from mdit_py_plugins.texmath import texmath_plugin
 
 from osarai import ExitCode, OsaraiError, __version__
 from osarai.schemas import (
+    CYCLE_GRADES,
     GRADE_ORDER,
+    WHITESPACE_RE,
     AssetsFile,
     CurriculumFile,
+    CurriculumTheme,
     Flashcard,
     FlashcardsFile,
     QuizFile,
@@ -41,6 +44,15 @@ PACKAGE_DIR = Path(__file__).resolve().parent
 TEMPLATES_DIR = PACKAGE_DIR / "templates"
 WEB_ASSETS_DIR = PACKAGE_DIR / "web_assets"
 DEFAULT_REPO_URL = "https://github.com/Seburan/osarai"
+
+REQUIRED_THEME_FILENAMES: tuple[str, ...] = (
+    "meta.yaml",
+    "assets.yaml",
+    "summary.md",
+    "flashcards.yaml",
+    "quiz.yaml",
+    "resources.yaml",
+)
 
 GRADE_LABELS: dict[str, str] = {
     "6eme": "6ème",
@@ -157,6 +169,7 @@ class BuildSummary:
     subjects_count: int
     themes_count: int
     search_entries_count: int
+    curriculum_themes_count: int = 0
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -166,6 +179,7 @@ class BuildSummary:
             "build_sha": self.build_sha,
             "subjects_count": self.subjects_count,
             "themes_count": self.themes_count,
+            "curriculum_themes_count": self.curriculum_themes_count,
             "search_entries_count": self.search_entries_count,
         }
 
@@ -422,6 +436,17 @@ def _extract_summary_description(summary_md: str, fallback_title: str) -> str:
     return joined[:180].rstrip() + ("…" if len(joined) > 180 else "")
 
 
+def _extract_curriculum_preview(curr_theme: CurriculumTheme) -> str:
+    """Extrait un aperçu concis du premier attendu officiel pour un thème non encore rédigé."""
+    if not curr_theme.attendus_bo:
+        return f"Programme officiel à venir : {curr_theme.title}."
+    first = WHITESPACE_RE.sub(" ", curr_theme.attendus_bo[0]).strip()
+    if len(first) <= 175:
+        return first
+    cut = first[:175].rsplit(" ", 1)[0].rstrip(" ,;:")
+    return f"{cut}…"
+
+
 def _extract_markdown_section(summary_md: str, heading: str) -> str:
     match = re.search(
         rf"^##\s+{re.escape(heading)}\s*$([\s\S]*?)(?=^##\s+|\Z)",
@@ -564,196 +589,254 @@ def build_site(
 
     subjects_view: list[dict[str, Any]] = []
     search_entries: list[dict[str, Any]] = []
-    published_grades: set[str] = set()
     total_themes = 0
+    total_curriculum_themes = 0
 
     curriculum_root = repo_root / "curriculum"
     content_root = repo_root / "content"
 
+    loaded_curricula: list[CurriculumFile] = []
     if curriculum_root.is_dir():
         for curr_path in sorted(curriculum_root.glob("cycle-*/*.yaml")):
-            curr = CurriculumFile.model_validate(load_yaml(curr_path))
-            subject_themes: list[dict[str, Any]] = []
-            subject_grades: set[str] = set()
+            loaded_curricula.append(CurriculumFile.model_validate(load_yaml(curr_path)))
 
-            for curr_theme in curr.themes:
-                theme_dir = content_root / curr.cycle / curr.subject / curr_theme.theme_slug
-                if not theme_dir.is_dir() or not (theme_dir / "meta.yaml").is_file():
-                    continue
+    curriculum_grades: set[str] = {
+        lvl for curr in loaded_curricula for th in curr.themes for lvl in th.reperes_levels
+    }
+    portal_available_grades = sorted(
+        curriculum_grades | {"5eme"},
+        key=lambda g: GRADE_ORDER.get(g, 99),
+    )
 
-                meta = ThemeMeta.model_validate(load_yaml(theme_dir / "meta.yaml"))
-                assets_file = AssetsFile.model_validate(load_yaml(theme_dir / "assets.yaml"))
-                cards_file = FlashcardsFile.model_validate(load_yaml(theme_dir / "flashcards.yaml"))
-                quiz_file = QuizFile.model_validate(load_yaml(theme_dir / "quiz.yaml"))
-                resources_file = ResourcesFile.model_validate(
-                    load_yaml(theme_dir / "resources.yaml"),
-                    context={"allow_empty_resources": True},
-                )
-                summary_md = (theme_dir / "summary.md").read_text(encoding="utf-8")
+    for curr in loaded_curricula:
+        subject_themes: list[dict[str, Any]] = []
 
-                assets_by_id: dict[str, dict[str, Any]] = {}
-                assets_by_filename: dict[str, dict[str, Any]] = {}
-                dest_theme_dir = output_dir / curr.cycle / curr.subject / meta.theme_slug
-                dest_theme_assets = dest_theme_dir / "assets"
-
-                for asset in assets_file.assets:
-                    asset_dump = asset.model_dump(mode="json")
-                    assets_by_id[asset.asset_id] = asset_dump
-                    assets_by_filename[asset.filename] = asset_dump
-                    src_img = theme_dir / "assets" / asset.filename
-                    if not src_img.is_file():
-                        raise OsaraiError(
-                            f"Illustration manquante lors du build : {src_img}",
-                            ExitCode.VALIDATION_ERROR,
-                        )
-                    dest_theme_assets.mkdir(parents=True, exist_ok=True)
-                    shutil.copy2(src_img, dest_theme_assets / asset.filename)
-
-                raw_summary_html = md.render(summary_md)
-                summary_html = _enhance_summary_tables(
-                    _enhance_summary_images(raw_summary_html, assets_by_filename)
-                )
-
-                expanded_cards: list[dict[str, Any]] = []
-                for card in cards_file.cards:
-                    expanded_cards.extend(expand_flashcard_for_web(card, md))
-
-                serialized_quiz: list[dict[str, Any]] = []
-                for question in quiz_file.questions:
-                    if not question.id:
-                        raise OsaraiError(
-                            "Toutes les questions QCM doivent posséder un `id` avant `build-site`.",
-                            ExitCode.VALIDATION_ERROR,
-                        )
-                    q_json = question.model_dump(mode="json")
-                    q_hash = compute_content_hash(quiz_canonical_fields(q_json))
-                    serialized_quiz.append(
-                        {
-                            "item_id": question.id,
-                            "parent_id": question.id,
-                            "concept_id": question.concept_id,
-                            "reperes_level": question.reperes_level,
-                            "difficulty": question.difficulty,
-                            "content_hash": q_hash,
-                            "question_html": md.renderInline(question.question),
-                            "choices_html": [md.renderInline(ch) for ch in question.choices],
-                            "answer_index": question.answer_index,
-                            "explanation_html": md.renderInline(question.explanation),
-                            "asset_id": question.asset_id,
-                            "asset_role": question.asset_role,
-                            "occlusions": q_json["occlusions"],
-                        }
-                    )
-
-                theme_data_payload = {
-                    "cycle": meta.cycle,
-                    "subject": meta.subject,
-                    "subject_code": meta.subject_code,
-                    "theme_slug": meta.theme_slug,
-                    "build_sha": build_sha,
-                    "repo_url": resolved_repo_url,
-                    "retired_ids": list(meta.retired_ids),
-                    "assets": assets_by_id,
-                    "flashcards": expanded_cards,
-                    "quiz": serialized_quiz,
-                }
-
-                theme_rel_url = f"/{curr.cycle}/{curr.subject}/{meta.theme_slug}/"
-                description = _extract_summary_description(summary_md, meta.title)
-
-                dest_theme_dir.mkdir(parents=True, exist_ok=True)
-                theme_html = jinja_env.get_template("theme.html").render(
-                    base_url=norm_base,
-                    repo_url=resolved_repo_url,
-                    build_sha=build_sha,
-                    available_grades=sorted(
-                        published_grades | set(meta.reperes_levels) | {"5eme"},
-                        key=lambda g: GRADE_ORDER.get(g, 99),
-                    ),
-                    curriculum=curr,
-                    curriculum_theme=curr_theme,
-                    meta=meta,
-                    description=description,
-                    summary_html=summary_html,
-                    resources=[r.model_dump(mode="json") for r in resources_file.resources],
-                    assets_list=list(assets_by_id.values()),
-                    cards_count=len(expanded_cards),
-                    quiz_count=len(serialized_quiz),
-                    theme_data=theme_data_payload,
-                    theme_url=theme_rel_url,
-                )
-                (dest_theme_dir / "index.html").write_text(theme_html, encoding="utf-8")
-
-                for lvl in meta.reperes_levels:
-                    published_grades.add(lvl)
-                    subject_grades.add(lvl)
-
+        for curr_theme in curr.themes:
+            total_curriculum_themes += 1
+            theme_dir = content_root / curr.cycle / curr.subject / curr_theme.theme_slug
+            is_published = theme_dir.is_dir() and all(
+                (theme_dir / fn).is_file() for fn in REQUIRED_THEME_FILENAMES
+            )
+            if not is_published:
                 subject_themes.append(
                     {
-                        "theme_slug": meta.theme_slug,
-                        "title": meta.title,
+                        "theme_slug": curr_theme.theme_slug,
+                        "title": curr_theme.title,
                         "macro_theme_bo": curr_theme.macro_theme_bo,
-                        "reperes_levels": list(meta.reperes_levels),
-                        "description": description,
-                        "url": theme_rel_url,
-                        "cards_count": len(expanded_cards),
-                        "quiz_count": len(serialized_quiz),
-                        "concepts_count": len(meta.key_concepts),
+                        "reperes_levels": list(curr_theme.reperes_levels),
+                        "is_published": False,
+                        "description": _extract_curriculum_preview(curr_theme),
+                        "url": None,
+                        "attendus_count": len(curr_theme.attendus_bo),
+                        "cards_count": 0,
+                        "quiz_count": 0,
+                        "concepts_count": 0,
                     }
                 )
-                search_entries.append(
-                    {
-                        "url": theme_rel_url,
-                        "cycle": meta.cycle,
-                        "subject": meta.subject,
-                        "subject_label": curr.subject_label,
-                        "title": meta.title,
-                        "reperes_levels": list(meta.reperes_levels),
-                        "concepts_text_normalized": _build_search_terms(
-                            meta, curr.subject_label, summary_md, cards_file
-                        ),
-                    }
-                )
-                total_themes += 1
+                continue
 
-            # Générer la page matière si elle est déclarée dans curriculum/
-            subj_url = f"/{curr.cycle}/{curr.subject}/"
-            sorted_subj_grades = sorted(
-                subject_grades or {lvl for th in curr.themes for lvl in th.reperes_levels},
-                key=lambda g: GRADE_ORDER.get(g, 99),
+            meta = ThemeMeta.model_validate(load_yaml(theme_dir / "meta.yaml"))
+            assets_file = AssetsFile.model_validate(load_yaml(theme_dir / "assets.yaml"))
+            cards_file = FlashcardsFile.model_validate(load_yaml(theme_dir / "flashcards.yaml"))
+            quiz_file = QuizFile.model_validate(load_yaml(theme_dir / "quiz.yaml"))
+            resources_file = ResourcesFile.model_validate(
+                load_yaml(theme_dir / "resources.yaml"),
+                context={"allow_empty_resources": True},
             )
-            subject_record = {
-                "cycle": curr.cycle,
-                "subject": curr.subject,
-                "subject_code": curr.subject_code,
-                "subject_label": curr.subject_label,
-                "url": subj_url,
-                "reperes_levels": sorted_subj_grades,
-                "themes": subject_themes,
-                "bo_sources": [b.model_dump(mode="json") for b in curr.bo_sources],
-            }
-            subjects_view.append(subject_record)
+            summary_md = (theme_dir / "summary.md").read_text(encoding="utf-8")
 
-            dest_subj_dir = output_dir / curr.cycle / curr.subject
-            dest_subj_dir.mkdir(parents=True, exist_ok=True)
-            subj_html = jinja_env.get_template("subject.html").render(
+            assets_by_id: dict[str, dict[str, Any]] = {}
+            assets_by_filename: dict[str, dict[str, Any]] = {}
+            dest_theme_dir = output_dir / curr.cycle / curr.subject / meta.theme_slug
+            dest_theme_assets = dest_theme_dir / "assets"
+
+            for asset in assets_file.assets:
+                asset_dump = asset.model_dump(mode="json")
+                assets_by_id[asset.asset_id] = asset_dump
+                assets_by_filename[asset.filename] = asset_dump
+                src_img = theme_dir / "assets" / asset.filename
+                if not src_img.is_file():
+                    raise OsaraiError(
+                        f"Illustration manquante lors du build : {src_img}",
+                        ExitCode.VALIDATION_ERROR,
+                    )
+                dest_theme_assets.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(src_img, dest_theme_assets / asset.filename)
+
+            raw_summary_html = md.render(summary_md)
+            summary_html = _enhance_summary_tables(
+                _enhance_summary_images(raw_summary_html, assets_by_filename)
+            )
+
+            expanded_cards: list[dict[str, Any]] = []
+            for card in cards_file.cards:
+                expanded_cards.extend(expand_flashcard_for_web(card, md))
+
+            serialized_quiz: list[dict[str, Any]] = []
+            for question in quiz_file.questions:
+                if not question.id:
+                    raise OsaraiError(
+                        "Toutes les questions QCM doivent posséder un `id` avant `build-site`.",
+                        ExitCode.VALIDATION_ERROR,
+                    )
+                q_json = question.model_dump(mode="json")
+                q_hash = compute_content_hash(quiz_canonical_fields(q_json))
+                serialized_quiz.append(
+                    {
+                        "item_id": question.id,
+                        "parent_id": question.id,
+                        "concept_id": question.concept_id,
+                        "reperes_level": question.reperes_level,
+                        "difficulty": question.difficulty,
+                        "content_hash": q_hash,
+                        "question_html": md.renderInline(question.question),
+                        "choices_html": [md.renderInline(ch) for ch in question.choices],
+                        "answer_index": question.answer_index,
+                        "explanation_html": md.renderInline(question.explanation),
+                        "asset_id": question.asset_id,
+                        "asset_role": question.asset_role,
+                        "occlusions": q_json["occlusions"],
+                    }
+                )
+
+            theme_data_payload = {
+                "cycle": meta.cycle,
+                "subject": meta.subject,
+                "subject_code": meta.subject_code,
+                "theme_slug": meta.theme_slug,
+                "build_sha": build_sha,
+                "repo_url": resolved_repo_url,
+                "retired_ids": list(meta.retired_ids),
+                "assets": assets_by_id,
+                "flashcards": expanded_cards,
+                "quiz": serialized_quiz,
+            }
+
+            theme_rel_url = f"/{curr.cycle}/{curr.subject}/{meta.theme_slug}/"
+            description = _extract_summary_description(summary_md, meta.title)
+
+            dest_theme_dir.mkdir(parents=True, exist_ok=True)
+            theme_html = jinja_env.get_template("theme.html").render(
                 base_url=norm_base,
                 repo_url=resolved_repo_url,
                 build_sha=build_sha,
-                available_grades=sorted(
-                    published_grades | {"5eme"}, key=lambda g: GRADE_ORDER.get(g, 99)
-                ),
-                subject=subject_record,
+                available_grades=portal_available_grades,
+                curriculum=curr,
+                curriculum_theme=curr_theme,
+                meta=meta,
+                description=description,
+                summary_html=summary_html,
+                resources=[r.model_dump(mode="json") for r in resources_file.resources],
+                assets_list=list(assets_by_id.values()),
+                cards_count=len(expanded_cards),
+                quiz_count=len(serialized_quiz),
+                theme_data=theme_data_payload,
+                theme_url=theme_rel_url,
             )
-            (dest_subj_dir / "index.html").write_text(subj_html, encoding="utf-8")
+            (dest_theme_dir / "index.html").write_text(theme_html, encoding="utf-8")
+
+            subject_themes.append(
+                {
+                    "theme_slug": meta.theme_slug,
+                    "title": meta.title,
+                    "macro_theme_bo": curr_theme.macro_theme_bo,
+                    "reperes_levels": list(meta.reperes_levels),
+                    "is_published": True,
+                    "description": description,
+                    "url": theme_rel_url,
+                    "attendus_count": len(curr_theme.attendus_bo),
+                    "cards_count": len(expanded_cards),
+                    "quiz_count": len(serialized_quiz),
+                    "concepts_count": len(meta.key_concepts),
+                }
+            )
+            search_entries.append(
+                {
+                    "url": theme_rel_url,
+                    "cycle": meta.cycle,
+                    "subject": meta.subject,
+                    "subject_label": curr.subject_label,
+                    "title": meta.title,
+                    "reperes_levels": list(meta.reperes_levels),
+                    "concepts_text_normalized": _build_search_terms(
+                        meta, curr.subject_label, summary_md, cards_file
+                    ),
+                }
+            )
+            total_themes += 1
+
+        # Générer la page matière si elle est déclarée dans curriculum/
+        subj_url = f"/{curr.cycle}/{curr.subject}/"
+        sorted_subj_grades = sorted(
+            {lvl for th in subject_themes for lvl in th["reperes_levels"]},
+            key=lambda g: GRADE_ORDER.get(g, 99),
+        )
+        pub_all = sum(1 for th in subject_themes if th["is_published"])
+        tot_all = len(subject_themes)
+        grade_counts: dict[str, list[int]] = {"all": [pub_all, tot_all]}
+        for c_name, c_grades in CYCLE_GRADES.items():
+            c_set = set(c_grades)
+            c_themes = [th for th in subject_themes if c_set.intersection(th["reperes_levels"])]
+            grade_counts[c_name] = [
+                sum(1 for th in c_themes if th["is_published"]),
+                len(c_themes),
+            ]
+        for g_code in GRADE_ORDER:
+            g_themes = [th for th in subject_themes if g_code in th["reperes_levels"]]
+            grade_counts[g_code] = [
+                sum(1 for th in g_themes if th["is_published"]),
+                len(g_themes),
+            ]
+
+        default_grade = "5eme"
+        has_default_grade = default_grade in sorted_subj_grades
+        default_pair = grade_counts[default_grade] if has_default_grade else grade_counts["all"]
+        preview_shown = 0
+        for th in subject_themes:
+            matches_preview = default_grade in th["reperes_levels"] if has_default_grade else True
+            if matches_preview and preview_shown < 3:
+                th["default_preview_visible"] = True
+                preview_shown += 1
+            else:
+                th["default_preview_visible"] = False
+
+        subject_record = {
+            "cycle": curr.cycle,
+            "subject": curr.subject,
+            "subject_code": curr.subject_code,
+            "subject_label": curr.subject_label,
+            "url": subj_url,
+            "reperes_levels": sorted_subj_grades,
+            "themes": subject_themes,
+            "published_themes_count": pub_all,
+            "total_themes_count": tot_all,
+            "default_published_count": default_pair[0],
+            "default_total_count": default_pair[1],
+            "grade_counts": grade_counts,
+            "grade_counts_json": json.dumps(grade_counts, separators=(",", ":")),
+            "bo_sources": [b.model_dump(mode="json") for b in curr.bo_sources],
+        }
+        subjects_view.append(subject_record)
+
+        dest_subj_dir = output_dir / curr.cycle / curr.subject
+        dest_subj_dir.mkdir(parents=True, exist_ok=True)
+        subj_html = jinja_env.get_template("subject.html").render(
+            base_url=norm_base,
+            repo_url=resolved_repo_url,
+            build_sha=build_sha,
+            available_grades=portal_available_grades,
+            subject=subject_record,
+        )
+        (dest_subj_dir / "index.html").write_text(subj_html, encoding="utf-8")
 
     home_html = jinja_env.get_template("home.html").render(
         base_url=norm_base,
         repo_url=resolved_repo_url,
         build_sha=build_sha,
-        available_grades=sorted(published_grades | {"5eme"}, key=lambda g: GRADE_ORDER.get(g, 99)),
+        available_grades=portal_available_grades,
         subjects=subjects_view,
         total_themes=total_themes,
+        total_curriculum_themes=total_curriculum_themes,
     )
     (output_dir / "index.html").write_text(home_html, encoding="utf-8")
 
@@ -769,5 +852,6 @@ def build_site(
         build_sha=build_sha,
         subjects_count=len(subjects_view),
         themes_count=total_themes,
+        curriculum_themes_count=total_curriculum_themes,
         search_entries_count=len(search_entries),
     )

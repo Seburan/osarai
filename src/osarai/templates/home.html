@@ -10,7 +10,7 @@
     <h1>Révise tes contrôles du collège efficacement</h1>
     <p class="hero-subtitle">
       Fiches de synthèse claires, schémas et cartes à légendes masquées, cartes mémoire actives et QCM corrigés
-      calibrés pour ta classe (<strong data-current-grade-label>5ème</strong> par défaut).
+      calibrés sur le programme officiel (<strong data-current-grade-label>classe de 5ème</strong>).
     </p>
   </div>
 </section>
@@ -18,9 +18,6 @@
 <section class="subjects-section" aria-labelledby="subjects-heading">
   <div class="section-header">
     <h2 id="subjects-heading">Matières disponibles</h2>
-    <button type="button" id="btn-show-all-grades" class="btn btn-subtle" hidden>
-      Afficher tous les niveaux du collège
-    </button>
   </div>
 
   {% if subjects %}
@@ -28,7 +25,9 @@
     {% for subj in subjects %}
     <article
       class="subject-card"
-      data-reperes-levels="{{ subj.reperes_levels | join(',') }}"
+      data-cycle="{{ subj.cycle }}"
+      data-reperes-levels="{{ subj.reperes_levels | join(',') }}"{% if "5eme" not in subj.reperes_levels %}
+      hidden{% endif %}
     >
       <div class="card-meta-row">
         <span class="cycle-tag">{{ CYCLE_LABELS.get(subj.cycle, subj.cycle) }}</span>
@@ -41,22 +40,31 @@
       <h3>
         <a class="stretched-link" href="{{ base_url }}{{ subj.url }}">{{ subj.subject_label }}</a>
       </h3>
-      <p class="subject-count">
-        {{ subj.themes | length }} thème{% if (subj.themes | length) > 1 %}s{% endif %} publié{% if (subj.themes | length) > 1 %}s{% endif %}
+      <p class="subject-count" data-grade-counts="{{ subj.grade_counts_json }}">
+        {{ subj.default_published_count }} / {{ subj.default_total_count }} thème{% if subj.default_total_count > 1 %}s{% endif %} disponible{% if subj.default_total_count > 1 %}s{% endif %}
       </p>
       {% if subj.themes %}
       <ul class="subject-theme-preview">
-        {% for th in subj.themes[:3] %}
-        <li>{{ th.title }}</li>
+        {% for th in subj.themes %}
+        <li
+          class="subject-preview-item{% if not th.is_published %} is-unpublished{% endif %}"
+          data-preview-levels="{{ th.reperes_levels | join(',') }}"{% if not th.default_preview_visible %}
+          hidden{% endif %}
+        >
+          {{ th.title }}{% if not th.is_published %} <span class="preview-upcoming-tag">(à venir)</span>{% endif %}
+        </li>
         {% endfor %}
       </ul>
       {% endif %}
     </article>
     {% endfor %}
   </div>
-  <p id="empty-grade-notice" class="empty-state" hidden>
-    Aucun thème n'est encore publié pour la classe sélectionnée. Utilisez le sélecteur de classe en haut de page (ex. <strong>5ème</strong>).
-  </p>
+  <div id="empty-grade-notice" class="empty-state" hidden>
+    <p>Aucun programme n'est encore initialisé pour le niveau sélectionné.</p>
+    <button type="button" class="btn btn-outline" data-switch-scope="all">
+      Afficher tout le collège
+    </button>
+  </div>
   {% else %}
   <div class="empty-state">
     <p>Aucun thème pédagogique n'est encore publié dans ce dépôt. Exécutez la compétence <code>author-theme</code> puis recompilez le portail avec <code>uv run osarai build-site</code>.</p>

@@ -8,12 +8,22 @@ import { initSearch } from "./search.js";
 const GRADE_STORAGE_KEY = "osarai:v1:grade";
 const THEME_STORAGE_KEY = "osarai:v1:theme";
 const PROGRESS_PREFIX = "osarai:v1:progress:";
-const VALID_GRADES = new Set(["6eme", "5eme", "4eme", "3eme"]);
-const GRADE_LABELS = {
-  "6eme": "6ème",
-  "5eme": "5ème",
-  "4eme": "4ème",
-  "3eme": "3ème",
+const VALID_GRADES = new Set(["6eme", "5eme", "4eme", "3eme", "cycle-4", "all"]);
+const SCOPE_LEVELS = {
+  "6eme": ["6eme"],
+  "5eme": ["5eme"],
+  "4eme": ["4eme"],
+  "3eme": ["3eme"],
+  "cycle-4": ["5eme", "4eme", "3eme"],
+  all: ["6eme", "5eme", "4eme", "3eme"],
+};
+const SCOPE_HERO_LABELS = {
+  "6eme": "classe de 6ème",
+  "5eme": "classe de 5ème",
+  "4eme": "classe de 4ème",
+  "3eme": "classe de 3ème",
+  "cycle-4": "Cycle 4 — 5ème, 4ème, 3ème",
+  all: "tout le collège — 6ème à 3ème",
 };
 const PROGRESS_KEY_RE = /^(cycle-3|cycle-4):([a-z-]+):([a-z0-9]+(?:-[a-z0-9]+)*)$/;
 
@@ -70,12 +80,21 @@ function showToast(message) {
   }, 4200);
 }
 
+function formatThemeCount(pub, tot) {
+  const label = tot > 1 ? "thèmes disponibles" : "thème disponible";
+  return `${pub} / ${tot} ${label}`;
+}
+
 function initGradeFiltering() {
   const gradeSelect = document.getElementById("grade-select");
-  const showAllBtn = document.getElementById("btn-show-all-grades");
   const emptyNotice = document.getElementById("empty-grade-notice");
   const gradeLabels = document.querySelectorAll("[data-current-grade-label]");
-  let showAllOverride = false;
+  const switchScopeButtons = document.querySelectorAll("[data-switch-scope]");
+
+  function matchesScope(levelsList, scope) {
+    const allowed = SCOPE_LEVELS[scope] || SCOPE_LEVELS["5eme"];
+    return levelsList.some((lvl) => allowed.includes(lvl));
+  }
 
   function applyFilter() {
     const current = getGrade();
@@ -83,28 +102,51 @@ function initGradeFiltering() {
       gradeSelect.value = current;
     }
     for (const el of gradeLabels) {
-      el.textContent = GRADE_LABELS[current] || current;
+      el.textContent = SCOPE_HERO_LABELS[current] || current;
+    }
+
+    for (const countEl of document.querySelectorAll("[data-grade-counts]")) {
+      try {
+        const map = JSON.parse(countEl.dataset.gradeCounts || "{}");
+        const rawPair = Array.isArray(map[current]) ? map[current] : null;
+        const pair = rawPair && Number(rawPair[1]) > 0 ? rawPair : map.all;
+        if (Array.isArray(pair) && pair.length === 2) {
+          countEl.textContent = formatThemeCount(Number(pair[0]) || 0, Number(pair[1]) || 0);
+        }
+      } catch {
+        // Conserver le texte pré-rendu en cas d'attribut absent ou invalide
+      }
+    }
+
+    for (const listEl of document.querySelectorAll(".subject-theme-preview")) {
+      listEl.dataset.jsFiltered = "true";
+      let shown = 0;
+      for (const item of listEl.querySelectorAll("[data-preview-levels]")) {
+        const itemLevels = String(item.dataset.previewLevels || "")
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean);
+        const match = matchesScope(itemLevels, current);
+        const show = match && shown < 3;
+        item.hidden = !show;
+        if (show) shown += 1;
+      }
     }
 
     const cards = Array.from(document.querySelectorAll("[data-reperes-levels]"));
     if (cards.length === 0) return;
 
     let visibleCount = 0;
-    let hiddenCount = 0;
     for (const card of cards) {
       const levels = String(card.dataset.reperesLevels || "")
         .split(",")
         .map((s) => s.trim())
         .filter(Boolean);
-      const visible = showAllOverride || levels.includes(current);
+      const visible = matchesScope(levels, current);
       card.hidden = !visible;
       if (visible) visibleCount += 1;
-      else hiddenCount += 1;
     }
 
-    if (showAllBtn) {
-      showAllBtn.hidden = showAllOverride || hiddenCount === 0;
-    }
     if (emptyNotice) {
       emptyNotice.hidden = visibleCount > 0;
     }
@@ -112,16 +154,16 @@ function initGradeFiltering() {
 
   if (gradeSelect) {
     gradeSelect.addEventListener("change", () => {
-      showAllOverride = false;
       setGrade(gradeSelect.value);
-      applyFilter();
     });
   }
 
-  if (showAllBtn) {
-    showAllBtn.addEventListener("click", () => {
-      showAllOverride = true;
-      applyFilter();
+  for (const btn of switchScopeButtons) {
+    btn.addEventListener("click", () => {
+      const targetScope = btn.dataset.switchScope;
+      if (targetScope && VALID_GRADES.has(targetScope)) {
+        setGrade(targetScope);
+      }
     });
   }
 
