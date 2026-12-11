@@ -9,6 +9,14 @@ Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) 
 
 ---
 
+## [0.6.3] - 2026-12-11
+
+### Contenus pédagogiques (`CC BY-SA 4.0`)
+- **Manifeste Éduscol (`curriculum/sources/bo_manifest.yaml`) — Couverture intégrale `5/5` des repères officiels de Physique-Chimie Cycle 4** : ajout vérifié par empreintes `SHA-256` des `3` guides ministériels thématiques *Pistes pour la construction d'une progression* (Thème 1 *Organisation et transformations de la matière*, Thème 2 *Mouvement et interactions*, Thème 3 *L'énergie et ses conversions*) sous Licence Ouverte `Etalab-2.0`, en complément du BOEN n° 31 du 30 juillet 2020 et du guide général de progression de 27 pages (qui couvre déjà le Thème 4 *Des signaux pour observer et communiquer*).
+- **Physique-Chimie Cycle 4 (`curriculum/cycle-4/physique-chimie.yaml`, `15` → `23` thèmes calibrés à la taille d'un contrôle)** : suite à un audit contradictoire indépendant (`30/30` énoncés BO couverts, `0` alerte `osarai audit-curriculum`), scission des `6` fusions critiques et `4` fusions modérées issues de l'ancienne symétrie `5/5/5` (séparation Électricité 5ème vs Sources/conversions d'énergie, Énergie cinétique/bilans climatiques vs Puissance/consommation électrique domestique, Système solaire/Univers/année-lumière réintégré au Thème 1 vs Propagation du son, Mouvements/trajectoires vs Vitesse/distance/durée, Actions mécaniques/forces vs Poids/gravitation, Mélanges/solubilité vs pH/sécurité, Masse volumique vs Air/gaz, Lois des circuits vs Loi d'Ohm, Atome/ions vs Origine de la matière/terres rares), activation de `reperes_levels` spiralaires sur `9` thèmes souples (`5ème/4ème` et `4ème/3ème`), suppression des sur-exigences et notions retirées du BO 2020 (principe d'inertie, principe des actions réciproques, formalisation de l'équilibre statique, ajustement d'équations de réaction et conservation de la charge électrique), intégration des oublis BO 2020 / EDD (énergie nucléaire, formation du Système solaire, identification d'un corps pur par sa température de changement d'état, vocabulaire scientifique de l'énergie et énergies renouvelables, décarbonation/recyclage/captation du \(\text{CO}_2\), traitement des solutions avant rejet, dispositifs de stockage électrique par dihydrogène/batteries/STEP, saut conceptuel signaux binaires vs analogiques) et verrouillage systématique des `scope_exclusions` officielles (limites Lycée, Cycle 3, Technologie, SVT et Mathématiques).
+
+---
+
 ## [0.6.2] - 2026-12-10
 
 ### Contenus pédagogiques (`CC BY-SA 4.0`)

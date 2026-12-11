@@ -156,6 +156,21 @@ subjects:
         doc_type: "reperes"
         publication_date: 2016-03-01
         sha256: 278d6e79b2c4b569d3538aa66d5f6d8002119593b55860c2cc8f208070c1f667
+      - title: "Physique-Chimie Cycle 4 — Pistes pour la construction d'une progression : Organisation et transformations de la matière"
+        url: "https://eduscol.education.gouv.fr/sites/default/files/document/ra16c4phchmatiereprogression680433pdf-78105.pdf"
+        doc_type: "reperes"
+        publication_date: 2016-03-01
+        sha256: 46246e914b31cc7893d5dc793e2143477bdd6d7a78861ef9732116535a06d2da
+      - title: "Physique-Chimie Cycle 4 — Pistes pour la construction d'une progression : Mouvement et interactions"
+        url: "https://eduscol.education.gouv.fr/sites/default/files/document/ra16c4phchmouvementprogressionnd593681pdf-78126.pdf"
+        doc_type: "reperes"
+        publication_date: 2016-03-01
+        sha256: 3065bca820f87b59be5c5c7c1018637f25f54119915c6f9baa7a3ae78180da01
+      - title: "Physique-Chimie Cycle 4 — Pistes pour la construction d'une progression : L'énergie et ses conversions"
+        url: "https://eduscol.education.gouv.fr/sites/default/files/document/ra16c4phchenergieprogressionnd591912pdf-78138.pdf"
+        doc_type: "reperes"
+        publication_date: 2016-03-01
+        sha256: 3e8e6b140a459887223b4493413b87e8226c2ea05419809fc30ff0505988b5a7
 
   - cycle: "cycle-4"
     subject: "mathematiques"
