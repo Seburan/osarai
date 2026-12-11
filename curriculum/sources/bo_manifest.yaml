@@ -14,6 +14,16 @@ subjects:
         doc_type: "reperes"
         publication_date: 2016-03-01
         sha256: bf2fd1d46d83c2dbc5fd0d8249bd6644e383a7121059db20e594857ac6a7bd48
+      - title: "SVT Cycle 4 — Mettre en œuvre son enseignement : La planète Terre, l'environnement et l'action humaine"
+        url: "https://eduscol.education.gouv.fr/sites/default/files/document/ra16c4svtmetoeuvenseigt1planterrend560259pdf-77940.pdf"
+        doc_type: "ressource"
+        publication_date: 2016-03-01
+        sha256: c74fdc57c58e8eedcf25d9b35856d2256fca7d405aebe29ef12aa9a3bf2f41d4
+      - title: "SVT Cycle 4 — Mettre en œuvre son enseignement : Le vivant et son évolution"
+        url: "https://eduscol.education.gouv.fr/sites/default/files/document/ra16c4svtmetoeuvenseigt2vivevond560546pdf-77856.pdf"
+        doc_type: "ressource"
+        publication_date: 2016-03-01
+        sha256: ae6da87e6155613bc96421dbd9b7411394726940e2068115aee0b586497fa1da
       - title: "SVT Cycle 4 — Mettre en œuvre son enseignement : Le corps humain et la santé"
         url: "https://eduscol.education.gouv.fr/sites/default/files/document/ra16c4svtmetoeuvenseigt3corpshumnd562838pdf-77799.pdf"
         doc_type: "ressource"

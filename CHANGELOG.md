@@ -9,6 +9,14 @@ Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) 
 
 ---
 
+## [0.6.2] - 2026-12-10
+
+### Contenus pédagogiques (`CC BY-SA 4.0`)
+- **Manifeste Éduscol (`curriculum/sources/bo_manifest.yaml`) — Couverture intégrale `6/6` des ressources officielles SVT Cycle 4** : ajout vérifié par empreintes `SHA-256` des `2` fascicules ministériels *Mettre en œuvre son enseignement* manquants pour le Thème 1 (*La planète Terre, l'environnement et l'action humaine*, 13 pages) et le Thème 2 (*Le vivant et son évolution*, 11 pages) sous Licence Ouverte `Etalab-2.0`, en complément du BOEN n° 31 du 30 juillet 2020, de la proposition de progression spiralaire, du fascicule Thème 3 et du référentiel des idées-clés.
+- **SVT Cycle 4 (`curriculum/cycle-4/svt.yaml`, `17` → `20` thèmes alignés sur le BO 2020 et les fascicules Éduscol Thèmes 1, 2 et 3)** : suite à un audit contradictoire indépendant (`33/33` énoncés BO couverts), scission des `3` thèmes surchargés en unités calibrées à la taille d'un contrôle (*Séismes, volcanisme et risques géologiques* / *Tectonique des plaques et dynamique interne du globe*, *Exploitation et gestion raisonnée des ressources naturelles* / *Écosystèmes, actions humaines et préservation de la biodiversité*, *Biodiversité, relations de parenté et classification du vivant* / *Histoire de la vie, fossiles et mécanismes de l'évolution*), activation de repères spiralaires (`reperes_levels` multi-niveaux sur `4` thèmes non publiés), intégration des attendus BO/Éduscol manquants (ère géologique, asthénosphère solide moins rigide, énergie thermique interne et Wegener, conflits d'usage et impacts à différentes échelles, respiration cellulaire commune animaux/végétaux et sources de \(\text{CO}_2\), mitose vs brassage méiose/fécondation, stromatolithes, sélection sexuelle, liste exacte des organes reproducteurs, PMA et santé OMS) et verrouillage systématique des `scope_exclusions` officielles (limites Cycle 3, Lycée, EMC, Géographie et écueils Éduscol). Les `4` thèmes 5ème déjà publiés (`la-respiration`, `la-digestion`, `regimes-et-equilibre-alimentaire`, `nutrition-et-organisation-des-etres-vivants`) restent strictement inchangés et synchronisés (`0` alerte `osarai audit-curriculum`, `0` dérive `osarai audit-themes`).
+
+---
+
 ## [0.6.1] - 2026-12-10
 
 ### Contenus pédagogiques (`CC BY-SA 4.0`)

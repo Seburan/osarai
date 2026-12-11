@@ -19,6 +19,20 @@ bo_sources:
     license_spdx: "Etalab-2.0"
     license_url: "https://www.etalab.gouv.fr/licence-ouverte-open-licence/"
     sha256: "bf2fd1d46d83c2dbc5fd0d8249bd6644e383a7121059db20e594857ac6a7bd48"
+  - title: "SVT Cycle 4 — Mettre en œuvre son enseignement : La planète Terre, l'environnement et l'action humaine"
+    producer: "Ministère de l'Éducation nationale (Éduscol)"
+    publication_date: 2016-03-01
+    url: "https://eduscol.education.gouv.fr/sites/default/files/document/ra16c4svtmetoeuvenseigt1planterrend560259pdf-77940.pdf"
+    license_spdx: "Etalab-2.0"
+    license_url: "https://www.etalab.gouv.fr/licence-ouverte-open-licence/"
+    sha256: "c74fdc57c58e8eedcf25d9b35856d2256fca7d405aebe29ef12aa9a3bf2f41d4"
+  - title: "SVT Cycle 4 — Mettre en œuvre son enseignement : Le vivant et son évolution"
+    producer: "Ministère de l'Éducation nationale (Éduscol)"
+    publication_date: 2016-03-01
+    url: "https://eduscol.education.gouv.fr/sites/default/files/document/ra16c4svtmetoeuvenseigt2vivevond560546pdf-77856.pdf"
+    license_spdx: "Etalab-2.0"
+    license_url: "https://www.etalab.gouv.fr/licence-ouverte-open-licence/"
+    sha256: "ae6da87e6155613bc96421dbd9b7411394726940e2068115aee0b586497fa1da"
   - title: "SVT Cycle 4 — Mettre en œuvre son enseignement : Le corps humain et la santé"
     producer: "Ministère de l'Éducation nationale (Éduscol)"
     publication_date: 2016-03-01
@@ -35,6 +49,10 @@ bo_sources:
     sha256: "a22371eb5909e87b0abf01ed4212b847f65f4fe5f3f37320068a6533a1c7a77b"
 
 themes:
+  # ===========================================================================
+  # THÈMES 5ème DÉJÀ PUBLIÉS (4 thèmes — conservés intacts, 0 dérive SHA-256)
+  # ===========================================================================
+
   - theme_slug: "la-respiration"
     title: "La respiration et les échanges gazeux"
     macro_theme_bo: "Le corps humain et la santé"
@@ -78,18 +96,6 @@ themes:
       - "Étude médicale et psychiatrique des troubles des comportements alimentaires (TCA : boulimie, anorexie mentale)."
       - "Formules chimiques développées des biomolécules, calcul biochimique du métabolisme basal et régulation hormonale de la glycémie par l'insuline et le glucagon (Lycée)."
 
-  - theme_slug: "circulation-sanguine-et-effort-musculaire"
-    title: "La circulation sanguine et l'adaptation à l'effort"
-    macro_theme_bo: "Le corps humain et la santé"
-    reperes_levels: ["5eme"]
-    attendus_bo:
-      - "Expliquer comment la mise en mouvement du sang à sens unique par le cœur cloisonné dans un circuit fermé (artères, capillaires, veines) assure l'approvisionnement permanent des organes en dioxygène et nutriments et l'évacuation des déchets."
-      - "Relier les modifications cardiovasculaires et respiratoires lors d'un effort physique aux besoins accrus des muscles et identifier l'existence de limites physiologiques (rythme cardiaque maximal, consommation maximale de dioxygène)."
-      - "Argumenter l'intérêt d'un entraînement adapté et d'une bonne hygiène de vie par opposition aux dangers du surentraînement et du dopage."
-    scope_exclusions:
-      - "Anatomie fine des valves cardiaques, tissu nodal, électrocardiogramme et régulation baroréflexe de la pression artérielle (classe de Seconde)."
-      - "Étude cellulaire des cellules souches satellites musculaires et voies métaboliques anaérobies lactiques."
-
   - theme_slug: "nutrition-et-organisation-des-etres-vivants"
     title: "La nutrition des plantes chlorophylliennes"
     macro_theme_bo: "Le vivant et son évolution"
@@ -102,138 +108,221 @@ themes:
       - "Phases photochimique et non photochimique de la photosynthèse, cycle de Calvin et structure fine des chloroplastes (Lycée)."
       - "Potentiel hydrique et mécanismes moléculaires du chargement phloémien."
 
-  - theme_slug: "nutrition-et-organisation-fonctionnelle-des-animaux"
-    title: "Nutrition, échelles d'organisation et symbioses chez les animaux"
-    macro_theme_bo: "Le vivant et son évolution"
-    reperes_levels: ["5eme"]
-    attendus_bo:
-      - "Relier la nutrition des animaux à leur organisation fonctionnelle emboîtée à différentes échelles (organisme, appareils ou systèmes, organes, tissus et cellules spécialisées) et la comparer à celle d'un organisme unicellulaire hétérotrophe (tel qu'un cilié comme la paramécie)."
-      - "Expliquer comment les besoins en nutriments et en dioxygène des cellules animales sont satisfaits par la complémentarité des appareils de prélèvement (digestif, respiratoire), des systèmes de transport internes (sang en circuit clos chez les vertébrés, hémolymphe en circuit ouvert chez les insectes) et de l'excrétion des déchets cellulaires (rejet du dioxyde de carbone et élimination rénale des déchets azotés)."
-      - "Mettre en évidence le rôle des interactions symbiotiques avec des micro-organismes dans la nutrition animale, notamment la digestion de la cellulose par les bactéries, champignons et ciliés du rumen chez un herbivore ruminant comme la vache."
-    scope_exclusions:
-      - "Histologie cellulaire fine, ultrastructure des organites au microscope électronique et mécanismes biochimiques de la respiration cellulaire ou de la fermentation anaérobie (Lycée)."
-      - "Physiologie rénale détaillée du néphron et régulation hormonale de l'osmolarité (Lycée et enseignement supérieur)."
+  # ===========================================================================
+  # MACRO-THÈME 1 — LA PLANÈTE TERRE, L'ENVIRONNEMENT ET L'ACTION HUMAINE (7 thèmes)
+  # ===========================================================================
 
   - theme_slug: "la-terre-dans-le-systeme-solaire"
-    title: "La Terre dans le Système solaire"
+    title: "La Terre dans le Système solaire et les temps géologiques"
     macro_theme_bo: "La planète Terre, l'environnement et l'action humaine"
     reperes_levels: ["5eme"]
     attendus_bo:
-      - "Situer la Terre dans le Système solaire en distinguant les quatre planètes telluriques (rocheuses) des quatre planètes gazeuses (géantes) selon leur composition, leur taille et leur distance au Soleil."
-      - "Relier les caractéristiques propres du globe terrestre (forme sphérique, rotation sur son axe, distance au Soleil, présence d'une atmosphère protectrice et d'eau liquide) aux conditions particulières permettant le maintien de la vie, par comparaison avec Vénus et Mars."
-      - "Expliquer comment la sphéricité de la Terre entraîne une inégale répartition latitudinale de l'énergie solaire reçue à sa surface et met en mouvement les enveloppes fluides (atmosphère et hydrosphère)."
+      - "Situer la Terre dans le Système solaire, expliquer le rôle majeur du Soleil sur les caractéristiques des planètes et comparer les quatre planètes telluriques rocheuses (Mercure, Vénus, Terre, Mars) aux quatre planètes géantes gazeuses (Jupiter, Saturne, Uranus, Neptune)."
+      - "Expliquer ce que le globe terrestre a de spécifique et ce qu'il partage avec les autres planètes (forme sphérique, rotation propre entraînant une dynamique des enveloppes externes, distance au Soleil, atmosphère, eau liquide, indices de volcanisme comparés à Vénus et Mars ; repères d'histoire des sciences sur la forme de la Terre et l'héliocentrisme)."
+      - "Introduire la notion de temps longs et articuler le découpage des temps géologiques en ères géologiques avec de grands événements géologiques et biologiques enregistrés dans les roches sédimentaires."
     scope_exclusions:
-      - "Lois de Kepler sur les orbites elliptiques, loi de gravitation universelle quantitative et calcul du bilan radiatif planétaire en W/m² (Lycée)."
-      - "Formation cosmologique du Système solaire et nucléosynthèse stellaire détaillée (Enseignement scientifique Lycée)."
+      - "Reprise descriptive des acquis du Cycle 3 (mouvements Terre-Soleil-Lune, alternance jour/nuit, cycle des saisons) et étude des roches sédimentaires pour elles-mêmes (utilisées uniquement comme support de lecture des temps géologiques — limite explicite Éduscol Cycle 4)."
+      - "Loi de gravitation universelle quantitative et distances en années-lumière (programme de Physique-Chimie Cycle 4) ; lois de Kepler, habitabilité des exoplanètes et nucléosynthèse stellaire (Lycée)."
+      - "Représentation erronée assimilant les planètes géantes « gazeuses » à des astres purement gazeux sans cœur dense."
 
   - theme_slug: "meteo-climat-et-risques-naturels"
     title: "Météorologie, zones climatiques, courants et risques naturels"
     macro_theme_bo: "La planète Terre, l'environnement et l'action humaine"
     reperes_levels: ["5eme"]
     attendus_bo:
-      - "Distinguer météorologie (phénomènes atmosphériques à court terme et à l'échelle locale) et climatologie (moyennes sur plusieurs décennies) et relier les grandes zones climatiques de la Terre à la répartition mondiale des faunes et des flores."
-      - "Expliquer l'origine et le rôle des mouvements des masses d'air (vents) et des masses d'eau (courants océaniques de surface et profonds) dans les transferts thermiques à la surface du globe."
-      - "Définir et relier aléa météorologique ou climatique (tempête, inondation, cyclone, sécheresse), vulnérabilité des enjeux humains et risque naturel afin d'expliquer les mesures de prévision, de prévention et de protection."
+      - "Distinguer météorologie (phénomènes atmosphériques locaux à court terme) et climatologie (moyennes sur plusieurs décennies) et relier les grandes zones climatiques de la Terre à la répartition mondiale des faunes et des flores."
+      - "Expliquer à l'échelle globale comment l'inégale distribution du rayonnement solaire à la surface de la planète explique les grandes zones climatiques et met en mouvement les masses d'air (vents) et les masses d'eau (courants océaniques), et identifier le couplage entre vents et courants océaniques et ses effets sur les climats."
+      - "Relier aléa météorologique ou climatique (tempête, inondation, cyclone, sécheresse), enjeux présents sur une zone géographique et vulnérabilité afin de caractériser un risque naturel et d'expliquer les mesures de prévision, de prévention, de protection et d'adaptation (PLU, PPRI simplifiés, PPMS, dispositifs d'alerte)."
     scope_exclusions:
-      - "Force de Coriolis formalisée vectoriellement, équations thermodynamiques de l'atmosphère et cellules de Ferrel/Polaire détaillées."
-      - "Paramètres orbitaux de Milankovitch et paléoclimatologie isotopique (Lycée)."
+      - "Explication physique ou géométrique de l'origine de l'inégale distribution du rayonnement solaire, détail de la dynamique des masses d'air et d'eau, force de Coriolis formalisée et cellules de Ferrel/Polaire (limite explicite Éduscol Cycle 4)."
+      - "Caractérisation exhaustive des aléas, complexité administrative ou juridique des plans PPRI/PLU (simplification attendue) et approche strictement territoriale relevant de la Géographie Cycle 4."
+      - "Simple repérage descriptif local d'un événement extrême déjà acquis au Cycle 3."
 
-  - theme_slug: "seismes-volcanisme-et-tectonique-des-plaques"
-    title: "Séismes, volcanisme et tectonique des plaques"
+  - theme_slug: "seismes-volcanisme-et-risques-geologiques"
+    title: "Séismes, volcanisme et risques géologiques"
     macro_theme_bo: "La planète Terre, l'environnement et l'action humaine"
     reperes_levels: ["4eme"]
     attendus_bo:
-      - "Expliquer l'origine et les manifestations des séismes (rupture au foyer, propagation d'ondes sismiques) et des éruptions volcaniques (effusives et explosives en lien avec la viscosité du magma)."
-      - "Relier la répartition mondiale des séismes et des volcans à la découpe de la lithosphère rigide en plaques mobiles sur l'asthénosphère moins rigide (divergence aux dorsales, convergence dans les zones de subduction et de collision)."
-      - "Relier aléas géologiques et vulnérabilité des populations aux mesures de prévention et de protection parasismique ou volcanique."
+      - "Expliquer l'origine et les manifestations des séismes en associant faille, mouvements de blocs rocheux, accumulation de tensions liées au mouvement des plaques, rupture au foyer et propagation d'ondes sismiques."
+      - "Comparer les manifestations des éruptions volcaniques effusives et explosives en les reliant aux caractéristiques du magma (viscosité, richesse en gaz)."
+      - "Relier les aléas géologiques (séismes, éruptions volcaniques, tsunamis) et la vulnérabilité des enjeux humains aux mesures de prévision (en distinguant ce qui est prévisible pour un volcan de l'impossibilité de prédire un séisme à court terme), de prévention et de protection (zonage sismique, constructions parasismiques, alerte et comportements responsables)."
     scope_exclusions:
-      - "Pétrologie métamorphique des zones de subduction, tomographie sismique quantitative et géochimie isotopique du manteau (Lycée)."
+      - "Simple description des paysages volcaniques et manifestations de surface sans mécanisme explicatif (acquis du Cycle 3)."
+      - "Mécanismes de fusion partielle des roches à l'origine du magmatisme, pétrographie microscopique des roches magmatiques et courbes quantitatives des vitesses d'ondes P et S (Lycée)."
+      - "Caractérisation exhaustive des aléas et complexité réglementaire détaillée des plans de prévention."
 
-  - theme_slug: "systeme-nerveux-et-comportements-responsables"
-    title: "Le système nerveux et l'hygiène de vie"
-    macro_theme_bo: "Le corps humain et la santé"
+  - theme_slug: "tectonique-des-plaques-et-dynamique-interne"
+    title: "Tectonique des plaques et dynamique interne du globe"
+    macro_theme_bo: "La planète Terre, l'environnement et l'action humaine"
     reperes_levels: ["4eme"]
     attendus_bo:
-      - "Identifier le trajet d'un message nerveux entre organes récepteurs sensoriels, centres nerveux (cerveau, moelle épinière) et organes effecteurs (muscles) via les nerfs sensitifs et moteurs."
-      - "Expliquer la communication entre neurones et avec les fibres musculaires : nature électrique du message le long de la fibre nerveuse et transmission chimique par neuromédiateurs au niveau de la synapse."
-      - "Mettre en évidence le rôle intégrateur du cerveau et argumenter les règles d'hygiène de vie préservant le système nerveux face au manque de sommeil, au bruit excessif et aux conduites addictives liées aux substances psychoactives (alcool, tabac, drogues)."
+      - "Relier la répartition mondiale des séismes et des volcans à la découpe de la lithosphère rigide en plaques mobiles sur l'asthénosphère, également solide mais moins rigide."
+      - "Associer le volcanisme essentiellement effusif aux zones de divergence lithosphérique (dorsales océaniques) et le volcanisme essentiellement explosif aux zones de convergence lithosphérique (fosses océaniques et subduction), ainsi que la formation des chaînes de montagnes aux zones de collision."
+      - "Relier la dynamique interne de la tectonique des plaques à la dissipation de l'énergie thermique d'origine interne du globe et situer l'évolution des idées scientifiques (dérive des continents d'Alfred Wegener vers la tectonique des plaques)."
     scope_exclusions:
-      - "Potentiel de repos, canaux ioniques voltage-dépendants, potentiel d'action et sommation spatio-temporelle postsynaptique (Lycée)."
-      - "Nomenclature anatomique exhaustive des lobes et noyaux cérébraux."
-
-  - theme_slug: "reproduction-des-etres-vivants-et-dynamique-des-populations"
-    title: "Reproduction des êtres vivants et dynamique des populations"
-    macro_theme_bo: "Le vivant et son évolution"
-    reperes_levels: ["4eme"]
-    attendus_bo:
-      - "Caractériser la reproduction sexuée chez les Vertébrés (rencontre des gamètes mâle et femelle, fécondation interne ou externe selon les milieux aquatique ou aérien, comportements de rapprochement) et chez les plantes à fleurs (pollinisation par le vent ou les insectes, fécondation dans la fleur, formation des graines et des fruits)."
-      - "Distinguer reproduction sexuée et reproduction asexuée (multiplication végétative par stolons, tubercules ou bouturage ; division cellulaire) et comparer les modes de dissémination (graines, spores, larves) permettant de coloniser les milieux."
-      - "Relier l'influence des facteurs du milieu (ressources alimentaires, prédation, conditions climatiques, activités humaines) sur la reproduction et la survie des individus à la dynamique des populations."
-    scope_exclusions:
-      - "Cycles de développement haplo-diplophasiques complexes des végétaux et modèles mathématiques différentiels de Lotka-Volterra."
-
-  - theme_slug: "reproduction-humaine-et-sexualite"
-    title: "Reproduction humaine, hormones et sexualité responsable"
-    macro_theme_bo: "Le corps humain et la santé"
-    reperes_levels: ["4eme"]
-    attendus_bo:
-      - "Relier les transformations de la puberté au déclenchement hormonal du fonctionnement continu des testicules (production de spermatozoïdes) et cyclique des ovaires et de l'utérus (ovulation, règles)."
-      - "Décrire les grandes étapes de la fécondation, de la nidation et du développement embryonnaire et fœtal grâce aux échanges placentaires."
-      - "Distinguer reproduction biologique et sexualité humaine (dimensions affective, psychologique, respect de l'autre, consentement et égalité filles-garçons) et expliquer les principes d'action des méthodes contraceptives (préventives ou d'urgence), d'aide médicale à la procréation et de prévention des infections sexuellement transmissibles (IST)."
-    scope_exclusions:
-      - "Rétrocontrôles positif et négatif détaillés du complexe hypothalamo-hypophysaire (GnRH, FSH, LH) étudiés au Lycée."
-
-  - theme_slug: "monde-microbien-et-systeme-immunitaire"
-    title: "Le monde microbien, l'immunité et les politiques de santé"
-    macro_theme_bo: "Le corps humain et la santé"
-    reperes_levels: ["3eme"]
-    attendus_bo:
-      - "Caractériser la diversité du monde microbien (bactéries, virus, champignons microscopiques, protozoaires), relier l'ubiquité du microbiote humain à son rôle protecteur et distinguer contamination (franchissement des barrières naturelles) et infection."
-      - "Expliquer la réponse immunitaire rapide non spécifique (phagocytose par des leucocytes phagocytes) puis les réactions immunitaires lentes et spécifiques (anticorps neutralisants, destruction de cellules infectées par des lymphocytes, mémoire immunitaire), ainsi qu'un exemple d'immunodéficience (VIH/SIDA)."
-      - "Expliquer le mode d'action de l'asepsie, des antiseptiques, des antibiotiques (actifs uniquement sur les bactéries, enjeu de l'antibiorésistance liée à la sélection naturelle) et des politiques de santé publique fondées sur la vaccination préventive individuelle et collective."
-    scope_exclusions:
-      - "Complexe majeur d'histocompatibilité (CMH), sélection clonale thymique, interleukines et structure moléculaire des chaînes d'immunoglobulines (Spécialité Première)."
-
-  - theme_slug: "diversite-genetique-adn-et-heredite"
-    title: "Diversité génétique, chromosomes, gènes et hérédité"
-    macro_theme_bo: "Le vivant et son évolution"
-    reperes_levels: ["3eme"]
-    attendus_bo:
-      - "Relier les caractères héréditaires observables d'un individu (phénotype) à son génotype et à l'action de l'environnement, en localisant l'information génétique sur l'ADN des chromosomes dans le noyau cellulaire (caryotype humain à 23 paires, gènes et allèles)."
-      - "Expliquer le maintien du caryotype lors de la division cellulaire (mitose précédée de la copie des chromosomes) et la stabilité génétique des groupes au sein d'une population ainsi que l'héritabilité des caractères."
-      - "Expliquer l'origine de la diversité génétique au sein d'une population par les mutations aléatoires, le brassage lors de la formation des gamètes (méiose) et la fécondation."
-    scope_exclusions:
-      - "Transcription en ARN messager, code génétique, traduction ribosomale, réplication semi-conservative détaillée et brassage intrachromosomique par crossing-over (Lycée)."
-
-  - theme_slug: "classification-et-evolution-des-especes"
-    title: "Biodiversité, parenté des êtres vivants et mécanismes de l'évolution"
-    macro_theme_bo: "Le vivant et son évolution"
-    reperes_levels: ["3eme"]
-    attendus_bo:
-      - "Décrire les trois échelles de la biodiversité (écosystèmes, espèces, diversité génétique au sein d'une espèce), la diversité des relations interspécifiques et interpréter des groupes emboîtés ou arbres de parenté fondés sur le partage d'attributs héréditaires (incluant Homo sapiens parmi les Primates) comme le résultat d'une ascendance commune."
-      - "Mettre en évidence l'apparition et la disparition d'espèces au cours des ères géologiques grâce aux traces fossiles des premiers organismes vivants sur Terre et aux crises biologiques."
-      - "Expliquer l'évolution des populations et le maintien des formes aptes à se reproduire sous l'effet conjoint du hasard (mutations, dérive génétique) et de la sélection naturelle."
-    scope_exclusions:
-      - "Équilibre mathématique de Hardy-Weinberg, horloge moléculaire quantitative et mécanismes détaillés de spéciation allopatrique/sympatrique (Lycée)."
+      - "Explication des mécanismes de convection et de conduction évacuant le flux thermique interne, origine radioactive du flux thermique et lien causal entre forces de traction en subduction et divergence aux dorsales (limites explicites Éduscol Cycle 4)."
+      - "Structure de la lithosphère (distinction croûte / manteau lithosphérique — limite explicite Éduscol Cycle 4), discontinuités profondes (Moho, Gutenberg, Lehmann), tomographie sismique et pétrologie métamorphique des zones de subduction (Lycée)."
+      - "Conceptions erronées d'un intérieur du globe en fusion totale, d'un manteau liquide ou d'une croûte flottant sur un océan de magma."
 
   - theme_slug: "changements-climatiques-passes-et-actuels"
     title: "Changements climatiques passés et réchauffement climatique actuel"
     macro_theme_bo: "La planète Terre, l'environnement et l'action humaine"
     reperes_levels: ["3eme"]
     attendus_bo:
-      - "Distinguer les variations climatiques naturelles passées à l'échelle des temps géologiques du réchauffement climatique actuel rapide lié aux émissions anthropiques de gaz à effet de serre."
-      - "Analyser les conséquences majeures du réchauffement climatique sur les océans (dilatation thermique, fonte des glaces et montée du niveau marin, acidification des océans), les phénomènes extrêmes et la répartition géographique de la biodiversité."
+      - "Repérer au moins un changement climatique passé à l'échelle des temps géologiques (ex. glaciations du Quaternaire, impact d'émissions volcaniques majeures) et ses origines possibles, et le distinguer du réchauffement climatique actuel rapide lié aux émissions anthropiques de gaz à effet de serre."
+      - "Analyser les conséquences majeures du réchauffement climatique sur les océans (dilatation thermique, fonte des glaces et montée du niveau marin, acidification des océans), la fréquence des aléas météorologiques extrêmes, la répartition géographique de la biodiversité et la santé humaine."
       - "Comparer et justifier les mesures d'atténuation (réduction des émissions de gaz à effet de serre, sobriété et transition énergétique) et d'adaptation des sociétés humaines face au changement climatique."
     scope_exclusions:
-      - "Forçage radiatif en W/m², albédo planétaire quantitatif et rétroactions géochimiques du cycle profond du carbone (Enseignement scientifique Lycée)."
+      - "Formalisme mathématique des paramètres orbitaux de Milankovitch, géochimie isotopique (delta 18O), forçage radiatif en W/m² et rétroactions quantitatives du cycle profond du carbone (Lycée — sans exclure les indices qualitatifs accessibles des glaciations du Quaternaire)."
+      - "Physique moléculaire de l'absorption infrarouge (Physique-Chimie Lycée) et analyse géopolitique détaillée des conférences internationales COP (Géographie et EMC)."
 
-  - theme_slug: "ecosystemes-sols-et-gestion-des-ressources"
-    title: "Écosystèmes, sols et gestion durable des ressources naturelles"
+  - theme_slug: "exploitation-et-gestion-des-ressources-naturelles"
+    title: "Exploitation et gestion raisonnée des ressources naturelles"
+    macro_theme_bo: "La planète Terre, l'environnement et l'action humaine"
+    reperes_levels: ["5eme", "4eme"]
+    attendus_bo:
+      - "Caractériser à l'échelle régionale et mondiale les principaux enjeux de l'exploitation des ressources naturelles renouvelables et non renouvelables (eau, sols à formation très lente, pétrole, charbon, bois, ressources minérales et halieutiques) pour les besoins en nourriture et les activités quotidiennes."
+      - "Relier la formation de ressources naturelles à différentes manifestations de l'activité du globe et mettre en relation la vitesse de production de la biomasse ou de formation des gisements avec la nécessité d'une exploitation raisonnée."
+      - "Relier l'exploitation des ressources naturelles (gisement, gestion, renouvellement ou non) à ses impacts à différentes échelles (y compris l'effet de choix nationaux sur d'autres pays), expliquer des conflits d'usage et justifier des choix de gestion durable ainsi que des solutions techniques (énergies renouvelables, traitement des eaux, gestion et recyclage des déchets)."
+    scope_exclusions:
+      - "Étude détaillée pour eux-mêmes des processus géologiques de formation des gisements ou catalogue exhaustif de toutes les ressources naturelles (limite explicite Éduscol Cycle 4 — approfondi en Seconde)."
+      - "Vision manichéenne ou catastrophiste de l'exploitation des ressources ignorant les enjeux économiques, sociaux, sanitaires et environnementaux."
+      - "Interdépendance géopolitique des territoires et analyse démographique détaillée (programme de Géographie Cycle 4) ; compétition mondiale biocarburants/sols (Lycée)."
+
+  - theme_slug: "ecosystemes-actions-humaines-et-biodiversite"
+    title: "Écosystèmes, actions humaines et préservation de la biodiversité"
     macro_theme_bo: "La planète Terre, l'environnement et l'action humaine"
     reperes_levels: ["3eme"]
     attendus_bo:
-      - "Expliquer comment l'exploitation par l'être humain des ressources naturelles (eau, sols dont la formation est très lente, énergies fossiles et renouvelables, bois, ressources minérales et halieutiques) modifie l'organisation et la dynamique des écosystèmes."
-      - "Identifier les principales pressions humaines sur les milieux (pollutions de l'air, des eaux douces et des mers, déforestation, dégradation des sols et fragmentation des habitats) et leurs effets sur la biodiversité."
-      - "Argumenter des solutions de gestion durable des ressources et de préservation des écosystèmes (aires protégées, corridors écologiques et trames verte, bleue et noire, pratiques agricoles et halieutiques durables)."
+      - "Expliquer l'organisation et la dynamique évolutive des écosystèmes (du local au global, incluant le rôle des décomposeurs du sol et les échanges de dioxyde de carbone entre respiration des organismes vivants, combustion de matière organique actuelle ou fossile et végétaux verts) et caractériser leurs modifications et les menaces sur la biodiversité sous l'effet d'activités humaines (pollutions de l'air, des eaux douces et des mers, déforestation, dégradation des sols, fragmentation des habitats, introduction d'espèces invasives)."
+      - "Proposer des argumentations nuancées sur les impacts des activités humaines en évaluant leur rythme, leur nature (bilan bénéfices/nuisances pour les écosystèmes, la biodiversité et les êtres humains, incluant des milieux patrimoniaux façonnés par l'humain), leur importance et leur variabilité."
+      - "Relier le fonctionnement dynamique des écosystèmes à des mesures de préservation de la biodiversité, de prévention, d'atténuation et de réhabilitation (aires protégées, corridors écologiques et trames verte, bleue et noire, réglementations, biotechnologies environnementales) pour argumenter des choix responsables individuels et collectifs."
     scope_exclusions:
+      - "Étude exhaustive des questions environnementales ou monographie d'écosystèmes étudiés pour eux-mêmes (limite explicite Éduscol Cycle 4) et vision statique des écosystèmes."
       - "Dynamique mathématique quantitative des réseaux trophiques, bilans biogéochimiques complets de l'azote et du phosphore et écotoxicologie moléculaire (Lycée)."
+      - "Simple repérage d'impacts locaux positifs/négatifs et de réseaux trophiques déjà acquis au Cycle 3."
+
+  # ===========================================================================
+  # MACRO-THÈME 2 — LE VIVANT ET SON ÉVOLUTION (5 thèmes non publiés + 1 publié)
+  # ===========================================================================
+
+  - theme_slug: "nutrition-et-organisation-fonctionnelle-des-animaux"
+    title: "Nutrition, échelles d'organisation et symbioses chez les animaux"
+    macro_theme_bo: "Le vivant et son évolution"
+    reperes_levels: ["5eme", "4eme"]
+    attendus_bo:
+      - "Relier la nutrition des animaux à leur organisation fonctionnelle emboîtée à différentes échelles (organisme, appareils ou systèmes, organes, tissus et cellules spécialisées) en la comparant à celle d'un organisme unicellulaire hétérotrophe (tel qu'un cilié comme la paramécie), et relier les caractéristiques des systèmes digestifs aux régimes alimentaires (phytophages, zoophages)."
+      - "Expliquer comment les cellules animales utilisent de la matière organique (nutriments) et minérale pour produire leur propre matière organique, mobilisent glucose et dioxygène pour l'énergie cellulaire avec rejet de dioxyde de carbone (fonction respiratoire commune aux cellules animales et végétales), et dépendent des appareils de prélèvement, des systèmes de transport internes (circuit clos chez les vertébrés, circuit ouvert chez les insectes), des tissus de stockage et de l'excrétion des déchets."
+      - "Mettre en évidence le rôle des interactions symbiotiques avec des micro-organismes dans la nutrition animale, notamment la digestion de la cellulose par les bactéries, champignons et ciliés du rumen chez un herbivore ruminant comme la vache."
+    scope_exclusions:
+      - "Fermentations cellulaires (explicitement hors programme du Cycle 4 selon Éduscol) et étude exhaustive de la transformation chimique de toutes les molécules organiques."
+      - "Histologie cellulaire fine, ultrastructure des organites au microscope électronique et mécanismes biochimiques de la respiration mitochondriale (Lycée)."
+      - "Physiologie rénale détaillée du néphron et régulation hormonale de l'osmolarité (Lycée et enseignement supérieur)."
+
+  - theme_slug: "reproduction-des-etres-vivants-et-dynamique-des-populations"
+    title: "Reproduction des êtres vivants et dynamique des populations"
+    macro_theme_bo: "Le vivant et son évolution"
+    reperes_levels: ["4eme"]
+    attendus_bo:
+      - "Relier les modalités de la reproduction sexuée aux pressions des milieux chez les Vertébrés (oviparité ou viviparité, fécondation interne ou externe, rapprochement des partenaires) et chez les plantes à fleurs (pollinisation par le vent ou les insectes, fécondation, formation des graines et des fruits), et expliquer comment la rencontre des gamètes (apportant chacun la moitié du patrimoine génétique de l'espèce) assure à la fois stabilité et diversité des phénotypes."
+      - "Identifier différents modes de reproduction asexuée (multiplication végétative par stolons, tubercules ou bouturage ; division cellulaire), relier la reproduction asexuée à une stabilité des phénotypes entre générations et comparer les modes de dissémination permettant de coloniser les milieux."
+      - "Relier les modes de reproduction (sexuée et asexuée) et les paramètres du milieu (ressources alimentaires, prédation, pollutions, augmentation de la température globale de la Terre, activités humaines) à la survie des individus et à la dynamique des populations."
+    scope_exclusions:
+      - "Signification biologique détaillée du grain de pollen et de l'ovule ou double fécondation chez les Angiospermes (limite explicite Éduscol Cycle 4)."
+      - "Cycles de développement haplo-diplophasiques complexes des végétaux et modèles mathématiques différentiels de Lotka-Volterra (Lycée et Supérieur)."
+      - "Simples cycles de développement et rôle élémentaire des deux sexes déjà acquis au Cycle 3."
+
+  - theme_slug: "biodiversite-et-classification-du-vivant"
+    title: "Biodiversité, relations de parenté et classification du vivant"
+    macro_theme_bo: "Le vivant et son évolution"
+    reperes_levels: ["5eme", "4eme", "3eme"]
+    attendus_bo:
+      - "Repérer et relier la biodiversité aux trois échelles du vivant (écosystèmes, espèces et diversité génétique/allèles), identifier la diversité des relations interspécifiques et montrer que diversité génétique et biodiversité sont liées comme des processus dynamiques."
+      - "Construire et interpréter des classifications en groupes emboîtés puis des arbres de parenté à partir de caractères partagés donnés pour argumenter le degré de parenté entre organismes actuels et fossiles (les fossiles se plaçant au bout des branches et les nœuds représentant un ancêtre commun hypothétique)."
+      - "Argumenter l'histoire évolutive de grands groupes d'êtres vivants, dont Homo sapiens parmi les Primates, en exploitant caractères partagés, liens de parenté entre espèces actuelles et fossiles et données sur les paléomilieux de vie."
+    scope_exclusions:
+      - "Difficultés théoriques de la définition du concept d'espèce (réservées à la Terminale selon Éduscol) et recherche autonome des caractères dérivés (donnés aux élèves)."
+      - "Phylogénie moléculaire quantitative par alignement de séquences d'ADN ou de protéines (Lycée)."
+      - "Simple classement élémentaire d'animaux actuels déjà acquis au Cycle 3."
+
+  - theme_slug: "diversite-genetique-adn-et-heredite"
+    title: "Diversité génétique, chromosomes, ADN et hérédité"
+    macro_theme_bo: "Le vivant et son évolution"
+    reperes_levels: ["3eme"]
+    attendus_bo:
+      - "Distinguer les caractères propres à une espèce de leurs variations individuelles (phénotype), expliquer leur détermination par le génotype et l'action de l'environnement (à côté de caractères transmis par apprentissage), et localiser l'information génétique sur l'ADN des chromosomes dans le noyau cellulaire (gènes, allèles, caryotype humain à 46 chromosomes / 23 paires, illustrable par un exemple de transgénèse)."
+      - "Expliquer que toutes les cellules nucléées d'un individu — à l'exception des gamètes qui possèdent deux fois moins de chromosomes (23) — conservent le même nombre de chromosomes par noyau à l'issue de la mitose (copie et séparation des chromosomes), assurant la stabilité génétique des cellules au sein de l'organisme."
+      - "Expliquer l'apparition de nouveaux allèles par les mutations aléatoires ainsi que l'hérédité (héritabilité des caractères), la stabilité génétique des espèces et la diversité des individus par le brassage de l'information génétique lors de la méiose et de la fécondation (observé à l'échelle des phénotypes), et situer les enjeux et normes éthiques d'applications biotechnologiques (OGM, clonage, lignées de cellules mères)."
+    scope_exclusions:
+      - "Mécanismes chromosomiques du brassage génétique (brassages interchromosomique et intrachromosomique / crossing-over — explicitement hors programme du collège selon Éduscol : l'étude du brassage est menée à l'échelle des phénotypes)."
+      - "Structure moléculaire détaillée de l'ADN (enchaînement des bases azotées A-T-C-G), transcription en ARN messager, code génétique, traduction ribosomale et lois quantitatives de Mendel (Lycée)."
+
+  - theme_slug: "histoire-de-la-vie-et-evolution-des-especes"
+    title: "Histoire de la vie, fossiles et mécanismes de l'évolution"
+    macro_theme_bo: "Le vivant et son évolution"
+    reperes_levels: ["3eme"]
+    attendus_bo:
+      - "Mettre en relation les modifications de la biodiversité au cours des ères géologiques (apparition, diversification, raréfaction, disparition d'espèces et crises biologiques) avec les traces fossiles, notamment celles des premiers organismes vivants sur Terre (stromatolithes)."
+      - "Relier les transformations passées et actuelles de la biodiversité à des événements majeurs (éruptions volcaniques de grande ampleur, variations climatiques, introduction d'espèces invasives, compétitions entre organismes vivants)."
+      - "Expliquer l'évolution des espèces et le maintien des formes aptes à se reproduire par la sélection naturelle (avantage phénotypique dans un milieu ou sélection sexuelle, illustré par des exemples actuels comme la phalène du bouleau ou les bactéries résistantes aux antibiotiques) agissant sur la diversité issue du hasard de la reproduction et des mutations."
+    scope_exclusions:
+      - "Dérive génétique et modélisation mathématique de l'évolution des fréquences alléliques / équilibre de Hardy-Weinberg (explicitement réservés à la classe de Seconde et au Lycée selon Éduscol)."
+      - "Indices biochimiques des premières traces de vie (rapport isotopique C12/C13 explicitement hors programme) et mécanismes détaillés de spéciation."
+      - "Tout discours finaliste sur l'évolution et toute confusion entre faits scientifiques / théorie de l'évolution et croyances."
+
+  # ===========================================================================
+  # MACRO-THÈME 3 — LE CORPS HUMAIN ET LA SANTÉ (4 thèmes non publiés + 3 publiés)
+  # ===========================================================================
+
+  - theme_slug: "circulation-sanguine-et-effort-musculaire"
+    title: "Circulation sanguine, commande nerveuse et adaptation à l'effort"
+    macro_theme_bo: "Le corps humain et la santé"
+    reperes_levels: ["5eme"]
+    attendus_bo:
+      - "Expliquer comment la mise en mouvement du sang à sens unique par le cœur cloisonné dans un circuit fermé (artères, capillaires, veines) assure l'approvisionnement permanent des organes en dioxygène et nutriments et l'évacuation des déchets."
+      - "Relier l'intervention coordonnée des systèmes nerveux, cardiovasculaire et respiratoire lors d'un effort musculaire (augmentation des rythmes cardiaque et respiratoire, recrutement accru des capillaires dans les muscles en activité) aux besoins des organes et à l'existence de limites physiologiques (fréquence cardiaque maximale, consommation maximale de dioxygène)."
+      - "Argumenter les effets bénéfiques d'un entraînement adapté et d'une bonne hygiène de vie (sommeil, alimentation) sur les capacités cardiorespiratoires, par opposition aux dangers des excès, du surentraînement et du dopage."
+    scope_exclusions:
+      - "Toute étude intracellulaire de la fibre musculaire et mécanisme moléculaire de sa contraction (limite explicite Éduscol Cycle 4)."
+      - "Vocabulaire vasculaire au-delà d'artères, veines et capillaires (pas d'artérioles, veinules ni tuniques), vasomotricité neuro-hormonale, anatomie fine des valves cardiaques, tissu nodal, électrocardiogramme et régulation de la pression artérielle (classe de Seconde)."
+      - "Voies métaboliques anaérobies lactiques détaillées et étude des cellules souches satellites musculaires."
+
+  - theme_slug: "systeme-nerveux-et-comportements-responsables"
+    title: "Système nerveux, activité cérébrale et comportements responsables"
+    macro_theme_bo: "Le corps humain et la santé"
+    reperes_levels: ["4eme"]
+    attendus_bo:
+      - "Décrire le trajet d'un message nerveux entre organes récepteurs sensoriels (informations externes et internes), centres nerveux (cerveau et moelle épinière) et organes effecteurs (muscles) via les nerfs sensitifs et moteurs, et expliquer le rôle intégrateur du cerveau reposant sur la connexion entre différents territoires cérébraux."
+      - "Expliquer la communication entre cellules nerveuses (neurones) et avec les muscles : message nerveux de nature électrique le long des fibres nerveuses et transmission chimique au niveau de la synapse par libération d'un neuromédiateur et fixation sur son récepteur."
+      - "Relier les perturbations de l'activité cérébrale et du système nerveux (fatigue et manque de sommeil, seuils et excès de bruit, addictions comportementales aux jeux ou au sport et consommation de substances psychoactives comme l'alcool, le tabac ou les drogues) à l'hygiène de vie individuelle et à l'intérêt des politiques publiques de santé (lois anti-drogues, anti-alcool, anti-tabac, anti-bruit)."
+    scope_exclusions:
+      - "Origine ionique du message électrique (potentiel de repos, canaux voltage-dépendants, potentiel d'action, sommation postsynaptique), circuit cérébral détaillé de la récompense et arcs réflexes myotatiques (Lycée)."
+      - "Exhaustivité des capteurs sensoriels et vocabulaire anatomique du cerveau (lobes, noyaux et structures cérébrales — limite explicite Éduscol Cycle 4)."
+      - "Posture moralisatrice ou stigmatisante (privilégier une approche positive de la santé) et étude purement juridique des lois relevant de l'EMC."
+
+  - theme_slug: "reproduction-humaine-et-sexualite"
+    title: "Reproduction humaine, hormones et sexualité responsable"
+    macro_theme_bo: "Le corps humain et la santé"
+    reperes_levels: ["4eme", "3eme"]
+    attendus_bo:
+      - "Décrire l'organisation fonctionnelle des appareils reproducteurs féminin (vulve, clitoris, vagin, cavité et paroi de l'utérus, trompes, ovaires) et masculin (pénis, testicules, prostate, canaux déférents, urètre) et relier les transformations de la puberté au déclenchement hormonal du fonctionnement continu des testicules (spermatozoïdes) et cyclique des ovaires et de l'utérus (ovulation, règles)."
+      - "Expliquer les grandes étapes de la fécondation, de la nidation et du développement embryonnaire et fœtal grâce aux échanges placentaires entre la mère et le fœtus."
+      - "Distinguer reproduction biologique et sexualité humaine (dimensions affective, psychologique, respect de l'autre, consentement et égalité filles-garçons) et comprendre que la fertilité dépend du couple."
+      - "Relier la connaissance du fonctionnement hormonal et des appareils reproducteurs aux principes d'action des méthodes contraceptives (préventives et d'urgence), aux choix gradués d'aides médicales à la procréation (PMA) et à la prévention des infections sexuellement transmissibles (IST)."
+    scope_exclusions:
+      - "Mémorisation exhaustive du nom de toutes les hormones reproductrices et boucles de régulation ou rétrocontrôles du complexe hypothalamo-hypophysaire (GnRH, FSH, LH — limite explicite Éduscol Cycle 4 / Lycée)."
+      - "Différenciation sexuelle embryonnaire et bases neurobiologiques détaillées du plaisir ou du circuit de récompense (Première générale)."
+      - "Posture moralisatrice ou normative et toute intrusion dans l'intimité des élèves ; distinction entre l'enseignement scientifique de SVT, l'EMC et les séances d'éducation à la sexualité (CESC) ; acquis descriptifs de la puberté du Cycle 3."
+
+  - theme_slug: "monde-microbien-et-systeme-immunitaire"
+    title: "Monde microbien, système immunitaire et politiques de santé"
+    macro_theme_bo: "Le corps humain et la santé"
+    reperes_levels: ["3eme"]
+    attendus_bo:
+      - "Caractériser l'ubiquité, la diversité et l'évolution du monde microbien (bactéries, virus, champignons microscopiques, protozoaires), relier le microbiote humain à la protection de l'organisme, identifier la nécessité d'un équilibre entre mesures d'hygiène et maintien du microbiote et distinguer contamination (franchissement des barrières naturelles) et infection."
+      - "Expliquer la reconnaissance, la neutralisation et l'élimination des micro-organismes pathogènes par la coopération des acteurs immunitaires : réaction rapide non spécifique (phagocytose par des leucocytes phagocytes), réactions spécifiques plus lentes (anticorps neutralisants facilitant la phagocytose finale, destruction de cellules infectées par des lymphocytes, cellules mémoires) et exemple d'immunodéficience (VIH/SIDA)."
+      - "Expliquer le mode d'action de l'asepsie, des antiseptiques, des antibiotiques (actifs uniquement sur les bactéries, usage raisonné face à la sélection de bactéries déjà résistantes) et de la vaccination préventive, et argumenter avec esprit critique l'intérêt des politiques publiques de santé articulant prévention individuelle et protection collective (santé au sens de l'OMS : bien-être physique, mental et social)."
+    scope_exclusions:
+      - "Exigibilité des termes « lymphocytes B » et « lymphocytes T » (explicitement non exigibles au Cycle 4 selon Éduscol)."
+      - "Complexe majeur d'histocompatibilité (CMH), sélection clonale thymique, interleukines, structure moléculaire des immunoglobulines et lien agents pathogènes / cancérogenèse (Lycée)."
+      - "Acquis de base du Cycle 3 (règles élémentaires d'hygiène alimentaire et micro-organismes des fermentations alimentaires)."
