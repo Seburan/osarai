@@ -80,7 +80,7 @@ L'architecture couvre les **8 disciplines fondamentales du Collège** (`Cycle 3`
 | Discipline (`subject` / `code`) | Statut Actuel | Thèmes Publiés / Programme | Couverture Collège Cible |
 | :--- | :---: | :--- | :---: |
 | **SVT** (`svt`) | Pilote 5ème actif | *La respiration*, *La digestion*, *Régimes et équilibre alimentaire*, *La nutrition des animaux et des plantes chlorophylliennes* (programme Cycle 4 découpé : 14 thèmes) | Cycle 3 (6ème) & Cycle 4 (5ème–3ème) |
-| **Histoire-Géographie** (`histoire-geographie` / `hg`) | Pilote 5ème actif | *La croissance démographique et ses effets*, *Répartition de la richesse et de la pauvreté dans le monde* (programme Cycle 4 découpé : 19 thèmes) | Cycle 3 (6ème) & Cycle 4 (5ème–3ème) |
+| **Histoire-Géographie** (`histoire-geographie` / `hg`) | Pilote 5ème actif | *La croissance démographique et ses effets*, *Répartition de la richesse et de la pauvreté dans le monde* (programme Cycle 4 découpé : 47 thèmes) | Cycle 3 (6ème) & Cycle 4 (5ème–3ème) |
 | **Enseignement Moral et Civique — EMC** (`emc`) | Socle configuré | À initialiser via `init-curriculum` | Cycle 3 (6ème) & Cycle 4 (5ème–3ème) |
 | **Mathématiques** (`mathematiques` / `maths`) | Programme Cycle 4 prêt | Programme Cycle 4 (5ème–3ème : 29 thèmes, BO mars 2026) découpé ; Cycle 3 à initialiser | Cycle 3 (6ème) & Cycle 4 (5ème–3ème) |
 | **Français** (`francais` / `fr`) | Socle configuré | À initialiser via `init-curriculum` | Cycle 3 (6ème) & Cycle 4 (5ème–3ème) |

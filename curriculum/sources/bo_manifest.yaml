@@ -43,7 +43,7 @@ subjects:
         doc_type: "ressource"
         publication_date: 2016-03-01
         sha256: c7cdcfb565cb6cd28e732ecb1948ce230ae7dc016fa2ef58cc45ce61d98ff428
-      - title: "Géographie 5e — Thème 3 : L'environnement, du local au planétaire (Prévenir les risques)"
+      - title: "Géographie 5e — Thème 3 : Prévenir les risques, s'adapter au changement global"
         url: "https://cache.media.eduscol.education.fr/file/Geographie_(ok)/06/0/C4_GEO_5_Th3_Prevenir_les_risques_558060.pdf"
         doc_type: "ressource"
         publication_date: 2016-03-01
@@ -53,6 +53,76 @@ subjects:
         doc_type: "ressource"
         publication_date: 2016-03-01
         sha256: 38832ba321cf876dfa209058e88b574103203e4eb08ca693cb93257603538c70
+      - title: "Histoire 5e — Thème 2 : Société, Église et pouvoir politique dans l'Occident féodal (XIe-XVe siècles)"
+        url: "https://eduscol.education.gouv.fr/sites/default/files/document/c4his5th2societeseglisesetpouvoirpolitique-dm593825pdf-78213.pdf"
+        doc_type: "ressource"
+        publication_date: 2016-03-01
+        sha256: bffc9d9415d1ca2f8e9afa36f8e56ff74a4685a6a6d2fe442071e4d0f42873cb
+      - title: "Histoire 5e — Thème 3 : Transformations de l'Europe et ouverture sur le monde aux XVIe et XVIIe siècles"
+        url: "https://eduscol.education.gouv.fr/sites/default/files/document/c4his5th3transformationsdeleuropeetouverturesurlemonde-dmindd593827pdf-78216.pdf"
+        doc_type: "ressource"
+        publication_date: 2016-03-01
+        sha256: 1ed57e3eeff4c2a03699435375bf75ddc54e1bb0863e2ca3879f73bbcefaa8ff
+      - title: "Histoire 4e — Thème 1 : Le XVIIIe siècle. Expansions, Lumières et révolutions"
+        url: "https://eduscol.education.gouv.fr/sites/default/files/document/c4his4th1xviiiesiecleexpansionslumieresrevolutions-dm593815pdf-78219.pdf"
+        doc_type: "ressource"
+        publication_date: 2016-03-01
+        sha256: c5ebfd4ba370328471d93c35c712755281facda81c2e74dfee58bf24f24896e3
+      - title: "Histoire 4e — Thème 2 : L'Europe et le monde au XIXe siècle"
+        url: "https://eduscol.education.gouv.fr/sites/default/files/document/c4his4th2leuropeetlemondexixesiecle-dm593819pdf-78222.pdf"
+        doc_type: "ressource"
+        publication_date: 2016-03-01
+        sha256: 0cfe5bbeaa15a71ac33faf3d9c67dcc1b3ddf3b19cf049ca329d73bcc3461bfa
+      - title: "Histoire 4e — Thème 3 : Société, culture et politique dans la France du XIXe siècle"
+        url: "https://eduscol.education.gouv.fr/sites/default/files/document/c4his4th3societecultureetpolitiquedanslafranceduxixesiecle-dm593821pdf-78225.pdf"
+        doc_type: "ressource"
+        publication_date: 2016-03-01
+        sha256: 04a601862b056936041f99d67a7ecf8f96db6750d2aef9314acf65bfe846f530
+      - title: "Géographie 4e — Thème 1 : L'urbanisation du monde"
+        url: "https://eduscol.education.gouv.fr/sites/default/files/document/c4geo4th1urbanisationdumonde558055pdf-78246.pdf"
+        doc_type: "ressource"
+        publication_date: 2016-03-01
+        sha256: 67513c28975e5d4f801e21089d1606be40664f30aa60f3a5fd2fb4c15735dd04
+      - title: "Géographie 4e — Thème 2 : Les mobilités humaines transnationales"
+        url: "https://eduscol.education.gouv.fr/sites/default/files/document/c4geo4th2mobiliteshumainestransnationales558056pdf-78249.pdf"
+        doc_type: "ressource"
+        publication_date: 2016-03-01
+        sha256: e0be456b922916602e36f346910310379b94bed5b0aff8d16ce72b766e6896d2
+      - title: "Géographie 4e — Thème 3 : Des espaces transformés par la mondialisation"
+        url: "https://eduscol.education.gouv.fr/sites/default/files/document/c4geo4th3espacestransformesparmondialisation558057pdf-78252.pdf"
+        doc_type: "ressource"
+        publication_date: 2016-03-01
+        sha256: 97f65f055e7444e1e5f28ba4f4c116443b508fbad52b5fdb1b355e26b80772eb
+      - title: "Histoire 3e — Thème 1 : L'Europe, un théâtre majeur des guerres totales (1914-1945)"
+        url: "https://eduscol.education.gouv.fr/sites/default/files/document/c4his3th1leuropetheatremajeurguerrestotales-dm593802pdf-78228.pdf"
+        doc_type: "ressource"
+        publication_date: 2016-03-01
+        sha256: 9d48749326cd1e7710833997419ecd201f703452e319b21122c947d6af5c766b
+      - title: "Histoire 3e — Thème 2 : Le monde depuis 1945"
+        url: "https://eduscol.education.gouv.fr/sites/default/files/document/c4his3th2lemondedepuis1945593805pdf-78231.pdf"
+        doc_type: "ressource"
+        publication_date: 2016-03-01
+        sha256: fefbcd622e5f7e10014d8cf3ad25eeec9fc83910bafaebaa9f9af20279983bce
+      - title: "Histoire 3e — Thème 3 : Françaises et Français dans une République repensée"
+        url: "https://eduscol.education.gouv.fr/sites/default/files/document/c4his3th3francaisesfrancaisrepubliquerepensee-dm593817pdf-78234.pdf"
+        doc_type: "ressource"
+        publication_date: 2016-03-01
+        sha256: 92246187695a862a0ce55a8ca7a92611d727f5849bf5f9889a3486ecb1751884
+      - title: "Géographie 3e — Thème 1 : Dynamiques territoriales de la France contemporaine"
+        url: "https://eduscol.education.gouv.fr/sites/default/files/document/c4geo3th1dynamiquesterritorialesfrance558052pdf-78255.pdf"
+        doc_type: "ressource"
+        publication_date: 2016-03-01
+        sha256: 71fa715e226d415da585b31cc699f793f66b50405ad9a822984d56f725e8e7ae
+      - title: "Géographie 3e — Thème 2 : Pourquoi et comment aménager le territoire ?"
+        url: "https://eduscol.education.gouv.fr/sites/default/files/document/c4geo3th2pourquoietcommentamenagerleterritoire558053pdf-78258.pdf"
+        doc_type: "ressource"
+        publication_date: 2016-03-01
+        sha256: 9e48694b9ab6d8b444fc0898d92cfa6c9813179380fd7d9db02d9793bc3ff4f9
+      - title: "Géographie 3e — Thème 3 : La France et l'Union européenne"
+        url: "https://eduscol.education.gouv.fr/sites/default/files/document/c4geo3th3lafranceetlue558054pdf-78261.pdf"
+        doc_type: "ressource"
+        publication_date: 2016-03-01
+        sha256: dcb967f9e287c70564ab06b503233569416eda4a0ffa45b2054d191398d3f121
 
   - cycle: "cycle-3"
     subject: "physique-chimie"

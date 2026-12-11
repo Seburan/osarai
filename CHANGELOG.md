@@ -9,6 +9,14 @@ Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) 
 
 ---
 
+## [0.6.1] - 2026-12-10
+
+### Contenus pédagogiques (`CC BY-SA 4.0`)
+- **Manifeste Éduscol (`curriculum/sources/bo_manifest.yaml`) — Couverture intégrale `18/18` des fiches d'accompagnement d'Histoire-Géographie Cycle 4** : ajout vérifié par empreintes `SHA-256` des `14` fiches ressources Éduscol manquantes (Histoire 5ème Thèmes 2 et 3, intégralité des `6` fiches de 4ème et des `6` fiches de 3ème) en complément du BOEN n° 31 du 30 juillet 2020, et rétablissement de l'intitulé exact du document 2016 de Géographie 5ème Thème 3 (*Prévenir les risques, s'adapter au changement global*).
+- **Histoire-Géographie Cycle 4 (`curriculum/cycle-4/histoire-geographie.yaml`, `27` → `47` thèmes alignés `1:1` sur les `47` sous-thèmes du BO)** : suite à un audit contradictoire indépendant (`BO brut` p. 79–95 et `18` fiches Éduscol), scission de toutes les fusions de chapitres (`14` thèmes en `5ème`, `15` en `4ème`, `18` en `3ème` DNB, dont la séparation prescrite entre États-Unis et ensemble africain en 4ème), ajout des études de cas obligatoires, de la démarche prospective, des repères et attendus manquants (sac de Constantinople `1204` et titre `(VIe-XIIIe siècles)`, diversité sunnites/chiites et pluralité des califats, lien humains–environnement et ressources au XIXe siècle, Darwin rattaché à l'industrialisation, rétablissement de l'esclavage en `1802`, résistances européennes, régime de Vichy négateur des valeurs républicaines, construction des nouveaux États, conférence climat post-1989 et aménagement ultramarin), et enrichissement systématique des `scope_exclusions` (frontières Cycle 3, Lycée, EMC, SVT/Physique-Chimie et écueils Éduscol). Les `2` thèmes 5ème déjà publiés (`la-croissance-demographique-et-ses-effets` et `repartition-de-la-richesse-et-de-la-pauvrete-dans-le-monde`) restent strictement inchangés et synchronisés (`0` alerte `osarai audit-curriculum`, `0` dérive `osarai audit-themes`).
+
+---
+
 ## [0.6.0] - 2026-12-10
 
 ### Ajouté & Modifié (Portail web & Accessibilité)
