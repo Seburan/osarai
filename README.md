@@ -84,7 +84,7 @@ L'architecture couvre les **8 disciplines fondamentales du Collège** (`Cycle 3`
 | **Enseignement Moral et Civique — EMC** (`emc`) | Socle configuré | À initialiser via `init-curriculum` | Cycle 3 (6ème) & Cycle 4 (5ème–3ème) |
 | **Mathématiques** (`mathematiques` / `maths`) | Programme Cycle 4 prêt | Programme Cycle 4 (5ème–3ème : 29 thèmes, BO mars 2026) découpé ; Cycle 3 à initialiser | Cycle 3 (6ème) & Cycle 4 (5ème–3ème) |
 | **Français** (`francais` / `fr`) | Socle configuré | À initialiser via `init-curriculum` | Cycle 3 (6ème) & Cycle 4 (5ème–3ème) |
-| **Physique-Chimie** (`physique-chimie` / `pc`) | Programmes Collège prêts | Programmes Cycle 3 (6ème : 7 thèmes) & Cycle 4 (5ème–3ème : 15 thèmes) découpés | Cycle 3 (6ème) & Cycle 4 (5ème–3ème) |
+| **Physique-Chimie** (`physique-chimie` / `pc`) | Programmes Collège prêts | Programmes Cycle 3 (6ème : 7 thèmes) & Cycle 4 (5ème–3ème : 23 thèmes) découpés | Cycle 3 (6ème) & Cycle 4 (5ème–3ème) |
 | **Anglais — LV1** (`anglais` / `en`) | Socle configuré | À initialiser via `init-curriculum` | Cycle 3 (6ème) & Cycle 4 (5ème–3ème) |
 | **Technologie** (`technologie` / `techno`) | Socle configuré | À initialiser via `init-curriculum` | Cycle 4 (5ème–3ème) |
 
