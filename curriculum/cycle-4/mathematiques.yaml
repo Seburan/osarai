@@ -12,28 +12,50 @@ bo_sources:
     license_spdx: "Etalab-2.0"
     license_url: "https://www.etalab.gouv.fr/licence-ouverte-open-licence/"
     sha256: "e20a05da6c68a08c4487fc63a3345c902f5249b4bf6e950765bfb9c2da0aadb9"
-  - title: "Programme d'enseignement du cycle des approfondissements (cycle 4) — BO n° 31 du 30 juillet 2020"
-    producer: "Ministère de l'Éducation nationale (Éduscol)"
-    publication_date: 2020-07-30
-    url: "https://eduscol.education.gouv.fr/sites/default/files/document/programme-d-enseignement-du-cycle-4-67722.pdf"
-    license_spdx: "Etalab-2.0"
-    license_url: "https://www.etalab.gouv.fr/licence-ouverte-open-licence/"
-    sha256: "de42e9816d7d012fd5d6b3349171cf43dd038c1e50fa0fe9e664bcc8521194b9"
 
 themes:
-  - theme_slug: "operations-priorites-divisibilite-et-puissances"
-    title: "Opérations, priorités, divisibilité et carré ou cube d'un nombre"
+  # ===========================================================================
+  # CLASSE DE CINQUIÈME (16 thèmes)
+  # ===========================================================================
+
+  - theme_slug: "enchainements-d-operations-et-priorites"
+    title: "Enchaînements d'opérations, priorités et distributivité numérique"
     macro_theme_bo: "Nombres et calculs"
     reperes_levels: ["5eme"]
     attendus_bo:
-      - "Additionner, soustraire, multiplier et diviser des nombres entiers et décimaux (y compris diviser par un nombre décimal et multiplier ou diviser par 10, 100, 1 000) pour résoudre des problèmes en connaissant le sens des opérations et en contrôlant la vraisemblance du résultat par les ordres de grandeur."
-      - "Enchaîner des opérations, traduire un problème, une succession d'opérations ou un programme de calcul en une seule expression avec ou sans parenthèses, nommer un calcul (distinguer sommes et produits, termes et facteurs), respecter les priorités opératoires et utiliser la distributivité simple sur des exemples numériques."
-      - "Déterminer le quotient et le reste d'une division euclidienne, utiliser les notions de multiples et de diviseurs, mobiliser les critères de divisibilité par 2, 5, 10, 3 et 9 ainsi qu'un algorithme simple dans le cadre du calcul numérique (ouverture culturelle possible vers les nombres premiers et le crible d'Ératosthène)."
-      - "Découvrir la notion de puissance d'un nombre et sa notation dans le cas du carré et du cube, connaître les carrés parfaits des entiers de 0 à 12 ainsi que le cube de 10, écrire un nombre sous la forme d'une puissance d'exposant 2 ou 3 et calculer la valeur d'expressions numériques ou littérales contenant des puissances simples."
+      - "Additionner, soustraire, multiplier et diviser des nombres entiers et décimaux (y compris diviser par un nombre décimal, multiplier ou diviser par 10, 100, 1 000 et calculer mentalement des produits liés aux tables comme 0,6 × 7 ou 40 × 0,03) en connaissant le sens des opérations et en contrôlant la vraisemblance du résultat par les ordres de grandeur."
+      - "Enchaîner des opérations en respectant les priorités opératoires et traduire un problème, une succession d'opérations ou un programme de calcul en une seule expression avec ou sans parenthèses."
+      - "Nommer un calcul en distinguant sommes et produits, termes et facteurs, et utiliser la distributivité simple sur des exemples numériques pour faciliter un calcul mental ou posé."
+    scope_exclusions:
+      - "Acquisition initiale des quatre opérations posées sur les entiers et décimaux simples (prérequis du Cycle 3)."
+      - "Multiplication et division de nombres décimaux relatifs négatifs (réservées à la classe de 4ème)."
+      - "Double distributivité littérale et identités remarquables (réservées à la classe de 3ème)."
+
+  - theme_slug: "divisibilite-multiples-et-diviseurs"
+    title: "Division euclidienne, multiples, diviseurs et critères de divisibilité"
+    macro_theme_bo: "Nombres et calculs"
+    reperes_levels: ["5eme"]
+    attendus_bo:
+      - "Déterminer le quotient et le reste d'une division euclidienne et mobiliser les tables de multiplication pour factoriser des entiers décomposables en produit de deux entiers différents de 1 (par exemple 21 = 3 × 7)."
+      - "Utiliser les notions de multiples et de diviseurs ainsi que les critères de divisibilité par 2, 5, 10, 3 et 9 pour résoudre des problèmes arithmétiques."
+      - "Utiliser un algorithme simple dans le cadre du calcul numérique lié à la divisibilité."
+    scope_exclusions:
+      - "Technique posée élémentaire de la division euclidienne déjà acquise au Cycle 3."
+      - "Prolongements culturels facultatifs (nombres premiers, crible d'Ératosthène) non exigibles en 5ème."
+      - "Décomposition systématique en produit de facteurs premiers en vue de rendre irréductible une fraction à grands termes (attendue en classe de 3ème) ; algorithme d'Euclide du PGCD et PPCM formel (hors programme du Cycle 4)."
+
+  - theme_slug: "carres-et-cubes-premieres-puissances"
+    title: "Carrés, cubes et premières puissances d'un nombre"
+    macro_theme_bo: "Nombres et calculs"
+    reperes_levels: ["5eme"]
+    attendus_bo:
+      - "Découvrir la notion de puissance d'un nombre et sa notation dans le cas du carré (exposant 2) et du cube (exposant 3), en lien direct avec la connaissance des unités d'aire et des unités de volume."
+      - "Connaître par cœur les carrés parfaits des entiers de 0 à 12 ainsi que le cube de 10, et écrire un nombre sous la forme d'une puissance d'exposant 2 ou 3."
+      - "Calculer la valeur d'expressions numériques ou littérales simples comportant des puissances d'exposant 2 ou 3 en respectant les priorités opératoires."
     scope_exclusions:
       - "Puissances d'exposant entier naturel supérieur ou égal à 4 et règles de calcul sur les produits de puissances (réservées à la classe de 4ème)."
-      - "Puissances d'exposant entier négatif, quotients de puissances et écriture en notation scientifique (explicitement réservés à la classe de 3ème dans le BO 2026)."
-      - "Décomposition systématique en produit de facteurs premiers en vue de rendre irréductibles des fractions à grands termes (attendue en classe de 3ème) et algorithme d'Euclide du PGCD (hors programme du Cycle 4)."
+      - "Puissances d'exposant entier négatif, quotients de puissances et notation scientifique (explicitement réservés à la classe de 3ème dans le BO 2026)."
+      - "Puissance d'une puissance (absente du programme du BO 2026)."
 
   - theme_slug: "nombres-relatifs-reperage-addition-et-soustraction"
     title: "Nombres relatifs : repérage, comparaison, addition et soustraction"
@@ -41,8 +63,8 @@ themes:
     reperes_levels: ["5eme"]
     attendus_bo:
       - "Définir les nombres relatifs, l'opposé et la valeur absolue d'un nombre ainsi que les notions de nombre positif, strictement positif, négatif et strictement négatif, et utiliser les nombres relatifs pour représenter des grandeurs observables pouvant prendre des valeurs inférieures à zéro (température, temps, altitude)."
-      - "Lire l'abscisse d'un nombre relatif sur une droite graduée, placer un point d'abscisse relative donnée, et comparer ou ranger dans l'ordre croissant ou décroissant des nombres décimaux relatifs."
-      - "Additionner deux ou plusieurs nombres décimaux relatifs et soustraire deux nombres décimaux relatifs."
+      - "Lire l'abscisse d'un nombre relatif sur une droite graduée, placer un point d'abscisse relative donnée et comparer ou ranger dans l'ordre croissant ou décroissant des nombres décimaux relatifs."
+      - "Additionner deux ou plusieurs nombres décimaux relatifs, mobiliser le lien entre addition à trou et soustraction et soustraire deux nombres décimaux relatifs."
       - "Connaître et justifier les situations dans lesquelles des parenthèses sont indispensables au sens des écritures, simplifier l'écriture de sommes comportant des parenthèses, enchaîner additions et soustractions de décimaux relatifs et résoudre des problèmes associés."
     scope_exclusions:
       - "Multiplication et division de nombres relatifs ainsi que la règle des signes d'un produit ou d'un quotient (réservées à la classe de 4ème)."
@@ -53,12 +75,12 @@ themes:
     macro_theme_bo: "Nombres et calculs"
     reperes_levels: ["5eme"]
     attendus_bo:
-      - "Entretenir le sens de la fraction comme nombre quotient (compléter une multiplication à trou) et comme opérateur (prendre une fraction simple ou 1 %, 10 %, 50 % d'une quantité), reconnaître des fractions égales et passer entre écriture fractionnaire, écriture décimale, pourcentage et décomposition en somme d'un entier et d'une fraction inférieure à 1."
+      - "Entretenir le sens de la fraction comme nombre quotient (compléter une multiplication à trou, sans distinguer les termes « fraction » et « écriture fractionnaire ») et comme opérateur (prendre une fraction simple ou 1 %, 10 %, 50 % d'une quantité), reconnaître des fractions égales et passer entre fraction, écriture décimale, pourcentage et décomposition en somme d'un entier et d'une fraction inférieure à 1."
       - "Repérer une fraction sur une droite graduée et comparer deux fractions (même dénominateur, même numérateur, comparaison à 1 ou réduction au même dénominateur)."
-      - "Additionner et soustraire des fractions de dénominateurs quelconques et résoudre des problèmes mobilisant des comparaisons, additions et soustractions de fractions."
+      - "Additionner et soustraire des fractions de dénominateurs quelconques et résoudre des problèmes mobilisant comparaisons, additions et soustractions de fractions."
     scope_exclusions:
-      - "Multiplication de fractions, notion d'inverse d'un nombre ou d'une fraction et division de fractions (réservées à la classe de 4ème)."
-      - "Calculs opératoires complets sur des nombres rationnels négatifs en écriture fractionnaire (introduits en classe de 4ème)."
+      - "Opérations élémentaires sur des fractions de même dénominateur ou de dénominateurs multiples déjà acquises au Cycle 3."
+      - "Multiplication de fractions, notion d'inverse d'un nombre ou d'une fraction, division de fractions et calculs opératoires sur les nombres rationnels négatifs (réservés à la classe de 4ème)."
       - "Mise systématique d'une fraction sous forme irréductible par factorisation en nombres premiers (attendue en classe de 3ème)."
 
   - theme_slug: "calcul-litteral-distributivite-et-premieres-equations"
@@ -71,75 +93,124 @@ themes:
       - "Démontrer une propriété générale par le calcul littéral, utiliser un contre-exemple pour démontrer qu'une assertion est fausse et formuler des conjectures à l'aide d'un tableur ou d'un langage algorithmique."
       - "Donner à la lettre le statut d'inconnue, modéliser des problèmes d'opérations à trous par des équations élémentaires du type ax = c ou x + b = c et les résoudre par des méthodes arithmétiques s'appuyant sur les opérations inverses."
     scope_exclusions:
-      - "Résolution algébrique générale des équations du premier degré du type ax + b = c et ax + b = cx + d par transposition ou opérations membres à membres (réservée à la classe de 4ème)."
+      - "Résolution algébrique générale des équations du premier degré du type ax + b = c et ax + b = cx + d par opérations membres à membres (réservée à la classe de 4ème)."
       - "Double distributivité, identités remarquables, équations produits nuls et inéquations du premier degré (réservées à la classe de 3ème)."
 
-  - theme_slug: "reperage-symetrie-centrale-et-angles"
-    title: "Repérage dans le plan, symétrie centrale et angles"
+  - theme_slug: "symetrie-centrale-et-symetrie-axiale"
+    title: "Symétrie centrale et symétrie axiale"
     macro_theme_bo: "Espace et géométrie"
     reperes_levels: ["5eme"]
     attendus_bo:
-      - "Lire l'abscisse d'un point ou placer un point d'abscisse donnée sur une droite graduée, et lire les coordonnées d'un point ou placer un point de coordonnées données dans le plan muni d'un repère orthogonal."
-      - "Consolider la construction du symétrique d'une figure par symétrie axiale (sur quadrillage et sur feuille blanche), définir le demi-tour (symétrie centrale), construire l'image d'un point ou d'une figure par symétrie centrale et connaître ses propriétés de conservation."
-      - "Reconnaître et nommer sur une configuration géométrique les différents types d'angles (nul, aigu, droit de 90°, obtus, plat de 180°, plein, opposés par le sommet, adjacents, supplémentaires) ainsi qu'une bissectrice, et caractériser le parallélisme de deux droites coupées par une sécante à l'aide des angles alternes-internes et des angles correspondants."
+      - "Consolider la reconnaissance et la construction du symétrique d'un point ou d'une figure par symétrie axiale sur quadrillage et sur feuille blanche, et identifier les axes de symétrie de figures usuelles."
+      - "Définir le demi-tour (symétrie centrale) de centre donné et construire l'image d'un point, d'un segment, d'une droite, d'un cercle ou d'une figure par symétrie centrale."
+      - "Connaître et mobiliser les propriétés de conservation de la symétrie centrale (alignement, longueurs, parallélisme, mesures d'angles, aires) et identifier le centre de symétrie d'une figure."
     scope_exclusions:
-      - "Translations et étude de leurs propriétés de conservation (réservées à la classe de 4ème), vecteurs et relation de Chasles (réservés à la classe de 3ème)."
-      - "Rotations d'angle quelconque et homothéties (ne figurant pas au programme du BO 2026)."
-      - "Calcul de distances ou de coordonnées du milieu dans un repère orthonormé du plan (programme de Seconde)."
+      - "Découverte initiale de la symétrie axiale par pliage déjà acquise au Cycle 3."
+      - "Translations et propriétés de conservation des translations (réservées à la classe de 4ème), vecteurs et relation de Chasles (réservés à la classe de 3ème)."
+      - "Rotations d'angle quelconque et homothéties (absentes du programme du BO 2026)."
 
-  - theme_slug: "triangles-parallelogrammes-et-aires"
-    title: "Triangles, parallélogrammes et calculs d'aires"
+  - theme_slug: "angles-et-parallelisme"
+    title: "Angles, bissectrice et parallélisme"
     macro_theme_bo: "Espace et géométrie"
     reperes_levels: ["5eme"]
     attendus_bo:
-      - "Connaître et savoir démontrer la propriété de la somme des angles d'un triangle, calculer un troisième angle et construire des triangles à partir de données partielles (longueurs et mesures d'angles)."
-      - "Définir, tracer et mobiliser les droites remarquables d'un triangle (y compris dans les triangles isocèle, équilatéral et rectangle) : médiatrices et cercle circonscrit, hauteurs concourantes, médianes et démonstration du partage d'un triangle par une médiane en deux triangles de même aire."
-      - "Définir et construire un parallélogramme ainsi que les parallélogrammes particuliers (rectangle, losange, carré), connaître et utiliser les propriétés caractéristiques relatives à leurs côtés opposés et à leurs diagonales pour construire une figure ou déterminer la nature d'un quadrilatère."
-      - "Calculer l'aire d'un triangle, d'un parallélogramme et de figures planes complexes par décomposition, et résoudre des problèmes mobilisant des conversions d'unités de longueur et d'unités d'aire."
+      - "Reconnaître et nommer sur une configuration géométrique les différents types d'angles (nul, aigu, droit de 90°, obtus, plat de 180°, plein, opposés par le sommet, adjacents, supplémentaires) ainsi qu'une bissectrice, et connaître les mesures des angles de son équerre (30°, 60°, 90° ou 45°, 45°, 90°)."
+      - "Caractériser le parallélisme de deux droites coupées par une sécante à l'aide des égalités d'angles alternes-internes et d'angles correspondants (propriété directe et propriété réciproque)."
+      - "Mobiliser le vocabulaire logique (définition, propriété, réciproque) et les relations entre angles pour calculer des mesures d'angles inconnues ou démontrer que deux droites sont parallèles."
     scope_exclusions:
-      - "Les trois théorèmes de la droite des milieux, le théorème de Pythagore et la caractérisation du triangle rectangle par son cercle circonscrit (réservés à la classe de 4ème)."
+      - "Apprentissage initial de la mesure et du tracé d'un angle isolé au rapporteur (acquis du Cycle 3)."
+      - "Propriété de concourance des trois bissectrices et cercle inscrit d'un triangle (absents du programme du BO 2026)."
+      - "Angles orientés et mesure des angles en radians (programme de Lycée)."
+
+  - theme_slug: "triangles-angles-droites-remarquables-et-aire"
+    title: "Triangles : somme des angles, droites remarquables et aire"
+    macro_theme_bo: "Espace et géométrie"
+    reperes_levels: ["5eme"]
+    attendus_bo:
+      - "Connaître et savoir démontrer la propriété de la somme des angles d'un triangle (égale à 180°), calculer un troisième angle et construire des triangles à partir de données partielles (longueurs et mesures d'angles)."
+      - "Définir, tracer et mobiliser les droites remarquables d'un triangle (y compris dans les triangles isocèle, équilatéral et rectangle) : médiatrices et propriétés du cercle circonscrit dans le cas des triangles particuliers, hauteurs concourantes et médianes."
+      - "Calculer l'aire d'un triangle à l'aide de la formule dédiée, démontrer qu'une médiane partage un triangle en deux triangles de même aire et résoudre des problèmes de calculs d'aires avec conversions d'unités."
+    scope_exclusions:
+      - "Caractérisation complète du triangle rectangle par son inscription dans un demi-cercle de diamètre l'hypoténuse, les trois théorèmes de la droite des milieux et le théorème de Pythagore (réservés à la classe de 4ème)."
+      - "Vocabulaire non exigible d'orthocentre, propriété des deux tiers du centre de gravité, cercle inscrit et cas d'égalité des triangles (absents du programme du BO 2026)."
       - "Théorème de Thalès et lignes trigonométriques dans le triangle rectangle (réservés à la classe de 3ème)."
-      - "Cas d'égalité des triangles et théorèmes sur les triangles semblables (absents du programme du BO 2026)."
+
+  - theme_slug: "parallelogrammes-quadrilateres-particuliers-et-aires"
+    title: "Parallélogrammes, quadrilatères particuliers et calculs d'aires"
+    macro_theme_bo: "Espace et géométrie"
+    reperes_levels: ["5eme"]
+    attendus_bo:
+      - "Reconnaître en justifiant un quadrilatère, un trapèze, un pentagone ou un hexagone dans des figures complexes et exploiter le codage d'une figure pour identifier un parallélogramme ou un parallélogramme particulier."
+      - "Définir et construire un parallélogramme ainsi que les parallélogrammes particuliers (rectangle, losange, carré), et distinguer définition, propriété et propriété caractéristique relatives aux côtés opposés et aux diagonales pour construire une figure ou démontrer la nature d'un quadrilatère."
+      - "Calculer l'aire d'un parallélogramme et de figures planes complexes par décomposition, et résoudre des problèmes mobilisant des conversions d'unités de longueur et d'unités d'aire."
+    scope_exclusions:
+      - "Formules élémentaires d'aire du carré et du rectangle déjà acquises au Cycle 3."
+      - "Lien entre parallélogrammes et translations (réservé à la classe de 4ème) et caractérisation vectorielle d'un parallélogramme (réservée à la classe de 3ème)."
+      - "Construction de rectangles sans équerre par le cercle circonscrit (réservée à la classe de 4ème)."
 
   - theme_slug: "prismes-droits-cylindres-et-volumes"
-    title: "Prismes droits, cylindres de révolution et volumes"
+    title: "Prismes droits, cylindres de révolution, empilements et volumes"
     macro_theme_bo: "Espace et géométrie"
     reperes_levels: ["5eme"]
     attendus_bo:
-      - "Construire et mettre en relation différentes représentations en perspective cavalière et patrons des solides droits : cube, pavé droit, prisme droit et cylindre de révolution."
-      - "Calculer l'aire d'un disque, calculer le volume du cube, du pavé droit, du prisme droit et du cylindre de révolution."
-      - "Connaître les correspondances et effectuer des conversions entre unités usuelles de volume et unités de capacité."
+      - "Reconnaître des vues (de dessus, de dessous, de face) d'empilements de cubes, dénombrer des cubes dans des empilements et mettre en relation perspectives cavalières et patrons des solides droits (cube, pavé droit, prisme droit, cylindre de révolution)."
+      - "Calculer l'aire d'un disque et calculer le volume du cube, du pavé droit, du prisme droit et du cylindre de révolution."
+      - "Connaître les correspondances et effectuer des conversions entre unités usuelles de volume (cm³, dm³, m³) et unités de capacité (mL, cL, L)."
     scope_exclusions:
+      - "Périmètre du cercle et reconnaissance élémentaire du cube et du pavé droit déjà acquis au Cycle 3."
       - "Étude, patrons et calcul du volume des pyramides et des cônes de révolution (réservés à la classe de 4ème)."
       - "Sphère, boule, volume de la boule et sections planes de solides (réservés à la classe de 3ème)."
-      - "Repérage spatial à trois coordonnées dans un pavé droit ou par latitude et longitude sur la sphère."
+      - "Repérage spatial à trois coordonnées dans un pavé droit et repérage par latitude et longitude sur la sphère (absents du programme du BO 2026)."
 
-  - theme_slug: "statistiques-moyenne-et-initiation-aux-probabilites"
-    title: "Effectifs, fréquences, moyenne et initiation aux probabilités"
+  - theme_slug: "statistiques-effectifs-frequences-et-moyenne"
+    title: "Statistiques : effectifs, fréquences, graphiques et moyenne"
     macro_theme_bo: "Organisation et gestion de données et probabilités"
     reperes_levels: ["5eme"]
     attendus_bo:
       - "Recueillir et organiser des données statistiques, calculer des effectifs et des fréquences exprimées sous forme décimale, fractionnaire ou en pourcentage."
-      - "Lire, interpréter et représenter sur papier ou au tableur-grapheur des données sous forme de tableau, de diagramme en barres, de diagramme circulaire ou de graphique cartésien en choisissant une représentation adaptée, et calculer puis interpréter la moyenne simple d'une série."
-      - "Aborder le hasard à partir de problèmes simples en utilisant le vocabulaire des probabilités (expérience aléatoire, issue, évènement), positionner des évènements (impossible, certain, équiprobables) sur une échelle de probabilité de 0 à 1 et exprimer des probabilités simples sous forme de fraction, de décimal ou de pourcentage."
-      - "Attribuer des probabilités dans des situations simples d'équiprobabilité et répéter matériellement une expérience aléatoire simple en enregistrant les résultats dans un tableau d'effectifs et de fréquences."
+      - "Lire, interpréter et représenter sur papier ou au tableur-grapheur des données sous forme de tableau, de diagramme en barres, de diagramme circulaire ou de graphique cartésien en choisissant une représentation adaptée, tout en exerçant son esprit critique face aux présentations graphiques trompeuses."
+      - "Calculer et interpréter la moyenne simple d'une série de données."
     scope_exclusions:
       - "Moyenne pondérée, médiane et étendue d'une série statistique (réservées à la classe de 4ème)."
       - "Effectifs cumulés croissants, quartiles et diagrammes en boîte à moustaches (réservés à la classe de 3ème)."
-      - "Notations ensemblistes (réunion, intersection, complémentaire), calcul formel de la probabilité de l'évènement contraire et expériences aléatoires à deux épreuves (réservés à la classe de 4ème)."
+      - "Séries statistiques continues regroupées en classes et écart-type (programme de Seconde)."
 
-  - theme_slug: "proportionnalite-pourcentages-et-dependance-de-grandeurs"
-    title: "Proportionnalité, pourcentages et dépendance entre grandeurs"
+  - theme_slug: "probabilites-hasard-echelle-et-equiprobabilite"
+    title: "Probabilités : hasard, échelle de probabilité et équiprobabilité"
+    macro_theme_bo: "Organisation et gestion de données et probabilités"
+    reperes_levels: ["5eme"]
+    attendus_bo:
+      - "Aborder le hasard à partir de problèmes simples en utilisant le vocabulaire des probabilités (expérience aléatoire, issue, évènement), en distinguant la situation réelle du modèle probabiliste, et relier une formulation usuelle (« une chance sur quatre ») à une probabilité exprimée sous forme de fraction, de décimal ou de pourcentage."
+      - "Positionner des évènements de référence (impossible, quasi impossible, peu probable, une chance sur deux, très probable, certain) sur une échelle de probabilité graduée de 0 à 1."
+      - "Attribuer des probabilités dans des situations simples sous hypothèse d'équiprobabilité (hypothèse non démontrable mais justifiée par un argument de symétrie) et répéter matériellement une expérience aléatoire simple en enregistrant les résultats dans un tableau d'effectifs et de fréquences."
+    scope_exclusions:
+      - "Notations ensemblistes (réunion, intersection, complémentaire), calcul formel de la probabilité de l'évènement contraire et expériences aléatoires à deux épreuves (réservés à la classe de 4ème)."
+      - "Relation entre probabilité de la réunion et de l'intersection et observation de la stabilisation des fréquences par simulation (réservées à la classe de 3ème)."
+      - "Probabilités conditionnelles et variables aléatoires (programme de Lycée)."
+
+  - theme_slug: "proportionnalite-pourcentages-et-echelles"
+    title: "Proportionnalité, pourcentages et échelles"
     macro_theme_bo: "Proportionnalité, fonctions"
     reperes_levels: ["5eme"]
     attendus_bo:
-      - "Identifier et traiter des situations de proportionnalité dans des contextes concrets (prix, recettes, distances, échelles, vitesse moyenne) à l'aide des propriétés de linéarité additive et multiplicative, du retour à l'unité ou d'un coefficient de proportionnalité, et calculer ou appliquer des proportions et des pourcentages."
-      - "Représenter et reconnaître une situation de proportionnalité ou de non-proportionnalité à partir d'un tableau de nombres ou d'un graphique (alignement des points d'un nuage avec l'origine du repère)."
-      - "Introduire et employer l'expression « en fonction de », produire, lire et interpréter un tableau de valeurs ou un graphique cartésien (courbe ou nuage de points) dans un repère orthogonal."
+      - "Identifier et traiter des situations de proportionnalité dans des contextes concrets (prix, recettes, distances, échelles, vitesse moyenne) à l'aide des propriétés de linéarité additive et multiplicative, du retour à l'unité ou d'un coefficient de proportionnalité."
+      - "Calculer ou appliquer des proportions et des pourcentages dans des situations de la vie courante."
+      - "Représenter et reconnaître une situation de proportionnalité ou de non-proportionnalité à partir d'un tableau de nombres ou graphiquement à partir d'un nuage de points entre données discrètes (alignement avec l'origine du repère)."
+    scope_exclusions:
+      - "Notion de ratio, formalisation générale des grandeurs quotients composées et coefficient multiplicateur associé à une évolution en pourcentage (réservés à la classe de 4ème)."
+      - "Modélisation par les fonctions linéaires et lien avec le théorème de Thalès (réservés à la classe de 3ème)."
+
+  - theme_slug: "reperage-et-dependance-entre-grandeurs"
+    title: "Repérage dans le plan et dépendance entre grandeurs"
+    macro_theme_bo: "Proportionnalité, fonctions"
+    reperes_levels: ["5eme"]
+    attendus_bo:
+      - "Lire l'abscisse d'un point ou placer un point d'abscisse donnée sur une droite graduée, et lire les coordonnées d'un point ou placer un point de coordonnées données dans le plan muni d'un repère orthogonal."
+      - "Introduire et employer l'expression « en fonction de », produire, lire et interpréter un tableau de valeurs ou un graphique cartésien (courbe ou nuage de points) et placer dans un repère orthogonal donné les points correspondant à un tableau de valeurs."
       - "Traduire la relation de dépendance entre deux grandeurs par un tableau de valeurs à partir d'une formule, produire une formule simple représentant cette dépendance et caractériser graphiquement la proportionnalité."
     scope_exclusions:
-      - "Notion de ratio, formalisation générale des grandeurs quotients composées et coefficient multiplicateur associé à une augmentation ou une diminution en pourcentage (réservés à la classe de 4ème)."
-      - "Vocabulaire formel des fonctions (image, antécédents), notations fonctionnelles générales et étude des fonctions linéaires, affines et carré (réservés à la classe de 3ème)."
+      - "Vocabulaire formel des fonctions (image, antécédents) et étude des fonctions linéaires, affines et de la fonction carré (réservés à la classe de 3ème)."
+      - "Calcul de distances ou de coordonnées du milieu dans un repère orthonormé du plan (programme de Seconde)."
 
   - theme_slug: "algorithmique-sequences-et-boucles-inconditionnelles"
     title: "Pensée informatique : séquences d'instructions et boucles inconditionnelles"
@@ -154,17 +225,21 @@ themes:
       - "Conditions booléennes composées et boucles conditionnelles non bornées (réservées à la classe de 3ème)."
       - "Programmation textuelle en langage Python (programme de Seconde)."
 
+  # ===========================================================================
+  # CLASSE DE QUATRIÈME (15 thèmes)
+  # ===========================================================================
+
   - theme_slug: "multiplication-et-division-de-nombres-relatifs"
     title: "Nombres relatifs : multiplication, division et enchaînements"
     macro_theme_bo: "Nombres et calculs"
     reperes_levels: ["4eme"]
     attendus_bo:
-      - "Entretenir le calcul de sommes et de différences de nombres relatifs ainsi que la notion d'opposé."
+      - "Entretenir le calcul de sommes et de différences de nombres relatifs, la somme de deux nombres opposés, le lien entre multiplication à trou et division ainsi que la multiplication comme addition itérée."
       - "Multiplier deux nombres relatifs, d'abord lorsqu'un seul des facteurs est négatif, puis, grâce à la distributivité, lorsque les deux facteurs sont négatifs, et déterminer le signe d'un produit."
       - "Diviser deux nombres relatifs et exprimer le quotient exact ou approché."
-      - "Calculer un enchaînement d'opérations comportant des nombres relatifs en respectant les priorités opératoires, et utiliser le vocabulaire opératoire (somme, différence, produit, quotient) pour traduire un programme de calcul dans les deux sens."
+      - "Calculer un enchaînement d'opérations comportant des nombres relatifs en respectant les priorités opératoires et utiliser le vocabulaire opératoire (somme, différence, produit, quotient) pour traduire un programme de calcul dans les deux sens."
     scope_exclusions:
-      - "Puissances d'exposant entier négatif d'un nombre relatif non nul (placées en classe de 3ème dans le BO 2026)."
+      - "Puissances d'exposant entier négatif d'un nombre relatif non nul (explicitement réservées à la classe de 3ème dans le BO 2026)."
       - "Résolution d'inéquations du premier degré avec inversion du sens de l'inégalité lors de la multiplication ou division par un nombre strictement négatif (réservée à la classe de 3ème)."
 
   - theme_slug: "nombres-rationnels-multiplication-et-division"
@@ -180,91 +255,152 @@ themes:
       - "Mise systématique sous forme irréductible par décomposition complète en facteurs premiers de grands entiers (attendue en classe de 3ème)."
       - "Manipulation algébrique générale de quotients d'expressions littérales avec valeurs interdites au dénominateur (programme de Seconde)."
 
-  - theme_slug: "puissances-positives-et-racine-carree"
-    title: "Puissances d'exposant positif et racine carrée"
+  - theme_slug: "puissances-d-exposant-positif"
+    title: "Puissances d'exposant entier positif et puissances de dix"
     macro_theme_bo: "Nombres et calculs"
     reperes_levels: ["4eme"]
     attendus_bo:
-      - "Définir les puissances d'exposant entier naturel positif d'un nombre relatif, multiplier entre elles des puissances d'exposant entier naturel d'un même nombre et multiplier entre elles des puissances de même exposant entier naturel de deux nombres pour résoudre des problèmes."
-      - "Comprendre et connaître la définition de la racine carrée d'un nombre positif en lien avec l'aire d'un carré et les carrés parfaits des entiers de 0 à 12."
-      - "Encadrer la racine carrée d'un entier positif par deux nombres entiers consécutifs (avec ouverture culturelle possible vers l'irrationalité de la racine carrée de 2)."
+      - "Définir les puissances d'exposant entier naturel positif d'un nombre relatif, connaître les puissances usuelles simples (2², 2³, 3³, 10², 10³) et mobiliser la multiplication ou la division par 10, 100, 1 000 ainsi que les puissances de dix d'exposant positif (par exemple 1 200 = 1,2 × 10³)."
+      - "Multiplier entre elles des puissances d'exposant entier naturel d'un même nombre relatif."
+      - "Multiplier entre elles des puissances de même exposant entier naturel de deux nombres et résoudre des problèmes mobilisant des puissances d'exposant positif."
     scope_exclusions:
-      - "Puissances d'exposant entier négatif, quotient de deux puissances et écriture d'un nombre en notation scientifique (explicitement réservés à la classe de 3ème dans le BO 2026)."
-      - "Résolution analytique et graphique des équations du type x au carré égal à a (réservée à la classe de 3ème)."
+      - "Puissances d'exposant entier négatif, quotients de deux puissances et écriture en notation scientifique générale (explicitement réservés à la classe de 3ème dans le BO 2026)."
+      - "Formule de puissance d'une puissance (absente du programme du BO 2026)."
+
+  - theme_slug: "racine-carree-definition-et-encadrement"
+    title: "Racine carrée : définition, carrés parfaits et encadrement"
+    macro_theme_bo: "Nombres et calculs"
+    reperes_levels: ["4eme"]
+    attendus_bo:
+      - "Comprendre et connaître la définition de la racine carrée d'un nombre positif en lien avec le côté et l'aire d'un carré."
+      - "Calculer mentalement la racine carrée des carrés parfaits des entiers de 0 à 12 et déterminer une valeur approchée d'une racine carrée à la calculatrice."
+      - "Encadrer la racine carrée d'un entier positif par deux nombres entiers consécutifs et utiliser la racine carrée dans des calculs géométriques (notamment avec le théorème de Pythagore)."
+    scope_exclusions:
+      - "Prolongement culturel facultatif sur la non-décimalité de la racine carrée de 2 (non exigible en 4ème) et démonstration de son irrationalité (programme de Seconde)."
+      - "Résolution analytique et graphique des équations du type x² = a (réservée à la classe de 3ème)."
       - "Propriétés algébriques générales sur le produit et le quotient de racines carrées pour extraire des carrés d'un radical (programme de Seconde)."
 
-  - theme_slug: "calcul-litteral-et-equations-du-premier-degre"
-    title: "Calcul littéral, distributivité et équations du premier degré"
+  - theme_slug: "calcul-litteral-distributivite-et-demonstrations"
+    title: "Calcul littéral, distributivité simple et démonstrations"
     macro_theme_bo: "Nombres et calculs"
     reperes_levels: ["4eme"]
     attendus_bo:
-      - "Produire des formules littérales et tester leur vraisemblance (aires de figures géométriques simples, écriture générique de nombres pairs ou impairs) en utilisant les conventions d'écriture et de réduction algébrique."
-      - "Connaître et utiliser la distributivité simple pour développer et factoriser une expression algébrique, et mobiliser le calcul algébrique pour produire des démonstrations."
-      - "Résoudre algébriquement une équation du premier degré du type ax + b = c, mettre en équation un problème et le résoudre à l'aide d'une équation du premier degré du type ax + b = cx + d, et formuler des conjectures de résolution exacte ou approchée à l'aide d'un tableur ou d'un algorithme."
+      - "Produire des formules littérales et tester leur vraisemblance (aires de figures géométriques simples, écriture générique de nombres pairs ou impairs) en automatisant les conventions d'écriture et de réduction algébrique (1x = x, x + x = 2x, x × x = x², 3x + 2x = 5x, 3x × 2x = 6x²)."
+      - "Connaître et utiliser la distributivité simple pour développer et factoriser une expression algébrique."
+      - "Mobiliser le calcul algébrique pour produire des démonstrations générales de propriétés arithmétiques ou géométriques."
     scope_exclusions:
-      - "Double distributivité, développement et factorisation à l'aide des trois identités remarquables, résolution d'équations produits nuls et d'inéquations du premier degré (réservés à la classe de 3ème)."
-      - "Résolution de systèmes linéaires de deux équations à deux inconnues (programme de Seconde)."
+      - "Double distributivité, développement et factorisation à l'aide des trois identités remarquables et suppression systématique de parenthèses précédées d'un signe moins (réservés à la classe de 3ème)."
+      - "Identités algébriques de degré 3 et manipulation de fractions rationnelles (programme de Lycée)."
 
-  - theme_slug: "theoreme-de-pythagore-droite-des-milieux-et-cercle-circonscrit"
-    title: "Droite des milieux, théorème de Pythagore et triangle rectangle"
+  - theme_slug: "equations-du-premier-degre-et-mise-en-equation"
+    title: "Équations du premier degré et mise en équation"
+    macro_theme_bo: "Nombres et calculs"
+    reperes_levels: ["4eme"]
+    attendus_bo:
+      - "Résoudre algébriquement une équation du premier degré du type ax + b = c puis du type ax + b = cx + d en justifiant les opérations effectuées sur les deux membres de l'égalité et en vérifiant la solution."
+      - "Mettre en équation un problème concret, numérique ou géométrique et le résoudre à l'aide d'une équation du premier degré."
+      - "Formuler des conjectures de résolution exacte ou approchée d'une équation à l'aide d'un tableur ou d'un algorithme."
+    scope_exclusions:
+      - "Équations produits nuls, raisonnement formalisé par analyse-synthèse, équations du type x² = a et inéquations du premier degré (réservés à la classe de 3ème)."
+      - "Systèmes linéaires de deux équations à deux inconnues (programme de Seconde)."
+
+  - theme_slug: "theoreme-de-pythagore-et-triangle-rectangle"
+    title: "Théorème de Pythagore et cercle circonscrit du triangle rectangle"
     macro_theme_bo: "Espace et géométrie"
     reperes_levels: ["4eme"]
     attendus_bo:
-      - "Connaître et appliquer dans des démonstrations les trois théorèmes relatifs à la droite des milieux dans un triangle (parallélisme au troisième côté, longueur du segment joignant les milieux, passage par le milieu du troisième côté)."
-      - "Connaître et mettre en œuvre le théorème de Pythagore, sa réciproque et sa contraposée pour calculer une longueur ou déterminer si un triangle est rectangle, en menant un travail explicite de logique distinguant réciproque et contraposée."
+      - "Connaître et mettre en œuvre le théorème de Pythagore pour calculer la longueur d'un côté d'un triangle rectangle."
+      - "Connaître et mettre en œuvre la réciproque et la contraposée du théorème de Pythagore pour déterminer si un triangle est rectangle ou non, en menant un travail explicite de logique distinguant théorème, réciproque et contraposée (si une propriété est vraie alors sa contraposée l'est aussi, sans que sa réciproque soit nécessairement vraie)."
       - "Caractériser un triangle rectangle à l'aide de son cercle circonscrit par son inscription dans un demi-cercle dont le diamètre est un côté du triangle, déterminer le centre du cercle circonscrit d'un triangle rectangle et construire des rectangles sans équerre."
     scope_exclusions:
-      - "Configuration générale du théorème de Thalès (triangles emboîtés et papillon) et lignes trigonométriques cosinus, sinus, tangente dans le triangle rectangle (réservées à la classe de 3ème)."
-      - "Produit scalaire, théorème d'Al-Kashi et relations métriques avancées dans un triangle quelconque (programme de Lycée)."
+      - "Lignes trigonométriques cosinus, sinus et tangente dans le triangle rectangle (réservées à la classe de 3ème)."
+      - "Cas d'égalité des triangles (absents du programme du BO 2026)."
+      - "Produit scalaire, théorème d'Al-Kashi et distance entre deux points en repère orthonormé (programme de Lycée)."
+
+  - theme_slug: "droite-des-milieux-dans-un-triangle"
+    title: "Droite des milieux et droites remarquables d'un triangle"
+    macro_theme_bo: "Espace et géométrie"
+    reperes_levels: ["4eme"]
+    attendus_bo:
+      - "Entretenir la reconnaissance et le tracé des droites remarquables d'un triangle, y compris dans les triangles particuliers (médiatrices, médianes, hauteurs, bissectrices)."
+      - "Connaître et appliquer dans des démonstrations les deux premiers théorèmes de la droite des milieux dans un triangle : la droite passant par les milieux de deux côtés est parallèle au troisième côté, et la longueur du segment joignant ces deux milieux vaut la moitié de celle du troisième côté."
+      - "Connaître et appliquer le troisième théorème de la droite des milieux (la droite passant par le milieu d'un côté et parallèle à un deuxième côté coupe le troisième côté en son milieu) pour démontrer qu'un point est le milieu d'un segment."
+    scope_exclusions:
+      - "Configuration générale du théorème de Thalès (triangles emboîtés et configuration du papillon — réservées à la classe de 3ème)."
+      - "Triangles semblables, cas d'égalité des triangles et homothéties (absents du programme du BO 2026)."
 
   - theme_slug: "translations-et-parallelogrammes"
     title: "Translations, symétries et parallélogrammes"
     macro_theme_bo: "Espace et géométrie"
     reperes_levels: ["4eme"]
     attendus_bo:
-      - "Entretenir la reconnaissance et la construction d'images de points, segments, droites et figures par symétrie axiale et par demi-tour (symétrie centrale), ainsi que le repérage dans un repère orthogonal."
-      - "Comprendre l'effet d'une translation sur une figure plane et faire le lien géométrique entre translation, parallélogrammes et angles."
-      - "Connaître et utiliser les propriétés de conservation des translations (longueurs, alignement, parallélisme, mesures d'angles et aires), notamment sur des frises ou pavages."
+      - "Entretenir la reconnaissance et la construction d'images de points, segments, droites et figures par symétrie axiale et par demi-tour (symétrie centrale), ainsi que l'identification d'un parallélogramme et des parallélogrammes particuliers par les codages et propriétés des diagonales."
+      - "Comprendre l'effet global d'une translation sur une figure plane et faire le lien géométrique entre translation, parallélogrammes et égalités d'angles."
+      - "Connaître et utiliser les propriétés de conservation des translations (longueurs, alignement, parallélisme, mesures d'angles et aires)."
     scope_exclusions:
-      - "Définition formelle d'un vecteur, égalité vectorielle, vecteur opposé, somme de deux vecteurs et relation de Chasles (réservés à la classe de 3ème)."
-      - "Rotations d'angle quelconque et homothéties (absentes du programme du BO 2026)."
+      - "Définition ponctuelle formalisée de la translation, définition d'un vecteur, égalité vectorielle, vecteur opposé, somme de deux vecteurs et relation de Chasles (réservés à la classe de 3ème)."
+      - "Expression analytique d'une translation par coordonnées dans un repère (programme de Seconde)."
+      - "Prolongements artistiques facultatifs sur les frises ou pavages (non exigibles) ; rotations d'angle quelconque et homothéties (absentes du programme du BO 2026)."
 
   - theme_slug: "pyramides-et-cones-de-revolution"
     title: "Pyramides, cônes de révolution et volumes"
     macro_theme_bo: "Espace et géométrie"
     reperes_levels: ["4eme"]
     attendus_bo:
-      - "Reconnaître des pyramides et des cônes de révolution et les distinguer des prismes droits et cylindres de révolution étudiés en 5ème."
+      - "Reconnaître des pyramides et des cônes de révolution, reconnaître la base d'un prisme représenté en perspective cavalière et distinguer les solides pointus des prismes droits et cylindres de révolution étudiés en 5ème."
       - "Construire et mettre en relation différentes représentations des solides usuels (pavé droit, cube, prisme droit, cylindre de révolution, pyramide et cône de révolution), notamment perspectives cavalières et patrons."
       - "Connaître et appliquer la formule du volume d'une pyramide et d'un cône de révolution en mobilisant les aires des figures planes usuelles et les conversions d'unités."
     scope_exclusions:
-      - "Sphère, boule, formule du volume d'une boule et sections planes de solides avec effets d'agrandissement ou de réduction (réservés à la classe de 3ème)."
+      - "Sphère, boule, formule du volume d'une boule et sections planes du pavé droit, du cylindre ou de la boule (réservés à la classe de 3ème)."
+      - "Effets d'agrandissement ou de réduction sur les longueurs, aires et volumes, sections planes de pyramides ou de cônes et repérage spatial à trois coordonnées (absents du programme du BO 2026)."
       - "Géométrie vectorielle et analytique dans l'espace (programme de Lycée)."
 
-  - theme_slug: "moyenne-ponderee-mediane-etendue-et-probabilites"
-    title: "Moyenne pondérée, médiane, étendue et probabilités"
+  - theme_slug: "statistiques-moyenne-ponderee-mediane-et-etendue"
+    title: "Statistiques : moyenne pondérée, médiane et étendue"
     macro_theme_bo: "Organisation et gestion de données et probabilités"
     reperes_levels: ["4eme"]
     attendus_bo:
-      - "Calculer une moyenne pondérée, déterminer et interpréter une médiane (petit effectif sur données brutes) et l'étendue d'une série statistique présentée sous forme de données brutes, de tableau ou de diagramme, comprendre l'évolution de la moyenne et de la médiane lors de l'ajout d'une valeur extrême, comparer des séries et utiliser le tableur."
-      - "Utiliser le vocabulaire et les notations ensemblistes pour décrire une expérience aléatoire dans des cas simples, définir la notion d'évènement ainsi que le complémentaire (évènement contraire), la réunion, l'intersection et l'ensemble vide (évènement impossible), et calculer la probabilité d'un évènement et de son contraire."
-      - "Traiter des exemples simples d'expériences aléatoires à deux épreuves (lancer de deux pièces, d'une pièce et d'un dé, de deux dés), comparer distribution fréquentielle et distribution probabiliste par répétition matérielle ou simulée et observer la fluctuation des fréquences."
+      - "Calculer un effectif manquant dans un tableau pour un petit nombre de valeurs et calculer une moyenne pondérée dans le cas d'une série discrète de petits effectifs."
+      - "Déterminer et interpréter une médiane (petit effectif sur données brutes) et l'étendue d'une série statistique présentée sous forme de données brutes, de tableau, de diagramme en barres ou de diagramme circulaire, et exploiter le tableur."
+      - "Comprendre l'évolution de la moyenne et de la médiane lors de l'ajout d'une valeur extrême, comparer des séries de données et repérer des présentations graphiques trompeuses."
     scope_exclusions:
       - "Effectifs cumulés croissants, quartiles et représentation en boîte à moustaches (réservés à la classe de 3ème)."
-      - "Relation probabiliste générale liant réunion et intersection de deux évènements quelconques et étude générale de la stabilisation asymptotique sur des expériences indépendantes (réservées à la classe de 3ème)."
-      - "Probabilités conditionnelles et variables aléatoires réelles (programme de Lycée)."
+      - "Séries statistiques continues regroupées en classes d'amplitudes inégales, médiane par interpolation, écart interquartile, variance et écart-type (programme de Seconde)."
 
-  - theme_slug: "quatrieme-proportionnelle-ratios-pourcentages-et-formules"
-    title: "Grandeurs quotients, ratios, évolutions en pourcentages et formules"
+  - theme_slug: "probabilites-langage-ensembliste-et-deux-epreuves"
+    title: "Probabilités : langage ensembliste, évènement contraire et deux épreuves"
+    macro_theme_bo: "Organisation et gestion de données et probabilités"
+    reperes_levels: ["4eme"]
+    attendus_bo:
+      - "Utiliser le vocabulaire et les notations ensemblistes pour décrire une expérience aléatoire dans des cas simples (en distinguant situation réelle et modèle probabiliste), définir un évènement ainsi que le complémentaire (évènement contraire), la réunion, l'intersection et l'ensemble vide (évènement impossible), et calculer la probabilité d'un évènement et de son contraire."
+      - "Traiter des exemples simples d'expériences aléatoires à deux épreuves (lancer de deux pièces, d'une pièce et d'un dé, de deux dés) à l'aide de tableaux à double entrée ou d'arbres de dénombrement simples."
+      - "Comparer des graphiques de distribution fréquentielle et de distribution probabiliste par répétition matérielle ou simulée et observer la fluctuation des fréquences pour un nombre de répétitions fixé."
+    scope_exclusions:
+      - "Relation probabiliste générale liant la probabilité de la réunion et celle de l'intersection de deux évènements quelconques et étude de la stabilisation des fréquences lorsque le nombre de répétitions augmente (réservées à la classe de 3ème)."
+      - "Probabilités conditionnelles, arbres pondérés généraux et variables aléatoires réelles (programme de Lycée)."
+
+  - theme_slug: "proportionnalite-ratios-grandeurs-quotients-et-pourcentages"
+    title: "Grandeurs quotients, ratios, quatrième proportionnelle et évolutions en pourcentages"
     macro_theme_bo: "Proportionnalité, fonctions"
     reperes_levels: ["4eme"]
     attendus_bo:
-      - "Utiliser des grandeurs quotients avec ou sans unités, comparer deux nombres ou deux grandeurs à l'aide de leur rapport ou ratio, exprimer la proportionnalité par des égalités de rapports ou un ratio, déterminer une quatrième proportionnelle et résoudre des problèmes de partage proportionnel."
-      - "Calculer avec des pourcentages, définir le coefficient multiplicateur et rendre compte d'une augmentation ou d'une diminution exprimée en pourcentages au moyen d'un coefficient multiplicateur."
-      - "Appliquer un programme de calcul à plusieurs étapes à un nombre puis à une variable, retrouver le nombre de départ en remontant un programme simple, et produire une formule littérale ou une représentation graphique traduisant la dépendance d'une grandeur en fonction d'une autre."
+      - "Utiliser des grandeurs quotients avec ou sans unités (vitesse, débit, masse volumique), comparer deux nombres ou deux grandeurs à l'aide de leur rapport ou ratio, exprimer la proportionnalité par des égalités de rapports ou un ratio, déterminer une quatrième proportionnelle et résoudre des problèmes de partage proportionnel."
+      - "Calculer mentalement des pourcentages usuels (100 %, 50 %, 25 %, 10 %, 1 %), calculer avec des pourcentages, définir le coefficient multiplicateur et rendre compte d'une augmentation ou d'une diminution exprimée en pourcentages au moyen d'un coefficient multiplicateur."
     scope_exclusions:
-      - "Vocabulaire formel des fonctions (image, antécédents), étude des fonctions linéaires, affines et de la fonction carré (réservés à la classe de 3ème)."
+      - "Modélisation par les fonctions linéaires et lien entre proportionnalité, fonctions linéaires et théorème de Thalès (réservés à la classe de 3ème)."
       - "Taux d'évolution global d'évolutions successives et calcul du taux d'évolution réciproque (programme de Seconde)."
+
+  - theme_slug: "programmes-de-calcul-reperage-et-dependance-entre-grandeurs"
+    title: "Repérage dans le plan, programmes de calcul et dépendance entre grandeurs"
+    macro_theme_bo: "Proportionnalité, fonctions"
+    reperes_levels: ["4eme"]
+    attendus_bo:
+      - "Entretenir le repérage sur une droite graduée et dans le plan muni d'un repère orthogonal (lecture et placement de points à coordonnées décimales relatives)."
+      - "Appliquer un programme de calcul à plusieurs étapes à un nombre puis à une variable et retrouver le nombre de départ en remontant un programme de calcul simple."
+      - "Produire un tableau de valeurs, une formule littérale ou une représentation graphique traduisant la dépendance d'une grandeur en fonction d'une autre et exploiter cette représentation pour répondre à des questions."
+    scope_exclusions:
+      - "Vocabulaire formel des fonctions (image, antécédents) et étude des fonctions linéaires, affines et de la fonction carré (réservés à la classe de 3ème)."
+      - "Calcul de distances ou de coordonnées du milieu dans un repère orthonormé et étude de variations formelles (programme de Seconde)."
 
   - theme_slug: "algorithmique-variables-et-instructions-conditionnelles"
     title: "Pensée informatique : variables et instructions conditionnelles"
@@ -278,51 +414,93 @@ themes:
       - "Conditions composées mobilisant des opérateurs logiques multiples et boucles conditionnelles non bornées (réservées à la classe de 3ème)."
       - "Programmation textuelle en langage Python, structures de listes et définition de fonctions avec paramètres et valeur de retour (programme de Seconde)."
 
+  # ===========================================================================
+  # CLASSE DE TROISIÈME (14 thèmes)
+  # ===========================================================================
+
   - theme_slug: "arithmetique-et-fractions-irreductibles"
     title: "Multiples, diviseurs, facteurs premiers et fractions irréductibles"
     macro_theme_bo: "Nombres et calculs"
     reperes_levels: ["3eme"]
     attendus_bo:
-      - "Mobiliser les critères de divisibilité par 2, 3, 5 et 9 ainsi que la recherche de dénominateurs ou diviseurs communs."
+      - "Mobiliser en automatisme les critères de divisibilité par 2, 3, 5 et 9, la recherche de dénominateurs ou diviseurs communs, les quatre opérations sur les fractions ainsi que la simplification rapide par les tables de multiplication (par exemple 15/35 ou 63/14)."
       - "Factoriser un nombre entier positif en produit de facteurs premiers afin d'étudier sa divisibilité ou de simplifier des quotients."
-      - "Mettre et rendre une fraction sous forme irréductible et résoudre des problèmes concrets ou arithmétiques faisant appel aux fractions et aux multiples ou diviseurs."
+      - "Mettre et rendre une fraction sous forme irréductible et résoudre des problèmes concrets ou arithmétiques faisant appel aux fractions, aux multiples et aux diviseurs."
     scope_exclusions:
-      - "Algorithme d'Euclide formel du PGCD, identité de Bézout, théorème de Gauss et arithmétique modulaire des congruences (hors programme du Cycle 4 ; Lycée)."
+      - "Algorithme d'Euclide formel du PGCD, PPCM formel, identité de Bézout, théorème de Gauss et arithmétique modulaire des congruences (hors programme du Cycle 4 ; Lycée)."
       - "Démonstrations formelles sur les ensembles de nombres réels et irrationnels au-delà d'une mise en perspective culturelle (programme de Seconde)."
 
-  - theme_slug: "puissances-negatives-notation-scientifique-et-racines-carrees"
-    title: "Puissances d'exposant négatif, notation scientifique et racines carrées"
+  - theme_slug: "puissances-negatives-et-notation-scientifique"
+    title: "Puissances d'exposant négatif, quotients de puissances et notation scientifique"
     macro_theme_bo: "Nombres et calculs"
     reperes_levels: ["3eme"]
     attendus_bo:
-      - "Définir les puissances d'exposant entier négatif d'un nombre non nul, et multiplier ou diviser des puissances."
-      - "Déterminer la notation scientifique d'un nombre décimal et résoudre des problèmes scientifiques ou interdisciplinaires (ordres de grandeur, préfixes de nano à giga, conversions) en utilisant la notation scientifique."
-      - "Résoudre analytiquement et graphiquement des équations de la forme x au carré égal à a, et résoudre des problèmes géométriques ou numériques utilisant la racine carrée."
+      - "Définir les puissances d'exposant entier négatif d'un nombre non nul (en lien avec la notion d'inverse) et multiplier ou diviser des puissances d'un même nombre ou de même exposant."
+      - "Déterminer la notation scientifique d'un nombre décimal positif (et passer de la notation scientifique à l'écriture décimale)."
+      - "Résoudre des problèmes scientifiques ou interdisciplinaires mobilisant les ordres de grandeur, les préfixes usuels de nano à giga, les conversions d'unités et la notation scientifique."
     scope_exclusions:
-      - "Transformations algébriques exigeant les formules générales sur le produit ou le quotient de radicaux et la rationalisation de dénominateurs par quantité conjuguée (programme de Seconde)."
+      - "Formule générale de puissance d'une puissance (absente du programme du BO 2026)."
       - "Puissances d'exposant rationnel ou réel, fonctions exponentielles et logarithmes (programme de Lycée)."
 
-  - theme_slug: "identites-remarquables-equations-produits-et-inequations"
-    title: "Double distributivité, identités remarquables, équations produits et inéquations"
+  - theme_slug: "racine-carree-et-equations-x-carre-egal-a"
+    title: "Racine carrée et équations du type x² = a"
+    macro_theme_bo: "Nombres et calculs"
+    reperes_levels: ["3eme"]
+    attendus_bo:
+      - "Entretenir la définition de la racine carrée d'un nombre positif, la connaissance des carrés parfaits de 0 à 12 et l'encadrement entre deux entiers consécutifs."
+      - "Résoudre analytiquement et graphiquement des équations de la forme x² = a selon le signe du nombre a (aucune solution si a < 0, une solution si a = 0, deux solutions opposées si a > 0)."
+      - "Résoudre des problèmes géométriques ou numériques faisant appel à la racine carrée (longueurs exactes et valeurs approchées)."
+    scope_exclusions:
+      - "Transformations algébriques exigeant les formules générales sur le produit ou le quotient de radicaux et la rationalisation de dénominateurs par quantité conjuguée (programme de Seconde)."
+      - "Résolution générale des équations du second degré à l'aide de la forme canonique ou du discriminant (programme de Première)."
+
+  - theme_slug: "double-distributivite-et-identites-remarquables"
+    title: "Double distributivité et les trois identités remarquables"
     macro_theme_bo: "Nombres et calculs"
     reperes_levels: ["3eme"]
     attendus_bo:
       - "Simplifier des expressions produits ou des rapports comportant des facteurs communs, prendre l'opposé d'une expression entre parenthèses (suppression de parenthèses précédées d'un signe moins) et utiliser la double distributivité pour développer ou factoriser des expressions dont un facteur commun est apparent."
-      - "Manipuler les trois identités remarquables — carré d'une somme, carré d'une différence et différence de deux carrés — aussi bien pour développer que pour factoriser des expressions algébriques."
-      - "Résoudre une équation produit nul, résoudre analytiquement et graphiquement une inéquation du premier degré du type ax supérieur ou égal à b, et pratiquer un raisonnement par analyse-synthèse dans le cadre d'une résolution d'équation."
+      - "Connaître et manipuler les trois identités remarquables — carré d'une somme (a + b)², carré d'une différence (a - b)² et différence de deux carrés a² - b² — aussi bien pour développer que pour factoriser des expressions algébriques."
+      - "Mobiliser le calcul littéral et les identités remarquables pour résoudre des problèmes de calcul mental, de géométrie ou de démonstration."
     scope_exclusions:
-      - "Tableaux de signes d'un produit ou d'un quotient de facteurs affines pour résoudre des inéquations de degré supérieur ou rationnelles (programme de Seconde)."
-      - "Forme canonique et résolution générale d'une équation du second degré quelconque à l'aide du discriminant (programme de Première)."
+      - "Mise sous forme canonique d'un trinôme du second degré et factorisation par racines à l'aide du discriminant (programme de Première)."
+      - "Identités remarquables de degré 3 et binôme de Newton (programme de Lycée)."
 
-  - theme_slug: "theoreme-de-thales-et-trigonometrie"
-    title: "Théorème de Thalès et trigonométrie dans le triangle rectangle"
+  - theme_slug: "equations-produits-nuls-et-inequations-du-premier-degre"
+    title: "Équations produits nuls, analyse-synthèse et inéquations du premier degré"
+    macro_theme_bo: "Nombres et calculs"
+    reperes_levels: ["3eme"]
+    attendus_bo:
+      - "Résoudre une équation produit nul (y compris après factorisation par facteur commun ou identité remarquable) et pratiquer un raisonnement par analyse-synthèse dans le cadre d'une résolution d'équation."
+      - "Résoudre analytiquement et graphiquement une inéquation du premier degré du type ax ≥ b (en maîtrisant le changement de sens de l'inégalité lors de la multiplication ou division par un nombre strictement négatif) et représenter les solutions sur une droite graduée."
+      - "Mettre en équation ou en inéquation un problème concret pour le résoudre."
+    scope_exclusions:
+      - "Notation des ensembles de solutions sous forme d'intervalles [a ; +∞[ (programme de Seconde)."
+      - "Tableaux de signes d'un produit ou d'un quotient de facteurs affines pour résoudre des inéquations de degré supérieur ou rationnelles (programme de Seconde)."
+      - "Systèmes linéaires d'équations ou d'inéquations à deux inconnues (programme de Lycée)."
+
+  - theme_slug: "theoreme-de-thales-reciproque-et-contraposee"
+    title: "Théorème de Thalès, réciproque et contraposée"
     macro_theme_bo: "Espace et géométrie"
     reperes_levels: ["3eme"]
     attendus_bo:
-      - "Connaître et appliquer le théorème de Thalès, sa réciproque et sa contraposée dans la configuration des triangles emboîtés comme dans la configuration dite du papillon pour calculer des longueurs et démontrer ou réfuter le parallélisme de deux droites."
-      - "Connaître les définitions et utiliser les trois lignes trigonométriques dans le triangle rectangle (cosinus, sinus, tangente d'un angle aigu) pour calculer la longueur d'un côté ou déterminer la mesure d'un angle aigu."
+      - "Mobiliser en automatisme les acquis de géométrie plane du cycle (triangle rectangle et cercle circonscrit, égalité de Pythagore, théorèmes de la droite des milieux)."
+      - "Connaître et appliquer le théorème de Thalès dans la configuration des triangles emboîtés comme dans la configuration dite du papillon pour calculer des longueurs."
+      - "Connaître et appliquer la réciproque et la contraposée du théorème de Thalès pour démontrer ou réfuter le parallélisme de deux droites, en mobilisant rigoureusement la logique (théorème, réciproque, contraposée)."
     scope_exclusions:
-      - "Homothéties de rapport positif ou négatif et théorèmes sur les triangles semblables (absents du programme du BO 2026)."
+      - "Homothéties de rapport positif ou négatif, théorèmes sur les triangles semblables, cas d'égalité des triangles et effets d'agrandissement/réduction k, k², k³ (absents du programme du BO 2026)."
+      - "Démonstration vectorielle générale par colinéarité (programme de Seconde)."
+
+  - theme_slug: "trigonometrie-dans-le-triangle-rectangle"
+    title: "Trigonométrie dans le triangle rectangle : cosinus, sinus et tangente"
+    macro_theme_bo: "Espace et géométrie"
+    reperes_levels: ["3eme"]
+    attendus_bo:
+      - "Identifier dans un triangle rectangle l'hypoténuse, le côté adjacent et le côté opposé à un angle aigu, et connaître les définitions des trois lignes trigonométriques : cosinus, sinus et tangente."
+      - "Utiliser le cosinus, le sinus ou la tangente d'un angle aigu pour calculer la longueur d'un côté d'un triangle rectangle."
+      - "Utiliser les fonctions réciproques de la calculatrice (arccos, arcsin, arctan) pour déterminer la mesure approchée d'un angle aigu dans un triangle rectangle et résoudre des problèmes concrets."
+    scope_exclusions:
+      - "Exigibilité des relations trigonométriques cos²(x) + sin²(x) = 1 et tan(x) = sin(x) / cos(x) (absentes des objectifs du BO 2026)."
       - "Cercle trigonométrique, mesure des angles en radians, trigonométrie des angles obtus ou orientés et formules d'addition (programme de Lycée)."
 
   - theme_slug: "translations-et-vecteurs"
@@ -330,50 +508,69 @@ themes:
     macro_theme_bo: "Espace et géométrie"
     reperes_levels: ["3eme"]
     attendus_bo:
-      - "Définir et utiliser ponctuellement la translation à l'aide du parallélogramme, en mobilisant les acquis sur la symétrie axiale et le demi-tour."
-      - "Définir et utiliser les notions de vecteur, de vecteurs égaux, de vecteur nul et d'opposé d'un vecteur en lien avec le parallélogramme et le milieu d'un segment."
+      - "Définir et utiliser la translation par sa définition ponctuelle à l'aide du parallélogramme (M ↦ M' tel que ABM'M soit un parallélogramme), en mobilisant les acquis sur la symétrie axiale et le demi-tour."
+      - "Définir et utiliser les notions de vecteur, de vecteurs égaux, de vecteur nul et d'opposé d'un vecteur en lien avec le parallélogramme (et application simple à la caractérisation du milieu d'un segment)."
       - "Définir et construire la somme de deux vecteurs par enchaînement de deux translations, et découvrir puis utiliser la relation de Chasles."
     scope_exclusions:
-      - "Coordonnées d'un vecteur dans une base du plan, produit d'un vecteur par un nombre réel, colinéarité et déterminant de deux vecteurs (programme de Seconde)."
+      - "Coordonnées d'un vecteur dans une base du plan, norme d'un vecteur, produit d'un vecteur par un nombre réel, colinéarité et déterminant de deux vecteurs (programme de Seconde)."
       - "Produit scalaire de deux vecteurs et théorème de la médiane (programme de Première)."
 
   - theme_slug: "sphere-boule-et-sections-de-solides"
-    title: "Sphère, boule et sections planes de solides"
+    title: "Sphère, boule, pyramides et sections planes de solides"
     macro_theme_bo: "Espace et géométrie"
     reperes_levels: ["3eme"]
     attendus_bo:
-      - "Définir la sphère et la boule ainsi que les grands cercles et le diamètre, en entretenant la reconnaissance et les formules de volume des solides droits, pyramides et cônes."
-      - "Connaître et utiliser la formule du volume d'une boule de rayon donné."
+      - "Entretenir la reconnaissance et les formules de volume des solides droits, pyramides et cônes, donner la nature d'une face d'une pyramide représentée en perspective cavalière et identifier des patrons de pyramides (par exemple inscrites dans un cube)."
+      - "Définir la sphère et la boule ainsi que les grands cercles et le diamètre, et connaître puis utiliser la formule du volume d'une boule de rayon donné."
       - "Visualiser, caractériser et réaliser les sections planes d'un pavé droit parallèlement à une face, d'un cylindre de révolution parallèlement ou perpendiculairement à son axe, et d'une boule par un plan."
     scope_exclusions:
-      - "Exigibilité de la formule de l'aire d'une sphère non fournie et repérage sur la sphère terrestre par latitude et longitude (absents des objectifs du BO 2026 en mathématiques)."
+      - "Sections planes de pyramides et de cônes de révolution, effets d'agrandissement ou de réduction (k, k², k³), exigibilité de la formule de l'aire d'une sphère non fournie et repérage spatial 3D ou par latitude/longitude (absents du programme du BO 2026 en mathématiques)."
       - "Sections planes quelconques non parallèles aux faces ou à l'axe d'un solide et géométrie analytique dans l'espace (programme de Lycée)."
 
-  - theme_slug: "quartiles-boites-a-moustaches-et-probabilites"
-    title: "Quartiles, boîtes à moustaches et probabilités"
+  - theme_slug: "statistiques-effectifs-cumules-quartiles-et-boites-a-moustaches"
+    title: "Statistiques : effectifs cumulés, quartiles et boîtes à moustaches"
     macro_theme_bo: "Organisation et gestion de données et probabilités"
     reperes_levels: ["3eme"]
     attendus_bo:
-      - "Calculer des effectifs cumulés croissants, déterminer la médiane et les premier et troisième quartiles d'une série statistique donnée sous forme de tableau d'effectifs ou de diagramme en barres, et exploiter le tableur."
-      - "Construire, lire et utiliser des diagrammes en boîte à moustaches pour représenter les indicateurs de position et de dispersion d'une série statistique et interpréter ou comparer des séries de données."
-      - "Connaître et savoir appliquer la relation liant la probabilité de la réunion et celle de l'intersection de deux évènements à la somme de leurs probabilités."
-      - "Simuler des expériences aléatoires indépendantes et observer la stabilisation des fréquences lorsqu'on augmente le nombre de répétitions afin de relier fréquence observée et probabilité théorique."
+      - "Calculer des effectifs cumulés croissants, déterminer la médiane et les premier et troisième quartiles d'une série statistique discrète donnée sous forme de tableau d'effectifs ou de diagramme en barres, et exploiter le tableur (calcul d'une moyenne, d'une médiane et de l'étendue)."
+      - "Construire, lire et utiliser des diagrammes en boîte à moustaches pour représenter les valeurs de position (minimum, premier quartile, médiane, troisième quartile, maximum) d'une série statistique et comparer des séries de données tout en repérant d'éventuelles présentations trompeuses."
     scope_exclusions:
-      - "Variance et écart-type d'une série statistique (programme de Seconde)."
-      - "Probabilités conditionnelles, indépendance formalisée par le produit de probabilités sur des arbres pondérés quelconques et lois de variables aléatoires (programme de Lycée)."
+      - "Écart interquartile formalisé, variance, écart-type et séries continues regroupées en classes (programme de Seconde)."
+      - "Courbes des fréquences cumulées croissantes continues et interpolation linéaire des quartiles (programme de Lycée)."
 
-  - theme_slug: "fonctions-lineaires-affines-et-fonction-carre"
-    title: "Fonctions linéaires, fonctions affines et fonction carré"
+  - theme_slug: "probabilites-reunion-intersection-et-stabilisation"
+    title: "Probabilités : réunion, intersection et stabilisation des fréquences"
+    macro_theme_bo: "Organisation et gestion de données et probabilités"
+    reperes_levels: ["3eme"]
+    attendus_bo:
+      - "Connaître et savoir appliquer la relation liant la probabilité de la réunion et celle de l'intersection de deux évènements à la somme de leurs probabilités : P(A ∪ B) + P(A ∩ B) = P(A) + P(B) (y compris le cas d'évènements incompatibles)."
+      - "Simuler des expériences aléatoires indépendantes (notamment à l'aide d'un tableur ou d'un programme par blocs) et observer la stabilisation des fréquences lorsqu'on augmente le nombre de répétitions afin de relier fréquence observée et probabilité théorique, en distinguant le modèle probabiliste de la réalité."
+    scope_exclusions:
+      - "Probabilités conditionnelles, indépendance formalisée par le produit P(A ∩ B) = P(A)·P(B) sur des arbres pondérés quelconques, loi des grands nombres formalisée et variables aléatoires (programme de Lycée)."
+
+  - theme_slug: "notion-de-fonction-images-antecedents-et-fonction-carre"
+    title: "Notion de fonction, repérage, images, antécédents et fonction carré"
     macro_theme_bo: "Proportionnalité, fonctions"
     reperes_levels: ["3eme"]
     attendus_bo:
-      - "Traduire une augmentation ou une diminution en pourcentages à l'aide d'un coefficient multiplicateur et d'une fonction linéaire, et relier proportionnalité, fonctions linéaires et théorème de Thalès."
-      - "Définir et mobiliser le vocabulaire fonctionnel (image, antécédents) et passer entre les différentes représentations d'une fonction (formule algébrique, tableau de valeurs, représentation graphique, programme de calcul)."
-      - "Définir et utiliser les fonctions linéaires et les fonctions affines, tracer leur représentation graphique, déterminer graphiquement le coefficient directeur et l'ordonnée à l'origine d'une fonction affine, et résoudre graphiquement des équations et des inéquations linéaires."
-      - "Représenter graphiquement la fonction carré dans un repère orthogonal."
+      - "Entretenir le repérage sur une droite graduée et dans le plan muni d'un repère orthogonal pour lire et placer des points associés à une relation fonctionnelle."
+      - "Définir et mobiliser le vocabulaire fonctionnel (fonction, image, antécédent ou antécédents, notations f(x) et x ↦ f(x)) et passer entre les différentes représentations d'une fonction : formule algébrique, tableau de valeurs, représentation graphique et programme de calcul."
+      - "Représenter graphiquement la fonction carré dans un repère orthogonal et exploiter sa courbe représentative (notamment pour lire des images, des antécédents et illustrer x² = a)."
     scope_exclusions:
       - "Étude générale abstraite d'une fonction sur un intervalle (tableaux de variations formels, parité, extremums généraux) et fonctions de référence inverse, racine carrée et cube (programme de Seconde)."
       - "Taux de variation général, nombre dérivé et fonction dérivée (programme de Première)."
+
+  - theme_slug: "fonctions-lineaires-fonctions-affines-et-pourcentages"
+    title: "Fonctions linéaires, fonctions affines, ratios et pourcentages"
+    macro_theme_bo: "Proportionnalité, fonctions"
+    reperes_levels: ["3eme"]
+    attendus_bo:
+      - "Entretenir les automatismes de proportionnalité (partage d'une somme en 2 parts ou d'une masse en 3 parts selon un ratio, partage proportionnel, calcul du pourcentage d'une quantité, calcul d'une distance réelle sur une carte routière à partir de son échelle), traduire une augmentation ou une diminution en pourcentages à l'aide d'un coefficient multiplicateur et d'une fonction linéaire, et relier proportionnalité, fonctions linéaires et théorème de Thalès."
+      - "Définir et utiliser les fonctions linéaires (x ↦ ax) et les fonctions affines (x ↦ ax + b) et tracer leur représentation graphique dans un repère orthogonal."
+      - "Déterminer graphiquement les coefficients (coefficient directeur et ordonnée à l'origine) d'une fonction affine à partir de sa droite représentative et résoudre graphiquement des équations et des inéquations linéaires."
+    scope_exclusions:
+      - "Détermination algébrique du coefficient directeur par la formule a = (yB - yA) / (xB - xA) à partir de deux points (programme de Seconde ; en 3ème, la lecture des coefficients est strictement graphique selon le BO 2026)."
+      - "Étude du signe d'une fonction affine par tableau de signes et équations cartésiennes de droites (programme de Seconde)."
 
   - theme_slug: "algorithmique-boucles-conditionnelles-et-conditions-composees"
     title: "Pensée informatique : conditions composées et boucles conditionnelles"

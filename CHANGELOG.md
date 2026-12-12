@@ -9,6 +9,14 @@ Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) 
 
 ---
 
+## [0.6.4] - 2026-12-12
+
+### Contenus pédagogiques (`CC BY-SA 4.0`)
+- **Manifeste Éduscol (`curriculum/sources/bo_manifest.yaml`) — Clarification normative pour Mathématiques Cycle 4 (`BO n° 10 du 5 mars 2026`)** : retrait du BO 2020 de l'entrée `cycle-4/mathematiques` afin de supprimer toute ambiguïté normative avec la réforme annualisée du 5 mars 2026 (qui remplace intégralement le programme de 2020 ; le guide complémentaire Éduscol 2026 `/media/126080/download?attachment` restant protégé par WAF `HTTP 403` pour les clients automatisés).
+- **Mathématiques Cycle 4 (`curriculum/cycle-4/mathematiques.yaml`, `29` → `45` thèmes strictement annualisés : `16` en 5ème, `15` en 4ème, `14` en 3ème)** : suite à un audit contradictoire indépendant sur les 20 pages et 48 tableaux du BO n° 10 du 5 mars 2026 (`61/61` énoncés couverts, `0` alerte `osarai audit-curriculum`), scission des `12` fusions critiques et `3` fusions modérées pour calibrer chaque thème à la taille d'un contrôle (séparation Statistiques vs Probabilités sur les 3 niveaux, Opérations/priorités vs Divisibilité vs Carrés/cubes, Symétrie centrale vs Angles/parallélisme, Triangles vs Parallélogrammes, Proportionnalité vs Repérage/dépendance en 5e/4e, Puissances positives vs Racine carrée, Calcul littéral vs Équations, Pythagore/cercle circonscrit vs Droite des milieux, Puissances négatives/notation scientifique vs Équations \(x^2 = a\), Double distributivité/identités remarquables vs Équations produits/inéquations, Thalès vs Trigonométrie, Notion de fonction/fonction carré vs Fonctions linéaires/affines), correction du contresens « définition ponctuelle » de la translation (3e) et du reliquat BO 2020 sur les agrandissements/réductions (4e), intégration des automatismes et préambules omis (empilements de cubes/vues, angles de l'équerre, trapèze/pentagone/hexagone, puissances de 10 positives, repérage 3e, patrons de pyramides, partage par ratio/échelle, présentations trompeuses en statistiques et statut d'hypothèse de l'équiprobabilité), séparation des prolongements facultatifs et verrouillage complet des `scope_exclusions` (retraits BO 2026, limites Lycée et acquis Cycle 3).
+
+---
+
 ## [0.6.3] - 2026-12-11
 
 ### Contenus pédagogiques (`CC BY-SA 4.0`)

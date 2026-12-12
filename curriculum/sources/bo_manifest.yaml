@@ -180,8 +180,3 @@ subjects:
         doc_type: "programme"
         publication_date: 2026-03-05
         sha256: e20a05da6c68a08c4487fc63a3345c902f5249b4bf6e950765bfb9c2da0aadb9
-      - title: "Programme d'enseignement du cycle des approfondissements (cycle 4) — BO n° 31 du 30 juillet 2020"
-        url: "https://eduscol.education.gouv.fr/sites/default/files/document/programme-d-enseignement-du-cycle-4-67722.pdf"
-        doc_type: "programme"
-        publication_date: 2020-07-30
-        sha256: de42e9816d7d012fd5d6b3349171cf43dd038c1e50fa0fe9e664bcc8521194b9
