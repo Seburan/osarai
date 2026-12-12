@@ -328,7 +328,7 @@ themes:
       - "Normes réglementaires détaillées du bâtiment et ingénierie des chaînes d'énergie d'objets techniques (programme de Technologie Cycle 4)."
 
   # ===========================================================================
-  # MACRO-THÈME 4 — DES SIGNAUX POUR OBSERVER ET COMMUNIQUER (3 thèmes)
+  # MACRO-THÈME 4 — DES SIGNAUX POUR OBSERVER ET COMMUNIQUER (4 thèmes)
   # ===========================================================================
 
   - theme_slug: "lumiere-propagation-rectiligne-ombres-et-eclipses"
@@ -354,20 +354,31 @@ themes:
       - "Connaître l'ordre de grandeur de la vitesse de propagation du son dans l'air (environ 340 m/s) et la comparer à sa vitesse dans d'autres milieux ainsi qu'à la vitesse de la lumière."
       - "Relier la distance parcourue par un signal sonore (ou lumineux) à sa durée de propagation (aller simple ou aller-retour) pour déterminer une distance ou une durée dans des situations concrètes (orage/tonnerre, sonar, échographie, télémétrie laser)."
     scope_exclusions:
-      - "Notion de fréquence d'un signal périodique en hertz et domaines des sons audibles, infrasons et ultrasons (réservés à la classe de 3ème)."
+      - "Notion de fréquence (hauteur en hertz), domaines des sons audibles, infrasons et ultrasons, niveau sonore en décibels et risques auditifs (traités dans le thème dédié caracteristiques-des-signaux-sonores-et-risques-auditifs)."
       - "Longueur d'onde, équation d'onde acoustique et effet Doppler (programme de Lycée)."
       - "Anatomie de l'oreille interne et physiologie de la transmission nerveuse auditive (programme de SVT Cycle 4)."
 
-  - theme_slug: "frequence-ondes-et-transmission-d-information"
-    title: "Fréquence des sons, rayonnements et transmission d'information"
+  - theme_slug: "caracteristiques-des-signaux-sonores-et-risques-auditifs"
+    title: "Hauteur, fréquence, niveau sonore et risques auditifs"
+    macro_theme_bo: "Des signaux pour observer et communiquer"
+    reperes_levels: ["5eme", "4eme", "3eme"]
+    attendus_bo:
+      - "Caractériser la hauteur d'un son (grave ou aigu) par sa fréquence exprimée en hertz (nombre de vibrations ou motifs élémentaires par seconde, sans exiger la relation f = 1/T)."
+      - "Distinguer les trois domaines fréquentiels par rapport à l'oreille humaine — infrasons (< 20 Hz), sons audibles (20 Hz à 20 kHz) et ultrasons (> 20 kHz) — en lien avec des exemples naturels (communication animale, écholocalisation) et des dispositifs techniques (sonar, échographie, radars de recul)."
+      - "Distinguer hauteur (fréquence en hertz) et intensité ou niveau sonore (exprimé en décibels et mesuré au sonomètre), situer des ordres de grandeur sur l'échelle des décibels (seuil d'audibilité, seuil de danger vers 80-85 dB, seuil de douleur vers 120 dB) et relier niveau sonore et durée d'exposition aux risques auditifs (acouphènes, perte auditive irréversible) ainsi qu'aux moyens de protection."
+    scope_exclusions:
+      - "Exploitation exigible de la relation inverse entre fréquence et période (f = 1/T), décomposition spectrale en fondamental et harmoniques et formule logarithmique du niveau d'intensité sonore en décibels (programme de Lycée)."
+      - "Longueur d'onde, effet Doppler, diffraction et équation d'onde acoustique (programme de Lycée)."
+      - "Anatomie détaillée de l'oreille interne (osselets, cochlée) et physiologie du traitement cérébral du signal nerveux auditif (programme de SVT Cycle 4)."
+
+  - theme_slug: "rayonnements-et-transmission-d-information"
+    title: "Rayonnements, signaux et chaînes de transmission d'information"
     macro_theme_bo: "Des signaux pour observer et communiquer"
     reperes_levels: ["3eme"]
     attendus_bo:
-      - "Caractériser un signal sonore par sa fréquence exprimée en hertz (nombre de vibrations ou motifs élémentaires par seconde), distinguer les domaines des sons audibles par l'être humain (20 Hz à 20 kHz), des infrasons et des ultrasons, et relier niveau sonore et durée d'exposition aux risques auditifs et aux moyens de protection."
       - "Caractériser et comparer différents types de signaux et de rayonnements (sonores, lumière visible, infrarouges, ondes radio, rayons X) ainsi que leurs propriétés de propagation dans des dispositifs d'observation, d'imagerie ou de communication."
       - "Décrire une chaîne simple de transmission d'information (émetteur, signal porté par un milieu ou canal de propagation, récepteur), distinguer un signal et une information analogiques d'une information binaire simple (acquis du Cycle 3) et montrer comment l'exploitation d'un signal permet d'en extraire de l'information."
     scope_exclusions:
-      - "Exploitation exigible de la relation inverse entre fréquence et période (f = 1/T), décomposition spectrale en fondamental et harmoniques et formule logarithmique du niveau d'intensité sonore en décibels (programme de Lycée)."
       - "Mémorisation des valeurs numériques de fréquences des différents rayonnements électromagnétiques (explicitement non exigible au Cycle 4 selon Éduscol), longueur d'onde, diffraction, interférences et énergie des photons (programme de Lycée)."
       - "Chaînes d'information numériques techniques (codage binaire/ASCII, microcontrôleurs, capteurs et actionneurs programmables, protocoles réseaux IP/Wi-Fi/Bluetooth — programme de Technologie Cycle 4)."
-      - "Physiologie détaillée de l'audition et traitement cérébral du signal nerveux (programme de SVT Cycle 4)."
+      - "Caractéristiques acoustiques des signaux sonores et risques auditifs (traités dans le thème dédié caracteristiques-des-signaux-sonores-et-risques-auditifs)."

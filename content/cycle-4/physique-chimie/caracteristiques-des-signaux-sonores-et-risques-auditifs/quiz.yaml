@@ -1,0 +1,368 @@
+schema_version: 1
+questions:
+  # ===========================================================================
+  # Concept 1 : hauteur-et-frequence-en-hertz (5eme) — 4 QCM
+  # ===========================================================================
+  - id: c4-pc-caracteristiques-des-signaux-sonores-et-risques-auditifs-q0001
+    concept_id: "hauteur-et-frequence-en-hertz"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Quelle grandeur physique détermine si un son est **grave** ou **aigu** (sa hauteur), et dans quelle unité s'exprime-t-elle ?"
+    choices:
+      - "La fréquence, exprimée en hertz (\\(\\text{Hz}\\))."
+      - "Le niveau sonore, exprimé en décibels (\\(\\text{dB}\\))."
+      - "La vitesse de propagation, exprimée en mètres par seconde (\\(\\text{m/s}\\))."
+      - "La durée d'écoute, exprimée en secondes (\\(\\text{s}\\))."
+    answer_index: 0
+    explanation: "La hauteur d'un son (grave ou aigu) dépend de sa fréquence, exprimée en hertz (Hz), qui correspond au nombre de vibrations par seconde."
+
+  - id: c4-pc-caracteristiques-des-signaux-sonores-et-risques-auditifs-q0002
+    concept_id: "hauteur-et-frequence-en-hertz"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "On compare deux notes de musique : la note A a une fréquence de \\(220\\,\\text{Hz}\\) et la note B a une fréquence de \\(880\\,\\text{Hz}\\). Quelle affirmation est exacte ?"
+    choices:
+      - "La note A est plus aiguë que la note B."
+      - "Les deux notes ont exactement la même hauteur, seule leur intensité diffère."
+      - "La note B est plus aiguë que la note A."
+      - "La note B se propage quatre fois plus vite dans l'air que la note A."
+    answer_index: 2
+    explanation: "Plus la fréquence d'un son est élevée, plus ce son est aigu : 880 Hz est donc plus aigu que 220 Hz (qui est plus grave)."
+
+  - id: c4-pc-caracteristiques-des-signaux-sonores-et-risques-auditifs-q0003
+    concept_id: "hauteur-et-frequence-en-hertz"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Une corde de guitare vibre **\\(110\\) fois par seconde**. Quelle est la fréquence du signal sonore produit ?"
+    choices:
+      - "\\(110\\,\\text{dB}\\)."
+      - "\\(110\\,\\text{Hz}\\)."
+      - "\\(110\\,\\text{kHz}\\)."
+      - "\\(110\\,\\text{m/s}\\)."
+    answer_index: 1
+    explanation: "Par définition, 1 hertz correspond à 1 vibration par seconde : 110 vibrations par seconde équivalent donc à une fréquence de 110 Hz."
+
+  - id: c4-pc-caracteristiques-des-signaux-sonores-et-risques-auditifs-q0004
+    concept_id: "hauteur-et-frequence-en-hertz"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Quelle égalité de conversion entre hertz (\\(\\text{Hz}\\)) et kilohertz (\\(\\text{kHz}\\)) est correcte ?"
+    choices:
+      - "\\(3{,}5\\,\\text{kHz} = 35\\,\\text{Hz}\\)."
+      - "\\(3{,}5\\,\\text{kHz} = 350\\,\\text{Hz}\\)."
+      - "\\(3{,}5\\,\\text{kHz} = 35\\,000\\,\\text{Hz}\\)."
+      - "\\(3{,}5\\,\\text{kHz} = 3\\,500\\,\\text{Hz}\\)."
+    answer_index: 3
+    explanation: "Le préfixe kilo signifie mille (1 kHz = 1 000 Hz) : ainsi 3,5 kHz = 3,5 × 1 000 = 3 500 Hz."
+
+  # ===========================================================================
+  # Concept 2 : domaines-audibles-infrasons-ultrasons (5eme) — 4 QCM
+  # ===========================================================================
+  - id: c4-pc-caracteristiques-des-signaux-sonores-et-risques-auditifs-q0005
+    concept_id: "domaines-audibles-infrasons-ultrasons"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Quel est l'intervalle moyen des fréquences **audibles par l'être humain** ?"
+    choices:
+      - "De \\(0\\,\\text{Hz}\\) à \\(120\\,\\text{Hz}\\)."
+      - "De \\(20\\,\\text{Hz}\\) à \\(20\\,\\text{kHz}\\)."
+      - "De \\(200\\,\\text{Hz}\\) à \\(2\\,000\\,\\text{Hz}\\)."
+      - "De \\(20\\,\\text{kHz}\\) à \\(200\\,\\text{kHz}\\)."
+    answer_index: 1
+    explanation: "L'oreille humaine perçoit en moyenne les sons compris entre 20 Hz (sons très graves) et 20 000 Hz, soit 20 kHz (sons très aigus)."
+
+  - id: c4-pc-caracteristiques-des-signaux-sonores-et-risques-auditifs-q0006
+    concept_id: "domaines-audibles-infrasons-ultrasons"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Un générateur produit un signal sonore de fréquence **\\(15\\,\\text{Hz}\\)**. Dans quel domaine se situe-t-il ?"
+    choices:
+      - "Les sons audibles très aigus."
+      - "Les sons audibles médiums."
+      - "Les ultrasons."
+      - "Les infrasons."
+    answer_index: 3
+    explanation: "Comme 15 Hz est strictement inférieur à 20 Hz, ce signal appartient au domaine des infrasons (inaudibles par l'oreille humaine)."
+
+  - id: c4-pc-caracteristiques-des-signaux-sonores-et-risques-auditifs-q0007
+    concept_id: "domaines-audibles-infrasons-ultrasons"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Parmi les quatre signaux sonores ci-dessous, lequel est un **ultrason** ?"
+    choices:
+      - "Un signal de fréquence \\(32\\,\\text{kHz}\\)."
+      - "Un signal de fréquence \\(32\\,\\text{Hz}\\)."
+      - "Un signal de fréquence \\(3\\,200\\,\\text{Hz}\\)."
+      - "Un signal de niveau sonore \\(110\\,\\text{dB}\\)."
+    answer_index: 0
+    explanation: "Un ultrason a une fréquence supérieure à 20 kHz (20 000 Hz) : 32 kHz = 32 000 Hz est bien un ultrason. Les décibels mesurent le niveau sonore, pas le domaine fréquentiel."
+
+  - id: c4-pc-caracteristiques-des-signaux-sonores-et-risques-auditifs-q0008
+    concept_id: "domaines-audibles-infrasons-ultrasons"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "En vieillissant (ou après des expositions prolongées à des bruits trop forts), quelle modification de la plage de fréquences audibles observe-t-on le plus souvent chez l'humain ?"
+    choices:
+      - "On commence à percevoir les ultrasons au-delà de \\(20\\,\\text{kHz}\\)."
+      - "On perd uniquement la perception des sons graves inférieurs à \\(100\\,\\text{Hz}\\)."
+      - "La limite supérieure diminue : on entend moins bien les hautes fréquences (sons aigus)."
+      - "La plage de fréquences audibles reste strictement inchangée toute la vie."
+    answer_index: 2
+    explanation: "Avec l'âge ou les traumatismes sonores, la borne supérieure (environ 20 kHz chez l'enfant) baisse progressivement vers 10–15 kHz : les sons les plus aigus disparaissent en premier."
+
+  # ===========================================================================
+  # Concept 3 : intensite-niveau-sonore-decibels (5eme) — 4 QCM
+  # ===========================================================================
+  - id: c4-pc-caracteristiques-des-signaux-sonores-et-risques-auditifs-q0009
+    concept_id: "intensite-niveau-sonore-decibels"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Quel appareil permet de mesurer le **niveau sonore** d'une salle de classe ou d'un concert en décibels (\\(\\text{dB}\\)) ?"
+    choices:
+      - "Un thermomètre."
+      - "Un chronomètre."
+      - "Un sonomètre."
+      - "Un dynamomètre."
+    answer_index: 2
+    explanation: "Le sonomètre est l'instrument de mesure qui indique directement le niveau sonore d'un environnement en décibels (dB)."
+
+  - id: c4-pc-caracteristiques-des-signaux-sonores-et-risques-auditifs-q0010
+    concept_id: "intensite-niveau-sonore-decibels"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Sur cette échelle des niveaux sonores en \\(\\text{dB}\\), à quoi correspond le repère masqué par **`?`** tout en bas, au niveau de \\(0\\,\\text{dB}\\) ?"
+    choices:
+      - "Le seuil de l'audition (plus faible son perceptible par une oreille saine)."
+      - "Le seuil de danger imposant le port d'un casque antibruit."
+      - "Le niveau sonore moyen d'une salle de concert symphonique."
+      - "La limite entre les infrasons et les ultrasons."
+    answer_index: 0
+    explanation: "0 dB marque le seuil de l'audition (seuil d'audibilité), c'est-à-dire la plus petite intensité sonore perceptible par une oreille humaine en bonne santé."
+    asset_id: "echelle-decibels"
+    asset_role: "front_occluded"
+    occlusions:
+      - id: "q-occ-db-seuil-audition"
+        x: 13.0
+        y: 92.8
+        w: 28.0
+        h: 3.4
+        role: "target"
+        badge: "?"
+
+  - id: c4-pc-caracteristiques-des-signaux-sonores-et-risques-auditifs-q0011
+    concept_id: "intensite-niveau-sonore-decibels"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Quelle proposition compare correctement un **marteau-piqueur grave et très fort** (\\(150\\,\\text{Hz}\\), \\(110\\,\\text{dB}\\)) à un **chuchotement aigu et faible** (\\(3\\,000\\,\\text{Hz}\\), \\(30\\,\\text{dB}\\)) ?"
+    choices:
+      - "Le marteau-piqueur est plus aigu car son niveau en décibels est plus élevé."
+      - "Le chuchotement est plus fort car sa fréquence en hertz est plus grande."
+      - "Les deux sons ont la même hauteur puisqu'ils se propagent tous deux dans l'air."
+      - "Le marteau-piqueur est plus fort (\\(110\\,\\text{dB}\\)) mais plus grave (\\(150\\,\\text{Hz}\\)) que le chuchotement."
+    answer_index: 3
+    explanation: "La hauteur dépend uniquement de la fréquence (150 Hz est plus grave que 3 000 Hz) et l'intensité dépend du niveau en décibels (110 dB est bien plus fort que 30 dB)."
+
+  - id: c4-pc-caracteristiques-des-signaux-sonores-et-risques-auditifs-q0012
+    concept_id: "intensite-niveau-sonore-decibels"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Quel ordre de grandeur correspond le mieux au niveau sonore d'une **conversation courante** dans une pièce calme ?"
+    choices:
+      - "Environ \\(25\\text{–}30\\,\\text{dB}\\)."
+      - "Environ \\(55\\text{–}60\\,\\text{dB}\\)."
+      - "Environ \\(85\\text{–}90\\,\\text{dB}\\)."
+      - "Environ \\(120\\,\\text{dB}\\)."
+    answer_index: 1
+    explanation: "Une conversation courante se situe autour de 55 à 60 dB (entre un chuchotement vers 30 dB et le seuil de danger vers 80–85 dB)."
+
+  # ===========================================================================
+  # Concept 4 : risques-auditifs-et-protection (5eme) — 5 QCM
+  # ===========================================================================
+  - id: c4-pc-caracteristiques-des-signaux-sonores-et-risques-auditifs-q0013
+    concept_id: "risques-auditifs-et-protection"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "À partir de quel niveau sonore (en \\(\\text{dB}\\)) considère-t-on que le **seuil de risque auditif** (danger) est atteint en cas d'exposition prolongée ?"
+    choices:
+      - "Dès \\(20\\,\\text{dB}\\)."
+      - "Dès \\(50\\,\\text{dB}\\)."
+      - "Uniquement au-delà de \\(140\\,\\text{dB}\\)."
+      - "Dès \\(80\\text{–}85\\,\\text{dB}\\)."
+    answer_index: 3
+    explanation: "Le seuil de risque auditif (danger/vigilance) commence dès 80 à 85 dB lors d'une exposition prolongée, bien avant le seuil de douleur qui se situe vers 120 dB."
+
+  - id: c4-pc-caracteristiques-des-signaux-sonores-et-risques-auditifs-q0014
+    concept_id: "risques-auditifs-et-protection"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Dans un concert où le niveau sonore atteint \\(100\\,\\text{dB}\\), quel comportement limite le mieux les **risques auditifs** ?"
+    choices:
+      - "Se coller juste devant les enceintes pour éviter les réverbérations."
+      - "Porter des bouchons d'oreilles, s'éloigner des enceintes et faire des pauses au calme."
+      - "Attendre de ressentir une douleur vive avant de sortir de la salle."
+      - "Écouter ensuite de la musique fort au casque pour habituer son oreille."
+    answer_index: 1
+    explanation: "Les bouchons d'oreilles atténuent le niveau sonore reçu, l'éloignement des enceintes diminue l'intensité et les pauses au calme réduisent la durée d'exposition et les risques auditifs."
+    asset_id: "pictogramme-protection-auditive"
+    asset_role: "explanation_reference"
+
+  - id: c4-pc-caracteristiques-des-signaux-sonores-et-risques-auditifs-q0015
+    concept_id: "risques-auditifs-et-protection"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Parmi les conséquences liées aux **risques auditifs**, qu'appelle-t-on des **acouphènes**, pouvant apparaître après un concert trop fort ou une écoute prolongée au casque ?"
+    choices:
+      - "Des signaux sonores de fréquence inférieure à \\(20\\,\\text{Hz}\\)."
+      - "Des appareils portatifs servant à mesurer la fréquence d'un son."
+      - "Des sifflements ou bourdonnements entendus dans les oreilles sans bruit extérieur."
+      - "Des protections auditives moulées utilisées dans les ateliers bruyants."
+    answer_index: 2
+    explanation: "Les acouphènes sont des sifflements ou bourdonnements perçus sans source extérieure ; après un traumatisme sonore, ces atteintes auditives peuvent devenir permanentes."
+
+  - id: c4-pc-caracteristiques-des-signaux-sonores-et-risques-auditifs-q0016
+    concept_id: "risques-auditifs-et-protection"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Deux élèves écoutent de la musique au casque : Léa écoute à \\(88\\,\\text{dB}\\) pendant \\(3\\,\\text{h}\\) chaque jour et Noé écoute à \\(60\\,\\text{dB}\\) pendant \\(1\\,\\text{h}\\). Qui s'expose à un **risque auditif** réel, et pourquoi ?"
+    choices:
+      - "Léa, car elle cumule un niveau sonore dangereux (\\(88\\,\\text{dB}\\)) et une longue durée d'exposition, pouvant causer une perte auditive irréversible."
+      - "Aucun des deux, car aucun n'atteint le seuil de douleur de \\(120\\,\\text{dB}\\) et l'audition guérit toujours complètement au repos."
+      - "Noé, car une écoute à \\(60\\,\\text{dB}\\) pendant une heure dépasse déjà le seuil de traumatisme sonore aigu."
+      - "Les deux au même degré, car le niveau sonore n'a pas d'influence tant que l'on écoute moins de quatre heures."
+    answer_index: 0
+    explanation: "Un risque auditif dépend du couple niveau sonore × durée d'exposition : à 88 dB plusieurs heures par jour, l'audition de Léa subit des atteintes cumulatives sans douleur immédiate."
+
+  - id: c4-pc-caracteristiques-des-signaux-sonores-et-risques-auditifs-q0025
+    concept_id: "risques-auditifs-et-protection"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Dans un atelier bruyant où un panneau bleu affiche un casque antibruit, que doivent faire les personnes présentes face aux **risques auditifs** ?"
+    choices:
+      - "Parler plus fort pour couvrir le bruit ambiant des machines."
+      - "Mettre des écouteurs de musique afin de masquer le bruit de l'atelier."
+      - "Porter obligatoirement une protection auditive (casque antibruit ou bouchons d'oreilles)."
+      - "Ne se protéger les oreilles qu'à partir du moment où le bruit fait mal."
+    answer_index: 2
+    explanation: "Le pictogramme rond bleu d'obligation impose le port de protections auditives adaptées (casque antibruit ou bouchons) pour réduire les risques auditifs dès que le seuil de 80–85 dB est dépassé."
+    asset_id: "pictogramme-protection-auditive"
+    asset_role: "explanation_reference"
+
+  # ===========================================================================
+  # Concept 5 : applications-infrasons-et-ultrasons (4eme) — 4 QCM
+  # ===========================================================================
+  - id: c4-pc-caracteristiques-des-signaux-sonores-et-risques-auditifs-q0017
+    concept_id: "applications-infrasons-et-ultrasons"
+    reperes_level: "4eme"
+    difficulty: "facile"
+    question: "Sur ce graphique des plages d'audition animales, quel mammifère marin masqué par **`?`** en bas à gauche perçoit des **ultrasons** jusqu'à \\(150\\,\\text{kHz}\\) ?"
+    choices:
+      - "Le grand dauphin."
+      - "Le phoque commun."
+      - "Le morse."
+      - "Le lamantin."
+    answer_index: 0
+    explanation: "Le grand dauphin (tout en bas avec le marsouin) perçoit des fréquences jusqu'à 150 kHz, bien dans le domaine des ultrasons (> 20 kHz), qu'il utilise pour l'écholocalisation."
+    asset_id: "domaines-frequences-audition"
+    asset_role: "front_occluded"
+    occlusions:
+      - id: "q-occ-freq-dauphin"
+        x: 0.0
+        y: 88.4
+        w: 17.5
+        h: 3.2
+        role: "target"
+        badge: "?"
+
+  - id: c4-pc-caracteristiques-des-signaux-sonores-et-risques-auditifs-q0018
+    concept_id: "applications-infrasons-et-ultrasons"
+    reperes_level: "4eme"
+    difficulty: "facile"
+    question: "Quel domaine sonore est exploité par une **échographie médicale**, un **sonar sous-marin** et le **radar de recul** d'une voiture ?"
+    choices:
+      - "Les infrasons (\\(< 20\\,\\text{Hz}\\))."
+      - "Uniquement les sons graves audibles (\\(50\\,\\text{Hz}\\))."
+      - "Les ultrasons (\\(> 20\\,\\text{kHz}\\))."
+      - "Les rayons X."
+    answer_index: 2
+    explanation: "L'échographie médicale, le sonar et les radars de recul utilisent des ultrasons (> 20 kHz), inaudibles par l'oreille humaine et capables de se réfléchir sur les obstacles ou les organes."
+
+  - id: c4-pc-caracteristiques-des-signaux-sonores-et-risques-auditifs-q0019
+    concept_id: "applications-infrasons-et-ultrasons"
+    reperes_level: "4eme"
+    difficulty: "moyen"
+    question: "Un éléphant communique avec un autre troupeau distant de plusieurs kilomètres grâce à des signaux de fréquence \\(14\\,\\text{Hz}\\). Quelle affirmation est correcte ?"
+    choices:
+      - "Il utilise des ultrasons que l'humain entend comme un sifflement aigu."
+      - "Il utilise des infrasons (\\(< 20\\,\\text{Hz}\\)), inaudibles pour l'oreille humaine."
+      - "Il utilise un signal lumineux qui se propage dans le vide."
+      - "Il utilise un son audible de hauteur moyenne équivalente à la voix humaine."
+    answer_index: 1
+    explanation: "14 Hz est inférieur à 20 Hz : il s'agit d'infrasons, qui s'atténuent peu dans l'air et permettent aux éléphants de communiquer à grande distance."
+
+  - id: c4-pc-caracteristiques-des-signaux-sonores-et-risques-auditifs-q0020
+    concept_id: "applications-infrasons-et-ultrasons"
+    reperes_level: "4eme"
+    difficulty: "difficile"
+    question: "Pourquoi une chauve-souris qui chasse la nuit par **écholocalisation** émet-elle des signaux de \\(50\\,\\text{kHz}\\) plutôt que des sons de \\(500\\,\\text{Hz}\\) ?"
+    choices:
+      - "Parce que les signaux de \\(50\\,\\text{kHz}\\) se propagent dans le vide sans air."
+      - "Parce que les signaux de \\(50\\,\\text{kHz}\\) voyagent à la vitesse de la lumière."
+      - "Parce que les signaux de \\(50\\,\\text{kHz}\\) sont des infrasons très graves."
+      - "Parce que ces ultrasons (\\(> 20\\,\\text{kHz}\\)) repèrent finement de petites proies par écho."
+    answer_index: 3
+    explanation: "50 kHz (50 000 Hz) appartient au domaine des ultrasons ; l'audition des chauves-souris s'étend au-delà de 100 kHz, leur permettant de détecter finement l'écho renvoyé par de petites proies."
+
+  # ===========================================================================
+  # Concept 6 : analyse-signal-et-prevention-approfondie (3eme) — 4 QCM
+  # ===========================================================================
+  - id: c4-pc-caracteristiques-des-signaux-sonores-et-risques-auditifs-q0021
+    concept_id: "analyse-signal-et-prevention-approfondie"
+    reperes_level: "3eme"
+    difficulty: "facile"
+    question: "Un capteur enregistre un signal sonore périodique présentant **\\(20\\) motifs élémentaires** identiques pendant une durée de **\\(0{,}1\\,\\text{s}\\)**. Quelle est sa fréquence ?"
+    choices:
+      - "\\(2\\,\\text{Hz}\\)."
+      - "\\(200\\,\\text{Hz}\\)."
+      - "\\(20\\,\\text{Hz}\\)."
+      - "\\(2\\,000\\,\\text{Hz}\\)."
+    answer_index: 1
+    explanation: "En 1 s (dix fois plus longtemps qu'en 0,1 s), le signal effectue 20 × 10 = 200 motifs élémentaires : sa fréquence est donc de 200 Hz."
+
+  - id: c4-pc-caracteristiques-des-signaux-sonores-et-risques-auditifs-q0022
+    concept_id: "analyse-signal-et-prevention-approfondie"
+    reperes_level: "3eme"
+    difficulty: "moyen"
+    question: "Deux enceintes identiques émettent chacune un niveau sonore de **\\(80\\,\\text{dB}\\)** au même endroit. Quel est le niveau sonore total lorsqu'elles fonctionnent simultanément ?"
+    choices:
+      - "\\(160\\,\\text{dB}\\), car les décibels s'additionnent directement."
+      - "\\(80\\,\\text{dB}\\), car deux sources identiques ne changent pas le niveau sonore."
+      - "\\(40\\,\\text{dB}\\), car les deux sons s'annulent mutuellement."
+      - "Environ \\(83\\,\\text{dB}\\), car doubler la source ajoute environ \\(+3\\,\\text{dB}\\)."
+    answer_index: 3
+    explanation: "L'échelle des décibels n'est pas proportionnelle : doubler une source sonore ajoute environ +3 dB (80 + 3 = 83 dB), et non pas le double en décibels."
+
+  - id: c4-pc-caracteristiques-des-signaux-sonores-et-risques-auditifs-q0023
+    concept_id: "analyse-signal-et-prevention-approfondie"
+    reperes_level: "3eme"
+    difficulty: "moyen"
+    question: "Pour éviter tout **risque auditif**, une exposition sans risque dure au maximum \\(8\\,\\text{h}\\) à \\(80\\,\\text{dB}\\) et cette durée est **divisée par \\(2\\)** à chaque augmentation de \\(+3\\,\\text{dB}\\). Quelle est la durée maximale tolérable à **\\(86\\,\\text{dB}\\)** ?"
+    choices:
+      - "\\(2\\,\\text{h}\\)."
+      - "\\(4\\,\\text{h}\\)."
+      - "\\(6\\,\\text{h}\\)."
+      - "\\(16\\,\\text{h}\\)."
+    answer_index: 0
+    explanation: "De 80 dB à 86 dB, on augmente de deux paliers de +3 dB (+6 dB au total) : la durée est divisée par 2 (4 h à 83 dB) puis encore par 2 (2 h à 86 dB)."
+
+  - id: c4-pc-caracteristiques-des-signaux-sonores-et-risques-auditifs-q0024
+    concept_id: "analyse-signal-et-prevention-approfondie"
+    reperes_level: "3eme"
+    difficulty: "difficile"
+    question: "On compare deux enregistrements de même durée : le signal 1 compte \\(6\\) motifs de petite amplitude et le signal 2 compte \\(6\\) motifs de grande amplitude. Que peut-on dire de ces deux sons ?"
+    choices:
+      - "Le signal 2 est plus aigu que le signal 1, mais de même niveau sonore."
+      - "Le signal 1 est plus grave et plus fort que le signal 2."
+      - "Ils ont la même hauteur (même fréquence), mais le signal 2 est plus fort (niveau sonore plus élevé)."
+      - "Le signal 2 est forcément un ultrason inaudible."
+    answer_index: 2
+    explanation: "Le même nombre de motifs sur une même durée signifie la même fréquence (même hauteur) ; l'amplitude plus grande du signal 2 traduit un son plus fort (plus de décibels)."

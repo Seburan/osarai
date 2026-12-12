@@ -1,0 +1,34 @@
+schema_version: 1
+resources:
+  - title: "Bruit et risques auditifs — C'est pas sorcier"
+    url: "https://www.youtube.com/watch?v=IlhJcfKNk3I"
+    source_domain: "youtube.com"
+    type: "video"
+    channel_url: "https://www.youtube.com/@Cestpassorcierofficiel"
+    last_verified_at: 2026-12-12
+  - title: "Coulisses d'un concert : faites parler les décibels — C'est pas sorcier"
+    url: "https://www.youtube.com/watch?v=5QM7HEPQ5uY"
+    source_domain: "youtube.com"
+    type: "video"
+    channel_url: "https://www.youtube.com/@Cestpassorcierofficiel"
+    last_verified_at: 2026-12-12
+  - title: "Fréquence — Encyclopédie Vikidia (8-13 ans)"
+    url: "https://fr.vikidia.org/wiki/Fr%C3%A9quence"
+    source_domain: "fr.vikidia.org"
+    type: "article"
+    last_verified_at: 2026-12-12
+  - title: "Son (infrasons, ultrasons, décibels et dangers) — Encyclopédie Vikidia (8-13 ans)"
+    url: "https://fr.vikidia.org/wiki/Son"
+    source_domain: "fr.vikidia.org"
+    type: "article"
+    last_verified_at: 2026-12-12
+  - title: "Décibel (bruit) — Encyclopédie Wikipédia"
+    url: "https://fr.wikipedia.org/wiki/D%C3%A9cibel_(bruit)"
+    source_domain: "fr.wikipedia.org"
+    type: "article"
+    last_verified_at: 2026-12-12
+  - title: "Protection auditive — Encyclopédie Wikipédia"
+    url: "https://fr.wikipedia.org/wiki/Protection_auditive"
+    source_domain: "fr.wikipedia.org"
+    type: "article"
+    last_verified_at: 2026-12-12

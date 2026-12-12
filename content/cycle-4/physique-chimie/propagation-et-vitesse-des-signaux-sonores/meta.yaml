@@ -8,10 +8,10 @@ reperes_levels:
   - "5eme"
   - "4eme"
 scope_exclusions:
-  - "Notion de fréquence d'un signal périodique en hertz et domaines des sons audibles, infrasons et ultrasons (réservés à la classe de 3ème)."
+  - "Notion de fréquence (hauteur en hertz), domaines des sons audibles, infrasons et ultrasons, niveau sonore en décibels et risques auditifs (traités dans le thème dédié caracteristiques-des-signaux-sonores-et-risques-auditifs)."
   - "Longueur d'onde, équation d'onde acoustique et effet Doppler (programme de Lycée)."
   - "Anatomie de l'oreille interne et physiologie de la transmission nerveuse auditive (programme de SVT Cycle 4)."
-curriculum_sha256: "aa72230f69531a69de671279d70faacb442a08c7ae5ae742388b47813ba93e8a"
+curriculum_sha256: "4919ebaa9c894d7638bc5fa1c9e5e2387ff1ff2056427810abd5b2cad3df252f"
 qa_status: "hitl_verified"
 key_concepts:
   - concept_id: "emission-et-propagation-dans-la-matiere"

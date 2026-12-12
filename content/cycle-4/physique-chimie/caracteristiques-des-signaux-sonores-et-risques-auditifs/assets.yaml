@@ -1,0 +1,44 @@
+schema_version: 1
+assets:
+  - asset_id: echelle-decibels
+    filename: c4-pc-caracteristiques-des-signaux-sonores-et-risques-auditifs--echelle-decibels.webp
+    width: 392
+    height: 621
+    sha256: 57e6639c4176e80c7265fa93751e12bf4b9ceddda394a814595a436faf9523c5
+    commons_title: File:Sound levels.png
+    source_url: https://commons.wikimedia.org/wiki/File:Sound_levels.png
+    license_spdx: CC-BY-SA-3.0
+    license_url: https://creativecommons.org/licenses/by-sa/3.0
+    author: PolBr
+    title: Sound levels
+    modifications_note: Rendu Wikimedia Commons (original 392 px) converti en WebP (qualité 85) sans modification éditoriale.
+    has_labels: true
+    hitl_verified: true
+  - asset_id: domaines-frequences-audition
+    filename: c4-pc-caracteristiques-des-signaux-sonores-et-risques-auditifs--domaines-frequences-audition.webp
+    width: 1280
+    height: 1024
+    sha256: 289c71b5a8d8ae960b1c016e58745cb346a4e98e2679d97c9f6e3399cbd72e40
+    commons_title: File:Animal hearing frequency range fr.svg
+    source_url: https://commons.wikimedia.org/wiki/File:Animal_hearing_frequency_range_fr.svg
+    license_spdx: CC-BY-SA-3.0
+    license_url: https://creativecommons.org/licenses/by-sa/3.0
+    author: Cmglee
+    title: Animal hearing frequency range fr
+    modifications_note: Rendu Wikimedia Commons (SVG langfr 1280 px) converti en WebP (qualité 65) sans modification éditoriale.
+    has_labels: true
+    hitl_verified: true
+  - asset_id: pictogramme-protection-auditive
+    filename: c4-pc-caracteristiques-des-signaux-sonores-et-risques-auditifs--pictogramme-protection-auditive.webp
+    width: 1280
+    height: 1280
+    sha256: b4ef29162694714926f4b224ca3130316b5e60572500689a1ba7c266d333198f
+    commons_title: File:ISO 7010 M003.svg
+    source_url: https://commons.wikimedia.org/wiki/File:ISO_7010_M003.svg
+    license_spdx: CC-PDM-1.0
+    license_url: https://creativecommons.org/publicdomain/mark/1.0/
+    author: ISO
+    title: ISO 7010 M003
+    modifications_note: Rendu Wikimedia Commons (SVG langfr 1280 px) converti en WebP (qualité 85) sans modification éditoriale.
+    has_labels: false
+    hitl_verified: true

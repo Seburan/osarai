@@ -9,6 +9,14 @@ Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) 
 
 ---
 
+## [0.6.6] - 2026-12-12
+
+### Contenus pédagogiques (`CC BY-SA 4.0`)
+- **Physique-Chimie Cycle 4 (`curriculum/cycle-4/physique-chimie.yaml`, `23` → `24` thèmes) — Scission du thème signaux/fréquences et ouverture spiralaire `5ème / 4ème / 3ème`** : scission du thème non publié `frequence-ondes-et-transmission-d-information` en deux unités autonomes calibrées à la taille d'un contrôle (`caracteristiques-des-signaux-sonores-et-risques-auditifs` accessible dès la `5ème` jusqu'à la `3ème`, et `rayonnements-et-transmission-d-information` en `3ème`) avec maintien intégral de la couverture BO (`30/30` énoncés, `0` alerte `osarai audit-curriculum`) et resynchronisation du `curriculum_sha256` de `propagation-et-vitesse-des-signaux-sonores` sans modification de ses contenus ni identifiants.
+- **Physique-Chimie Cycle 4 (5ème / 4ème / 3ème) — Nouveau thème complet `caracteristiques-des-signaux-sonores-et-risques-auditifs` (Hauteur, fréquence, niveau sonore et risques auditifs)** : livraison en `schema_version: 2` d'un cours structuré avec approfondissements `4ème` et `3ème` (`6` notions clés couvrant `100 %` des `3 attendus_bo`, dont `4` notions / `17` cartes et `17` QCM immédiatement révisables dès la `5ème` : hauteur grave/aigu et fréquence en hertz, infrasons/sons audibles `20 Hz`–`20 kHz`/ultrasons, intensité/niveau sonore en décibels au sonomètre, seuils de danger `80–85 dB` et de douleur `120 dB`, acouphènes, perte auditive irréversible et moyens de protection), enrichi de `25` cartes mémoire (`4` à `5` par notion, dont `2` cartes visuelles occultées), `25` QCM (`4` à `5` par notion, dont `2` questions visuelles occultées), `3` illustrations Wikimedia Commons validées HITL (`echelle-decibels`, `domaines-frequences-audition`, `pictogramme-protection-auditive`) et `6` ressources externes vérifiées (`C'est pas sorcier`, `Vikidia FR`, `Wikipédia FR`), avec audit contradictoire sous voile d'ignorance.
+
+---
+
 ## [0.6.5] - 2026-12-12
 
 ### Contenus pédagogiques (`CC BY-SA 4.0`)

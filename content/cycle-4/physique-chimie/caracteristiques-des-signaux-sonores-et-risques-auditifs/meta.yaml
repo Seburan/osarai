@@ -1,0 +1,87 @@
+schema_version: 2
+cycle: "cycle-4"
+subject: "physique-chimie"
+subject_code: "pc"
+theme_slug: "caracteristiques-des-signaux-sonores-et-risques-auditifs"
+title: "Hauteur, fréquence, niveau sonore et risques auditifs"
+reperes_levels:
+  - "5eme"
+  - "4eme"
+  - "3eme"
+scope_exclusions:
+  - "Exploitation exigible de la relation inverse entre fréquence et période (f = 1/T), décomposition spectrale en fondamental et harmoniques et formule logarithmique du niveau d'intensité sonore en décibels (programme de Lycée)."
+  - "Longueur d'onde, effet Doppler, diffraction et équation d'onde acoustique (programme de Lycée)."
+  - "Anatomie détaillée de l'oreille interne (osselets, cochlée) et physiologie du traitement cérébral du signal nerveux auditif (programme de SVT Cycle 4)."
+curriculum_sha256: "bd2100cadc8f5ff7a4e499eefbd47eb98f5880795a9dce86fd187898aaf034ee"
+qa_status: "hitl_verified"
+key_concepts:
+  - concept_id: "hauteur-et-frequence-en-hertz"
+    label: "Hauteur d'un son (grave ou aigu) et fréquence exprimée en hertz (nombre de vibrations par seconde)"
+    reperes_level: "5eme"
+    attendus_indices: [1]
+  - concept_id: "domaines-audibles-infrasons-ultrasons"
+    label: "Domaines fréquentiels par rapport à l'oreille humaine : infrasons (< 20 Hz), sons audibles (20 Hz à 20 kHz) et ultrasons (> 20 kHz)"
+    reperes_level: "5eme"
+    attendus_indices: [2]
+  - concept_id: "intensite-niveau-sonore-decibels"
+    label: "Distinction hauteur (Hz) / intensité sonore (dB), mesure au sonomètre et échelle des décibels"
+    reperes_level: "5eme"
+    attendus_indices: [3]
+  - concept_id: "risques-auditifs-et-protection"
+    label: "Seuils de danger (80-85 dB) et de douleur (120 dB), durée d'exposition, effets irréversibles et moyens de protection"
+    reperes_level: "5eme"
+    attendus_indices: [3]
+  - concept_id: "applications-infrasons-et-ultrasons"
+    label: "Exemples naturels et techniques des infrasons et ultrasons (animaux, écholocalisation, sonar, échographie, radars de recul)"
+    reperes_level: "4eme"
+    attendus_indices: [2]
+  - concept_id: "analyse-signal-et-prevention-approfondie"
+    label: "Comptage de motifs élémentaires par seconde sur un signal périodique et prévention approfondie des risques auditifs"
+    reperes_level: "3eme"
+    attendus_indices: [1, 3]
+sources_used:
+  - title: Fréquence — Vikidia
+    url: https://fr.vikidia.org/wiki/Fr%C3%A9quence
+    source_domain: fr.vikidia.org
+    authors_or_history_url: https://fr.vikidia.org/wiki/Special:History/Fr%C3%A9quence
+    license_spdx: CC-BY-SA-3.0
+    license_url: https://creativecommons.org/licenses/by-sa/3.0/
+    revision_or_date: '2026060'
+  - title: Son — Vikidia
+    url: https://fr.vikidia.org/wiki/Son
+    source_domain: fr.vikidia.org
+    authors_or_history_url: https://fr.vikidia.org/wiki/Special:History/Son
+    license_spdx: CC-BY-SA-3.0
+    license_url: https://creativecommons.org/licenses/by-sa/3.0/
+    revision_or_date: '2441333'
+  - title: Sonar — Vikidia
+    url: https://fr.vikidia.org/wiki/Sonar
+    source_domain: fr.vikidia.org
+    authors_or_history_url: https://fr.vikidia.org/wiki/Special:History/Sonar
+    license_spdx: CC-BY-SA-3.0
+    license_url: https://creativecommons.org/licenses/by-sa/3.0/
+    revision_or_date: '2683747'
+  - title: Échographie — Vikidia
+    url: https://fr.vikidia.org/wiki/%C3%89chographie
+    source_domain: fr.vikidia.org
+    authors_or_history_url: https://fr.vikidia.org/wiki/Special:History/%C3%89chographie
+    license_spdx: CC-BY-SA-3.0
+    license_url: https://creativecommons.org/licenses/by-sa/3.0/
+    revision_or_date: '2347705'
+  - title: Décibel (bruit) — Wikipédia
+    url: https://fr.wikipedia.org/wiki/D%C3%A9cibel_(bruit)
+    source_domain: fr.wikipedia.org
+    authors_or_history_url: https://fr.wikipedia.org/wiki/Special:History/D%C3%A9cibel_(bruit)
+    license_spdx: CC-BY-SA-4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0/deed.fr
+    revision_or_date: '240591182'
+  - title: Protection auditive — Wikipédia
+    url: https://fr.wikipedia.org/wiki/Protection_auditive
+    source_domain: fr.wikipedia.org
+    authors_or_history_url: https://fr.wikipedia.org/wiki/Special:History/Protection_auditive
+    license_spdx: CC-BY-SA-4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0/deed.fr
+    revision_or_date: '241161315'
+last_card_seq: 25
+last_quiz_seq: 25
+retired_ids: []
