@@ -1,0 +1,366 @@
+schema_version: 1
+questions:
+  # ===========================================================================
+  # Concept 1 : emission-et-propagation-dans-la-matiere (5eme) — 4 QCM
+  # ===========================================================================
+  - id: c4-pc-propagation-et-vitesse-des-signaux-sonores-q0001
+    concept_id: "emission-et-propagation-dans-la-matiere"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Quelles sont les **deux conditions indispensables** pour qu'un signal sonore soit produit puis transmis jusqu'à un récepteur ?"
+    choices:
+      - "La vibration d'un objet émetteur et la présence d'un milieu matériel déformable."
+      - "Une source lumineuse intense et un milieu parfaitement transparent."
+      - "Un courant électrique continu et un vide poussé sans molécules d'air."
+      - "Un déplacement d'air permanent comme le vent et une température supérieure à \\(20\\,\\text{°C}\\)."
+    answer_index: 0
+    explanation: "Tout son naît de la vibration d'une source (corde, membrane, diapason) et nécessite un milieu matériel déformable (gaz, liquide ou solide) pour se propager de proche en proche."
+
+  - id: c4-pc-propagation-et-vitesse-des-signaux-sonores-q0002
+    concept_id: "emission-et-propagation-dans-la-matiere"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Dans quels milieux un signal sonore peut-il se propager ?"
+    choices:
+      - "Uniquement dans l'air et les autres gaz."
+      - "Dans l'air et dans le vide, mais jamais dans les solides."
+      - "Dans tous les milieux matériels déformables : gaz, liquides et solides."
+      - "Uniquement dans les liquides et les métaux conducteurs d'électricité."
+    answer_index: 2
+    explanation: "Le son se propage dans tous les états de la matière : dans les gaz (air), dans les liquides (eau) et dans les solides (bois, acier, verre)."
+
+  - id: c4-pc-propagation-et-vitesse-des-signaux-sonores-q0003
+    concept_id: "emission-et-propagation-dans-la-matiere"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Lorsqu'un haut-parleur diffuse de la musique dans une salle de classe, comment évolue l'air situé entre le haut-parleur et un élève ?"
+    choices:
+      - "Les molécules d'air quittent le haut-parleur et voyagent jusqu'à l'élève à \\(340\\,\\text{m/s}\\)."
+      - "Les molécules d'air vibrent sur place et transmettent la perturbation de proche en proche sans transport global de matière."
+      - "L'air disparaît progressivement devant le haut-parleur pour laisser passer le signal."
+      - "L'air reste totalement immobile entre le haut-parleur et l'élève pendant le passage du son."
+    answer_index: 1
+    explanation: "La propagation d'un signal sonore transmet une perturbation (et de l'énergie) de proche en proche par vibrations locales des particules, sans déplacement durable de la matière."
+
+  - id: c4-pc-propagation-et-vitesse-des-signaux-sonores-q0004
+    concept_id: "emission-et-propagation-dans-la-matiere"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Un élève frappe légèrement l'extrémité d'une longue barre métallique pendant qu'un camarade écoute à l'autre extrémité, l'oreille collée au métal. Que constate-t-il ?"
+    choices:
+      - "Il n'entend rien, car un métal opaque bloque totalement les signaux sonores."
+      - "Il entend uniquement le son qui a voyagé dans l'air, car les solides ne vibrent pas."
+      - "Il entend le son en même temps par l'air et par le métal, car la vitesse du son est identique partout."
+      - "Il entend d'abord le son transmis par le métal, puis légèrement après le son transmis par l'air."
+    answer_index: 3
+    explanation: "Le métal est un solide dans lequel les vibrations sonores se propagent beaucoup plus vite (environ 5 000 m/s dans l'acier) que dans l'air (340 m/s) : le son arrive donc d'abord par le métal."
+
+  # ===========================================================================
+  # Concept 2 : experience-du-vide-son-et-lumiere (5eme) — 4 QCM
+  # ===========================================================================
+  - id: c4-pc-propagation-et-vitesse-des-signaux-sonores-q0005
+    concept_id: "experience-du-vide-son-et-lumiere"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "On place un réveil qui sonne sous une **cloche en verre** reliée à une pompe à vide. Que se passe-t-il au fur et à mesure que la pompe aspire l'air ?"
+    choices:
+      - "Le son devient de plus en plus fort car rien ne le freine dans le vide."
+      - "Le son s'affaiblit puis devient inaudible, tandis que le réveil reste visible."
+      - "Le réveil devient invisible mais continue de sonner aussi fort."
+      - "Le son reste identique car la cloche en verre empêche le vide de se former."
+    answer_index: 1
+    explanation: "Sans air autour du réveil, les vibrations ne peuvent plus se transmettre jusqu'à la cloche : le son disparaît, alors que la lumière continue de traverser le vide et le verre."
+
+  - id: c4-pc-propagation-et-vitesse-des-signaux-sonores-q0006
+    concept_id: "experience-du-vide-son-et-lumiere"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Quelle différence fondamentale entre le **son** et la **lumière** l'expérience de la cloche à vide met-elle en évidence ?"
+    choices:
+      - "La lumière se propage dans le vide sans support matériel, alors que le son ne peut pas se propager dans le vide."
+      - "La lumière a besoin d'air pour se propager, tandis que le son se propage uniquement dans le vide."
+      - "Le son se propage en ligne droite dans le vide, contrairement à la lumière."
+      - "Le son et la lumière ont tous deux besoin d'un gaz pour se propager."
+    answer_index: 0
+    explanation: "On continue de voir le réveil vibrer (ou un voyant briller) dans le vide, ce qui prouve que la lumière traverse le vide, alors que l'absence de son prouve que le son exige un milieu matériel."
+
+  - id: c4-pc-propagation-et-vitesse-des-signaux-sonores-q0007
+    concept_id: "experience-du-vide-son-et-lumiere"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Dans un film de science-fiction, on entend une énorme explosion lorsqu'un vaisseau éclate dans l'espace interplanétaire. Pourquoi cette scène est-elle scientifiquement fausse ?"
+    choices:
+      - "Parce que la lumière de l'explosion empêche le son de se former."
+      - "Parce que le son se propage trop vite dans l'espace pour être perçu."
+      - "Parce que l'espace est quasiment vide de matière : aucun signal sonore ne peut s'y propager."
+      - "Parce que le son ne peut se propager qu'en présence de gravité terrestre."
+    answer_index: 2
+    explanation: "Dans le vide de l'espace, il n'y a pas de milieu matériel pour transmettre les vibrations mécaniques : on verrait l'éclair lumineux de l'explosion dans un silence absolu."
+
+  - id: c4-pc-propagation-et-vitesse-des-signaux-sonores-q0008
+    concept_id: "experience-du-vide-son-et-lumiere"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Lors de l'expérience de la cloche à vide en classe, un élève laisse le réveil posé directement sur le plateau métallique sans mousse isolante et entend encore un très faible bourdonnement une fois l'air aspiré. Quelle est l'explication correcte ?"
+    choices:
+      - "Le son réussit finalement à traverser le vide lorsqu'il est très proche du verre."
+      - "La lumière qui traverse la cloche transporte avec elle une partie du son."
+      - "La pompe à vide fabrique de l'air neuf à l'intérieur de la cloche."
+      - "Les vibrations du réveil se propagent à travers le plateau solide jusqu'à l'air extérieur."
+    answer_index: 3
+    explanation: "Un solide (le plateau métallique) transmet les vibrations sonores : c'est pourquoi on suspend le buzzer ou on le pose sur de la mousse pour isoler les vibrations transmises par le solide."
+
+  # ===========================================================================
+  # Concept 3 : vitesse-du-son-dans-air-et-autres-milieux (5eme) — 4 QCM
+  # ===========================================================================
+  - id: c4-pc-propagation-et-vitesse-des-signaux-sonores-q0009
+    concept_id: "vitesse-du-son-dans-air-et-autres-milieux"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Quel est l'ordre de grandeur de la **vitesse de propagation du son dans l'air** dans les conditions usuelles (environ \\(20\\,\\text{°C}\\)) ?"
+    choices:
+      - "Environ \\(340\\,\\text{m/s}\\)."
+      - "Environ \\(340\\,\\text{km/s}\\)."
+      - "Environ \\(34\\,\\text{m/s}\\)."
+      - "Environ \\(300\\,000\\,\\text{km/s}\\)."
+    answer_index: 0
+    explanation: "Dans l'air à température ambiante, le son se propage à environ 340 m/s (soit environ 1 224 km/h). La valeur 300 000 km/s correspond à la vitesse de la lumière."
+
+  - id: c4-pc-propagation-et-vitesse-des-signaux-sonores-q0010
+    concept_id: "vitesse-du-son-dans-air-et-autres-milieux"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Parmi les milieux suivants, dans lequel le son se propage-t-il le **plus rapidement** ?"
+    choices:
+      - "Dans le vide."
+      - "Dans l'air."
+      - "Dans l'eau."
+      - "Dans l'acier."
+    answer_index: 3
+    explanation: "Le son ne se propage pas dans le vide (aucune propagation), vaut environ 340 m/s dans l'air, 1 500 m/s dans l'eau et plus de 5 000 m/s dans l'acier (un solide)."
+
+  - id: c4-pc-propagation-et-vitesse-des-signaux-sonores-q0011
+    concept_id: "vitesse-du-son-dans-air-et-autres-milieux"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Un dauphin émet un signal sonore sous l'eau vers un autre dauphin situé à \\(1\\,500\\,\\text{m}\\). Combien de temps environ le signal met-il pour parcourir cette distance dans l'eau ?"
+    choices:
+      - "Environ \\(4{,}4\\,\\text{s}\\), car le son se propage dans l'eau à \\(340\\,\\text{m/s}\\) comme dans l'air."
+      - "Environ \\(1\\,\\text{s}\\), car la vitesse du son dans l'eau vaut environ \\(1\\,500\\,\\text{m/s}\\)."
+      - "Environ \\(15\\,\\text{s}\\), car l'eau liquide freine fortement la propagation des sons."
+      - "Aucune réception possible, car les signaux sonores ne se propagent pas sous l'eau."
+    answer_index: 1
+    explanation: "Dans l'eau, le son se propage à environ 1 500 m/s, soit plus de quatre fois plus vite que dans l'air : il parcourt donc 1 500 m en environ 1 s."
+
+  - id: c4-pc-propagation-et-vitesse-des-signaux-sonores-q0012
+    concept_id: "vitesse-du-son-dans-air-et-autres-milieux"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Laquelle de ces affirmations sur la vitesse du son dans différents milieux est **exacte** ?"
+    choices:
+      - "La vitesse du son est une constante universelle égale à \\(340\\,\\text{m/s}\\) quel que soit le matériau."
+      - "Le son va toujours plus vite dans un gaz que dans un solide parce que les gaz offrent moins de résistance."
+      - "La vitesse du son dépend du milieu traversé : elle augmente en général lorsqu'on passe d'un gaz à un liquide puis à un solide."
+      - "La vitesse du son est maximale dans le vide où aucune molécule ne gêne sa progression."
+    answer_index: 2
+    explanation: "La vitesse du son dépend de la nature du milieu (et légèrement de sa température) : les particules étant plus proches et liées dans les liquides et les solides, la vibration s'y propage plus vite."
+
+  # ===========================================================================
+  # Concept 4 : comparaison-vitesse-son-et-lumiere (4eme) — 4 QCM
+  # ===========================================================================
+  - id: c4-pc-propagation-et-vitesse-des-signaux-sonores-q0013
+    concept_id: "comparaison-vitesse-son-et-lumiere"
+    reperes_level: "4eme"
+    difficulty: "facile"
+    question: "Environ combien de fois la **lumière** se propage-t-elle plus vite que le **son** dans l'air ?"
+    choices:
+      - "Environ \\(10\\) fois plus vite."
+      - "Environ \\(1\\,000\\) fois plus vite."
+      - "Environ \\(1\\,000\\,000\\) (un million) de fois plus vite."
+      - "À peu près à la même vitesse dans l'air."
+    answer_index: 2
+    explanation: "La lumière se propage à environ 300 000 000 m/s contre 340 m/s pour le son dans l'air : le rapport vaut environ 880 000, soit près d'un million de fois plus vite."
+
+  - id: c4-pc-propagation-et-vitesse-des-signaux-sonores-q0014
+    concept_id: "comparaison-vitesse-son-et-lumiere"
+    reperes_level: "4eme"
+    difficulty: "facile"
+    question: "Lors d'un orage, un élève voit un éclair puis compte **\\(9\\,\\text{s}\\)** avant d'entendre le tonnerre. À quelle distance approximative la foudre est-elle tombée ?"
+    choices:
+      - "À environ \\(3\\,\\text{km}\\)."
+      - "À environ \\(9\\,\\text{km}\\)."
+      - "À environ \\(27\\,\\text{km}\\)."
+      - "À environ \\(340\\,\\text{m}\\)."
+    answer_index: 0
+    explanation: "Avec la règle pratique d'environ 1 km toutes les 3 s (car 340 m/s × 3 s ≈ 1 020 m), 9 s correspondent à environ 9 / 3 = 3 km (plus précisément 340 × 9 = 3 060 m)."
+    asset_id: "eclair-orage"
+    asset_role: "explanation_reference"
+
+  - id: c4-pc-propagation-et-vitesse-des-signaux-sonores-q0015
+    concept_id: "comparaison-vitesse-son-et-lumiere"
+    reperes_level: "4eme"
+    difficulty: "moyen"
+    question: "Pendant un orage, on observe deux éclairs successifs : le tonnerre du premier arrive après **\\(12\\,\\text{s}\\)**, puis celui du second arrive après **\\(6\\,\\text{s}\\)**. Que peut-on conclure ?"
+    choices:
+      - "L'orage s'éloigne : la distance passe d'environ \\(2\\,\\text{km}\\) à environ \\(4\\,\\text{km}\\)."
+      - "La vitesse du son dans l'air a doublé entre le premier et le second éclair."
+      - "Le second éclair était deux fois moins intense que le premier dans le nuage."
+      - "L'orage se rapproche : la distance passe d'environ \\(4\\,\\text{km}\\) à environ \\(2\\,\\text{km}\\)."
+    answer_index: 3
+    explanation: "La vitesse du son dans l'air reste d'environ 340 m/s : un délai qui passe de 12 s (~4 km) à 6 s (~2 km) indique que la zone orageuse se rapproche."
+
+  - id: c4-pc-propagation-et-vitesse-des-signaux-sonores-q0016
+    concept_id: "comparaison-vitesse-son-et-lumiere"
+    reperes_level: "4eme"
+    difficulty: "difficile"
+    question: "Pourquoi, dans le calcul de la distance d'un orage, peut-on négliger le temps mis par la lumière de l'éclair pour arriver jusqu'à nos yeux ?"
+    choices:
+      - "Parce que l'éclair lumineux se forme directement au niveau de l'observateur."
+      - "Parce que la lumière (\\(300\\,000\\,\\text{km/s}\\)) parcourt ces kilomètres en quelques microsecondes."
+      - "Parce que la lumière se propage dans l'air à une vitesse strictement infinie."
+      - "Parce que le tonnerre est émis par le nuage plusieurs secondes après l'éclair."
+    answer_index: 1
+    explanation: "Éclair et tonnerre sont émis simultanément. Pour parcourir 3 km, la lumière met 3 / 300 000 = 0,000 01 s (10 microsecondes), ce qui est totalement négligeable devant les ~9 s du son."
+
+  # ===========================================================================
+  # Concept 5 : relation-distance-vitesse-duree-aller-simple (4eme) — 4 QCM
+  # ===========================================================================
+  - id: c4-pc-propagation-et-vitesse-des-signaux-sonores-q0017
+    concept_id: "relation-distance-vitesse-duree-aller-simple"
+    reperes_level: "4eme"
+    difficulty: "facile"
+    question: "Une fusée de feu d'artifice explose à une distance \\(d\\) d'un spectateur. Quelle relation permet de calculer la **durée \\(t\\)** mise par le son (de vitesse \\(v\\)) pour parcourir cet aller simple ?"
+    choices:
+      - "\\(t = d \\times v\\)"
+      - "\\(t = \\frac{v}{d}\\)"
+      - "\\(t = \\frac{d}{v}\\)"
+      - "\\(t = \\frac{2 \\times d}{v}\\)"
+    answer_index: 2
+    explanation: "En aller simple à vitesse constante, d = v × t, donc t = d / v. On ne multiplie pas la distance par 2 car le son ne fait pas d'aller-retour."
+
+  - id: c4-pc-propagation-et-vitesse-des-signaux-sonores-q0018
+    concept_id: "relation-distance-vitesse-duree-aller-simple"
+    reperes_level: "4eme"
+    difficulty: "moyen"
+    question: "La foudre tombe à **\\(2{,}04\\,\\text{km}\\)** d'une maison. Sachant que la vitesse du son dans l'air vaut \\(340\\,\\text{m/s}\\), au bout de quelle durée entend-on le tonnerre ?"
+    choices:
+      - "\\(0{,}006\\,\\text{s}\\)"
+      - "\\(3\\,\\text{s}\\)"
+      - "\\(12\\,\\text{s}\\)"
+      - "\\(6\\,\\text{s}\\)"
+    answer_index: 3
+    explanation: "On convertit d'abord la distance en mètres : 2,04 km = 2 040 m. En aller simple, t = d / v = 2 040 / 340 = 6 s."
+
+  - id: c4-pc-propagation-et-vitesse-des-signaux-sonores-q0019
+    concept_id: "relation-distance-vitesse-duree-aller-simple"
+    reperes_level: "4eme"
+    difficulty: "moyen"
+    question: "Lors d'une mesure en classe, un signal sonore parcourt \\(17\\,\\text{m}\\) dans l'air en **\\(50\\,\\text{ms}\\)**. Quelle est la vitesse expérimentale du son obtenue ?"
+    choices:
+      - "\\(0{,}34\\,\\text{m/s}\\)"
+      - "\\(340\\,\\text{m/s}\\)"
+      - "\\(850\\,\\text{m/s}\\)"
+      - "\\(3\\,400\\,\\text{m/s}\\)"
+    answer_index: 1
+    explanation: "Il faut convertir la durée en secondes : 50 ms = 0,050 s. Puis v = d / t = 17 / 0,050 = 340 m/s."
+
+  - id: c4-pc-propagation-et-vitesse-des-signaux-sonores-q0020
+    concept_id: "relation-distance-vitesse-duree-aller-simple"
+    reperes_level: "4eme"
+    difficulty: "difficile"
+    question: "La lumière du Soleil se propage dans le vide à \\(300\\,000\\,\\text{km/s}\\) et met environ **\\(500\\,\\text{s}\\)** (\\(8\\,\\text{min}\\,20\\,\\text{s}\\)) pour atteindre la Terre en aller simple. Quelle est la distance Terre-Soleil correspondante ?"
+    choices:
+      - "Environ \\(150\\,000\\,000\\,\\text{km}\\)."
+      - "Environ \\(75\\,000\\,000\\,\\text{km}\\)."
+      - "Environ \\(600\\,\\text{km}\\)."
+      - "Environ \\(300\\,000\\,000\\,\\text{km}\\)."
+    answer_index: 0
+    explanation: "La lumière effectue un aller simple du Soleil vers la Terre : d = v × t = 300 000 km/s × 500 s = 150 000 000 km (150 millions de km)."
+
+  # ===========================================================================
+  # Concept 6 : reflexion-echo-et-mesures-aller-retour (4eme) — 5 QCM
+  # ===========================================================================
+  - id: c4-pc-propagation-et-vitesse-des-signaux-sonores-q0021
+    concept_id: "reflexion-echo-et-mesures-aller-retour"
+    reperes_level: "4eme"
+    difficulty: "facile"
+    question: "Sur ce schéma du principe du sonar, comment nomme-t-on le signal représenté en rouge (flèche vers la droite), masqué par **`?`**, qui quitte l'appareil en direction de l'objet ?"
+    choices:
+      - "L'onde réfléchie."
+      - "L'onde émise."
+      - "La distance \\(r\\)."
+      - "L'écho de retour."
+    answer_index: 1
+    explanation: "L'appareil commence par envoyer vers l'objet l'onde émise (en rouge), qui se réfléchit ensuite sur la cible pour revenir en sens inverse (onde réfléchie en vert)."
+    asset_id: "principe-sonar"
+    asset_role: "front_occluded"
+    occlusions:
+      - id: "q-occ-sonar-onde-emise"
+        x: 38.7
+        y: 77.8
+        w: 15.0
+        h: 4.8
+        role: "target"
+        badge: "?"
+
+  - id: c4-pc-propagation-et-vitesse-des-signaux-sonores-q0022
+    concept_id: "reflexion-echo-et-mesures-aller-retour"
+    reperes_level: "4eme"
+    difficulty: "moyen"
+    question: "Sur ce schéma du principe du sonar, si le signal met une durée totale \\(t\\) pour quitter l'émetteur/récepteur, se réfléchir sur l'objet et revenir, quelle formule donne la grandeur masquée par **`?`** (notée \\(r\\)) en bas du schéma ?"
+    choices:
+      - "\\(r = v \\times t\\)"
+      - "\\(r = 2 \\times v \\times t\\)"
+      - "\\(r = \\frac{v \\times t}{2}\\)"
+      - "\\(r = \\frac{v}{2 \\times t}\\)"
+    answer_index: 2
+    explanation: "La grandeur masquée est la distance r entre l'émetteur/récepteur et l'objet. Comme le signal parcourt un aller-retour (2r = v × t), on divise par 2 : r = (v × t) / 2."
+    asset_id: "principe-sonar"
+    asset_role: "front_occluded"
+    occlusions:
+      - id: "q-occ-sonar-distance-r"
+        x: 45.0
+        y: 91.5
+        w: 13.3
+        h: 5.0
+        role: "target"
+        badge: "?"
+
+  - id: c4-pc-propagation-et-vitesse-des-signaux-sonores-q0023
+    concept_id: "reflexion-echo-et-mesures-aller-retour"
+    reperes_level: "4eme"
+    difficulty: "moyen"
+    question: "Lors d'une **échographie**, une sonde émet un signal sonore dans les tissus du corps (\\(v = 1\\,500\\,\\text{m/s}\\)) et capte l'écho renvoyé par un organe après **\\(0{,}000\\,1\\,\\text{s}\\)** (\\(0{,}1\\,\\text{ms}\\)). À quelle profondeur se situe cet organe ?"
+    choices:
+      - "\\(0{,}075\\,\\text{m}\\) (soit \\(7{,}5\\,\\text{cm}\\))."
+      - "\\(0{,}15\\,\\text{m}\\) (soit \\(15\\,\\text{cm}\\))."
+      - "\\(0{,}30\\,\\text{m}\\) (soit \\(30\\,\\text{cm}\\))."
+      - "\\(7{,}5\\,\\text{m}\\)."
+    answer_index: 0
+    explanation: "En échographie, le signal effectue un aller-retour entre la sonde et l'organe : d = (v × t) / 2 = (1 500 × 0,000 1) / 2 = 0,15 / 2 = 0,075 m, soit 7,5 cm."
+
+  - id: c4-pc-propagation-et-vitesse-des-signaux-sonores-q0024
+    concept_id: "reflexion-echo-et-mesures-aller-retour"
+    reperes_level: "4eme"
+    difficulty: "difficile"
+    question: "En **télémétrie laser**, un faisceau lumineux (\\(v = 300\\,000\\,\\text{km/s}\\)) est envoyé depuis la Terre vers un réflecteur posé sur la Lune et revient sur Terre au bout de **\\(2{,}56\\,\\text{s}\\)**. Quelle est la distance Terre-Lune mesurée ?"
+    choices:
+      - "\\(192\\,000\\,\\text{km}\\)."
+      - "\\(384\\,000\\,\\text{km}\\)."
+      - "\\(768\\,000\\,\\text{km}\\)."
+      - "\\(1\\,536\\,000\\,\\text{km}\\)."
+    answer_index: 1
+    explanation: "Le faisceau laser effectue un aller-retour Terre-Lune-Terre : d = (v × t) / 2 = (300 000 × 2,56) / 2 = 768 000 / 2 = 384 000 km."
+
+  - id: c4-pc-propagation-et-vitesse-des-signaux-sonores-q0025
+    concept_id: "reflexion-echo-et-mesures-aller-retour"
+    reperes_level: "4eme"
+    difficulty: "difficile"
+    question: "Un navire équipé d'un sonar navigue au-dessus d'un fond marin situé à **\\(450\\,\\text{m}\\)** de profondeur (\\(v_{\\text{eau}} = 1\\,500\\,\\text{m/s}\\)). Quelle **durée d'aller-retour** \\(t\\) s'écoule entre l'émission du signal sonore et la réception de son écho ?"
+    choices:
+      - "\\(0{,}15\\,\\text{s}\\)."
+      - "\\(0{,}30\\,\\text{s}\\)."
+      - "\\(1{,}20\\,\\text{s}\\)."
+      - "\\(0{,}60\\,\\text{s}\\)."
+    answer_index: 3
+    explanation: "Le signal parcourt l'aller et le retour, soit 2 × 450 = 900 m. La durée vaut donc t = (2 × d) / v = 900 / 1 500 = 0,60 s."

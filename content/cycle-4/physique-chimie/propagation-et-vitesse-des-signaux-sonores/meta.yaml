@@ -1,0 +1,86 @@
+schema_version: 2
+cycle: "cycle-4"
+subject: "physique-chimie"
+subject_code: "pc"
+theme_slug: "propagation-et-vitesse-des-signaux-sonores"
+title: "Propagation, vitesse des signaux sonores et mesures de distance"
+reperes_levels:
+  - "5eme"
+  - "4eme"
+scope_exclusions:
+  - "Notion de fréquence d'un signal périodique en hertz et domaines des sons audibles, infrasons et ultrasons (réservés à la classe de 3ème)."
+  - "Longueur d'onde, équation d'onde acoustique et effet Doppler (programme de Lycée)."
+  - "Anatomie de l'oreille interne et physiologie de la transmission nerveuse auditive (programme de SVT Cycle 4)."
+curriculum_sha256: "aa72230f69531a69de671279d70faacb442a08c7ae5ae742388b47813ba93e8a"
+qa_status: "hitl_verified"
+key_concepts:
+  - concept_id: "emission-et-propagation-dans-la-matiere"
+    label: "Émission d'un son par vibration et propagation dans un milieu matériel déformable (gaz, liquide, solide)"
+    reperes_level: "5eme"
+    attendus_indices: [1]
+  - concept_id: "experience-du-vide-son-et-lumiere"
+    label: "Absence de propagation du son dans le vide (cloche à vide) et différence avec la lumière"
+    reperes_level: "5eme"
+    attendus_indices: [1]
+  - concept_id: "vitesse-du-son-dans-air-et-autres-milieux"
+    label: "Vitesse de propagation du son dans l'air (environ 340 m/s) et comparaison avec les liquides et les solides"
+    reperes_level: "5eme"
+    attendus_indices: [2]
+  - concept_id: "comparaison-vitesse-son-et-lumiere"
+    label: "Comparaison des vitesses du son et de la lumière (300 000 km/s) et application à l'orage"
+    reperes_level: "4eme"
+    attendus_indices: [2, 3]
+  - concept_id: "relation-distance-vitesse-duree-aller-simple"
+    label: "Calcul d'une distance ou d'une durée de propagation en aller simple (d = v × t)"
+    reperes_level: "4eme"
+    attendus_indices: [3]
+  - concept_id: "reflexion-echo-et-mesures-aller-retour"
+    label: "Réflexion d'un signal (écho) et mesure de distance par aller-retour (sonar, échographie, télémétrie laser)"
+    reperes_level: "4eme"
+    attendus_indices: [3]
+sources_used:
+  - title: Propagation du son — Vikidia
+    url: https://fr.vikidia.org/wiki/Propagation_du_son
+    source_domain: fr.vikidia.org
+    authors_or_history_url: https://fr.vikidia.org/wiki/Special:History/Propagation_du_son
+    license_spdx: CC-BY-SA-3.0
+    license_url: https://creativecommons.org/licenses/by-sa/3.0/
+    revision_or_date: '2492418'
+  - title: Son — Vikidia
+    url: https://fr.vikidia.org/wiki/Son
+    source_domain: fr.vikidia.org
+    authors_or_history_url: https://fr.vikidia.org/wiki/Special:History/Son
+    license_spdx: CC-BY-SA-3.0
+    license_url: https://creativecommons.org/licenses/by-sa/3.0/
+    revision_or_date: '2441333'
+  - title: Sonar — Vikidia
+    url: https://fr.vikidia.org/wiki/Sonar
+    source_domain: fr.vikidia.org
+    authors_or_history_url: https://fr.vikidia.org/wiki/Special:History/Sonar
+    license_spdx: CC-BY-SA-3.0
+    license_url: https://creativecommons.org/licenses/by-sa/3.0/
+    revision_or_date: '2683747'
+  - title: Échographie — Vikidia
+    url: https://fr.vikidia.org/wiki/%C3%89chographie
+    source_domain: fr.vikidia.org
+    authors_or_history_url: https://fr.vikidia.org/wiki/Special:History/%C3%89chographie
+    license_spdx: CC-BY-SA-3.0
+    license_url: https://creativecommons.org/licenses/by-sa/3.0/
+    revision_or_date: '2347705'
+  - title: Foudre — Vikidia
+    url: https://fr.vikidia.org/wiki/Foudre
+    source_domain: fr.vikidia.org
+    authors_or_history_url: https://fr.vikidia.org/wiki/Special:History/Foudre
+    license_spdx: CC-BY-SA-3.0
+    license_url: https://creativecommons.org/licenses/by-sa/3.0/
+    revision_or_date: '2746765'
+  - title: Télémètre laser — Wikipédia
+    url: https://fr.wikipedia.org/wiki/T%C3%A9l%C3%A9m%C3%A8tre_laser
+    source_domain: fr.wikipedia.org
+    authors_or_history_url: https://fr.wikipedia.org/wiki/Special:History/T%C3%A9l%C3%A9m%C3%A8tre_laser
+    license_spdx: CC-BY-SA-4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0/deed.fr
+    revision_or_date: '242019918'
+last_card_seq: 26
+last_quiz_seq: 25
+retired_ids: []

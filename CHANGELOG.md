@@ -4,8 +4,15 @@ Toutes les évolutions notables de la plateforme **Osarai** (application web, ou
 
 Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet suit la [Gestion sémantique de version (SemVer)](https://semver.org/lang/fr/) :
 - **Majeure (`X.0.0`)** : évolution d'architecture majeure ou rupture de schéma local (`osarai-backup`, répétition espacée, export Anki).
-- **Mineure (`0.Y.0`)** : ajout d'une fonctionnalité utilisateur, d'une nouvelle matière (`curriculum/`) ou d'un nouveau thème complet (`content/`).
-- **Corrective (`0.Y.Z`)** : amélioration ergonomique, accessibilité, outillage ou correction sur un thème existant mise en ligne.
+- **Mineure (`0.Y.0`)** : ajout d'une fonctionnalité utilisateur ou d'une nouvelle matière (`curriculum/`).
+- **Corrective (`0.Y.Z`)** : ajout ou mise à jour de contenu d'un thème (`content/`), amélioration ergonomique, accessibilité, outillage ou correction mise en ligne.
+
+---
+
+## [0.6.5] - 2026-12-12
+
+### Contenus pédagogiques (`CC BY-SA 4.0`)
+- **Physique-Chimie Cycle 4 (5ème / 4ème) — Nouveau thème complet `propagation-et-vitesse-des-signaux-sonores` (Propagation, vitesse des signaux sonores et mesures de distance)** : premier thème rédigé en Physique-Chimie au format `schema_version: 2`, structuré autour de `6` notions clés synchronisées avec `curriculum/cycle-4/physique-chimie.yaml` (`100 %` des `3 attendus_bo` couverts : propagation dans les gaz/liquides/solides, expérience de la cloche à vide face à la lumière, ordre de grandeur `340 m/s` et comparaison avec l'eau, l'acier et la lumière, calculs en aller simple `d = v × t` et en aller-retour `d = (v × t)/2` sur l'orage, le sonar, l'échographie et la télémétrie laser), enrichi de `26` cartes mémoire (`4` à `5` par notion, dont `7` Cloze et `1` carte visuelle occultée), `25` QCM (`4` à `5` par notion, dont `2` questions visuelles occultées), `2` illustrations Wikimedia Commons validées (`principe-sonar`, `eclair-orage`) et `6` ressources externes vérifiées (`C'est pas sorcier`, `Vikidia FR`, `Wikipédia FR`), avec audit contradictoire sous voile d'ignorance et `0` erreur/avertissement `osarai validate`.
 
 ---
 

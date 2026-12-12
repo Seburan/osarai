@@ -1,0 +1,34 @@
+schema_version: 1
+resources:
+  - title: "ORAGES : Les sorciers ont le coup de foudre — C'est pas sorcier"
+    url: "https://www.youtube.com/watch?v=YEmPmCEqEqE"
+    source_domain: "youtube.com"
+    type: "video"
+    channel_url: "https://www.youtube.com/@Cestpassorcierofficiel"
+    last_verified_at: 2026-12-12
+  - title: "Coulisses d'un concert — C'est pas sorcier"
+    url: "https://www.youtube.com/watch?v=5QM7HEPQ5uY"
+    source_domain: "youtube.com"
+    type: "video"
+    channel_url: "https://www.youtube.com/@Cestpassorcierofficiel"
+    last_verified_at: 2026-12-12
+  - title: "Propagation du son — Encyclopédie Vikidia (8-13 ans)"
+    url: "https://fr.vikidia.org/wiki/Propagation_du_son"
+    source_domain: "fr.vikidia.org"
+    type: "article"
+    last_verified_at: 2026-12-12
+  - title: "Sonar — Encyclopédie Vikidia (8-13 ans)"
+    url: "https://fr.vikidia.org/wiki/Sonar"
+    source_domain: "fr.vikidia.org"
+    type: "article"
+    last_verified_at: 2026-12-12
+  - title: "Échographie — Encyclopédie Vikidia (8-13 ans)"
+    url: "https://fr.vikidia.org/wiki/%C3%89chographie"
+    source_domain: "fr.vikidia.org"
+    type: "article"
+    last_verified_at: 2026-12-12
+  - title: "Télémètre laser — Encyclopédie Wikipédia"
+    url: "https://fr.wikipedia.org/wiki/T%C3%A9l%C3%A9m%C3%A8tre_laser"
+    source_domain: "fr.wikipedia.org"
+    type: "article"
+    last_verified_at: 2026-12-12

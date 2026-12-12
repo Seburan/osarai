@@ -1,0 +1,30 @@
+schema_version: 1
+assets:
+  - asset_id: principe-sonar
+    filename: c4-pc-propagation-et-vitesse-des-signaux-sonores--principe-sonar.webp
+    width: 1280
+    height: 686
+    sha256: e8cf781255f567095f254d0819eaf8dfb1f2894329d490536e78d897628af5e7
+    commons_title: File:Sonar Principle FR.svg
+    source_url: https://commons.wikimedia.org/wiki/File:Sonar_Principle_FR.svg
+    license_spdx: CC-BY-SA-3.0
+    license_url: https://creativecommons.org/licenses/by-sa/3.0/
+    author: Georg Wiora (Dr. Schorsch). translation by Berru
+    title: Sonar Principle FR
+    modifications_note: Rendu Wikimedia Commons (SVG langfr 1280 px) converti en WebP (qualité 85) sans modification éditoriale.
+    has_labels: true
+    hitl_verified: true
+  - asset_id: eclair-orage
+    filename: c4-pc-propagation-et-vitesse-des-signaux-sonores--eclair-orage.webp
+    width: 800
+    height: 600
+    sha256: 266d9e270e2c7832112ee8ce7baa234650ec9636c97b8d0c4eee509a110e7df2
+    commons_title: File:Eclair lyon.jpg
+    source_url: https://commons.wikimedia.org/wiki/File:Eclair_lyon.jpg
+    license_spdx: CC-BY-SA-3.0
+    license_url: https://creativecommons.org/licenses/by-sa/3.0
+    author: Aurélien Ben Daoud
+    title: Eclair lyon
+    modifications_note: Rendu Wikimedia Commons (original 800 px) converti en WebP (qualité 85) sans modification éditoriale.
+    has_labels: false
+    hitl_verified: true
