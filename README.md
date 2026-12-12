@@ -82,7 +82,7 @@ L'architecture couvre les **8 disciplines fondamentales du Collège** (`Cycle 3`
 | **SVT** (`svt`) | Pilote 5ème actif | *La respiration*, *La digestion*, *Régimes et équilibre alimentaire*, *La nutrition des animaux et des plantes chlorophylliennes* (programme Cycle 4 découpé : 20 thèmes) | Cycle 3 (6ème) & Cycle 4 (5ème–3ème) |
 | **Histoire-Géographie** (`histoire-geographie` / `hg`) | Pilote 5ème actif | *La croissance démographique et ses effets*, *Répartition de la richesse et de la pauvreté dans le monde* (programme Cycle 4 découpé : 47 thèmes) | Cycle 3 (6ème) & Cycle 4 (5ème–3ème) |
 | **Enseignement Moral et Civique — EMC** (`emc`) | Socle configuré | À initialiser via `init-curriculum` | Cycle 3 (6ème) & Cycle 4 (5ème–3ème) |
-| **Mathématiques** (`mathematiques` / `maths`) | Programme Cycle 4 prêt | Programme Cycle 4 (5ème–3ème : 29 thèmes, BO mars 2026) découpé ; Cycle 3 à initialiser | Cycle 3 (6ème) & Cycle 4 (5ème–3ème) |
+| **Mathématiques** (`mathematiques` / `maths`) | Programme Cycle 4 prêt | Programme Cycle 4 (5ème–3ème : 45 thèmes, BO mars 2026) découpé ; Cycle 3 à initialiser | Cycle 3 (6ème) & Cycle 4 (5ème–3ème) |
 | **Français** (`francais` / `fr`) | Socle configuré | À initialiser via `init-curriculum` | Cycle 3 (6ème) & Cycle 4 (5ème–3ème) |
 | **Physique-Chimie** (`physique-chimie` / `pc`) | Programmes Collège prêts | Programmes Cycle 3 (6ème : 7 thèmes) & Cycle 4 (5ème–3ème : 23 thèmes) découpés | Cycle 3 (6ème) & Cycle 4 (5ème–3ème) |
 | **Anglais — LV1** (`anglais` / `en`) | Socle configuré | À initialiser via `init-curriculum` | Cycle 3 (6ème) & Cycle 4 (5ème–3ème) |
