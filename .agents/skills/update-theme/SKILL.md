@@ -30,8 +30,8 @@ Lisez au préalable `AGENTS.md` et l'entrée correspondante du thème dans `curr
 
 Si `curriculum_status` vaut `"drift"` (ou si `CURRICULUM_DRIFT_WARNING` apparaît) :
 
-1. Comparez `title`, `reperes_levels`, `attendus_bo` et `scope_exclusions` entre `curriculum/<cycle>/<matiere>.yaml` et `meta.yaml`.
-2. Mettez à jour `title`, `reperes_levels`, `scope_exclusions` et `summary.md` pour refléter fidèlement le programme officiel en vigueur.
+1. Comparez `title`, `reperes_levels`, `attendus_bo`, `scope_exclusions` et `related_themes` entre `curriculum/<cycle>/<matiere>.yaml` et `meta.yaml`.
+2. Mettez à jour `title`, `reperes_levels`, `scope_exclusions` et `summary.md` (en veillant à inclure `## Méthodes et exercices-types résolus` si absente) pour refléter fidèlement le programme officiel et les attendus réels d'un contrôle en classe.
 3. Si une notion a été retirée du programme ou basculée dans `scope_exclusions` :
    - Supprimez de `flashcards.yaml` / `quiz.yaml` les cartes et questions devenues hors-programme.
    - Ajoutez impérativement chaque `id` parent retiré dans `meta.yaml -> retired_ids` **sans jamais décrémenter `last_card_seq` ni `last_quiz_seq`**.

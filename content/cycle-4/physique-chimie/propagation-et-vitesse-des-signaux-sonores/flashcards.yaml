@@ -24,8 +24,8 @@ cards:
     reperes_level: "5eme"
     priority: "essentiel"
     type: "basic"
-    front: "Comment une vibration sonore se propage-t-elle d'un haut-parleur jusqu'à l'auditeur ? Y a-t-il un déplacement durable de la matière ?"
-    back: "La vibration se transmet **de proche en proche** entre les particules du milieu (l'air), qui oscillent autour de leur position sans transport global de matière."
+    front: "Comment une vibration sonore se propage-t-elle d'un émetteur (haut-parleur) jusqu'à un récepteur (oreille, microphone) ? Y a-t-il transport de matière ?"
+    back: "Elle se propage **de proche en proche** par alternance de zones de **compression** (particules rapprochées) et de **raréfaction** (particules écartées) : chaque particule oscille sur place **sans transport global de matière**."
 
   - id: c4-pc-propagation-et-vitesse-des-signaux-sonores-c0004
     concept_id: "emission-et-propagation-dans-la-matiere"
@@ -110,7 +110,7 @@ cards:
   # ===========================================================================
   - id: c4-pc-propagation-et-vitesse-des-signaux-sonores-c0013
     concept_id: "comparaison-vitesse-son-et-lumiere"
-    reperes_level: "4eme"
+    reperes_level: "5eme"
     priority: "essentiel"
     type: "cloze"
     front: "Dans le vide et dans l'air, la vitesse de la lumière vaut environ {{c1::300 000::nombre}} \\(\\text{km/s}\\), soit près d'un {{c2::million}} de fois plus vite que le son dans l'air."
@@ -118,7 +118,7 @@ cards:
 
   - id: c4-pc-propagation-et-vitesse-des-signaux-sonores-c0014
     concept_id: "comparaison-vitesse-son-et-lumiere"
-    reperes_level: "4eme"
+    reperes_level: "5eme"
     priority: "essentiel"
     type: "basic"
     front: "Lors d'un orage, pourquoi voit-on toujours l'**éclair** avant d'entendre le **tonnerre** alors qu'ils se produisent au même instant ?"
@@ -128,7 +128,7 @@ cards:
 
   - id: c4-pc-propagation-et-vitesse-des-signaux-sonores-c0015
     concept_id: "comparaison-vitesse-son-et-lumiere"
-    reperes_level: "4eme"
+    reperes_level: "5eme"
     priority: "essentiel"
     type: "basic"
     front: "Quelle règle rapide permet d'estimer en kilomètres la distance d'un impact de foudre à partir du nombre de secondes comptées entre l'éclair et le tonnerre ?"
@@ -136,7 +136,7 @@ cards:
 
   - id: c4-pc-propagation-et-vitesse-des-signaux-sonores-c0016
     concept_id: "comparaison-vitesse-son-et-lumiere"
-    reperes_level: "4eme"
+    reperes_level: "5eme"
     priority: "approfondissement"
     type: "basic"
     front: "Un feu d'artifice explose à \\(680\\,\\text{m}\\) d'un spectateur. Pourquoi perçoit-il l'éclat lumineux avant la détonation, et quel est le décalage temporel entre les deux ?"
@@ -147,7 +147,7 @@ cards:
   # ===========================================================================
   - id: c4-pc-propagation-et-vitesse-des-signaux-sonores-c0017
     concept_id: "relation-distance-vitesse-duree-aller-simple"
-    reperes_level: "4eme"
+    reperes_level: "5eme"
     priority: "essentiel"
     type: "cloze"
     front: "Pour un signal se propageant en **aller simple** à vitesse constante \\(v\\), la distance parcourue \\(d\\) pendant la durée \\(t\\) s'écrit {{c1::\\(d = v \\times t\\)::formule}}, et la durée vaut {{c2::\\(t = \\frac{d}{v}\\)::formule}}."
@@ -155,7 +155,7 @@ cards:
 
   - id: c4-pc-propagation-et-vitesse-des-signaux-sonores-c0018
     concept_id: "relation-distance-vitesse-duree-aller-simple"
-    reperes_level: "4eme"
+    reperes_level: "5eme"
     priority: "essentiel"
     type: "basic"
     front: "Un observateur entend le tonnerre **\\(5\\,\\text{s}\\)** après avoir vu l'éclair. Calculez la distance approchée (en \\(\\text{m}\\) puis en \\(\\text{km}\\)) à laquelle la foudre a frappé (\\(v_{\\text{son}} = 340\\,\\text{m/s}\\))."
@@ -163,7 +163,7 @@ cards:
 
   - id: c4-pc-propagation-et-vitesse-des-signaux-sonores-c0019
     concept_id: "relation-distance-vitesse-duree-aller-simple"
-    reperes_level: "4eme"
+    reperes_level: "5eme"
     priority: "essentiel"
     type: "basic"
     front: "Quelles **unités cohérentes** doit-on utiliser dans la relation \\(d = v \\times t\\) lorsque la vitesse du son est donnée en \\(\\text{m/s}\\) ?"
@@ -171,7 +171,7 @@ cards:
 
   - id: c4-pc-propagation-et-vitesse-des-signaux-sonores-c0020
     concept_id: "relation-distance-vitesse-duree-aller-simple"
-    reperes_level: "4eme"
+    reperes_level: "5eme"
     priority: "approfondissement"
     type: "basic"
     front: "Lors d'une course de \\(100\\,\\text{m}\\), quelle durée met le bruit du pistolet de départ (\\(v = 340\\,\\text{m/s}\\)) pour atteindre un chronométreur placé à l'arrivée ?"
@@ -179,7 +179,7 @@ cards:
 
   - id: c4-pc-propagation-et-vitesse-des-signaux-sonores-c0025
     concept_id: "relation-distance-vitesse-duree-aller-simple"
-    reperes_level: "4eme"
+    reperes_level: "5eme"
     priority: "approfondissement"
     type: "basic"
     front: "La lumière du Soleil se propage dans le vide à \\(300\\,000\\,\\text{km/s}\\) sur une distance d'environ \\(150\\,000\\,000\\,\\text{km}\\) jusqu'à la Terre. Quelle durée met-elle pour effectuer cet aller simple ?"
@@ -190,7 +190,7 @@ cards:
   # ===========================================================================
   - id: c4-pc-propagation-et-vitesse-des-signaux-sonores-c0021
     concept_id: "reflexion-echo-et-mesures-aller-retour"
-    reperes_level: "4eme"
+    reperes_level: "5eme"
     priority: "essentiel"
     type: "cloze"
     front: "Lors d'une mesure de distance par **aller-retour** (écho, sonar, échographie ou télémètre laser), le signal parcourt une distance totale égale à {{c1::\\(2d\\)}} pendant la durée \\(t\\), donc {{c2::\\(d = \\frac{v \\times t}{2}\\)::formule}}."
@@ -198,7 +198,7 @@ cards:
 
   - id: c4-pc-propagation-et-vitesse-des-signaux-sonores-c0022
     concept_id: "reflexion-echo-et-mesures-aller-retour"
-    reperes_level: "4eme"
+    reperes_level: "5eme"
     priority: "essentiel"
     type: "basic"
     front: "Sur ce schéma du principe du sonar, comment appelle-t-on le signal représenté en pointillés verts (flèche vers la gauche) masqué par **`?`**, qui revient vers l'appareil après avoir rencontré l'objet ?"
@@ -217,7 +217,7 @@ cards:
 
   - id: c4-pc-propagation-et-vitesse-des-signaux-sonores-c0023
     concept_id: "reflexion-echo-et-mesures-aller-retour"
-    reperes_level: "4eme"
+    reperes_level: "5eme"
     priority: "essentiel"
     type: "basic"
     front: "Quel est le principe de l'**échographie médicale**, et à quelle profondeur se trouve un organe si l'écho revient à la sonde après \\(0{,}000\\,2\\,\\text{s}\\) (\\(v = 1\\,500\\,\\text{m/s}\\)) ?"
@@ -225,7 +225,7 @@ cards:
 
   - id: c4-pc-propagation-et-vitesse-des-signaux-sonores-c0024
     concept_id: "reflexion-echo-et-mesures-aller-retour"
-    reperes_level: "4eme"
+    reperes_level: "5eme"
     priority: "approfondissement"
     type: "basic"
     front: "Un sonar de bateau reçoit l'écho du fond marin **\\(0{,}4\\,\\text{s}\\)** après l'émission du signal sonore dans l'eau (\\(v = 1\\,500\\,\\text{m/s}\\)). Quelle est la profondeur \\(d\\) sous le bateau ?"
@@ -233,7 +233,7 @@ cards:
 
   - id: c4-pc-propagation-et-vitesse-des-signaux-sonores-c0026
     concept_id: "reflexion-echo-et-mesures-aller-retour"
-    reperes_level: "4eme"
+    reperes_level: "5eme"
     priority: "approfondissement"
     type: "basic"
     front: "En **télémétrie laser**, on envoie un faisceau lumineux (\\(v = 300\\,000\\,\\text{km/s}\\)) vers un réflecteur sur la Lune située à \\(384\\,000\\,\\text{km}\\). Quelle **durée d'aller-retour** \\(t\\) mesure-t-on ?"

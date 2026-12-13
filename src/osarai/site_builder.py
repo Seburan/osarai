@@ -610,6 +610,16 @@ def build_site(
 
     for curr in loaded_curricula:
         subject_themes: list[dict[str, Any]] = []
+        curr_themes_by_slug = {th.theme_slug: th for th in curr.themes}
+        published_slugs = {
+            th.theme_slug
+            for th in curr.themes
+            if (content_root / curr.cycle / curr.subject / th.theme_slug).is_dir()
+            and all(
+                (content_root / curr.cycle / curr.subject / th.theme_slug / fn).is_file()
+                for fn in REQUIRED_THEME_FILENAMES
+            )
+        }
 
         for curr_theme in curr.themes:
             total_curriculum_themes += 1
@@ -714,6 +724,22 @@ def build_site(
 
             theme_rel_url = f"/{curr.cycle}/{curr.subject}/{meta.theme_slug}/"
             description = _extract_summary_description(summary_md, meta.title)
+            related_themes_view: list[dict[str, Any]] = []
+            for rel_slug in curr_theme.related_themes:
+                rel_curr = curr_themes_by_slug.get(rel_slug)
+                if rel_curr is None:
+                    continue
+                rel_pub = rel_slug in published_slugs
+                related_themes_view.append(
+                    {
+                        "theme_slug": rel_curr.theme_slug,
+                        "title": rel_curr.title,
+                        "is_published": rel_pub,
+                        "url": f"/{curr.cycle}/{curr.subject}/{rel_curr.theme_slug}/"
+                        if rel_pub
+                        else None,
+                    }
+                )
 
             dest_theme_dir.mkdir(parents=True, exist_ok=True)
             theme_html = jinja_env.get_template("theme.html").render(
@@ -732,6 +758,7 @@ def build_site(
                 quiz_count=len(serialized_quiz),
                 theme_data=theme_data_payload,
                 theme_url=theme_rel_url,
+                related_themes=related_themes_view,
             )
             (dest_theme_dir / "index.html").write_text(theme_html, encoding="utf-8")
 

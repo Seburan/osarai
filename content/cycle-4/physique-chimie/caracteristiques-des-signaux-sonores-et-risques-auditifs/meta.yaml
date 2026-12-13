@@ -3,7 +3,7 @@ cycle: "cycle-4"
 subject: "physique-chimie"
 subject_code: "pc"
 theme_slug: "caracteristiques-des-signaux-sonores-et-risques-auditifs"
-title: "Hauteur, fréquence, niveau sonore et risques auditifs"
+title: "Signaux sonores (2/2) : hauteur (Hz), niveau sonore (dB) et risques auditifs"
 reperes_levels:
   - "5eme"
   - "4eme"
@@ -12,7 +12,7 @@ scope_exclusions:
   - "Exploitation exigible de la relation inverse entre fréquence et période (f = 1/T), décomposition spectrale en fondamental et harmoniques et formule logarithmique du niveau d'intensité sonore en décibels (programme de Lycée)."
   - "Longueur d'onde, effet Doppler, diffraction et équation d'onde acoustique (programme de Lycée)."
   - "Anatomie détaillée de l'oreille interne (osselets, cochlée) et physiologie du traitement cérébral du signal nerveux auditif (programme de SVT Cycle 4)."
-curriculum_sha256: "bd2100cadc8f5ff7a4e499eefbd47eb98f5880795a9dce86fd187898aaf034ee"
+curriculum_sha256: "9aa4d54a94a2e220c5bd2ad74b816111f7b0ab1f86e3a9c32098bf1f0ac8ffad"
 qa_status: "hitl_verified"
 key_concepts:
   - concept_id: "hauteur-et-frequence-en-hertz"
@@ -33,7 +33,7 @@ key_concepts:
     attendus_indices: [3]
   - concept_id: "applications-infrasons-et-ultrasons"
     label: "Exemples naturels et techniques des infrasons et ultrasons (animaux, écholocalisation, sonar, échographie, radars de recul)"
-    reperes_level: "4eme"
+    reperes_level: "5eme"
     attendus_indices: [2]
   - concept_id: "analyse-signal-et-prevention-approfondie"
     label: "Comptage de motifs élémentaires par seconde sur un signal périodique et prévention approfondie des risques auditifs"

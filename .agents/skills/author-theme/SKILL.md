@@ -22,7 +22,18 @@ Lisez au préalable `AGENTS.md` et la tranche du thème visé dans `curriculum/<
    - `assets.yaml` vide (`schema_version: 1` et `assets: []`),
    - `resources.yaml` temporairement vide (`schema_version: 1` et `resources: []`).
 
+### 1.1bis Matrice des attendus d'un contrôle réel (*Classroom Exam Blueprint*) — AVANT `fetch-grounding`
+Avant d'interroger *Vikidia* ou *Wikipédia*, mobilisez les textes officiels Éduscol (`attendus_bo`) **et** votre connaissance pédagogique des évaluations scolaires du collège français pour dresser mentalement la **check-list exhaustive d'un vrai contrôle en classe** sur ce chapitre :
+1. **Mécanismes et grandeurs clés** (ex. *compression/raréfaction sans transport de matière*, unités et ordres de grandeur exigés par cœur) ;
+2. **5 à 8 définitions canoniques** attendues mot pour mot au contrôle ;
+3. **Expériences de cours / schémas / documents classiques** (ex. cloche à vide, eau de chaux, expérience témoin/test) ;
+4. **`1` à `3` exercices-types incontournables du devoir surveillé** avec leur méthode de rédaction attendue (*Données → Formule → Unités → Calcul → Phrase-réponse* ; analyse de document/graphique) ;
+5. **Contrôle de cohérence du découpage** : si une notion majeure d'un contrôle réel sur ce sujet est bloquée par une `scope_exclusion` intra-cycle artificielle de `curriculum/`, signalez-le immédiatement à l'utilisateur (ou vérifiez si elle est couverte par un thème frère relié via `related_themes`) au lieu de rédiger un chapitre amputé.
+6. **Affectation réaliste de `reperes_level`** : étiquetez au niveau de base du thème (`reperes_levels[0]`, ex. `5eme`) **tout le socle standard** évalué lorsqu'un enseignant traite ce chapitre ; ne réservez `4eme` ou `3eme` sur un `key_concept` qu'aux extensions véritablement propres à une classe supérieure.
+
 ### 1.2 Documentation source compatible `CC BY-SA 4.0` (`fetch-grounding`)
+> **Rôle de `fetch-grounding`** : *Vikidia FR* et *Wikipédia FR* servent à **vérifier factuellement** les valeurs, dates et repères scientifiques et à assurer la traçabilité *TASL* sous licence libre (`CC BY-SA 4.0`). Ils ne constituent **jamais un plafond éditorial** : n'omettez jamais un mécanisme, un ordre de grandeur ou une méthode d'exercice-type du contrôle au seul motif qu'un court article Vikidia ne le mentionne pas.
+
 1. Recherchez d'abord sur *Vikidia FR* (calibré 8–13 ans), puis si nécessaire sur une section ciblée de *Wikipédia FR* :
    ```bash
    uv run osarai fetch-grounding --search "<requête>" --domain fr.vikidia.org --json
@@ -46,12 +57,13 @@ Lisez au préalable `AGENTS.md` et la tranche du thème visé dans `curriculum/<
 
 ### 1.4 Rédaction pédagogique (`summary.md`, `flashcards.yaml`, `quiz.yaml`)
 1. **`summary.md`** :
-   - Démarrez directement au niveau `##` (aucun `# ` de niveau 1) avec les quatre sections obligatoires dans l'ordre :
+   - Démarrez directement au niveau `##` (aucun `# ` de niveau 1) avec les **cinq sections obligatoires dans l'ordre** :
      1. `## L'essentiel à retenir`
      2. `## Définitions clés`
-     3. `## Schémas et repères` (intégrant les illustrations locales `![Texte alternatif descriptif](assets/<filename>)`)
-     4. `## Pièges fréquents au contrôle`
-   - Si le thème couvre plusieurs années dans `reperes_levels`, isolez les notions des années supérieures sous `### Approfondissement 4ème` / `### Approfondissement 3ème`.
+     3. `## Méthodes et exercices-types résolus` (`1` à `3` exercices classiques de contrôle résolus pas à pas avec la rédaction attendue par les enseignants : énoncé court, méthode/formule, conversions d'unités, calcul détaillé ou analyse guidée, et phrase-réponse)
+     4. `## Schémas et repères` (tableaux d'ordres de grandeur + illustrations locales `![Texte alternatif descriptif](assets/<filename>)`)
+     5. `## Pièges fréquents au contrôle`
+   - Si les `key_concepts` couvrent plusieurs `reperes_level` distincts, isolez les extensions des années supérieures sous `### Approfondissement 4ème` / `### Approfondissement 3ème`.
    - Respectez strictement `scope_exclusions` et utilisez `\(...\)` / `\[...\]` avec `\text{...}` (jamais `\ce{...}` ni HTML brut) ; encadrez impérativement toute formule bloc `\[...\]` par une **ligne vide avant et après** (avec l'indentation correspondante si elle est dans une liste), et réservez `\[...\]` à `summary.md` (`flashcards.yaml` et `quiz.yaml` utilisent uniquement `\(...\)`).
 2. **`flashcards.yaml`** (**`3` à `5` cartes mémoire par `key_concept`** en `schema_version: 2`, plancher bloquant `3`, tolérance `6` en avertissement, `>= 7` bloquant) :
    - **N'écrivez aucun champ `id` à la main** (ils seront attribués par `assign-ids`).
@@ -74,8 +86,10 @@ Lisez au préalable `AGENTS.md` et la tranche du thème visé dans `curriculum/<
    uv run osarai preview-occlusions --theme content/<cycle>/<matiere>/<theme_slug> --json
    ```
    - Sur une illustration légendée (`has_labels: true`), vérifiez que chaque boîte `target` / `mask` couvre intégralement le texte sans masquer le dessin et que les textes/chiffres restent parfaitement lisibles sur l'aperçu mobile Retina `--mobile-800w.png` (`800 px`) ; si la typographie source demeure trop fine même à `800 px`, privilégiez une carte muette (`has_labels: false` + `role: "pointer"`) ou un schéma à police plus grande. Sur une carte/illustration muette (`has_labels: false`), inspectez systématiquement la loupe `<item_id>--zoom.png` pour vérifier que la pointe `(x, y)` de chaque flèche `pointer` tombe **au milieu géométrique** du pays ou de la zone cible (et non sur son bord), depuis une zone neutre `(from_x, from_y)` sans masquer aucun repère voisin, et que le badge reste net sur `--mobile-800w.png`. Ajustez les coordonnées et relancez `--item-id <id>` si nécessaire.
-3. **Auto-contrôle et audit contradictoire sous « voile d'ignorance »** :
-   - Lancez un sous-agent `research` isolé (conformément à `.agents/skills/audit-curriculum/SKILL.md` Étape 3, sans rouvrir l'article encyclopédique d'appui) face aux seuls `attendus_bo` et `scope_exclusions` de `curriculum/<cycle>/<matiere>.yaml` afin de vérifier que chaque volet des `attendus_bo` est réellement couvert par les cartes et QCM et de retirer tout détail hors-programme.
+3. **Auto-contrôle et Test Contradictoire du Contrôle en Aveugle (*Zero-YAML Blind Exam Simulation*)** :
+   - Lancez un sous-agent `research` isolé conformément à `.agents/skills/audit-curriculum/SKILL.md` Étape 3 :
+     - **Temps 1 (en aveugle total, avant de lire `curriculum/` ou `content/`)** : le sous-agent rédige un vrai devoir surveillé de 10 questions / exercices-types sur le sujet pour la classe cible ;
+     - **Temps 2 (confrontation)** : le sous-agent lit ensuite le thème rédigé (`summary.md`, `flashcards.yaml`, `quiz.yaml`) ainsi que `curriculum/` et lève un **`EXAM_COVERAGE_GAP` bloquant** pour toute notion, expérience ou méthode d'exercice absente ou insuffisamment traitée. Corrigez tout `EXAM_COVERAGE_GAP` avant de passer au point HITL.
 4. **Point de contrôle HITL de fin de Phase 1** :
    - Présentez les aperçus d'illustrations et le résumé des notions couvertes à l'humain.
    - Après validation visuelle, passez `hitl_verified: true` sur chaque entrée de `assets.yaml`.

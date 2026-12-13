@@ -809,6 +809,7 @@ class CurriculumTheme(StrictModel):
     reperes_levels: list[GradeLevel] = Field(min_length=1)
     attendus_bo: list[str] = Field(min_length=1)
     scope_exclusions: list[str] = Field(min_length=1)
+    related_themes: list[SlugStr] = Field(default_factory=list)
 
 
 def compute_curriculum_theme_sha256(curriculum_theme: CurriculumTheme) -> str:
@@ -854,6 +855,18 @@ class CurriculumFile(StrictModel):
                 raise ValueError("Un thème de `cycle-3` ne peut cibler que `6eme`.")
             if self.cycle == "cycle-4" and "6eme" in theme.reperes_levels:
                 raise ValueError("Un thème de `cycle-4` ne peut pas cibler `6eme`.")
+        for theme in self.themes:
+            for rel_slug in theme.related_themes:
+                if rel_slug == theme.theme_slug:
+                    raise ValueError(
+                        f"`related_themes` ne peut pas référencer le thème lui-même "
+                        f"({theme.theme_slug!r})."
+                    )
+                if rel_slug not in seen:
+                    raise ValueError(
+                        f"`related_themes` référence un `theme_slug` inexistant "
+                        f"({rel_slug!r}) dans `{self.cycle}/{self.subject}`."
+                    )
         return self
 
 

@@ -240,6 +240,24 @@ def check_immutable_ids_against_git(repo_root: Path, git_ref: str) -> list[Valid
                                 ),
                             )
                         )
+                new_summary = meta_file.parent / "summary.md"
+                if (
+                    new_summary.is_file()
+                    and "## Méthodes et exercices-types résolus"
+                    not in new_summary.read_text(encoding="utf-8")
+                ):
+                    issues.append(
+                        ValidationIssue(
+                            severity="error",
+                            code="NEW_THEME_MISSING_METHODS_SECTION",
+                            file=f"{rel_theme}/summary.md",
+                            line=None,
+                            message=(
+                                f"Le nouveau thème `{rel_theme}` doit inclure la section "
+                                "`## Méthodes et exercices-types résolus` dans `summary.md`."
+                            ),
+                        )
+                    )
     for theme_rel in sorted(historic_themes):
         theme_dir = repo_root / theme_rel
         curr_meta_path = theme_dir / "meta.yaml"

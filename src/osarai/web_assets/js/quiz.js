@@ -38,7 +38,10 @@ export function initQuiz({
   let activeDifficulty = "all";
   let isShuffled = false;
   let shuffledPlan = null;
-  let includeAllLevels = false;
+  let includeAllLevels = true;
+  if (allLevelsToggle) {
+    allLevelsToggle.checked = true;
+  }
   let subsetMode = "none"; // "none" | "missed" | "skipped"
   let subsetIdsSnapshot = [];
   let qIndex = 0;

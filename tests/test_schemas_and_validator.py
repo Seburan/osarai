@@ -1831,3 +1831,190 @@ themes:
     ]:
         with pytest.raises(OsaraiError):
             audit_curricula(sample_repo, **bad_kw)
+
+
+def test_related_themes_intra_cycle_exclusions_and_methods_section(
+    sample_repo: Path,
+) -> None:
+    """Vérifie `related_themes`, `INTRA_CYCLE_EXCLUSION_WARNING` et la section Méthodes."""
+    svt_curr_path = sample_repo / "curriculum" / "cycle-4" / "svt.yaml"
+    base_curr = CurriculumFile.model_validate(load_yaml(svt_curr_path))
+    sha_before = compute_curriculum_theme_sha256(base_curr.themes[0])
+
+    # 1) Rejet d'une auto-référence ou d'un slug inconnu dans `related_themes`
+    bad_self = load_yaml(svt_curr_path)
+    bad_self["themes"][0]["related_themes"] = ["la-respiration"]
+    with pytest.raises(ValidationError):
+        CurriculumFile.model_validate(bad_self)
+
+    bad_unknown = load_yaml(svt_curr_path)
+    bad_unknown["themes"][0]["related_themes"] = ["chapitre-inexistant"]
+    with pytest.raises(ValidationError):
+        CurriculumFile.model_validate(bad_unknown)
+
+    # 2) Lien `related_themes` valide sans altérer `curriculum_sha256` + exclusion intra-cycle
+    dump_yaml_roundtrip(
+        svt_curr_path,
+        lambda d: (
+            d["themes"][0].update({"related_themes": ["circulation-effort"]}),
+            d["themes"].append(
+                {
+                    "theme_slug": "circulation-effort",
+                    "title": "Circulation sanguine et adaptation à l'effort",
+                    "macro_theme_bo": "Le corps humain et la santé",
+                    "reperes_levels": ["5eme"],
+                    "attendus_bo": ["Expliquer la mise en mouvement du sang par le cœur."],
+                    "scope_exclusions": [
+                        "Régulation de la pression artérielle (traitée en classe de 4ème)."
+                    ],
+                    "related_themes": ["la-respiration"],
+                }
+            ),
+        ),
+    )
+    updated_curr = CurriculumFile.model_validate(load_yaml(svt_curr_path))
+    assert compute_curriculum_theme_sha256(updated_curr.themes[0]) == sha_before
+
+    svt_audit = audit_curricula(sample_repo, cycle="cycle-4", subject="svt")[0]
+    intra_issues = [i for i in svt_audit.issues if i.code == "INTRA_CYCLE_EXCLUSION_WARNING"]
+    assert len(intra_issues) == 1
+    assert intra_issues[0].theme_slug == "circulation-effort"
+
+    # Dès que l'exclusion renvoie au Lycée (ou à un `theme_slug` frère), l'alerte disparaît
+    dump_yaml_roundtrip(
+        svt_curr_path,
+        lambda d: d["themes"][1].update(
+            {
+                "scope_exclusions": [
+                    "Régulation neuro-hormonale de la pression artérielle (programme de Lycée)."
+                ]
+            }
+        ),
+    )
+    svt_audit_clean = audit_curricula(sample_repo, cycle="cycle-4", subject="svt")[0]
+    assert not any(i.code == "INTRA_CYCLE_EXCLUSION_WARNING" for i in svt_audit_clean.issues)
+
+    # 3) Initialiser un commit Git de base puis ajouter un nouveau thème sans section Méthodes
+    subprocess.run(["git", "init"], cwd=sample_repo, check=True, capture_output=True)
+    subprocess.run(
+        ["git", "config", "user.email", "test@example.com"],
+        cwd=sample_repo,
+        check=True,
+        capture_output=True,
+    )
+    subprocess.run(
+        ["git", "config", "user.name", "Test"],
+        cwd=sample_repo,
+        check=True,
+        capture_output=True,
+    )
+    subprocess.run(["git", "add", "."], cwd=sample_repo, check=True, capture_output=True)
+    subprocess.run(
+        ["git", "commit", "-m", "base"],
+        cwd=sample_repo,
+        check=True,
+        capture_output=True,
+    )
+
+    new_theme_dir = sample_repo / "content" / "cycle-4" / "svt" / "circulation-effort"
+    shutil.copytree(
+        sample_repo / "content" / "cycle-4" / "svt" / "la-respiration",
+        new_theme_dir,
+    )
+    expected_new_sha = compute_curriculum_theme_sha256(
+        CurriculumFile.model_validate(load_yaml(svt_curr_path)).themes[1]
+    )
+    dump_yaml_roundtrip(
+        new_theme_dir / "meta.yaml",
+        lambda d: d.update(
+            {
+                "schema_version": 2,
+                "theme_slug": "circulation-effort",
+                "title": "Circulation sanguine et adaptation à l'effort",
+                "scope_exclusions": [
+                    "Régulation neuro-hormonale de la pression artérielle (programme de Lycée)."
+                ],
+                "curriculum_sha256": expected_new_sha,
+                "key_concepts": [
+                    {
+                        "concept_id": "coeur-double-pompe",
+                        "label": "Rôle du cœur cloisonné",
+                        "reperes_level": "5eme",
+                        "attendus_indices": [1],
+                    },
+                    {
+                        "concept_id": "vaisseaux-sanguins",
+                        "label": "Artères, capillaires et veines",
+                        "reperes_level": "5eme",
+                        "attendus_indices": [1],
+                    },
+                    {
+                        "concept_id": "adaptation-effort",
+                        "label": "Adaptation cardiorespiratoire à l'effort",
+                        "reperes_level": "5eme",
+                        "attendus_indices": [1],
+                    },
+                ],
+                "last_card_seq": 0,
+                "last_quiz_seq": 0,
+                "retired_ids": [],
+            }
+        ),
+    )
+    (new_theme_dir / "assets.yaml").write_text("schema_version: 1\nassets: []\n", encoding="utf-8")
+    shutil.rmtree(new_theme_dir / "assets", ignore_errors=True)
+    cards_raw = []
+    quiz_raw = []
+    for c_id in ("coeur-double-pompe", "vaisseaux-sanguins", "adaptation-effort"):
+        for k in range(1, 4):
+            cards_raw.append(
+                {
+                    "concept_id": c_id,
+                    "reperes_level": "5eme",
+                    "priority": "essentiel",
+                    "type": "basic",
+                    "front": f"Question circulation {c_id} {k} ?",
+                    "back": f"Réponse sang cœur effort {c_id} {k}.",
+                }
+            )
+            quiz_raw.append(
+                {
+                    "concept_id": c_id,
+                    "reperes_level": "5eme",
+                    "difficulty": "facile",
+                    "question": f"QCM circulation {c_id} {k} ?",
+                    "choices": [f"Bonne {k}", f"Faux A {k}", f"Faux B {k}", f"Faux C {k}"],
+                    "answer_index": 0,
+                    "explanation": "Le cœur met le sang en mouvement dans un circuit fermé.",
+                }
+            )
+    dump_yaml_roundtrip(new_theme_dir / "flashcards.yaml", lambda d: d.update({"cards": cards_raw}))
+    dump_yaml_roundtrip(new_theme_dir / "quiz.yaml", lambda d: d.update({"questions": quiz_raw}))
+    (new_theme_dir / "summary.md").write_text(
+        "## L'essentiel à retenir\n\nLe cœur met le sang en mouvement.\n\n"
+        "## Définitions clés\n\n- **Cœur** : muscle creux cloisonné.\n\n"
+        "## Schémas et repères\n\nCircuit fermé artères, capillaires, veines.\n\n"
+        "## Pièges fréquents au contrôle\n\nLe sang rouge et bleu ne se mélange pas.\n",
+        encoding="utf-8",
+    )
+    assign_missing_ids(new_theme_dir)
+
+    rep_warn_only = validate_target(sample_repo)
+    assert rep_warn_only.ok
+    assert any(i.code == "SUMMARY_MISSING_METHODS_WARNING" for i in rep_warn_only.issues)
+
+    rep_missing_methods = validate_target(sample_repo, against_ref="HEAD")
+    assert not rep_missing_methods.ok
+    assert any(i.code == "NEW_THEME_MISSING_METHODS_SECTION" for i in rep_missing_methods.issues)
+
+    (new_theme_dir / "summary.md").write_text(
+        "## L'essentiel à retenir\n\nLe cœur met le sang en mouvement.\n\n"
+        "## Définitions clés\n\n- **Cœur** : muscle creux cloisonné.\n\n"
+        "## Méthodes et exercices-types résolus\n\n"
+        "Comparer le débit sanguin au repos et à l'effort.\n\n"
+        "## Schémas et repères\n\nCircuit fermé artères, capillaires, veines.\n\n"
+        "## Pièges fréquents au contrôle\n\nLe sang rouge et bleu ne se mélange pas.\n",
+        encoding="utf-8",
+    )
+    rep_with_methods = validate_target(sample_repo, against_ref="HEAD")
+    assert rep_with_methods.ok

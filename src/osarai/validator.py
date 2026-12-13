@@ -69,6 +69,8 @@ REQUIRED_SUMMARY_SECTIONS: tuple[str, ...] = (
     "## Pièges fréquents au contrôle",
 )
 
+RECOMMENDED_METHODS_SECTION = "## Méthodes et exercices-types résolus"
+
 REQUIRED_THEME_FILENAMES: tuple[str, ...] = (
     "meta.yaml",
     "assets.yaml",
@@ -433,7 +435,23 @@ def _validate_summary_markdown(
                 )
             )
 
-    if len(meta.reperes_levels) > 1 and "### Approfondissement" not in stripped_fences:
+    if meta.schema_version >= 2 and RECOMMENDED_METHODS_SECTION not in stripped_fences:
+        issues.append(
+            ValidationIssue(
+                severity="warning",
+                code="SUMMARY_MISSING_METHODS_WARNING",
+                file=rel_file,
+                line=None,
+                message=(
+                    f"Section recommandée absente de `summary.md` : "
+                    f"`{RECOMMENDED_METHODS_SECTION}` (obligatoire pour tout nouveau thème ; "
+                    "ajoutez 1 à 3 exercices-types résolus pas à pas du contrôle)."
+                ),
+            )
+        )
+
+    distinct_concept_levels = {c.reperes_level for c in meta.key_concepts}
+    if len(distinct_concept_levels) > 1 and "### Approfondissement" not in stripped_fences:
         issues.append(
             ValidationIssue(
                 severity="error",
@@ -441,7 +459,7 @@ def _validate_summary_markdown(
                 file=rel_file,
                 line=None,
                 message=(
-                    "Thème multi-niveaux : ajoutez une sous-section "
+                    "Thème multi-niveaux avec notions étagées : ajoutez une sous-section "
                     "`### Approfondissement ...` dans `summary.md`."
                 ),
             )

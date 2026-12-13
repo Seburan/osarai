@@ -24,6 +24,27 @@ Pour faire reculer durablement la pauvreté et réduire ces fractures, les **Ét
 - **Bidonville** : quartier urbain d'habitat précaire et souvent informel, bâti par ses habitants avec des matériaux de récupération (tôles, planches, bâches, briques sommaires) et manquant d'équipements de base (eau potable, égouts, ramassage des déchets, électricité régulière).
 - **Résidence fermée (*gated community*)** : lotissement ou immeuble privé entouré de murs, de grilles et de dispositifs de surveillance (gardes, caméras) où résident des ménages aisés souhaitant vivre dans un espace sécurisé à l'écart du reste de la ville.
 
+## Méthodes et exercices-types résolus
+
+### Exercice-type 1 — Croiser PIB par habitant et IDH pour caractériser trois trajectoires de développement
+
+> **Énoncé** : Un tableau statistique donne pour trois États : **France** (\(\text{PIB/hab.} \approx 44\,000\,\text{dollars}\), \(\text{IDH} \approx 0,91\)), **Inde** (\(\text{PIB/hab.} \approx 2\,500\,\text{dollars}\) mais 5e PIB total mondial, \(\text{IDH} \approx 0,64\)) et **Niger** (\(\text{PIB/hab.} \approx 600\,\text{dollars}\), \(\text{IDH} \approx 0,39\)). Classer ces trois États et expliquer pourquoi la coupure « Nord riche / Sud pauvre » est insuffisante.
+
+1. **J'identifie la catégorie de chaque État en croisant richesse économique et développement humain (santé + éducation)** :
+   - **France** : PIB/hab. élevé et \(\text{IDH} \ge 0,8\) \(\rightarrow\) **pays développé** (où subsiste toutefois une pauvreté relative).
+   - **Inde** : grande puissance économique mondiale au PIB/hab. modeste mais en croissance rapide et IDH moyen \(\rightarrow\) **puissance émergente (BRICS)** à fortes classes moyennes et fortes inégalités internes.
+   - **Niger** : très faible PIB/hab. et \(\text{IDH} < 0,55\) \(\rightarrow\) **pays le moins avancé (PMA)** confronté à l'extrême pauvreté.
+2. **Je conclus** : l'essor des **puissances émergentes** comme l'Inde ou la Chine rend obsolète une frontière unique et figée entre un « Nord » uniformément riche et un « Sud » uniformément pauvre.
+
+### Exercice-type 2 — Analyser un paysage urbain contrasté en changeant d'échelle (méthode du croquis/photo)
+
+> **Énoncé** : Face à la photographie de Mumbai opposant le quartier de Dharavi et des tours modernes, comment rédiger une réponse structurée montrant les inégalités socio-spatiales à l'échelle locale ?
+
+1. **Je localise et je décris par plans successifs** :
+   - **Au premier plan** : un habitat bas, très dense, construit avec des matériaux précaires (tôles, bâches, briques) typique d'un **bidonville** (*slum* de Dharavi) où l'accès à l'eau potable et à l'assainissement est difficile.
+   - **À l'arrière-plan** : à quelques centaines de mètres seulement, des **immeubles résidentiels modernes** et des gratte-ciel de bureaux témoignant de l'enrichissement de la métropole et de ses classes aisées.
+2. **J'interprète en termes géographiques** : cette juxtaposition immédiate illustre de fortes **inégalités socio-spatiales à l'échelle locale** au cœur d'une grande métropole d'un pays émergent (enjeu des **ODD 1 et 10**).
+
 ## Schémas et repères
 
 ### Contrastes mondiaux du développement humain (IDH)

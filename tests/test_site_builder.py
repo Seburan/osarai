@@ -306,6 +306,7 @@ def test_build_site_renders_unpublished_curriculum_themes_across_grades(
                     "scope_exclusions": ["Tomographie sismique (Lycée)."],
                 }
             ),
+            d["themes"][1].update({"related_themes": ["circulation-sanguine"]}),
         ),
     )
 
@@ -414,3 +415,85 @@ themes:
         in home_unescaped
     )
     assert "(à venir)" in home_html
+
+
+def test_build_site_renders_related_themes_bar_and_default_checked_toggles(
+    sample_repo: Path, tmp_path: Path
+) -> None:
+    """Vérifie le bandeau `related_themes` (publié + à venir) et les cases cochées par défaut."""
+    import shutil
+
+    from osarai.yaml_io import dump_yaml_roundtrip
+
+    svt_curr = sample_repo / "curriculum" / "cycle-4" / "svt.yaml"
+    resp_dir = sample_repo / "content" / "cycle-4" / "svt" / "la-respiration"
+    circ_dir = sample_repo / "content" / "cycle-4" / "svt" / "circulation-sanguine"
+    shutil.copytree(resp_dir, circ_dir)
+    for fname in ("meta.yaml", "flashcards.yaml", "quiz.yaml", "assets.yaml", "summary.md"):
+        p = circ_dir / fname
+        p.write_text(
+            p.read_text(encoding="utf-8").replace("la-respiration", "circulation-sanguine"),
+            encoding="utf-8",
+        )
+    shutil.move(
+        circ_dir / "assets" / "c4-svt-la-respiration--alveoles.webp",
+        circ_dir / "assets" / "c4-svt-circulation-sanguine--alveoles.webp",
+    )
+    dump_yaml_roundtrip(
+        circ_dir / "meta.yaml",
+        lambda d: d.__setitem__("title", "La circulation sanguine et l'effort"),
+    )
+    dump_yaml_roundtrip(
+        svt_curr,
+        lambda d: (
+            d["themes"][0].__setitem__(
+                "related_themes", ["circulation-sanguine", "effort-et-systeme-nerveux"]
+            ),
+            d["themes"].extend(
+                [
+                    {
+                        "theme_slug": "circulation-sanguine",
+                        "title": "La circulation sanguine et l'effort",
+                        "macro_theme_bo": "Le corps humain et la santé",
+                        "reperes_levels": ["5eme"],
+                        "attendus_bo": ["Expliquer la circulation sanguine."],
+                        "scope_exclusions": ["Électrocardiogramme (Lycée)."],
+                        "related_themes": ["la-respiration"],
+                    },
+                    {
+                        "theme_slug": "effort-et-systeme-nerveux",
+                        "title": "Effort musculaire et commande nerveuse",
+                        "macro_theme_bo": "Le corps humain et la santé",
+                        "reperes_levels": ["5eme", "4eme"],
+                        "attendus_bo": ["Relier message nerveux et mouvement."],
+                        "scope_exclusions": ["Potentiel d'action (Lycée)."],
+                    },
+                ]
+            ),
+        ),
+    )
+
+    dist_dir = tmp_path / "dist_related"
+    build_site(sample_repo, dist_dir, base_url="/osarai")
+
+    resp_html = (dist_dir / "cycle-4" / "svt" / "la-respiration" / "index.html").read_text(
+        encoding="utf-8"
+    )
+    assert 'class="related-themes-bar"' in resp_html
+    assert (
+        'class="related-theme-link" href="/osarai/cycle-4/svt/circulation-sanguine/"' in resp_html
+    )
+    assert 'class="related-theme-upcoming"' in resp_html
+    assert (
+        'Effort musculaire et commande nerveuse <span class="preview-upcoming-tag">(à venir)</span>'
+        in resp_html
+    )
+    assert "Chapitres liés :" in html.unescape(resp_html)
+    assert 'id="cards-all-levels-toggle" checked' in resp_html
+    assert 'id="quiz-all-levels-toggle" checked' in resp_html
+
+    circ_html = (dist_dir / "cycle-4" / "svt" / "circulation-sanguine" / "index.html").read_text(
+        encoding="utf-8"
+    )
+    assert "Chapitre lié :" in html.unescape(circ_html)
+    assert 'class="related-theme-link" href="/osarai/cycle-4/svt/la-respiration/"' in circ_html

@@ -39,6 +39,25 @@ Enfin, la nutrition fait très souvent intervenir des **symbioses** (association
 - **Symbiose** : association durable et à bénéfices réciproques entre deux êtres vivants d'espèces différentes (à l'opposé du parasitisme).
 - **Mycorhize** : association symbiotique entre les racines d'une plante et les filaments d'un champignon du sol ; **nodosité** : renflement racinaire d'une légumineuse abritant des bactéries symbiotiques fixatrices d'azote.
 
+## Méthodes et exercices-types résolus
+
+### Exercice-type 1 — Interpréter une expérience de cache noir et test à l'eau iodée (Lugol)
+
+> **Énoncé** : Sur une feuille de pélargonium panachée (possédant un bord blanc sans chlorophylle et un centre vert riche en chlorophylle), on fixe un cache noir opaque sur une bande centrale, puis on éclaire la plante pendant \(24\,\text{h}\). Après décoloration à l'alcool chaud, on verse de l'**eau iodée (Lugol)** sur toute la feuille : seule la partie initialement **verte et non cachée** se colore en **bleu-noir** ; le bord blanc éclairé et la bande verte sous le cache restent jaune-brun. Que démontre cette expérience ?
+
+1. **Je sais** : l'eau iodée se colore en **bleu-noir** uniquement en présence d'**amidon** (matière organique de la famille des glucides).
+2. **Je compare deux à deux les zones (un seul facteur varie à la fois)** :
+   - *Zone verte éclairée (bleu-noir) vs zone verte sous cache noir (jaune-brun)* : sans **lumière**, la feuille verte ne fabrique pas d'amidon.
+   - *Zone verte éclairée (bleu-noir) vs bord blanc éclairé (jaune-brun)* : sans **chlorophylle**, même à la lumière, la feuille ne fabrique pas d'amidon.
+3. **Je conclus** : la production de matière organique par **photosynthèse** exige simultanément la présence de **chlorophylle** et d'**énergie lumineuse**.
+
+### Exercice-type 2 — Relier les deux sèves à la formation d'un organe de réserve souterrain
+
+> **Énoncé** : Un tubercule de pomme de terre pousse sous terre, dans l'obscurité totale, et pourtant ses cellules sont gorgées d'amidon. Expliquer d'où provient cette matière organique et par quel trajet elle arrive au tubercule.
+
+1. **Prélèvement et montée de la sève brute** : les **poils absorbants** des racines puisent l'eau et les sels minéraux du sol, qui montent jusqu'aux feuilles par les vaisseaux du **xylème** (**sève brute**).
+2. **Photosynthèse puis descente de la sève élaborée** : dans les feuilles éclairées qui captent le \(\text{CO}_2\) par leurs **stomates**, les cellules chlorophylliennes fabriquent des sucres ; ces sucres redescendent ensuite des feuilles vers les tiges souterraines dans les tubes du **phloème** (**sève élaborée**), où ils sont stockés sous forme d'amidon dans le tubercule.
+
 ## Schémas et repères
 
 ### Besoins nutritifs et échanges lors de la photosynthèse

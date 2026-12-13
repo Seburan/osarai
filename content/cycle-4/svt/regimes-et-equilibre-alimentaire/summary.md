@@ -44,6 +44,26 @@ Un **régime alimentaire** désigne l'ensemble des aliments consommés par un ê
 - **Surpoids et obésité** : accumulation excessive de graisses dans l'organisme résultant le plus souvent d'un déséquilibre prolongé entre apports énergétiques trop élevés et dépenses physiques insuffisantes, évaluée chez l'adulte par l'**indice de masse corporelle (IMC)**.
 - **Nutri-Score** : logo officiel à 5 lettres et couleurs (**A** à **E**) résumant sur la face avant des emballages la qualité nutritionnelle globale d'un aliment pour \(100\,\text{g}\).
 
+## Méthodes et exercices-types résolus
+
+### Exercice-type 1 — Calculer la valeur énergétique d'un aliment à partir de son étiquette
+
+> **Énoncé** : Pour \(100\,\text{g}\), un yaourt nature contient \(5\,\text{g}\) de glucides, \(4\,\text{g}\) de protéines, \(3\,\text{g}\) de lipides, \(87\,\text{g}\) d'eau et \(0,12\,\text{g}\) de calcium. Sachant que \(1\,\text{g}\) de glucides ou de protéines fournit \(17\,\text{kJ}\) et que \(1\,\text{g}\) de lipides fournit \(38\,\text{kJ}\), calculer la valeur énergétique de \(100\,\text{g}\) de ce yaourt.
+
+1. **J'identifie les seuls constituants énergétiques** : l'eau (\(87\,\text{g}\)) et le calcium (\(0,12\,\text{g}\), sel minéral) sont vitaux mais apportent **\(0\,\text{kJ}\)** ; seuls les glucides, les protéines et les lipides fournissent de l'énergie.
+2. **Je pose le calcul détaillé** :
+
+   \[E = (5 \times 17) + (4 \times 17) + (3 \times 38) = 85 + 68 + 114 = 267\,\text{kJ}\]
+
+3. **Je conclus avec l'unité** : \(100\,\text{g}\) de ce yaourt apportent une valeur énergétique d'environ **\(267\,\text{kJ}\)**.
+
+### Exercice-type 2 — Diagnostiquer et corriger un déséquilibre alimentaire quotidien
+
+> **Énoncé** : Léo (12 ans, peu actif, besoins estimés à \(9\,000\,\text{kJ/jour}\)) saute le petit-déjeuner, grignote des biscuits chocolatés à \(10\,\text{h}\), mange un burger-frites-soda à midi et une pizza le soir sans fruits ni légumes, pour un apport total de \(12\,500\,\text{kJ/jour}\). Identifier deux déséquilibres (quantitatif et qualitatif) et leurs risques à long terme.
+
+1. **Déséquilibre quantitatif (bilan énergétique)** : les apports (\(12\,500\,\text{kJ}\)) dépassent nettement les dépenses (\(9\,000\,\text{kJ}\), excédent de \(+3\,500\,\text{kJ/jour}\)), aggravés par l'absence de petit-déjeuner et le grignotage \(\rightarrow\) risque à long terme de **surpoids, d'obésité, de diabète de type 2 et de maladies cardiovasculaires**.
+2. **Déséquilibre qualitatif** : excès de lipides, de sucres rapides (soda, biscuits) et de sel, et manque d'**aliments protecteurs** (fruits, légumes, eau) \(\rightarrow\) déficit en **fibres et vitamines** et risque de caries dentaires.
+
 ## Schémas et repères
 
 ### Lire un tableau nutritionnel : l'exemple du grain de blé (complet vs raffiné)

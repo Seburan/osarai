@@ -27,38 +27,42 @@ Lisez au préalable `AGENTS.md` et `sources.yaml`.
 3. Analysez systématiquement chaque alerte remontée :
    - **`MISSING_BO_PROGRAMME_DOC` / `MISSING_REPERES_DOC` / `PARTIAL_BO_RESOURCES_WARNING`** : complétez `bo_manifest.yaml` avec les documents ministériels *Repères annuels de progression* ou ressources d'accompagnement Éduscol manquants avant d'aller plus loin.
    - **`BO_STATEMENT_LOW_COVERAGE`** : un énoncé officiel du tableau du BO (page indiquée) est faiblement couvert dans les `attendus_bo` / `scope_exclusions` de `curriculum/<cycle>/<matiere>.yaml` → vérifiez dans `.osarai_tmp/bo_texts/` si un sous-thème a été oublié ou écrasé.
-   - **`COMPOSITE_THEME_WARNING` / `OVERLOADED_THEME_WARNING`** : un thème mélange deux objets d'étude disjoints (ex. *nutrition animale* et *nutrition végétale*) ou empile `>= 6` attendus hétérogènes → scindez-le en deux thèmes autonomes calibrés à l'échelle d'un contrôle en classe.
+   - **`COMPOSITE_THEME_WARNING` / `OVERLOADED_THEME_WARNING`** : un thème mélange deux objets d'étude disjoints (ex. *nutrition animale* et *nutrition végétale*) ou empile `>= 6` attendus hétérogènes → scindez-le en deux thèmes autonomes calibrés à l'échelle d'un contrôle en classe (reliés par `related_themes` si complémentaires).
+   - **`INTRA_CYCLE_EXCLUSION_WARNING`** : sur une matière de Cycle 4 à progression libre (*Physique-Chimie, SVT, Technologie, EMC, Français, Anglais*), une `scope_exclusion` restreint indûment un attendu à la `4ème` ou `3ème` sur la foi d'un exemple indicatif Éduscol → supprimez l'exclusion intra-cycle artificielle et réservez `scope_exclusions` aux bornes Lycée et aux limites explicites du BO.
    - **Verdicts de ressources (`readiness` : `🟢 ready` / `🟡 partial_resources` / `🔴 bo_gap_or_missing_grounding`)** :
      - Si `vikidia_words < 150` : notez que `author-theme` devra cibler des `--section` précises de *Wikipédia FR* avec vigilance accrue sur `scope_exclusions`.
      - Si `commons_diagrams == 0` (`MISSING_COMMONS_DIAGRAMS` `🟡`, fréquent en Géométrie ou Circuits électriques) : avertissement informatif signalant que le thème pourra être publié avec `assets: []` (en attendant la génération SVG par script Python) ou nécessitera une requête Commons alternative en anglais/multilingue.
 
 ---
 
-## Étape 2 — Audit Contradictoire par Sous-Agent Indépendant (`BO brut` ↔ `curriculum/*.yaml`)
+## Étape 2 — Audit Contradictoire en 2 Temps : Contrôle en Aveugle (*Zero-YAML*) + Fidélité BO (`curriculum/*.yaml`)
 
-> **Règle de séparation des rôles (Zéro auto-validation)** : l'agent qui a rédigé `curriculum/<cycle>/<matiere>.yaml` ne doit **jamais** auditer seul son propre découpage. Déléguez toujours cette vérification à un **sous-agent `research` isolé en lecture seule** (sans contexte préalable).
+> **Règle de séparation des rôles (Zéro auto-validation circulaire)** : l'agent qui a rédigé `curriculum/<cycle>/<matiere>.yaml` ne doit **jamais** auditer seul son propre découpage, et l'auditeur ne doit **jamais** valider circulairement un YAML mal découpé sans d'abord mobiliser un référentiel de contrôle réel. Déléguez toujours cette vérification à un **sous-agent `research` isolé en lecture seule**.
 
-1. Invoquez un sous-agent `research` avec la mission stricte suivante :
-   - Lire uniquement les fichiers `.osarai_tmp/bo_texts/<cycle>-<matiere>/*.md` (section de la matière) et `curriculum/<cycle>/<matiere>.yaml`.
-   - Extraire indépendamment la liste exhaustive de toutes les compétences, sous-puces de connaissances et exemples canoniques du BO (ex. *ruminants / ciliés*, *groupes d'aliments et apports quantitatifs*, *repères annuels 5e/4e/3e*).
-   - Associer chaque item officiel à un `theme_slug` + `attendus_bo[i]` précis, et retourner trois listes explicites :
-     1. **Items du BO oubliés ou implicites** (aucun `attendus_bo` explicite).
-     2. **Fusions abusives** (deux chapitres de cours distincts en classe comprimés en un seul thème, risquant d'éclipser l'une des deux moitiés lors de la rédaction).
-     3. **Erreurs d'affectation annuelle (`5eme` / `4eme` / `3eme`) ou `scope_exclusions` manquantes**.
+1. Invoquez un sous-agent `research` avec un protocole en **2 temps strictement séparés** :
+   - **Temps 1 — En aveugle total (`Zero-YAML`, AVANT de lire aucun fichier du dépôt)** : en tant que professeur certifié français de `<Matière>`, dresser de mémoire la liste des chapitres réels et des attendus de contrôle typiques de `5ème` / `4ème` / `3ème` (mécanismes, ordres de grandeur, expériences de cours, exercices-types incontournables).
+   - **Temps 2 — Confrontation à `.osarai_tmp/bo_texts/<cycle>-<matiere>/*.md` et `curriculum/<cycle>/<matiere>.yaml`** : retourner quatre listes explicites d'anomalies (`EXAM_COVERAGE_GAP`) :
+     1. **Items du BO ou attendus classiques de contrôle oubliés ou implicites** (aucun `attendus_bo` explicite).
+     2. **`scope_exclusions` intra-cycle artificielles** qui censureraient une notion ou un calcul classique du contrôle (ex. interdire `d = v × t` ou `300 000 km/s` en 5ème).
+     3. **Fusions abusives ou thèmes invisibles dans une classe où ils sont couramment enseignés** (ex. `"5eme"` manquant sur un chapitre spiralaire de Physique-Chimie ou de SVT).
+     4. **Couples de chapitres frères** devant être reliés mutuellement via `related_themes`.
 2. Corrigez `curriculum/<cycle>/<matiere>.yaml` pour lever toute anomalie confirmée (et, si des thèmes de cette matière sont déjà publiés sous `content/`, vérifiez via `uv run osarai audit-themes` si leur `curriculum_sha256` doit être aligné via `update-theme`).
 
 ---
 
-## Étape 3 — Audit Contradictoire d'un Thème Rédigé sous « Voile d'Ignorance » (`curriculum` ↔ `content/*`)
+## Étape 3 — Test Contradictoire du Contrôle en Aveugle (*Zero-YAML Blind Exam Test*) sur un Thème Rédigé
 
 Lorsqu'un thème `content/<cycle>/<matiere>/<theme_slug>/` vient d'être rédigé :
 
-1. Exécutez d'abord les contrôles déterministes bloquants (`attendus_indices` couvrant `1..N`, rappel lexical `ATTENDU_LEXICAL_GAP_WARNING`, équilibre des pôles du titre `TITLE_POLE_IMBALANCE_WARNING`, parité AST KaTeX) :
+1. Exécutez d'abord les contrôles déterministes bloquants (`attendus_indices` couvrant `1..N`, présence de `## Méthodes et exercices-types résolus`, rappel lexical `ATTENDU_LEXICAL_GAP_WARNING`, équilibre des pôles du titre `TITLE_POLE_IMBALANCE_WARNING`, parité AST KaTeX) :
    ```bash
    uv run osarai validate --theme content/<cycle>/<matiere>/<theme_slug> --json
    uv run osarai audit-themes --theme content/<cycle>/<matiere>/<theme_slug> --json
    ```
-2. Invoquez un **sous-agent `research` isolé sous « voile d'ignorance »** (interdiction de consulter Wikipédia/Vikidia ou `resources.yaml`) lisant uniquement la tranche du thème dans `curriculum/<cycle>/<matiere>.yaml` ainsi que `meta.yaml`, `summary.md`, `flashcards.yaml`, `quiz.yaml` et les aperçus `.osarai_tmp/previews/<prefix>-*--mobile-800w.png` :
-   - Vérifier que **chaque clause** de chaque `attendus_bo[1..N]` est réellement expliquée dans `summary.md` et évaluée par des cartes et QCM pertinents (que `attendus_indices` n'est pas un simple rattachement de façade).
-   - Vérifier qu'**aucun détail hors-programme** listé dans `scope_exclusions` (ou relevant d'une classe supérieure / du Lycée) ne figure dans le cours ni les exercices.
-   - Vérifier la lisibilité et l'absence d'ambiguïté visuelle ou chromatique des vignettes `--mobile-800w.png` et `--zoom.png`.
+2. Invoquez un **sous-agent `research` isolé** (interdiction de consulter Wikipédia/Vikidia ou `resources.yaml`) exécutant ce protocole en **2 temps** :
+   - **Temps 1 (En aveugle total, AVANT d'ouvrir `curriculum/` ni `content/`)** : rédiger de mémoire un sujet type de contrôle de fin de chapitre (`10` questions/notions incontournables + `2` à `3` exercices-types classiques) qu'un professeur de collège français donnerait à sa classe sur ce titre de chapitre.
+   - **Temps 2 (Confrontation au dossier `content/<cycle>/<matiere>/<theme_slug>/` et à `curriculum/`)** : lire `meta.yaml`, `summary.md`, `flashcards.yaml`, `quiz.yaml`, les aperçus `.osarai_tmp/previews/<prefix>-*--mobile-800w.png` et la tranche `curriculum/`, puis évaluer :
+     - Un élève ayant révisé **uniquement** ce thème (et son éventuel thème lié `related_themes`) peut-il obtenir **>= 19/20** au contrôle du Temps 1 ? Toute lacune réelle lève un **`EXAM_COVERAGE_GAP` bloquant**.
+     - **Chaque clause** de `attendus_bo[1..N]` est-elle réellement expliquée dans `summary.md` (y compris dans `## Méthodes et exercices-types résolus`) et évaluée dans les cartes/QCM ?
+     - Aucun formalisme **hors-programme Lycée** listé dans `scope_exclusions` ne s'est-il glissé dans le cours ?
+     - Les vignettes `--mobile-800w.png` et `--zoom.png` sont-elles parfaitement lisibles et sans ambiguïté ?

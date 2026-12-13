@@ -33,14 +33,14 @@ questions:
     concept_id: "emission-et-propagation-dans-la-matiere"
     reperes_level: "5eme"
     difficulty: "moyen"
-    question: "Lorsqu'un haut-parleur diffuse de la musique dans une salle de classe, comment évolue l'air situé entre le haut-parleur et un élève ?"
+    question: "Lorsqu'un haut-parleur (émetteur) diffuse un son jusqu'à l'oreille d'un élève (récepteur), comment évolue l'air situé entre les deux ?"
     choices:
       - "Les molécules d'air quittent le haut-parleur et voyagent jusqu'à l'élève à \\(340\\,\\text{m/s}\\)."
-      - "Les molécules d'air vibrent sur place et transmettent la perturbation de proche en proche sans transport global de matière."
+      - "Les molécules d'air oscillent sur place en alternant zones de compression et de raréfaction de proche en proche, sans transport global de matière."
       - "L'air disparaît progressivement devant le haut-parleur pour laisser passer le signal."
       - "L'air reste totalement immobile entre le haut-parleur et l'élève pendant le passage du son."
     answer_index: 1
-    explanation: "La propagation d'un signal sonore transmet une perturbation (et de l'énergie) de proche en proche par vibrations locales des particules, sans déplacement durable de la matière."
+    explanation: "La propagation d'un signal sonore transmet la vibration de proche en proche par alternance de zones de compression (molécules rapprochées) et de raréfaction (molécules écartées), sans transport global de matière."
 
   - id: c4-pc-propagation-et-vitesse-des-signaux-sonores-q0004
     concept_id: "emission-et-propagation-dans-la-matiere"
@@ -170,7 +170,7 @@ questions:
   # ===========================================================================
   - id: c4-pc-propagation-et-vitesse-des-signaux-sonores-q0013
     concept_id: "comparaison-vitesse-son-et-lumiere"
-    reperes_level: "4eme"
+    reperes_level: "5eme"
     difficulty: "facile"
     question: "Environ combien de fois la **lumière** se propage-t-elle plus vite que le **son** dans l'air ?"
     choices:
@@ -183,7 +183,7 @@ questions:
 
   - id: c4-pc-propagation-et-vitesse-des-signaux-sonores-q0014
     concept_id: "comparaison-vitesse-son-et-lumiere"
-    reperes_level: "4eme"
+    reperes_level: "5eme"
     difficulty: "facile"
     question: "Lors d'un orage, un élève voit un éclair puis compte **\\(9\\,\\text{s}\\)** avant d'entendre le tonnerre. À quelle distance approximative la foudre est-elle tombée ?"
     choices:
@@ -198,7 +198,7 @@ questions:
 
   - id: c4-pc-propagation-et-vitesse-des-signaux-sonores-q0015
     concept_id: "comparaison-vitesse-son-et-lumiere"
-    reperes_level: "4eme"
+    reperes_level: "5eme"
     difficulty: "moyen"
     question: "Pendant un orage, on observe deux éclairs successifs : le tonnerre du premier arrive après **\\(12\\,\\text{s}\\)**, puis celui du second arrive après **\\(6\\,\\text{s}\\)**. Que peut-on conclure ?"
     choices:
@@ -211,7 +211,7 @@ questions:
 
   - id: c4-pc-propagation-et-vitesse-des-signaux-sonores-q0016
     concept_id: "comparaison-vitesse-son-et-lumiere"
-    reperes_level: "4eme"
+    reperes_level: "5eme"
     difficulty: "difficile"
     question: "Pourquoi, dans le calcul de la distance d'un orage, peut-on négliger le temps mis par la lumière de l'éclair pour arriver jusqu'à nos yeux ?"
     choices:
@@ -227,7 +227,7 @@ questions:
   # ===========================================================================
   - id: c4-pc-propagation-et-vitesse-des-signaux-sonores-q0017
     concept_id: "relation-distance-vitesse-duree-aller-simple"
-    reperes_level: "4eme"
+    reperes_level: "5eme"
     difficulty: "facile"
     question: "Une fusée de feu d'artifice explose à une distance \\(d\\) d'un spectateur. Quelle relation permet de calculer la **durée \\(t\\)** mise par le son (de vitesse \\(v\\)) pour parcourir cet aller simple ?"
     choices:
@@ -240,7 +240,7 @@ questions:
 
   - id: c4-pc-propagation-et-vitesse-des-signaux-sonores-q0018
     concept_id: "relation-distance-vitesse-duree-aller-simple"
-    reperes_level: "4eme"
+    reperes_level: "5eme"
     difficulty: "moyen"
     question: "La foudre tombe à **\\(2{,}04\\,\\text{km}\\)** d'une maison. Sachant que la vitesse du son dans l'air vaut \\(340\\,\\text{m/s}\\), au bout de quelle durée entend-on le tonnerre ?"
     choices:
@@ -253,7 +253,7 @@ questions:
 
   - id: c4-pc-propagation-et-vitesse-des-signaux-sonores-q0019
     concept_id: "relation-distance-vitesse-duree-aller-simple"
-    reperes_level: "4eme"
+    reperes_level: "5eme"
     difficulty: "moyen"
     question: "Lors d'une mesure en classe, un signal sonore parcourt \\(17\\,\\text{m}\\) dans l'air en **\\(50\\,\\text{ms}\\)**. Quelle est la vitesse expérimentale du son obtenue ?"
     choices:
@@ -266,7 +266,7 @@ questions:
 
   - id: c4-pc-propagation-et-vitesse-des-signaux-sonores-q0020
     concept_id: "relation-distance-vitesse-duree-aller-simple"
-    reperes_level: "4eme"
+    reperes_level: "5eme"
     difficulty: "difficile"
     question: "La lumière du Soleil se propage dans le vide à \\(300\\,000\\,\\text{km/s}\\) et met environ **\\(500\\,\\text{s}\\)** (\\(8\\,\\text{min}\\,20\\,\\text{s}\\)) pour atteindre la Terre en aller simple. Quelle est la distance Terre-Soleil correspondante ?"
     choices:
@@ -282,7 +282,7 @@ questions:
   # ===========================================================================
   - id: c4-pc-propagation-et-vitesse-des-signaux-sonores-q0021
     concept_id: "reflexion-echo-et-mesures-aller-retour"
-    reperes_level: "4eme"
+    reperes_level: "5eme"
     difficulty: "facile"
     question: "Sur ce schéma du principe du sonar, comment nomme-t-on le signal représenté en rouge (flèche vers la droite), masqué par **`?`**, qui quitte l'appareil en direction de l'objet ?"
     choices:
@@ -305,7 +305,7 @@ questions:
 
   - id: c4-pc-propagation-et-vitesse-des-signaux-sonores-q0022
     concept_id: "reflexion-echo-et-mesures-aller-retour"
-    reperes_level: "4eme"
+    reperes_level: "5eme"
     difficulty: "moyen"
     question: "Sur ce schéma du principe du sonar, si le signal met une durée totale \\(t\\) pour quitter l'émetteur/récepteur, se réfléchir sur l'objet et revenir, quelle formule donne la grandeur masquée par **`?`** (notée \\(r\\)) en bas du schéma ?"
     choices:
@@ -328,7 +328,7 @@ questions:
 
   - id: c4-pc-propagation-et-vitesse-des-signaux-sonores-q0023
     concept_id: "reflexion-echo-et-mesures-aller-retour"
-    reperes_level: "4eme"
+    reperes_level: "5eme"
     difficulty: "moyen"
     question: "Lors d'une **échographie**, une sonde émet un signal sonore dans les tissus du corps (\\(v = 1\\,500\\,\\text{m/s}\\)) et capte l'écho renvoyé par un organe après **\\(0{,}000\\,1\\,\\text{s}\\)** (\\(0{,}1\\,\\text{ms}\\)). À quelle profondeur se situe cet organe ?"
     choices:
@@ -341,7 +341,7 @@ questions:
 
   - id: c4-pc-propagation-et-vitesse-des-signaux-sonores-q0024
     concept_id: "reflexion-echo-et-mesures-aller-retour"
-    reperes_level: "4eme"
+    reperes_level: "5eme"
     difficulty: "difficile"
     question: "En **télémétrie laser**, un faisceau lumineux (\\(v = 300\\,000\\,\\text{km/s}\\)) est envoyé depuis la Terre vers un réflecteur posé sur la Lune et revient sur Terre au bout de **\\(2{,}56\\,\\text{s}\\)**. Quelle est la distance Terre-Lune mesurée ?"
     choices:
@@ -354,7 +354,7 @@ questions:
 
   - id: c4-pc-propagation-et-vitesse-des-signaux-sonores-q0025
     concept_id: "reflexion-echo-et-mesures-aller-retour"
-    reperes_level: "4eme"
+    reperes_level: "5eme"
     difficulty: "difficile"
     question: "Un navire équipé d'un sonar navigue au-dessus d'un fond marin situé à **\\(450\\,\\text{m}\\)** de profondeur (\\(v_{\\text{eau}} = 1\\,500\\,\\text{m/s}\\)). Quelle **durée d'aller-retour** \\(t\\) s'écoule entre l'émission du signal sonore et la réception de son écho ?"
     choices:

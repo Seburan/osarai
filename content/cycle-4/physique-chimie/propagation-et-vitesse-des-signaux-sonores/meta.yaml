@@ -3,19 +3,20 @@ cycle: "cycle-4"
 subject: "physique-chimie"
 subject_code: "pc"
 theme_slug: "propagation-et-vitesse-des-signaux-sonores"
-title: "Propagation, vitesse des signaux sonores et mesures de distance"
+title: "Signaux sonores (1/2) : émission, propagation, vitesse et calculs de distance"
 reperes_levels:
   - "5eme"
   - "4eme"
+  - "3eme"
 scope_exclusions:
-  - "Notion de fréquence (hauteur en hertz), domaines des sons audibles, infrasons et ultrasons, niveau sonore en décibels et risques auditifs (traités dans le thème dédié caracteristiques-des-signaux-sonores-et-risques-auditifs)."
+  - "Notion de fréquence (hauteur en hertz), domaines des sons audibles, infrasons et ultrasons, niveau sonore en décibels et risques auditifs (traités dans le volet complémentaire caracteristiques-des-signaux-sonores-et-risques-auditifs)."
   - "Longueur d'onde, équation d'onde acoustique et effet Doppler (programme de Lycée)."
   - "Anatomie de l'oreille interne et physiologie de la transmission nerveuse auditive (programme de SVT Cycle 4)."
-curriculum_sha256: "4919ebaa9c894d7638bc5fa1c9e5e2387ff1ff2056427810abd5b2cad3df252f"
+curriculum_sha256: "426e9b67f4165aa2e2b07e5e8d351c457f115040e504c972d1b8aa7fc782e152"
 qa_status: "hitl_verified"
 key_concepts:
   - concept_id: "emission-et-propagation-dans-la-matiere"
-    label: "Émission d'un son par vibration et propagation dans un milieu matériel déformable (gaz, liquide, solide)"
+    label: "Émission d'un son par vibration (émetteur/récepteur) et propagation par zones de compression et de raréfaction sans transport de matière dans un milieu matériel"
     reperes_level: "5eme"
     attendus_indices: [1]
   - concept_id: "experience-du-vide-son-et-lumiere"
@@ -28,15 +29,15 @@ key_concepts:
     attendus_indices: [2]
   - concept_id: "comparaison-vitesse-son-et-lumiere"
     label: "Comparaison des vitesses du son et de la lumière (300 000 km/s) et application à l'orage"
-    reperes_level: "4eme"
+    reperes_level: "5eme"
     attendus_indices: [2, 3]
   - concept_id: "relation-distance-vitesse-duree-aller-simple"
     label: "Calcul d'une distance ou d'une durée de propagation en aller simple (d = v × t)"
-    reperes_level: "4eme"
+    reperes_level: "5eme"
     attendus_indices: [3]
   - concept_id: "reflexion-echo-et-mesures-aller-retour"
     label: "Réflexion d'un signal (écho) et mesure de distance par aller-retour (sonar, échographie, télémétrie laser)"
-    reperes_level: "4eme"
+    reperes_level: "5eme"
     attendus_indices: [3]
 sources_used:
   - title: Propagation du son — Vikidia

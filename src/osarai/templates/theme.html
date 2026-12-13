@@ -24,6 +24,24 @@
     </div>
   </div>
   <h1>{{ meta.title }}</h1>
+  {% if related_themes %}
+  <nav class="related-themes-bar" aria-label="Chapitres liés dans cette matière">
+    <span class="related-themes-label">
+      {% if related_themes | length == 1 %}Chapitre lié :{% else %}Chapitres liés :{% endif %}
+    </span>
+    <ul class="related-themes-list">
+      {% for rel in related_themes %}
+      <li>
+        {% if rel.is_published %}
+        <a class="related-theme-link" href="{{ base_url }}{{ rel.url }}">{{ rel.title }} →</a>
+        {% else %}
+        <span class="related-theme-upcoming">{{ rel.title }} <span class="preview-upcoming-tag">(à venir)</span></span>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </nav>
+  {% endif %}
 </header>
 
 <div class="tabs-bar" role="tablist" aria-label="Modes de révision du thème">
@@ -116,8 +134,8 @@
           Mélanger
         </button>
         <label id="cards-all-levels-wrap" class="toggle-inline" hidden>
-          <input type="checkbox" id="cards-all-levels-toggle">
-          <span>Tout le thème (inclure niveaux supérieurs)</span>
+          <input type="checkbox" id="cards-all-levels-toggle" checked>
+          <span>Tout le thème (inclure tous les niveaux)</span>
         </label>
       </div>
     </div>
@@ -166,8 +184,8 @@
           Revoir mes erreurs
         </button>
         <label id="quiz-all-levels-wrap" class="toggle-inline" hidden>
-          <input type="checkbox" id="quiz-all-levels-toggle">
-          <span>Tout le thème (inclure niveaux supérieurs)</span>
+          <input type="checkbox" id="quiz-all-levels-toggle" checked>
+          <span>Tout le thème (inclure tous les niveaux)</span>
         </label>
       </div>
     </div>

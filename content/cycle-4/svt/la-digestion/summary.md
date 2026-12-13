@@ -24,6 +24,23 @@ Ce qui n'est pas digéré (comme certaines fibres végétales) passe dans le **g
 - **Villosité intestinale** : minuscule repli microscopique (de \(0,5\) à \(1,5\,\text{mm}\)) tapissant la paroi interne de l'intestin grêle, à paroi très fine et riche en capillaires, qui démultiplie la surface d'absorption.
 - **Microbiote intestinal** : ensemble des milliards de micro-organismes (principalement des bactéries bénéfiques) hébergés dans l'intestin et indispensables à une bonne digestion et à la protection de l'organisme.
 
+## Méthodes et exercices-types résolus
+
+### Exercice-type 1 — Interpréter une expérience de digestion *in vitro* (démarche avec témoin)
+
+> **Énoncé** : On place deux tubes au bain-marie à \(37\,\text{°C}\) pendant \(30\,\text{min}\) : le **tube A (témoin)** contient de l'eau et des flocons de blanc d'œuf cuit ; le **tube B (test)** contient de l'eau, du suc pancréatique (riche en enzymes) et la même quantité de blanc d'œuf. À la fin, le tube A est toujours trouble avec les flocons intacts, tandis que le tube B est devenu limpide. Interpréter cette expérience.
+
+1. **Je justifie les conditions expérimentales** : la température de \(37\,\text{°C}\) reproduit la température interne du corps humain ; le **tube A sans suc digestif** sert de **témoin** pour prouver que l'eau et la chaleur seules ne suffisent pas.
+2. **Je compare les résultats** : les flocons de blanc d'œuf restent intacts dans le tube A mais disparaissent dans le tube B devenu limpide.
+3. **J'interprète et je conclus** : les **enzymes digestives** du suc pancréatique ont transformé chimiquement le blanc d'œuf insoluble en **nutriments solubles** invisibles à l'œil nu dans l'eau.
+
+### Exercice-type 2 — Exploiter des dosages sanguins pour localiser l'absorption intestinale
+
+> **Énoncé** : Après un repas, on mesure la quantité de glucose dans le sang : le sang **entrant** dans la paroi de l'intestin grêle contient \(0,8\,\text{g/L}\) de glucose, tandis que le sang **sortant** de l'intestin grêle en contient \(1,6\,\text{g/L}\) (alors que la quantité de glucose diminue simultanément à l'intérieur de l'intestin grêle). Que peut-on en déduire ?
+
+1. **Je compare les valeurs chiffrées** : le sang qui ressort de la paroi de l'intestin grêle contient deux fois plus de glucose (\(1,6\,\text{g/L}\) contre \(0,8\,\text{g/L}\), soit \(+0,8\,\text{g/L}\)) que le sang qui y entre, pendant que le glucose disparaît de la cavité intestinale.
+2. **Je conclus** : le glucose (nutriment soluble) a traversé la paroi fine et richement vascularisée des **villosités de l'intestin grêle** pour passer dans le sang des capillaires : c'est l'**absorption intestinale**.
+
 ## Schémas et repères
 
 ### Organisation d'ensemble de l'appareil digestif humain

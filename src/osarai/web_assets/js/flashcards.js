@@ -307,7 +307,10 @@ export function initFlashcards({
   const gradeBanner = document.getElementById("cards-grade-banner");
 
   let activeFilter = "all";
-  let includeAllLevels = false;
+  let includeAllLevels = true;
+  if (allLevelsToggle) {
+    allLevelsToggle.checked = true;
+  }
   let isShuffled = false;
   let shuffledRank = null;
   let currentIndex = 0;

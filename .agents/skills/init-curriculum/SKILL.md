@@ -36,16 +36,18 @@ Lisez au préalable `AGENTS.md` et `sources.yaml` (et exécutez `uv run osarai a
 
 ---
 
-## Étape 3 — Découpage thématique et point de contrôle HITL sur les colonnes `5e / 4e / 3e`
+## Étape 3 — Découpage thématique en « Chapitres-Objets Complets » et point de contrôle HITL
 
-1. Concevez le découpage en unités thématiques autonomes (`themes`) pour `curriculum/<cycle>/<matiere>.yaml` en respectant ces règles :
-   - **Granularité d'un contrôle en classe** : chaque thème correspond à une séquence révisable de façon autonome (~1 000 à 2 000 jetons d'attendus et d'exclusions).
-   - **Privilégier des thèmes mono-niveau** (`reperes_levels: ["5eme"]`, `["4eme"]` ou `["3eme"]`) chaque fois que les *Repères annuels de progression* ou le programme annuel (ex. *Histoire-Géographie*) affectent clairement le thème à une année précise ; n'utilisez plusieurs niveaux sur un même `theme_slug` que pour une notion véritablement spiralaire.
-   - **Exclusions explicites (`scope_exclusions`) obligatoires** : pour chaque thème, listez explicitement les mécanismes, formules ou concepts des niveaux supérieurs (ex. programme de *4ème*/*3ème* ou de *Lycée*) à ne **surtout pas** introduire lors de la rédaction.
+1. Concevez le découpage en unités thématiques autonomes (`themes`) pour `curriculum/<cycle>/<matiere>.yaml` en respectant ces règles impératives :
+   - **Distinguer les 2 régimes officiels du Collège** :
+     - **Matières à programme annuel strict** (*Cycle 3 / 6ème*, *Histoire-Géographie*, *Mathématiques BO 2026*) : privilégiez des thèmes mono-niveau (`reperes_levels: ["5eme"]`, `["4eme"]` ou `["3eme"]`) correspondant exactement aux colonnes officielles annuelles du BO.
+     - **Matières de Cycle 4 à liberté pédagogique sur 3 ans** (*Physique-Chimie*, *SVT*, *Technologie*, *EMC*, *Français*, *Anglais*) : ne transformez **jamais** un simple tableau d'*« Exemple de progression »* Éduscol 2016 en mur rigide entre `5ème` et `4ème`. Respectez la **règle du « Chapitre-Objet Complet »** : une entrée cohérente du BO évaluée en classe (ex. *Signaux sonores*, *Lumière et ombres*, *Mouvements et vitesse*, *Séismes et volcanisme*, *Masse volumique*) inclut dans `reperes_levels` **toutes les classes où les professeurs l'enseignent couramment** (notamment `"5eme"` dès qu'une part significative des collèges l'aborde en 5ème).
+   - **Granularité d'un contrôle en classe & `related_themes`** : chaque thème correspond à une séquence révisable de façon autonome (~1 000 à 2 000 jetons d'attendus et d'exclusions). Lorsque deux chapitres forment un diptyque de contrôle naturel (ex. *Signaux sonores (1/2)* ↔ *Signaux sonores (2/2)*, *Séismes et volcanisme* ↔ *Tectonique des plaques*), reliez-les mutuellement via `related_themes: ["<slug-voisin>"]`.
+   - **Doctrine stricte sur `scope_exclusions` (zéro auto-censure intra-chapitre)** : réservez `scope_exclusions` aux **notions hors-programme Collège (Lycée / Supérieur)** et aux **exclusions ministérielles explicites du BO** (jamais d'exclusion artificielle du type *« réservé à la classe de 4ème »* censurant `d = v × t`, `300 000 km/s` ou les `Hz`/`dB` dans une discipline à progression libre de Cycle 4 — contrôlé par `INTRA_CYCLE_EXCLUSION_WARNING`).
    - **Références `bo_sources`** : reportez les URL officielles, dates, `license_spdx: "Etalab-2.0"`, `license_url` et les empreintes `sha256` exactes calculées à l'Étape 2.
 2. **Point de contrôle HITL n°2** :
-   - Demandez à l'humain de confirmer le découpage thématique (en particulier la bonne répartition des colonnes `5e` / `4e` / `3e` par rapport au PDF officiel et la pertinence des `scope_exclusions`).
-3. Écrivez `curriculum/<cycle>/<matiere>.yaml`, validez hors-ligne au code `0`, puis exécutez systématiquement l'audit de fidélité au BO et la sonde préalable des ressources (ainsi que la relecture contradictoire par sous-agent décrite dans `.agents/skills/audit-curriculum/SKILL.md`) :
+   - Demandez à l'humain de confirmer le découpage thématique (notamment l'accessibilité en `5ème` / `4ème` / `3ème`, les liens `related_themes` et l'absence de `scope_exclusions` intra-cycle castratrices).
+3. Écrivez `curriculum/<cycle>/<matiere>.yaml`, validez hors-ligne au code `0`, puis exécutez systématiquement l'audit de fidélité au BO, la sonde préalable des ressources **et le Test Contradictoire du Contrôle en Aveugle (*Zero-YAML*)** décrit dans `.agents/skills/audit-curriculum/SKILL.md` :
    ```bash
    uv run osarai validate --json
    uv run osarai audit-curriculum --cycle <cycle> --subject <matiere> --probe-resources --json

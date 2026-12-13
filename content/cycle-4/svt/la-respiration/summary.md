@@ -24,6 +24,26 @@ Enfin, la fumée de **tabac** (goudrons, nicotine, monoxyde de carbone), le vapo
 - **Branchies** : organes respiratoires plumeux et richement vascularisés permettant aux animaux aquatiques (poissons, moules, écrevisses) de prélever le \(\text{O}_2\) dissous dans l'eau.
 - **Trachées (chez les insectes)** : fins tubes rigides ouverts sur l'extérieur par des stigmates, conduisant directement l'air jusqu'aux organes sans que le sang transporte les gaz respiratoires.
 
+## Méthodes et exercices-types résolus
+
+### Exercice-type 1 — Exploiter des mesures et expériences pour prouver les échanges gazeux respiratoires
+
+> **Énoncé** : On mesure avec un oxymètre la teneur en dioxygène (\(\text{O}_2\)) de l'air entrant et sortant d'une enceinte contenant un criquet, et on fait barboter l'air sortant dans de l'eau de chaux limpide. Au bout de \(10\,\text{min}\), la teneur en \(\text{O}_2\) passe de \(20,9\,\%\) à \(18,4\,\%\) (alors qu'elle reste à \(20,9\,\%\) dans une enceinte témoin vide) et l'eau de chaux se trouble. Prouver par une démarche rigoureuse que le criquet respire.
+
+1. **J'observe (comparaison avec le témoin)** : dans l'enceinte avec le criquet, la proportion de \(\text{O}_2\) diminue de \(2,5\) points (\(20,9\,\% \rightarrow 18,4\,\%\)) par rapport au témoin vide, et l'eau de chaux limpide devient trouble (blanchâtre).
+2. **Je sais** : l'eau de chaux se trouble uniquement en présence de dioxyde de carbone (\(\text{CO}_2\)).
+3. **J'interprète et je conclus** : le criquet a **prélevé du dioxygène** (\(\text{O}_2\)) dans l'air et y a **rejeté du dioxyde de carbone** (\(\text{CO}_2\)) : il réalise donc des échanges gazeux caractéristiques de la **respiration**.
+
+### Exercice-type 2 — Justifier qu'un organe constitue une surface d'échange efficace
+
+> **Énoncé** : L'ensemble des \(300\) millions d'alvéoles pulmonaires humaines déploie une aire totale d'environ \(75\,\text{m}^2\), une paroi épaisse de moins de \(1\,\mu\text{m}\) (\(0,001\,\text{mm}\)) et un réseau très dense de capillaires sanguins. Expliquer comment ces caractéristiques facilitent le passage du \(\text{O}_2\) dans le sang.
+
+1. **Je repère les trois critères d'une surface d'échange dans l'énoncé** :
+   - une **très grande surface totale** (\(75\,\text{m}^2\) grâce aux \(300\) millions d'alvéoles repliées) qui multiplie la zone de contact air/sang ;
+   - une **paroi extrêmement fine** (\(< 1\,\mu\text{m}\)) que le \(\text{O}_2\) et le \(\text{CO}_2\) traversent très rapidement ;
+   - une **riche vascularisation** (nombreux capillaires sanguins) qui renouvelle sans cesse le sang au contact de l'air alvéolaire.
+2. **Je conclus** : la réunion de ces **trois propriétés** fait des alvéoles pulmonaires une surface d'échange optimale entre l'air et le sang.
+
 ## Schémas et repères
 
 ### Trajet de l'air dans l'appareil respiratoire humain

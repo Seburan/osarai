@@ -23,6 +23,24 @@ Pour autant, la croissance démographique est un **défi à relever et non un ob
 - **Indice de développement humain (IDH)** : indicateur synthétique de l'ONU compris entre \(0\) et \(1\) mesurant le niveau de développement d'un pays à partir de **trois critères** : la richesse par habitant, la santé (**espérance de vie**) et le niveau d'**éducation**.
 - **Développement durable** : mode de développement qui répond aux besoins des générations présentes sans compromettre la capacité des générations futures à répondre aux leurs, en articulant **trois piliers** : efficacité **économique**, équité **sociale** et protection **environnementale**.
 
+## Méthodes et exercices-types résolus
+
+### Exercice-type 1 — Calculer un accroissement naturel et comparer deux dynamiques démographiques
+
+> **Énoncé** : Sur une année, le **pays A (Nigeria)** enregistre un taux de natalité d'environ \(37\,‰\) (pour mille habitants) et un taux de mortalité de \(12\,‰\), tandis que le **pays B (État d'Europe)** affiche un taux de natalité de \(9\,‰\) et un taux de mortalité de \(10\,‰\). Calculer le taux d'accroissement naturel de chaque pays et identifier leurs défis respectifs.
+
+1. **Je rappelle la formule et je calcule** : \(\text{Taux d'accroissement naturel} = \text{Taux de natalité} - \text{Taux de mortalité}\).
+   - **Pays A (Nigeria)** : \(37 - 12 = +25\,‰\) (soit \(+2,5\,\%\) par an) \(\rightarrow\) **très forte croissance démographique** et population très jeune.
+   - **Pays B (Europe)** : \(9 - 10 = -1\,‰\) (soit \(-0,1\,\%\) par an) \(\rightarrow\) **accroissement naturel négatif** et **vieillissement** de la population.
+2. **J'identifie les enjeux de développement** : le Nigeria doit massivement construire des **écoles (ODD 4)**, des **centres de santé (ODD 3)**, des logements et créer des emplois pour sa jeunesse, tandis que le pays européen doit financer les **retraites**, adapter son système de soins au grand âge et renouveler sa population active.
+
+### Exercice-type 2 — Lire une courbe de projection démographique sans contresens
+
+> **Énoncé** : Un graphique de l'ONU montre que la population mondiale passe de \(8,1\) milliards d'habitants en 2023 à environ \(9,6\) milliards en 2050, tandis que le taux annuel de croissance passe de \(+0,9\,\%\) à \(+0,5\,\%\). Un élève écrit : *« La population mondiale diminue d'ici 2050 puisque le taux baisse. »* Corriger son erreur.
+
+1. **Je distingue effectif total et vitesse de croissance** : la baisse du taux annuel (\(+0,9\,\% \rightarrow +0,5\,\%\)) indique un **ralentissement du rythme** d'augmentation, mais ce taux reste **strictement positif** (\(> 0\)).
+2. **Je conclus chiffres à l'appui** : la population mondiale **ne diminue pas** ; elle continue d'augmenter d'environ \(+1,5\) milliard d'habitants entre 2023 et 2050, simplement moins vite qu'au XXe siècle.
+
 ## Schémas et repères
 
 ### Contrastes mondiaux du rythme de croissance démographique

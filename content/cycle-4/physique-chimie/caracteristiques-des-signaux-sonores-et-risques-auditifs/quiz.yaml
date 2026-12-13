@@ -252,7 +252,7 @@ questions:
   # ===========================================================================
   - id: c4-pc-caracteristiques-des-signaux-sonores-et-risques-auditifs-q0017
     concept_id: "applications-infrasons-et-ultrasons"
-    reperes_level: "4eme"
+    reperes_level: "5eme"
     difficulty: "facile"
     question: "Sur ce graphique des plages d'audition animales, quel mammifère marin masqué par **`?`** en bas à gauche perçoit des **ultrasons** jusqu'à \\(150\\,\\text{kHz}\\) ?"
     choices:
@@ -275,7 +275,7 @@ questions:
 
   - id: c4-pc-caracteristiques-des-signaux-sonores-et-risques-auditifs-q0018
     concept_id: "applications-infrasons-et-ultrasons"
-    reperes_level: "4eme"
+    reperes_level: "5eme"
     difficulty: "facile"
     question: "Quel domaine sonore est exploité par une **échographie médicale**, un **sonar sous-marin** et le **radar de recul** d'une voiture ?"
     choices:
@@ -288,7 +288,7 @@ questions:
 
   - id: c4-pc-caracteristiques-des-signaux-sonores-et-risques-auditifs-q0019
     concept_id: "applications-infrasons-et-ultrasons"
-    reperes_level: "4eme"
+    reperes_level: "5eme"
     difficulty: "moyen"
     question: "Un éléphant communique avec un autre troupeau distant de plusieurs kilomètres grâce à des signaux de fréquence \\(14\\,\\text{Hz}\\). Quelle affirmation est correcte ?"
     choices:
@@ -301,7 +301,7 @@ questions:
 
   - id: c4-pc-caracteristiques-des-signaux-sonores-et-risques-auditifs-q0020
     concept_id: "applications-infrasons-et-ultrasons"
-    reperes_level: "4eme"
+    reperes_level: "5eme"
     difficulty: "difficile"
     question: "Pourquoi une chauve-souris qui chasse la nuit par **écholocalisation** émet-elle des signaux de \\(50\\,\\text{kHz}\\) plutôt que des sons de \\(500\\,\\text{Hz}\\) ?"
     choices:

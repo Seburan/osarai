@@ -36,6 +36,21 @@ REQUIRED_THEME_FILENAMES: tuple[str, ...] = (
     "resources.yaml",
 )
 
+STRICT_ANNUAL_SUBJECTS: frozenset[str] = frozenset({"mathematiques", "histoire-geographie"})
+CYCLE_PROGRESSION_SUBJECTS: frozenset[str] = frozenset(
+    {"physique-chimie", "svt", "technologie", "emc", "francais", "anglais"}
+)
+
+INTRA_CYCLE_EXCLUSION_RE = re.compile(
+    r"(?:r[eé]serv[eé]e?s?|trait[eé]e?s?|introduite?s?|travaill[eé]e?s?|abord[eé]e?s?|"
+    r"exig[eé]e?s?|[eé]tudi[eé]e?s?|initi[eé]e?s?)\s+"
+    r"(?:à|en|dès|à partir de|dans)\s+"
+    r"(?:(?:la\s+)?classe\s+de\s+|les\s+classes\s+de\s+|la\s+)?"
+    r"(?:4\s*(?:[eè]me|e)|3\s*(?:[eè]me|e))\b",
+    re.IGNORECASE,
+)
+LYCEE_BOUNDARY_RE = re.compile(r"\b(?:lyc[eé]e|seconde|premi[eè]re|terminale)\b", re.IGNORECASE)
+
 FR_PEDAGOGICAL_STOPWORDS: frozenset[str] = frozenset(
     {
         "abord",
@@ -1143,7 +1158,33 @@ def audit_curricula(
                             )
                         )
 
+            curr_slugs = {t.theme_slug for t in curr.themes}
             for th in curr.themes:
+                if cyc == "cycle-4" and subj in CYCLE_PROGRESSION_SUBJECTS:
+                    other_slugs = curr_slugs - {th.theme_slug}
+                    for excl in th.scope_exclusions:
+                        cites_sibling_slug = any(slug in excl for slug in other_slugs)
+                        if (
+                            INTRA_CYCLE_EXCLUSION_RE.search(excl)
+                            and not LYCEE_BOUNDARY_RE.search(excl)
+                            and not cites_sibling_slug
+                        ):
+                            issues.append(
+                                CurriculumAuditIssue(
+                                    severity="warning",
+                                    code="INTRA_CYCLE_EXCLUSION_WARNING",
+                                    subject_key=subj_key,
+                                    theme_slug=th.theme_slug,
+                                    message=(
+                                        f"Exclusion intra-cycle suspecte sur `{th.theme_slug}` "
+                                        f"(matière à progression libre de Cycle 4) : « {excl} ». "
+                                        "Ne censurez pas un attendu classique de contrôle par "
+                                        "année ; réservez `scope_exclusions` au Lycée, aux limites "
+                                        "explicites du BO ou citez explicitement le `theme_slug` "
+                                        "du chapitre dédié."
+                                    ),
+                                )
+                            )
                 imbalance = check_composite_title_imbalance(th.title, th.attendus_bo)
                 if imbalance is not None:
                     weak_pole, strong_pole, w_ratio, s_ratio = imbalance

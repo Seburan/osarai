@@ -171,7 +171,7 @@ cards:
   # ===========================================================================
   - id: c4-pc-caracteristiques-des-signaux-sonores-et-risques-auditifs-c0017
     concept_id: "applications-infrasons-et-ultrasons"
-    reperes_level: "4eme"
+    reperes_level: "5eme"
     priority: "essentiel"
     type: "basic"
     front: "Sur ce graphique comparant les plages d'audition (en \\(\\text{Hz}\\) et \\(\\text{kHz}\\)), quel grand mammifère terrestre masqué par **`?`** perçoit jusqu'à \\(17\\,\\text{Hz}\\), c'est-à-dire des **infrasons** (\\(< 20\\,\\text{Hz}\\)) ?"
@@ -190,7 +190,7 @@ cards:
 
   - id: c4-pc-caracteristiques-des-signaux-sonores-et-risques-auditifs-c0018
     concept_id: "applications-infrasons-et-ultrasons"
-    reperes_level: "4eme"
+    reperes_level: "5eme"
     priority: "essentiel"
     type: "cloze"
     front: "Les chauves-souris et les dauphins émettent des {{c1::ultrasons}} (\\(> 20\\,\\text{kHz}\\)) et analysent leur écho pour repérer obstacles et proies : ce procédé s'appelle l'{{c2::écholocalisation}}."
@@ -198,7 +198,7 @@ cards:
 
   - id: c4-pc-caracteristiques-des-signaux-sonores-et-risques-auditifs-c0019
     concept_id: "applications-infrasons-et-ultrasons"
-    reperes_level: "4eme"
+    reperes_level: "5eme"
     priority: "essentiel"
     type: "basic"
     front: "Citez **trois dispositifs techniques** du quotidien, de la médecine ou de la navigation qui exploitent des **ultrasons**."
@@ -206,7 +206,7 @@ cards:
 
   - id: c4-pc-caracteristiques-des-signaux-sonores-et-risques-auditifs-c0020
     concept_id: "applications-infrasons-et-ultrasons"
-    reperes_level: "4eme"
+    reperes_level: "5eme"
     priority: "approfondissement"
     type: "basic"
     front: "Pourquoi un sifflet spécial pour chien produit-il un son que le chien entend parfaitement mais qui semble totalement silencieux pour son maître ?"
