@@ -14,101 +14,157 @@ bo_sources:
     sha256: "828c6940dd35d0a1d1902a2bc064e6cb368713b05805d8d65c73a4b191f348e4"
 
 themes:
-  - theme_slug: "etats-changements-d-etat-et-proprietes-des-materiaux"
-    title: "États physiques, changements d'état et propriétés des matériaux"
+  - theme_slug: "etats-et-changements-d-etat-de-la-matiere"
+    title: "États physiques et changements d'état de la matière"
     macro_theme_bo: "Matière, mouvement, énergie et information"
     reperes_levels: ["6eme"]
     attendus_bo:
-      - "Caractériser à l'échelle macroscopique les trois états physiques de la matière (solide : forme et volume propres ; liquide : volume propre et absence de forme propre ; gaz : ni forme propre ni volume propre) et la réversibilité des changements d'état, en particulier ceux de l'eau."
-      - "Mesurer des températures de changement d'état, relever l'évolution de la température au cours du temps lors du refroidissement ou de l'échauffement d'un corps et identifier les éventuels paliers de température lors des changements d'état."
-      - "Réaliser des expériences ou exploiter des documents pour comparer et trier différents matériaux usuels (objets métalliques, papiers et cartons, plastiques, verres, bois, matière organique) sur la base de leurs propriétés physiques : conductivité thermique, conductivité électrique et capacité à interagir avec un aimant."
-      - "Relier les propriétés physiques d'un matériau aux contraintes et fonctions techniques d'un objet (isolation thermique des bâtiments, câblage électrique, tri sélectif) et exploiter des informations relatives à la durée de décomposition dans la nature de matériaux usuels afin d'évaluer leurs conséquences sur l'environnement et le cycle de vie de l'objet technique."
+      - "Caractériser à l'échelle macroscopique les trois états physiques de la matière — solide (forme et volume propres, y compris le cas particulier des solides divisés en poudre ou grains), liquide (volume propre, absence de forme propre, surface libre plane et horizontale au repos) et gaz (ni forme propre ni volume propre) — et identifier les états physiques de l'eau dans la nature (cycle de l'eau ; vapeur d'eau invisible distincte de la buée, du brouillard ou des nuages)."
+      - "Nommer et relier les quatre changements d'état usuels (fusion, solidification, vaporisation par évaporation ou ébullition, liquéfaction), expliquer leur réversibilité et observer la conservation de la masse et la variation de volume lors de la solidification de l'eau."
+      - "Mesurer une température en degrés Celsius (°C) à l'aide d'un thermomètre, connaître les températures de référence de l'eau pure à pression normale (0 °C pour la fusion/solidification, 100 °C pour l'ébullition), relever l'évolution de la température au cours du temps et identifier la présence d'un palier de température caractérisant un corps pur par rapport à un mélange."
     scope_exclusions:
-      - "Modèle particulaire ou microscopique de la matière (molécules, atomes, ions) et interprétation microscopique des états physiques ou de l'agitation thermique (réservés au Cycle 4)."
-      - "Calculs d'énergie thermique transférée, capacité thermique massique et chaleur latente massique de changement d'état (programme de Lycée)."
-      - "Loi d'Ohm, résistance électrique exprimée en ohms et résistance thermique quantitative des parois (Cycle 4 et Lycée)."
+      - "Modèle particulaire ou microscopique de la matière (molécules, atomes, ions), interprétation microscopique de l'agitation thermique et dilatation thermique quantitative (réservés au Cycle 4)."
+      - "Influence (qualitative au Cycle 4, quantitative au Lycée) de la pression sur les températures de changement d'état."
+      - "Distinction thermodynamique entre chaleur et température, calculs d'énergie thermique transférée, capacité thermique massique et chaleur latente massique (programme de Lycée)."
+    related_themes: ["masse-et-volume-de-la-matiere", "melanges-dissolution-et-techniques-de-separation"]
+
+  - theme_slug: "proprietes-des-materiaux-tri-et-cycle-de-vie"
+    title: "Propriétés des matériaux, choix techniques, tri et cycle de vie"
+    macro_theme_bo: "Matière, mouvement, énergie et information"
+    reperes_levels: ["6eme"]
+    attendus_bo:
+      - "Distinguer matériaux naturels et matériaux fabriqués ou transformés par l'humain et classer les matériaux usuels par grandes familles (métaux, plastiques, verres et céramiques, matériaux organiques comme le bois, le papier et le carton, composites)."
+      - "Concevoir et réaliser des tests expérimentaux simples ou exploiter des données pour comparer et trier des matériaux selon leurs propriétés physiques et chimiques : conductivité électrique (circuit-test), conductivité thermique, interaction avec un aimant, flottabilité (flotte/coule), imperméabilité, transparence, dureté/flexibilité et sensibilité à la corrosion ; construire ou utiliser un organigramme ou une clé de tri."
+      - "Relier les propriétés d'un matériau au besoin, aux fonctions techniques et aux contraintes d'un objet technique (isolation thermique des bâtiments, câblage électrique, emballages), en distinguant croquis et schéma explicatif."
+      - "Exploiter des informations sur les étapes du cycle de vie d'un objet technique et sur la durée de décomposition dans la nature des matériaux usuels afin d'évaluer leur impact environnemental et de justifier les pratiques de tri sélectif, réemploi et recyclage."
+    scope_exclusions:
+      - "Structure atomique ou moléculaire des polymères et alliages (Lycée), équations de corrosion et loi d'Ohm ou résistance électrique exprimée en ohms (réservées au Cycle 4 et au Lycée)."
+      - "Résistance thermique quantitative des parois, conductivité thermique en W/(m·K) et analyse de cycle de vie (ACV) chiffrée normalisée (programme de Lycée et Technologie avancée)."
+    related_themes: ["masse-et-volume-de-la-matiere", "circuits-electriques-a-une-boucle-et-securite", "ressources-et-conversions-d-energie"]
 
   - theme_slug: "masse-et-volume-de-la-matiere"
     title: "Masse et volume : mesures, unités et proportionnalité"
     macro_theme_bo: "Matière, mouvement, énergie et information"
     reperes_levels: ["6eme"]
     attendus_bo:
-      - "Mesurer la masse d'un solide ou d'un liquide à l'aide d'une balance (en tarant la balance le cas échéant et en comparant différents instruments de pesée) et effectuer des conversions entre unités usuelles de masse (tonne, quintal, kilogramme, gramme, milligramme)."
-      - "Mesurer le volume d'un liquide à l'éprouvette graduée, celui d'un solide immergé et celui d'un gaz par déplacement de liquide, et effectuer des conversions d'unités de volume et de contenance (mètre cube, décimètre cube, centimètre cube, litre, millilitre)."
-      - "Comparer et mesurer les masses de corps différents mais de même volume, et réciproquement, puis exploiter la relation de proportionnalité entre la masse et le volume d'un même corps homogène."
-      - "Mettre en évidence expérimentalement un critère permettant de prévoir la position respective de deux couches liquides non miscibles superposées en comparant leurs masses pour un même volume."
+      - "Mesurer la masse d'un solide, d'une poudre ou d'un liquide à l'aide d'une balance (utilisation de la fonction tare ou calcul par différence, comparaison entre balance électronique et balances à plateaux ou à fléau), apprécier la variabilité et la reproductibilité d'une mesure et convertir entre unités usuelles de masse (t, q, kg, g, mg)."
+      - "Mesurer le volume d'un liquide à l'éprouvette graduée (valeur d'une division, lecture au bas du ménisque l'œil à l'horizontale), celui d'un solide immergé par déplacement d'eau et celui d'un gaz par déplacement de liquide, et convertir entre unités de volume et de contenance (m³, dm³, cm³ et L, dL, cL, mL avec 1 L = 1 dm³ et 1 mL = 1 cm³)."
+      - "Comparer et mesurer les masses de corps différents de même volume (et réciproquement), connaître le repère usuel de l'eau (1 L d'eau liquide a une masse proche de 1 kg) et exploiter la relation de proportionnalité entre masse et volume d'un même corps homogène."
+      - "Mettre en évidence expérimentalement un critère permettant de prévoir la superposition de deux liquides non miscibles (eau et huile, par exemple) en comparant leurs masses pour un même volume."
     scope_exclusions:
-      - "Formalisation de la grandeur quotient « masse volumique » (masse divisée par le volume) et de la notion de densité (explicitement réservées au Cycle 4 par le Bulletin Officiel)."
-      - "Distinction entre le poids et la masse d'un corps, intensité de la pesanteur et relation algébrique entre poids et masse (programme du Cycle 4 — 4ème et 3ème)."
+      - "Formalisation de la grandeur quotient « masse volumique » (ρ = m/V, réservée au Cycle 4 par le Bulletin Officiel) et notion de densité sans unité (programme de Lycée ; le calcul par proportionnalité de la masse d'un volume unitaire comme 1 L ou 100 mL pour comparer deux liquides reste autorisé)."
+      - "Distinction entre le poids et la masse d'un corps, intensité de la pesanteur et relation algébrique P = m·g (réservées au Cycle 4)."
       - "Expression vectorielle ou quantitative de la poussée d'Archimède et équation d'état des gaz parfaits (programme de Lycée)."
+    related_themes: ["etats-et-changements-d-etat-de-la-matiere", "proprietes-des-materiaux-tri-et-cycle-de-vie", "melanges-dissolution-et-techniques-de-separation"]
 
-  - theme_slug: "melanges-air-et-transformations-chimiques"
-    title: "Mélanges, composition de l'air, transformations chimiques et sécurité"
+  - theme_slug: "melanges-dissolution-et-techniques-de-separation"
+    title: "Mélanges, dissolution, saturation et techniques de séparation"
     macro_theme_bo: "Matière, mouvement, énergie et information"
     reperes_levels: ["6eme"]
     attendus_bo:
-      - "Mettre en œuvre des techniques de séparation des constituants d'un mélange (tamisage, décantation, filtration, récupération d'un solide dissous par évaporation, ainsi qu'une technique de séparation de liquides non miscibles) et vérifier la conservation de la masse totale lors du mélange d'un solide dans un liquide."
-      - "Observer le phénomène de saturation lors du mélange d'un solide soluble dans l'eau et en rendre compte quantitativement (masse maximale dissoute dans un volume d'eau donné)."
-      - "Rechercher et exploiter des informations relatives à la composition de l'air (mélange gazeux constitué majoritairement de diazote et de dioxygène ainsi que d'autres gaz minoritaires) et citer des gaz qui contribuent à l'effet de serre (dioxyde de carbone, méthane, vapeur d'eau)."
-      - "Réaliser un mélange où se produit une transformation chimique et mettre en évidence, à l'échelle macroscopique, la consommation des réactifs ou la formation de produits (production d'un gaz, changement de couleur, variation de température, apparition d'un solide) en la distinguant d'un simple mélange ou changement d'état."
-      - "Associer les pictogrammes de sécurité visibles au laboratoire de chimie et sur les produits ménagers aux dangers et aux risques qui leur correspondent, respecter les consignes de manipulation et identifier les conséquences de ces produits sur l'environnement."
+      - "Distinguer corps pur, mélange homogène et mélange hétérogène ainsi que deux liquides miscibles ou non miscibles à partir d'observations macroscopiques."
+      - "Décrire la dissolution d'un solide soluble dans un liquide en maîtrisant le vocabulaire (soluté, solvant, solution) et la distinction entre fondre (changement d'état) et se dissoudre (mélange), vérifier la conservation de la masse totale lors d'un mélange ou d'une dissolution, et caractériser quantitativement la saturation (masse maximale dissoute dans un volume d'eau donné par proportionnalité)."
+      - "Concevoir, mettre en œuvre et schématiser de façon normalisée et légendée les techniques de séparation des constituants d'un mélange : tamisage, décantation, filtration (entonnoir, papier filtre, résidu, filtrat), séparation de liquides non miscibles (ampoule à décanter) et récupération d'un solide dissous par évaporation."
+      - "Relier les techniques de séparation à des applications concrètes sociétales et environnementales : marais salants et récolte du sel, désalinisation et production d'eau potable."
     scope_exclusions:
-      - "Modélisation atomique et moléculaire, formules chimiques et écriture d'équations de réaction chimique ajustées avec conservation des atomes (réservées au Cycle 4 — 4ème et 3ème)."
-      - "Formalisme de la concentration en masse ou en quantité de matière et calculs de solubilité molaire (Cycle 4 et Lycée)."
-      - "Notion de pH, tests de reconnaissance des ions en solution aqueuse et transformations acido-basiques (Cycle 4)."
+      - "Distillation (absente de la liste du Cycle 3 — réservée au Cycle 4), tests caractéristiques d'identification d'espèces chimiques (sulfate de cuivre anhydre, eau de chaux, ions — Cycle 4) et interprétation particulaire de la dissolution (Cycle 4)."
+      - "Formalisme de la concentration en masse (Cm = m/V) ou en quantité de matière (mole) et calculs de solubilité molaire (programme de Lycée ; les calculs proportionnels de masse maximale dissoute pour un volume d'eau donné restent autorisés en 6ème)."
+    related_themes: ["etats-et-changements-d-etat-de-la-matiere", "masse-et-volume-de-la-matiere", "transformations-chimiques-air-et-securite"]
+
+  - theme_slug: "transformations-chimiques-air-et-securite"
+    title: "Transformations chimiques, composition de l'air et sécurité"
+    macro_theme_bo: "Matière, mouvement, énergie et information"
+    reperes_levels: ["6eme"]
+    attendus_bo:
+      - "Réaliser et observer des mélanges donnant lieu à une transformation chimique (par exemple vinaigre et bicarbonate de sodium), mettre en évidence à l'échelle macroscopique la consommation des réactifs et la formation de nouveaux produits (dégagement gazeux, changement de couleur, variation de température, apparition d'un solide) et distinguer transformation chimique, simple mélange et changement d'état."
+      - "Exploiter des documents sur la composition de l'air sec (mélange gazeux constitué d'environ 78 % de diazote, 21 % de dioxygène et 1 % d'autres gaz minoritaires) et citer des gaz contribuant à l'effet de serre (dioxyde de carbone, méthane, vapeur d'eau)."
+      - "Identifier les pictogrammes de danger (SGH) présents au laboratoire et sur les produits ménagers, associer chaque pictogramme aux risques encourus et appliquer les consignes de sécurité et de protection de l'environnement (port d'équipements de protection, interdiction des mélanges dangereux comme eau de Javel et acide/détartrant, tri et évacuation des produits chimiques)."
+    scope_exclusions:
+      - "Modélisation atomique et moléculaire, formules chimiques, écriture d'équations de réaction ajustées et tests caractéristiques d'identification de gaz ou d'ions (réservés au Cycle 4)."
+      - "Notion de pH, réactions acido-basiques ou sur les métaux et pression atmosphérique quantitative (réservées au Cycle 4)."
+      - "Loi de Boyle-Mariotte, bilan radiatif quantitatif de l'effet de serre et stœchiométrie molaire (programme de Lycée)."
+    related_themes: ["melanges-dissolution-et-techniques-de-separation", "ressources-et-conversions-d-energie"]
 
   - theme_slug: "mouvements-et-vitesse"
     title: "Décrire un mouvement et calculer une vitesse"
     macro_theme_bo: "Matière, mouvement, énergie et information"
     reperes_levels: ["6eme"]
     attendus_bo:
-      - "Observer et décrire le mouvement d'un objet ou des pièces d'un objet technique (système de poulies, ascenseur, robot motorisé) en précisant systématiquement le point de vue de l'observateur (« par rapport à ») et la forme de la trajectoire (rectiligne, circulaire, quelconque)."
-      - "Mesurer une distance et une durée (définie comme l'intervalle entre deux instants) lors du déplacement d'un objet et effectuer des conversions d'unités de distance et de temps, y compris à l'échelle du mouvement des planètes autour du Soleil."
-      - "Observer et identifier des situations où la vitesse d'un objet en mouvement par rapport à un observateur garde une valeur constante (mouvement uniforme) ou présente une valeur variable (mouvement accéléré ou ralenti)."
-      - "Calculer la valeur de la vitesse à partir de la distance parcourue et de la durée de déplacement dans le seul cas du mouvement uniforme d'un objet par rapport à un observateur."
+      - "Observer et décrire le mouvement d'un objet ou de pièces d'un objet technique (système de poulies, ascenseur, robot motorisé) en précisant systématiquement le point de vue de l'observateur (« par rapport à ») pour distinguer état de repos (immobile) et mouvement, ainsi que la forme de la trajectoire (rectiligne, circulaire, curviligne ou quelconque)."
+      - "Exploiter une chronophotographie (positions successives relevées à intervalles de temps égaux) ou des mesures expérimentales pour distinguer un mouvement uniforme (vitesse constante) d'un mouvement accéléré ou ralenti (vitesse variable)."
+      - "Mesurer une distance et une durée (intervalle entre deux instants), convertir des unités usuelles de distance et de temps (en maîtrisant le passage entre heures/minutes et heures décimales, y compris à l'échelle du mouvement des planètes autour du Soleil) et situer des ordres de grandeur de vitesses usuelles."
+      - "Calculer la valeur de la vitesse en km/h ou en m/s à partir de la distance parcourue et de la durée de déplacement dans le cas d'un mouvement uniforme par rapport à un observateur (avec raisonnements simples par proportionnalité)."
     scope_exclusions:
-      - "Exploitation algébrique générale de la relation entre vitesse, distance et durée pour calculer une distance ou une durée sur des mouvements quelconques (explicitement réservée au Cycle 4 par le Bulletin Officiel)."
-      - "Représentation vectorielle de la vitesse, vecteur variation de vitesse ou accélération et formalisme des référentiels galiléens (Cycle 4 et Lycée)."
+      - "Exploitation algébrique littérale inversée de la relation vitesse-distance-durée (d = v·t, t = d/v) sur des mouvements quelconques et application mécanique du facteur 3,6 sans conversion raisonnée (réservées au Cycle 4 ; la proportionnalité simple en mouvement uniforme reste autorisée)."
+      - "Vitesse instantanée, exploitation par pente ou aire de graphiques v(t), représentation vectorielle de la vitesse, accélération et référentiels galiléens (Cycle 4 et Lycée)."
       - "Modélisation des actions mécaniques par des forces, diagrammes objet-interactions et principe d'inertie (Cycle 4 et Seconde)."
+    related_themes: ["systeme-solaire-mouvements-de-la-terre-et-saisons", "signaux-information-capteurs-et-programmation"]
 
-  - theme_slug: "lumiere-ombres-et-mouvements-de-la-terre"
-    title: "Lumière, ombres et mouvements de la Terre (jour, nuit, saisons, année)"
+  - theme_slug: "lumiere-sources-et-formation-des-ombres"
+    title: "Lumière, sources lumineuses, ombres et éclipses"
     macro_theme_bo: "Matière, mouvement, énergie et information"
     reperes_levels: ["6eme"]
     attendus_bo:
-      - "Classer des objets selon qu'ils sont transparents, translucides ou opaques à la lumière, distinguer ombre propre et ombre portée et associer la position des ombres et les phases de la Lune aux positions relatives dans le système Soleil-Terre-Lune."
-      - "Associer la durée d'un jour au mouvement de rotation de la Terre autour de l'axe des pôles et interpréter l'alternance du jour et de la nuit du point de vue d'un observateur sur Terre en s'appuyant sur une modélisation."
-      - "Associer la durée d'une année au mouvement de révolution de la Terre autour du Soleil décrit du point de vue héliocentrique."
-      - "Associer l'alternance des saisons à la variation de l'inclinaison apparente du Soleil et de la durée du jour au cours de l'année pour un observateur situé à la surface de la Terre."
+      - "Distinguer une source primaire de lumière (Soleil, flamme, lampe allumée) d'un objet diffusant (Lune, planètes, écran éclairé), classer les milieux ou objets selon qu'ils sont transparents, translucides ou opaques, et relier la formation des ombres à la propagation rectiligne de la lumière."
+      - "Distinguer ombre propre, ombre portée et zone d'ombre derrière un objet opaque éclairé, et analyser l'évolution de la position et de la longueur de l'ombre portée d'un bâton (gnomon) au cours d'une journée et au fil des saisons."
+      - "Interpréter la formation des ombres dans le système Soleil-Terre-Lune à l'aide d'une maquette ou d'un schéma pour expliquer les phases de la Lune ainsi que les éclipses de Soleil et de Lune."
     scope_exclusions:
-      - "Valeur numérique de la vitesse de propagation de la lumière dans le vide, calcul de l'année-lumière et lois de la réflexion et de la réfraction de Snell-Descartes (Cycle 4 et Seconde)."
-      - "Loi d'attraction gravitationnelle universelle de Newton et lois de Kepler sur les orbites elliptiques (3ème et Lycée)."
-      - "Dispersion de la lumière blanche par un prisme, spectres lumineux et synthèse additive ou soustractive des couleurs (Cycle 4 et Lycée)."
+      - "Modélisation géométrique par faisceaux délimités par rayons orientés et zone de pénombre pour une source étendue, vitesse de la lumière (300 000 km/s) et année-lumière (réservées au Cycle 4)."
+      - "Lois de la réflexion et de la réfraction de Snell-Descartes, dispersion par un prisme, spectres lumineux et synthèse des couleurs (Cycle 4 et Lycée)."
+    related_themes: ["systeme-solaire-mouvements-de-la-terre-et-saisons"]
+
+  - theme_slug: "systeme-solaire-mouvements-de-la-terre-et-saisons"
+    title: "Système solaire, mouvements de la Terre et saisons"
+    macro_theme_bo: "Matière, mouvement, énergie et information"
+    reperes_levels: ["6eme"]
+    attendus_bo:
+      - "Situer la Terre dans le Système solaire (le Soleil, les huit planètes réparties en planètes telluriques et géantes gazeuses, la distinction entre étoile, planète et satellite naturel) et connaître les repères d'histoire des sciences sur le passage du modèle géocentrique au modèle héliocentrique."
+      - "Associer la durée d'un jour (environ 24 h) au mouvement de rotation de la Terre sur elle-même autour de l'axe des pôles et interpréter l'alternance du jour et de la nuit du point de vue d'un observateur terrestre à l'aide d'une modélisation."
+      - "Associer la durée d'une année (environ 365,25 jours) au mouvement de révolution de la Terre autour du Soleil décrit du point de vue héliocentrique."
+      - "Expliquer l'alternance des saisons par l'inclinaison constante de l'axe de rotation de la Terre entraînant la variation de la hauteur apparente du Soleil dans le ciel et de la durée du jour au cours de l'année (et réfuter l'idée reçue d'une cause liée à la distance Terre-Soleil)."
+    scope_exclusions:
+      - "Distances astronomiques en unité astronomique (ua) ou en année-lumière, structure de l'Univers (galaxies, Big Bang) et loi d'attraction gravitationnelle universelle (réservées au Cycle 4)."
+      - "Lois de Kepler sur les orbites elliptiques et mécanismes biologiques ou climatiques détaillés des conditions de vie sur Terre (SVT Cycle 3/Cycle 4 et Lycée)."
+    related_themes: ["lumiere-sources-et-formation-des-ombres", "mouvements-et-vitesse"]
 
   - theme_slug: "ressources-et-conversions-d-energie"
     title: "Formes, ressources et conversions d'énergie"
     macro_theme_bo: "Matière, mouvement, énergie et information"
     reperes_levels: ["6eme"]
     attendus_bo:
-      - "Identifier différentes formes d'énergie (énergies de pesanteur, cinétique, chimique, thermique, électrique, nucléaire et lumineuse) dans des situations concrètes variées (transports, applications domestiques, production d'électricité), en distinguant les énergies qui peuvent être stockées des transferts énergétiques (énergies électrique et lumineuse)."
-      - "Réaliser expérimentalement ou étudier un dispositif technologique de conversion d'énergie (moulin ou centrale hydroélectrique, éolienne, panneau solaire photovoltaïque, moteur alimenté par une pile, lampe) et en rendre compte par la représentation d'une chaîne énergétique."
-      - "Rechercher des informations relatives à différentes ressources en énergie (Soleil, eau, vent, bois, pétrole, charbon, dihydrogène, uranium) et les différencier selon leur caractère renouvelable ou non renouvelable à l'échelle temporelle de la vie humaine."
-      - "Caractériser les conséquences sur l'environnement de l'utilisation des ressources en énergie (émission de gaz à effet de serre, production de déchets) et identifier des solutions technologiques de sobriété (isolation thermique des bâtiments, transports en commun)."
+      - "Identifier différentes formes d'énergie (de pesanteur liée à l'altitude, cinétique liée au mouvement, chimique, thermique, électrique, nucléaire et lumineuse) dans des situations concrètes (transports, usages domestiques, production électrique), en distinguant les formes stockées des transferts énergétiques (énergies électrique et lumineuse) et en soulignant le rôle essentiel de l'énergie reçue du Soleil pour la vie sur Terre et les activités humaines."
+      - "Étudier ou réaliser expérimentalement un dispositif de conversion d'énergie (moulin ou centrale hydroélectrique, éolienne, panneau solaire photovoltaïque, moteur alimenté par une pile, lampe) et représenter sa chaîne énergétique en identifiant source, convertisseur, énergie utile et énergie thermique dissipée."
+      - "Différencier les ressources en énergie selon leur caractère renouvelable (Soleil, eau, vent, bois/biomasse) ou non renouvelable (énergies fossiles : charbon, pétrole, gaz naturel ; uranium) à l'échelle de la vie humaine, en distinguant le cas du dihydrogène (dont le caractère renouvelable dépend de son mode de production)."
+      - "Caractériser les conséquences environnementales de l'usage des ressources énergétiques (émissions de gaz à effet de serre, déchets), identifier des solutions technologiques de sobriété (isolation thermique des bâtiments, transports en commun) et exercer son esprit critique pour évaluer la fiabilité de sources d'informations sur l'énergie."
     scope_exclusions:
-      - "Formules mathématiques de l'énergie cinétique, de l'énergie potentielle de pesanteur, de la puissance électrique et de l'énergie électrique ainsi que la dépendance vis-à-vis de la masse (explicitement non exigibles en fin de Cycle 3 ; réservées au Cycle 4 et au Lycée)."
-      - "Calculs numériques de rendement énergétique et bilans quantitatifs en joules ou en kilowattheures (Cycle 4 et Lycée)."
-      - "Mécanismes nucléaires de fission et de fusion atomiques et bilans moléculaires de combustion (Cycle 4 et Lycée)."
+      - "Formules mathématiques de l'énergie cinétique (Ec = 1/2 m·v²), de la puissance électrique (P = U·I) et de l'énergie (E = P·t), ainsi que bilans quantitatifs en joules ou kilowattheures (réservés au Cycle 4 ; la dépendance qualitative de l'énergie cinétique ou de pesanteur à la masse reste non exigible en fin de Cycle 3)."
+      - "Formule de l'énergie potentielle de pesanteur (Ep = m·g·h), calculs numériques de rendement énergétique, mécanismes nucléaires de fission/fusion et bilans moléculaires de combustion (Cycle 4 et Lycée)."
+    related_themes: ["proprietes-des-materiaux-tri-et-cycle-de-vie", "transformations-chimiques-air-et-securite", "circuits-electriques-a-une-boucle-et-securite"]
 
-  - theme_slug: "circuits-electriques-capteurs-et-signaux"
-    title: "Circuits électriques à une boucle, capteurs et signaux"
+  - theme_slug: "circuits-electriques-a-une-boucle-et-securite"
+    title: "Circuits électriques à une boucle, schématisation et sécurité"
     macro_theme_bo: "Matière, mouvement, énergie et information"
     reperes_levels: ["6eme"]
     attendus_bo:
-      - "Réaliser un circuit électrique à une boucle associant un générateur (pile), un interrupteur et des récepteurs, mettre en évidence expérimentalement la possibilité d'intervertir les positions des composants (dépasser une conception d'usure du courant) et donner une représentation schématique normalisée du circuit."
-      - "Mettre en œuvre un circuit électrique à une boucle intégrant un convertisseur d'énergie (moteur électrique, élément photovoltaïque, lampe) ou un capteur (de température, d'éclairement, de mouvement ou d'obstacle), en lien avec la chaîne d'information et la chaîne d'action d'un objet programmable."
-      - "Identifier les risques électriques domestiques (électrisation, électrocution, court-circuit, incendie) et appliquer les règles de sécurité électrique lors des activités expérimentales et au quotidien."
-      - "Identifier différents signaux selon leur nature physique (signal lumineux, électrique, sonore) et citer des applications concrètes dans lesquelles un signal permet de transmettre une information (feux de signalisation, voyant de charge, alarme sonore, câbles de communication)."
+      - "Réaliser un circuit électrique simple à une boucle associant des dipôles (générateur tel qu'une pile, interrupteur, récepteurs et convertisseurs : lampe, moteur électrique, DEL, élément photovoltaïque), distinguer circuit ouvert et circuit fermé ainsi que matériaux conducteurs et isolants."
+      - "Mettre en évidence expérimentalement que l'ordre des dipôles dans une boucle ne modifie pas leur fonctionnement (dépasser l'idée erronée d'usure du courant) et observer l'influence du sens de branchement (polarité) pour certains dipôles comme le moteur ou la diode électroluminescente (DEL)."
+      - "Tracer et lire le schéma électrique normalisé d'un circuit à une boucle (rectangle tracé à la règle et symboles conventionnels de la pile, de la lampe, de l'interrupteur ouvert/fermé, du moteur et de la DEL)."
+      - "Identifier les risques électriques domestiques et au laboratoire (électrisation, électrocution, court-circuit, échauffement et incendie) et appliquer les règles de sécurité électrique au quotidien."
     scope_exclusions:
-      - "Circuits électriques comportant des dérivations (plusieurs boucles), lois des nœuds et des mailles, mesures d'intensité à l'ampèremètre et de tension au voltmètre, et loi d'Ohm (réservés au Cycle 4 — 5ème et 4ème)."
+      - "Circuits électriques comportant des dérivations (plusieurs boucles), lois d'intensité et de tension, mesures à l'ampèremètre et au voltmètre, loi d'Ohm et calculs de puissance P = U·I (réservés au Cycle 4)."
+      - "Modèle microscopique du courant électrique (déplacement des électrons vs sens conventionnel) et courants alternatifs sinusoïdaux (Cycle 4 et Lycée)."
+    related_themes: ["proprietes-des-materiaux-tri-et-cycle-de-vie", "ressources-et-conversions-d-energie", "signaux-information-capteurs-et-programmation"]
+
+  - theme_slug: "signaux-information-capteurs-et-programmation"
+    title: "Signaux, transmission de l'information, capteurs et programmation par blocs"
+    macro_theme_bo: "Matière, mouvement, énergie et information"
+    reperes_levels: ["6eme"]
+    attendus_bo:
+      - "Identifier la chaîne de transmission d'une information (émetteur → signal → récepteur), distinguer un signal de l'information qu'il porte et classer différents types de signaux (lumineux, sonore, électrique, radio/ondes) dans des objets du quotidien (feux de signalisation, voyant de charge, alarme sonore, câbles et objets communicants), y compris le cas d'un signal binaire à deux états."
+      - "Repérer les capteurs (température, éclairement, mouvement, obstacle) dans la chaîne d'information et les actionneurs (moteur, lampe/DEL, buzzer) dans la chaîne d'action d'un circuit ou d'un objet programmable."
+      - "S'initier à la programmation par blocs d'un objet technique ou d'un robot simple : coder un algorithme élémentaire incluant une structure conditionnelle (Si… Alors… Sinon…), traduire un programme par blocs en langage naturel et critiquer ou corriger un programme simple (éclairage automatique, robot détecteur d'obstacle)."
+    scope_exclusions:
       - "Caractérisation ondulatoire des signaux sonores et lumineux : fréquence en hertz, période, longueur d'onde et niveau d'intensité sonore en décibels (Cycle 4 et Seconde)."
-      - "Programmation textuelle (langage Python) et architecture protocolaire des réseaux informatiques IP (Cycle 4 Technologie et SNT Seconde)."
+      - "Codage binaire arithmétique (conversion base 10 ↔ base 2, octets), numérisation/échantillonnage et architecture protocolaire des réseaux IP (Cycle 4 Technologie et SNT Seconde)."
+      - "Programmation textuelle en langage Python (programme de Lycée)."
+    related_themes: ["circuits-electriques-a-une-boucle-et-securite", "mouvements-et-vitesse"]
