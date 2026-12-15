@@ -49,208 +49,193 @@ themes:
   - theme_slug: "etats-changements-d-etat-et-modele-particulaire"
     title: "États, changements d'état des corps purs et modèle particulaire"
     macro_theme_bo: "Organisation et transformations de la matière"
-    reperes_levels: ["5eme"]
+    reperes_levels: ["5eme", "4eme"]
     attendus_bo:
-      - "Caractériser les trois états physiques de la matière (solide, liquide, gaz) et interpréter les états et les changements d'état au niveau microscopique à l'aide du modèle particulaire (conservation du nombre et de la nature des particules, espacement, agitation et organisation)."
-      - "Proposer et mettre en œuvre un protocole expérimental pour étudier les propriétés des changements d'état (fusion, solidification, vaporisation, liquéfaction) en mettant en évidence la conservation de la masse et la non-conservation du volume (notamment lors de la solidification de l'eau)."
-      - "Caractériser les changements d'état d'un corps pur par l'existence d'un palier de température sous pression constante permettant de le distinguer d'un mélange, exploiter des données expérimentales pour prévoir l'état physique d'un corps à une température donnée ou identifier un corps pur par sa température de changement d'état, et relier les changements d'état aux transferts d'énergie ainsi qu'à l'impact du réchauffement climatique sur les glaciers continentaux et la banquise."
+      - "Caractériser à l'échelle macroscopique les trois états physiques de la matière (solide : forme et volume propres ; liquide : volume propre et surface libre plane et horizontale au repos ; gaz : compressible et expansible, sans forme ni volume propres) et les interpréter au niveau microscopique par le modèle particulaire (espacement, organisation, agitation et conservation du nombre et de la nature des particules)."
+      - "Proposer et mettre en œuvre un protocole expérimental (mesures à la balance avec tare, à l'éprouvette graduée au bas du ménisque, par déplacement d'eau et au thermomètre) pour étudier les six changements d'état (fusion, solidification, vaporisation par évaporation ou ébullition, liquéfaction, sublimation et condensation à l'état solide) en vérifiant la conservation de la masse et la non-conservation du volume (notamment lors de la solidification de l'eau)."
+      - "Tracer et exploiter une courbe de température T = f(t) : caractériser un corps pur par l'existence d'un palier de température sous pression constante (températures de référence de l'eau pure : 0 °C et 100 °C à pression normale ; influence qualitative de la pression sur la température d'ébullition) permettant de le distinguer d'un mélange, prévoir l'état physique d'un corps à une température donnée et relier les changements d'état aux transferts d'énergie ainsi qu'à la fonte des glaciers continentaux et de la banquise."
     scope_exclusions:
-      - "Simple description macroscopique des états et diversité des matériaux déjà acquise au Cycle 3."
+      - "Diversité des familles de matériaux usuels et tri technique des matériaux déjà acquis au Cycle 3 (les propriétés macroscopiques des états solide, liquide et gazeux restent mobilisées en Cycle 4)."
       - "Décomposition des molécules en atomes, symboles chimiques et structure interne de l'atome (traités dans les chapitres dédiés atomes-molecules-combustions-et-equations-de-reaction et structure-de-l-atome-et-formation-des-ions)."
       - "Manipulation algébrique inversée de la relation m = ρ·V (traitée dans le chapitre dédié masse-volumique-et-dilatation-thermique ; le lien qualitatif entre augmentation de volume à masse constante, diminution de masse volumique et flottabilité de la glace reste autorisé)."
       - "Calculs quantitatifs d'énergie thermique de changement d'état par chaleur latente massique et capacité thermique massique (programme de Lycée)."
-    related_themes: ["melanges-solubilite-et-techniques-de-separation", "composition-de-l-air-modele-moleculaire-et-solubilite-des-gaz"]
+    related_themes: ["melanges-solubilite-et-techniques-de-separation", "masse-volumique-et-dilatation-thermique", "composition-de-l-air-modele-moleculaire-et-solubilite-des-gaz"]
 
   - theme_slug: "melanges-solubilite-et-techniques-de-separation"
     title: "Mélanges aqueux, solubilité, miscibilité et traitement des eaux"
     macro_theme_bo: "Organisation et transformations de la matière"
-    reperes_levels: ["5eme"]
+    reperes_levels: ["5eme", "4eme"]
     attendus_bo:
-      - "Distinguer espèce chimique (appelée « constituant » au Cycle 3), corps pur et mélange (homogène ou hétérogène), caractériser expérimentalement la miscibilité de deux liquides et exploiter les mesures de masse et de volume (conversions L/mL et dm³/cm³, masse de 1 L d'eau liquide, proportionnalité masse-volume permettant de prévoir la superposition de deux liquides non miscibles)."
-      - "Estimer expérimentalement une valeur de solubilité d'un solide dans l'eau (masse maximale dissoute par litre d'eau, dépendante de l'espèce dissoute et de la température) et vérifier la conservation de la masse totale lors d'une dissolution."
-      - "Mettre en œuvre le test caractéristique de reconnaissance de l'eau (sulfate de cuivre anhydre, à partir d'une banque de tests fournie) afin de montrer qu'un liquide limpide et incolore n'est pas nécessairement de l'eau pure."
-      - "Concevoir et mobiliser des techniques de séparation des constituants d'un mélange (décantation, filtration, distillation, évaporation) en lien avec les méthodes de traitement des eaux (dépollution, purification, désalinisation) et sensibiliser au traitement des solutions chimiques avant rejet."
+      - "Distinguer espèce chimique, corps pur et mélange (homogène ou hétérogène), caractériser expérimentalement la miscibilité de deux liquides et exploiter les mesures de masse et de volume (tare, bas du ménisque, conversions L/mL et dm³/cm³, masse de 1 L d'eau liquide, proportionnalité masse-volume permettant de prévoir la superposition de deux liquides non miscibles)."
+      - "Décrire la dissolution d'un solide dans l'eau (soluté, solvant, solution, solution saturée ; distinction entre dissolution et fusion), vérifier la conservation de la masse totale lors d'une dissolution, estimer et exploiter une valeur de solubilité (masse maximale dissoute par litre ou pour un volume donné, dépendante de l'espèce et de la température, ex. sel ≈ 360 g/L)."
+      - "Mettre en œuvre les tests caractéristiques usuels d'identification de l'eau (sulfate de cuivre anhydre blanc bleuissant en présence d'eau) et du dioxyde de carbone dissous dans une boisson gazeuse (récupération par déplacement d'eau puis test à l'eau de chaux qui se trouble) afin de montrer qu'un liquide limpide et incolore n'est pas nécessairement de l'eau pure."
+      - "Concevoir, schématiser et mobiliser les techniques de séparation des constituants d'un mélange — décantation, ampoule à décanter, filtration (résidu et filtrat), distillation (distillat) et évaporation — en lien avec le traitement des eaux (dépollution, purification, désalinisation) et le traitement responsable des solutions chimiques avant rejet."
     scope_exclusions:
-      - "Simple approche qualitative des mélanges et séparations déjà acquise au Cycle 3."
+      - "Apprentissage initial élémentaire du tamisage déjà acquis au Cycle 3 (les schémas normalisés de décantation, filtration, ampoule à décanter, évaporation et distillation restent pleinement attendus au Cycle 4)."
       - "Manipulation algébrique inversée complexe de m = ρ·V (traitée dans le chapitre dédié masse-volumique-et-dilatation-thermique ; le terme masse volumique et le calcul direct simple ρ = m/V pour l'eau ou un liquide usuel restent autorisés) et notion de densité sans unité (non exigible au Cycle 4)."
-      - "Étude quantitative de la solubilité d'un gaz en fonction de la température et composition volumique détaillée de l'air (traitées dans le chapitre dédié composition-de-l-air-modele-moleculaire-et-solubilite-des-gaz ; la mise en évidence qualitative du dioxyde de carbone dissous dans une boisson gazeuse par déplacement d'eau et eau de chaux reste autorisée)."
+      - "Étude quantitative de la solubilité d'un gaz en fonction de la température et composition volumique détaillée de l'air (traitées dans le chapitre dédié composition-de-l-air-modele-moleculaire-et-solubilite-des-gaz)."
       - "Formules chimiques moléculaires, écriture d'équations de réaction (traitées dans atomes-molecules-combustions-et-equations-de-reaction) et concentration molaire (programme de Lycée)."
-    related_themes: ["etats-changements-d-etat-et-modele-particulaire", "masse-volumique-et-dilatation-thermique", "composition-de-l-air-modele-moleculaire-et-solubilite-des-gaz"]
+    related_themes: ["etats-changements-d-etat-et-modele-particulaire", "acidite-ph-et-premieres-transformations-chimiques", "masse-volumique-et-dilatation-thermique", "composition-de-l-air-modele-moleculaire-et-solubilite-des-gaz"]
 
   - theme_slug: "acidite-ph-et-premieres-transformations-chimiques"
     title: "pH, acidité, sécurité chimique et premières transformations"
     macro_theme_bo: "Organisation et transformations de la matière"
-    reperes_levels: ["5eme"]
+    reperes_levels: ["5eme", "4eme"]
     attendus_bo:
-      - "Identifier le caractère acide, neutre ou basique d'une solution aqueuse de la vie courante par mesure de pH (papier indicateur ou pH-mètre) et comparer qualitativement l'acidité de deux solutions."
-      - "Appliquer et justifier les règles de sécurité en chimie (pictogrammes de danger des produits domestiques et de laboratoire, port des lunettes de protection, manipulation debout, traitement des solutions avant rejet)."
-      - "Observer des exemples macroscopiques simples de transformations chimiques (combustion usuelle ou action d'un acide alimentaire sur le calcaire avec test à l'eau de chaux), introduire les notions de réactifs et de produits et distinguer transformation chimique, transformation physique et mélange."
+      - "Mesurer le pH d'une solution aqueuse de la vie courante (comparaison entre papier indicateur de pH et pH-mètre plus précis), connaître l'échelle de pH sans unité de 0 à 14 (pH < 7 acide, pH = 7 neutre, pH > 7 basique) et expliquer qualitativement l'effet de la dilution (le pH se rapproche de 7 sans jamais le franchir)."
+      - "Appliquer et justifier les règles de sécurité en chimie (pictogrammes SGH des produits domestiques et de laboratoire, port des lunettes et blouse, manipulation debout, règle de dilution « verser l'acide dans l'eau », traitement des solutions avant rejet)."
+      - "Observer des exemples macroscopiques simples de transformations chimiques (combustion usuelle ou action d'un acide alimentaire sur le calcaire avec test à l'eau de chaux), rédiger un bilan en toutes lettres (réactifs → produits) et distinguer transformation chimique, transformation physique et mélange."
     scope_exclusions:
-      - "Interprétation ionique du pH (ions H+ et OH-), réactions acide-métal et tests caractéristiques d'ions métalliques (traités dans le chapitre dédié solutions-acides-basiques-tests-d-ions-et-reactions-des-metaux ; l'effet qualitatif de la dilution rapprochant le pH de 7 et la règle de sécurité associée peuvent être abordés sans formalisme ionique)."
+      - "Interprétation ionique du pH (ions H+ et HO-), réactions acide-métal et tests caractéristiques d'ions métalliques (traités dans le chapitre dédié solutions-acides-basiques-tests-d-ions-et-reactions-des-metaux)."
       - "Formules chimiques moléculaires, redistribution des atomes et équations de réaction chimique (traitées dans le chapitre dédié atomes-molecules-combustions-et-equations-de-reaction)."
       - "Relation logarithmique entre pH et concentration en ions oxonium (programme de Lycée)."
-    related_themes: ["solutions-acides-basiques-tests-d-ions-et-reactions-des-metaux", "atomes-molecules-combustions-et-equations-de-reaction"]
+    related_themes: ["melanges-solubilite-et-techniques-de-separation", "atomes-molecules-combustions-et-equations-de-reaction", "solutions-acides-basiques-tests-d-ions-et-reactions-des-metaux"]
 
   - theme_slug: "systeme-solaire-structure-de-l-univers-et-distances-astronomiques"
     title: "Système solaire, structure de l'Univers et distances astronomiques"
     macro_theme_bo: "Organisation et transformations de la matière"
-    reperes_levels: ["5eme", "4eme"]
+    reperes_levels: ["5eme", "4eme", "3eme"]
     attendus_bo:
-      - "Décrire la structure du Système solaire (Soleil, planètes, formation du Système solaire) puis élargir l'échelle à la structure et à l'évolution de l'Univers (étoiles, galaxies, âges géologiques), en situant l'échelle humaine dans la continuité entre l'infiniment petit et l'infiniment grand."
-      - "Aborder les différentes unités de distance astronomique (kilomètre, unité astronomique, année-lumière), connaître la vitesse de propagation de la lumière dans le vide et dans l'air et convertir des distances du kilomètre à l'année-lumière à l'aide des puissances de dix (découverte qualitative en 5ème, conversions en 4ème)."
+      - "Décrire la composition et l'organisation du Système solaire (Soleil, ordre des huit planètes réparties en planètes telluriques et géantes gazeuses, satellites, astéroïdes, comètes, formation il y a environ 4,6 milliards d'années) puis élargir l'échelle à la Voie lactée, aux galaxies et à l'évolution de l'Univers (environ 13,8 milliards d'années), en situant l'échelle humaine dans la continuité entre infiniment petit et infiniment grand."
+      - "Connaître et utiliser les unités de distance astronomique (kilomètre, unité astronomique 1 UA ≈ 150 × 10⁶ km, année-lumière 1 a.l. ≈ 9,5 × 10¹² km en insistant sur le fait que c'est une unité de distance), la vitesse de la lumière dans le vide et l'air (c ≈ 300 000 km/s = 3 × 10⁸ m/s) et des repères clés (Terre-Lune ≈ 384 000 km, trajet Soleil-Terre ≈ 8 min 20 s), puis convertir des distances en mobilisant d = c·t et les puissances de dix."
       - "Expliquer pourquoi observer loin dans l'Univers revient à observer dans le passé et exercer son esprit critique sur des ressources documentaires portant sur l'astronomie et les représentations du Système solaire."
     scope_exclusions:
-      - "Acquis descriptifs du Cycle 3 (alternance jour/nuit, cycle des saisons, conditions de vie sur Terre) et exigences d'écriture scientifique en puissances de dix négatives (programme de Mathématiques 3ème)."
+      - "Acquis descriptifs du Cycle 3 (alternance jour/nuit, cycle des saisons)."
       - "Origine stellaire des éléments chimiques et structure interne du noyau atomique (traitées dans les chapitres dédiés origine-de-la-matiere-dans-l-univers-et-ressources-terrestres et structure-de-l-atome-et-formation-des-ions)."
       - "Découpage détaillé des ères géologiques et crises biologiques (programme de SVT Cycle 4)."
-      - "Lois de Kepler, effet Doppler, décalage spectral des galaxies et habitabilité des exoplanètes (programme de Lycée)."
-    related_themes: ["lumiere-propagation-rectiligne-ombres-et-eclipses", "origine-de-la-matiere-dans-l-univers-et-ressources-terrestres"]
+      - "Lois de Kepler, effet Doppler, décalage spectral des galaxies et détection astrophysique des exoplanètes (programme de Lycée)."
+    related_themes: ["structure-de-l-atome-et-formation-des-ions", "origine-de-la-matiere-dans-l-univers-et-ressources-terrestres", "vitesse-relativite-et-caracterisation-des-mouvements", "poids-masse-et-gravitation-universelle", "lumiere-propagation-rectiligne-ombres-et-eclipses"]
 
   - theme_slug: "masse-volumique-et-dilatation-thermique"
     title: "Masse volumique, identification des matériaux et dilatation thermique"
     macro_theme_bo: "Organisation et transformations de la matière"
     reperes_levels: ["5eme", "4eme", "3eme"]
     attendus_bo:
-      - "Proposer et mettre en œuvre un protocole expérimental pour déterminer la masse volumique d'un liquide ou d'un solide."
-      - "Exploiter la relation m = ρ·V liant masse, masse volumique et volume avec conversions d'unités (quatrième proportionnelle ou calcul direct dès la 5ème/4ème, grandeur quotient et relation littérale en 3ème) pour calculer une masse ou un volume, différencier des espèces chimiques ou des matériaux (notamment des métaux ou des planètes) et prévoir la flottaison ou la superposition de liquides non miscibles."
+      - "Proposer et mettre en œuvre un protocole expérimental rigoureux (balance et tare, éprouvette graduée au bas du ménisque, déplacement d'eau pour un solide de forme quelconque) pour déterminer la masse volumique d'un liquide ou d'un solide, et exploiter graphiquement la proportionnalité entre masse et volume (droite m = f(V) passant par l'origine)."
+      - "Exploiter la relation m = ρ·V (et ses formes ρ = m/V, V = m/ρ) avec maîtrise des conversions d'unités (1 L = 1 dm³, 1 mL = 1 cm³, 1 g/cm³ = 1 000 kg/m³) et du repère de l'eau (ρ_eau = 1 g/cm³ = 1 kg/L = 1 000 kg/m³) pour identifier un matériau ou un métal et prévoir la flottaison ou la superposition de liquides non miscibles (ρ_objet < ρ_liquide)."
       - "Expliquer l'influence de la température sur la masse volumique (dilatation thermique de l'eau) et la relier à une cause majeure de l'élévation du niveau des mers et des océans dans le contexte du réchauffement climatique."
     scope_exclusions:
       - "Maîtrise algébrique abstraite de formules à plus de trois variables et calculs de coefficients de dilatation thermique volumique (programme de Lycée)."
       - "Notion de densité sans unité (explicitement non exigible au Cycle 4 selon Éduscol) et expression quantitative de la poussée d'Archimède (programme de Lycée)."
-      - "Formalisation mathématique des fonctions linéaires avant leur stabilisation en classe de 3ème."
-    related_themes: ["melanges-solubilite-et-techniques-de-separation"]
+    related_themes: ["etats-changements-d-etat-et-modele-particulaire", "melanges-solubilite-et-techniques-de-separation", "composition-de-l-air-modele-moleculaire-et-solubilite-des-gaz", "solutions-acides-basiques-tests-d-ions-et-reactions-des-metaux"]
 
   - theme_slug: "composition-de-l-air-modele-moleculaire-et-solubilite-des-gaz"
-    title: "Composition de l'air, modèle moléculaire et solubilité des gaz"
+    title: "Composition de l'air, pression des gaz, modèle moléculaire et solubilité"
     macro_theme_bo: "Organisation et transformations de la matière"
     reperes_levels: ["5eme", "4eme"]
     attendus_bo:
-      - "Caractériser la composition volumique simplifiée de l'air sec (environ 78 % de diazote, 21 % de dioxygène et 1 % d'autres gaz) et montrer expérimentalement qu'un gaz possède une masse."
-      - "Interpréter à l'échelle moléculaire les propriétés physiques des gaz (compressibilité, expansibilité, conservation de la masse) et affiner le modèle particulaire pour décrire les états de la matière en termes de molécules."
+      - "Caractériser la composition volumique simplifiée de l'air sec (environ 78 % de diazote et 21 % de dioxygène, soit 4/5 de diazote et 1/5 de dioxygène, et 1 % d'autres gaz), mettre en œuvre les tests caractéristiques des gaz usuels (bûchette incandescente pour le dioxygène, eau de chaux pour le dioxyde de carbone) et montrer expérimentalement qu'un gaz possède une masse (ordre de grandeur : 1 L d'air ≈ 1,2 à 1,3 g)."
+      - "Mesurer et interpréter la pression d'un gaz (pascal Pa et hectopascal hPa, manomètre et baromètre, pression atmosphérique normale ≈ 1 013 hPa) et interpréter à l'échelle moléculaire les propriétés physiques des gaz (expérience de la seringue bouchée : compressibilité, expansibilité, lien entre volume, chocs des molécules sur les parois et pression, conservation de la masse) tout en affinant le modèle particulaire en termes de molécules."
       - "Estimer expérimentalement la solubilité d'un gaz dans l'eau (dépendante du gaz et de la température) et relier la dissolution des gaz — notamment du dioxyde de carbone et du dioxygène — à des problématiques liées à la santé (boissons gazeuses) et à l'environnement (respiration aquatique, acidification des océans)."
     scope_exclusions:
-      - "Relation quantitative de pression P = F/S, loi de Boyle-Mariotte, équation d'état des gaz parfaits, volume molaire et loi de Henry (programme de Lycée)."
+      - "Relation quantitative de pression P = F/S, loi quantitative de Boyle-Mariotte (P·V = constante), équation d'état des gaz parfaits, volume molaire et loi de Henry (programme de Lycée ; l'interprétation qualitative et moléculaire de la variation de pression lors de la compression ou détente d'un gaz dans une seringue reste pleinement attendue au Cycle 4)."
       - "Mécanismes biologiques de la respiration cellulaire et de la photosynthèse (programme de SVT Cycle 4)."
       - "Structure interne du noyau atomique et formation des ions monoatomiques (traitées dans le chapitre dédié structure-de-l-atome-et-formation-des-ions)."
-    related_themes: ["etats-changements-d-etat-et-modele-particulaire", "melanges-solubilite-et-techniques-de-separation", "atomes-molecules-combustions-et-equations-de-reaction"]
+    related_themes: ["etats-changements-d-etat-et-modele-particulaire", "melanges-solubilite-et-techniques-de-separation", "masse-volumique-et-dilatation-thermique", "atomes-molecules-combustions-et-equations-de-reaction"]
 
   - theme_slug: "atomes-molecules-combustions-et-equations-de-reaction"
     title: "Atomes, molécules, combustions et équations de réaction"
     macro_theme_bo: "Organisation et transformations de la matière"
-    reperes_levels: ["4eme"]
+    reperes_levels: ["4eme", "3eme"]
     attendus_bo:
-      - "Utiliser la classification périodique comme outil de classement et de repérage pour retrouver, à partir du nom d'un élément usuel, son symbole et son numéro atomique et réciproquement, et interpréter en termes d'atomes les formules chimiques du dioxygène, du dihydrogène, du diazote, de l'eau, du dioxyde de carbone, du méthane et du protoxyde d'azote."
-      - "Réaliser ou analyser des combustions dans l'air ou le dioxygène (carbone, méthane, butane comme exemple contextuel), mettre en œuvre des tests caractéristiques d'espèces chimiques à partir d'une banque fournie (dioxygène, dioxyde de carbone, eau) et identifier les risques associés (combustion incomplète et monoxyde de carbone, incendie, explosion)."
-      - "Distinguer transformation chimique, transformation physique et mélange, vérifier la conservation de la masse lors d'une transformation chimique et l'interpréter comme une redistribution des atomes à l'aide d'une équation de réaction chimique fournie."
-      - "Identifier les gaz à effet de serre produits lors de transformations chimiques (empreinte ou bilan carbone) et relier ces constats à des pistes concrètes pour limiter l'impact sur le climat et l'environnement (ressources d'énergie décarbonée, traitement des déchets, recyclage, captation du dioxyde de carbone)."
+      - "Utiliser la classification périodique pour relier le nom, le symbole et le numéro atomique d'un élément usuel, représenter des molécules à l'aide des modèles moléculaires colorés (H blanc, C noir, N bleu, O rouge) et interpréter en termes d'atomes (en distinguant indice et coefficient stœchiométrique) les formules chimiques usuelles (O2, H2, N2, H2O, CO2, CH4, N2O, ainsi que CO dans le cadre des combustions)."
+      - "Réaliser et analyser des combustions (carbone, méthane, butane) à l'aide du triangle du feu (combustible, comburant dioxygène, source de chaleur), distinguer combustion complète (flamme bleue, excès de dioxygène, produits CO2 et H2O) et combustion incomplète (flamme jaune, manque de dioxygène, dépôt de carbone/suie et monoxyde de carbone CO toxique, incolore et inodore), mettre en œuvre les tests d'identification (O2, CO2, H2O) et identifier les risques associés."
+      - "Distinguer transformation chimique, transformation physique et mélange, exploiter la conservation de la masse (Lavoisier : masse des réactifs consommés = masse des produits formés) dans des calculs simples et l'interpréter comme une redistribution des atomes à l'aide d'équations de réaction (ex. C + O2 → CO2, CH4 + 2 O2 → CO2 + 2 H2O)."
+      - "Identifier les gaz à effet de serre produits lors de transformations chimiques (empreinte ou bilan carbone) et relier ces constats à des pistes concrètes pour limiter l'impact sur le climat et l'environnement (énergie décarbonée, traitement des déchets, recyclage, captation du dioxyde de carbone)."
     scope_exclusions:
-      - "Ajustement complexe autonome d'équations de réaction à coefficients stœchiométriques élevés (selon Éduscol, l'équation est fournie en évaluation ; la vérification de la conservation du nombre d'atomes et l'ajustement guidé d'une équation simple restent autorisés en préférant le verbe « ajuster » à « équilibrer »)."
-      - "Mémorisation par cœur des protocoles de tests caractéristiques hors banque fournie et des formules hors liste du BO (butane, monoxyde de carbone)."
-      - "Insistance sur la notion formelle d'élément chimique, isotopes, notation A/Z X, quantité de matière en moles, tableau d'avancement, réactif limitant et représentation de Lewis (programme de Seconde)."
+      - "Ajustement autonome complexe d'équations à coefficients stœchiométriques élevés (en évaluation DNB, l'équation est généralement fournie ; la vérification de la conservation du nombre d'atomes et l'ajustement guidé d'une équation simple restent autorisés, en préférant le verbe « ajuster » à « équilibrer »)."
+      - "Exigibilité sans banque documentaire de tests chimiques rares ou de formules complexes hors programme (les tests usuels O2, CO2, H2O et le repère du monoxyde de carbone CO restent entraînés en classe et en révision)."
+      - "Notion formelle d'élément chimique et isotopes, quantité de matière en moles, tableau d'avancement, réactif limitant et représentation de Lewis (programme de Seconde)."
       - "Transformations chimiques mettant en jeu des espèces ioniques en solution aqueuse (traitées dans le chapitre dédié solutions-acides-basiques-tests-d-ions-et-reactions-des-metaux)."
-    related_themes: ["composition-de-l-air-modele-moleculaire-et-solubilite-des-gaz", "structure-de-l-atome-et-formation-des-ions", "solutions-acides-basiques-tests-d-ions-et-reactions-des-metaux"]
+    related_themes: ["acidite-ph-et-premieres-transformations-chimiques", "composition-de-l-air-modele-moleculaire-et-solubilite-des-gaz", "structure-de-l-atome-et-formation-des-ions", "origine-de-la-matiere-dans-l-univers-et-ressources-terrestres", "solutions-acides-basiques-tests-d-ions-et-reactions-des-metaux", "energie-cinetique-potentielle-et-bilans-energetiques"]
 
   - theme_slug: "structure-de-l-atome-et-formation-des-ions"
     title: "Structure de l'atome, noyau atomique et formation des ions"
     macro_theme_bo: "Organisation et transformations de la matière"
-    reperes_levels: ["3eme"]
+    reperes_levels: ["4eme", "3eme"]
     attendus_bo:
-      - "Décrire les constituants de l'atome et la structure interne du noyau atomique (nucléons : protons chargés positivement et neutrons neutres, entourés d'électrons chargés négativement) et utiliser le tableau périodique dans les deux sens (nom, symbole et numéro atomique) pour déterminer la composition en protons et en électrons d'un atome électriquement neutre."
-      - "Comparer à l'aide des puissances de dix les ordres de grandeur de l'atome, de son noyau, de l'échelle humaine et des échelles astronomiques (structure lacunaire de la matière et continuité entre infiniment petit et infiniment grand)."
-      - "Distinguer atomes, molécules et ions, expliquer la formation d'un ion monoatomique positif ou négatif par perte ou gain d'électrons sans modification du noyau, et lire la formule d'un ion usuel."
+      - "Décrire les constituants de l'atome et la structure interne du noyau atomique (nucléons : protons chargés positivement et neutrons neutres, entourés d'électrons chargés négativement), utiliser le tableau périodique (nom, symbole, numéro atomique Z) pour déterminer le nombre de protons et d'électrons d'un atome électriquement neutre, et calculer le nombre de neutrons (N = A − Z) lorsque le nombre de nucléons A est donné."
+      - "Comparer à l'aide des puissances de dix les ordres de grandeur de l'atome (≈ 10⁻¹⁰ m), de son noyau (≈ 10⁻¹⁵ m, soit environ 100 000 fois plus petit : structure lacunaire où la masse est concentrée dans le noyau), de l'échelle humaine et des échelles astronomiques."
+      - "Distinguer atomes, molécules et ions, expliquer la formation d'un ion monoatomique positif (cation, perte d'électrons) ou négatif (anion, gain d'électrons) sans modification du noyau, lire la formule d'ions usuels (y compris des ions polyatomiques courants comme HO⁻) et relier l'électroneutralité d'une solution ionique ainsi que la nature du courant électrique à la migration des ions en solution (par opposition au déplacement des électrons libres dans les métaux, l'eau pure ou sucrée n'étant pas conductrice)."
     scope_exclusions:
-      - "Répartition des électrons en couches et sous-couches électroniques, électrons de valence, règles du duet et de l'octet et écriture autonome de formules de solutions ioniques (programme de Seconde)."
-      - "Notion formelle d'élément chimique, isotopes, notation symbolique A/Z X, modèle quantique de l'atome et spectres de raies (programme de Lycée)."
+      - "Répartition des électrons en couches et sous-couches électroniques, électrons de valence, règles du duet et de l'octet et écriture autonome complexe de formules statistiques de solides ioniques (programme de Seconde ; la lecture de l'électroneutralité d'une solution ionique simple comme (H+ + Cl-) ou (Fe2+ + 2 Cl-) reste autorisée)."
+      - "Théorie des isotopes, modèle quantique de l'atome et spectres de raies (programme de Lycée ; la lecture guidée du nombre de nucléons A et du numéro atomique Z pour calculer le nombre de neutrons reste autorisée)."
       - "Équations de réactions nucléaires (fission, fusion, radioactivité) et période de demi-vie (programme de Lycée)."
-    related_themes: ["atomes-molecules-combustions-et-equations-de-reaction", "solutions-acides-basiques-tests-d-ions-et-reactions-des-metaux"]
+    related_themes: ["systeme-solaire-structure-de-l-univers-et-distances-astronomiques", "atomes-molecules-combustions-et-equations-de-reaction", "origine-de-la-matiere-dans-l-univers-et-ressources-terrestres", "solutions-acides-basiques-tests-d-ions-et-reactions-des-metaux"]
 
   - theme_slug: "origine-de-la-matiere-dans-l-univers-et-ressources-terrestres"
     title: "Origine de la matière dans l'Univers et ressources terrestres"
     macro_theme_bo: "Organisation et transformations de la matière"
     reperes_levels: ["3eme"]
     attendus_bo:
-      - "Connaître et comprendre l'origine de la matière constituant les étoiles et la Terre (hydrogène et hélium primordiaux, synthèse dans les étoiles d'éléments lourds tels que oxygène, carbone, fer, silicium) et montrer que l'Univers a évolué dans sa composition et son organisation."
+      - "Connaître et comprendre l'origine de la matière constituant les étoiles et la Terre (hydrogène et hélium primordiaux issus du Big Bang il y a environ 13,8 milliards d'années, synthèse dans les étoiles d'éléments lourds tels que carbone, oxygène, silicium et fer avant la formation du Système solaire il y a environ 4,6 milliards d'années), distinguer transformation nucléaire stellaire (modification des noyaux) et transformation chimique (conservation des éléments) et comparer les abondances relatives dans l'Univers (H, He), sur Terre (O, Si, Fe) et dans le vivant (C, H, O, N)."
       - "Comprendre que la matière observable dans l'Univers est partout de même nature et obéit aux mêmes lois physiques et chimiques, et exploiter des sources documentaires scientifiques fiables."
       - "Comparer les ressources terrestres de certains éléments chimiques (métaux usuels, terres rares) et relier leur disponibilité limitée aux enjeux du recyclage, du traitement des déchets et d'une gestion responsable des ressources."
     scope_exclusions:
       - "Équations de réactions de fusion nucléaire stellaire, chaîne proton-proton, relation masse-énergie d'Einstein et diagrammes astrophysiques avancés (programme de Lycée)."
       - "Processus géologiques détaillés de formation des gisements minéraux et impacts sur les écosystèmes (programme de SVT Cycle 4) ou enjeux géopolitiques commerciaux (Géographie Cycle 4)."
+    related_themes: ["systeme-solaire-structure-de-l-univers-et-distances-astronomiques", "atomes-molecules-combustions-et-equations-de-reaction", "structure-de-l-atome-et-formation-des-ions", "poids-masse-et-gravitation-universelle"]
 
   - theme_slug: "solutions-acides-basiques-tests-d-ions-et-reactions-des-metaux"
     title: "Solutions acides et basiques, tests d'ions et réactions des métaux"
     macro_theme_bo: "Organisation et transformations de la matière"
-    reperes_levels: ["3eme"]
+    reperes_levels: ["4eme", "3eme"]
     attendus_bo:
-      - "Mettre en œuvre, à partir d'une banque de tests fournie et dans le respect des règles de sécurité et de traitement des solutions avant rejet, des tests caractéristiques de reconnaissance d'ions en solution aqueuse (ions chlorure, cuivre II, fer II, fer III, zinc) et du gaz dihydrogène."
-      - "Mesurer le pH d'une solution aqueuse, associer son caractère acide, neutre ou basique aux proportions relatives d'ions hydrogène H+ et d'ions hydroxyde OH-, et interpréter l'évolution du pH et la diminution de dangerosité lors de la dilution d'une solution acide ou basique."
-      - "Décrire et interpréter à l'aide d'une équation de réaction chimique fournie des transformations mettant en jeu des ions ou des métaux : action d'une solution acide sur un métal (fer, zinc), réaction entre une solution acide et une solution basique, et réactions de corrosion d'un métal à l'air humide (conservation de la masse et redistribution des atomes ; réinvestissement de la masse volumique pour reconnaître des métaux)."
+      - "Mettre en œuvre et interpréter, dans le respect des règles de sécurité et de traitement des solutions avant rejet, les tests caractéristiques usuels de reconnaissance des ions en solution aqueuse — nitrate d'argent (précipité blanc noircissant à la lumière pour Cl⁻), soude/hydroxyde de sodium (précipité bleu pour Cu²⁺, vert pour Fe²⁺, rouille pour Fe³⁺, blanc pour Zn²⁺) — et le test du gaz dihydrogène H2 (détonation « pop » à la flamme)."
+      - "Mesurer le pH d'une solution aqueuse, associer son caractère acide, neutre ou basique aux proportions relatives d'ions hydrogène H⁺ et d'ions hydroxyde HO⁻, et interpréter l'évolution du pH (qui tend vers 7 sans le franchir) et la diminution de dangerosité lors de la dilution d'une solution acide ou basique."
+      - "Décrire et interpréter à l'aide d'une équation de réaction fournie (en identifiant les ions spectateurs comme Cl⁻) des transformations mettant en jeu des ions ou des métaux : action de l'acide chlorhydrique sur un métal (fer, zinc : effervescence d'H2, disparition du métal, hausse du pH, formation d'ions métalliques), réaction exothermique entre une solution acide et une solution basique (H⁺ + HO⁻ → H2O), et corrosion d'un métal à l'air humide (rouille du fer), avec réinvestissement de la masse volumique pour reconnaître les métaux."
     scope_exclusions:
-      - "Écriture autonome ou ajustement d'équations de réaction ioniques et vérification formelle de la conservation de la charge électrique (non exigibles au Cycle 4 ; équation toujours fournie ; programme de Seconde)."
-      - "Mémorisation par cœur des réactifs et couleurs de précipités des tests d'ions en dehors d'une banque de tests fournie (BO Cycle 4)."
+      - "Écriture autonome ou ajustement complexe d'équations de réaction ioniques (l'équation est fournie en évaluation ; la simple vérification de la conservation des atomes et de la charge électrique sur une équation fournie reste autorisée ; programme de Seconde)."
+      - "Exigibilité sans banque de tests de précipités rares hors programme (au DNB une banque de tests est fournie, mais l'entraînement sur les cinq tests usuels Cl⁻, Cu²⁺, Fe²⁺, Fe³⁺, Zn²⁺ et le test de H2 reste pleinement attendu)."
       - "Relation logarithmique entre le pH et la concentration en ions oxonium, constantes d'acidité et titrages acido-basiques (programme de Lycée)."
       - "Demi-équations électroniques d'oxydoréduction, classification électrochimique quantitative et fonctionnement formel des piles électrochimiques (programme de Première)."
-    related_themes: ["acidite-ph-et-premieres-transformations-chimiques", "structure-de-l-atome-et-formation-des-ions"]
+    related_themes: ["acidite-ph-et-premieres-transformations-chimiques", "masse-volumique-et-dilatation-thermique", "atomes-molecules-combustions-et-equations-de-reaction", "structure-de-l-atome-et-formation-des-ions"]
 
   # ===========================================================================
-  # MACRO-THÈME 2 — MOUVEMENTS ET INTERACTIONS (4 thèmes)
+  # MACRO-THÈME 2 — MOUVEMENTS ET INTERACTIONS (3 thèmes)
   # ===========================================================================
-
-  - theme_slug: "mouvements-trajectoires-et-premieres-interactions"
-    title: "Mouvements, trajectoires et premières interactions"
-    macro_theme_bo: "Mouvements et interactions"
-    reperes_levels: ["5eme"]
-    attendus_bo:
-      - "Distinguer le mouvement du repos et comprendre la relativité du mouvement dans des cas simples (observateur immobile ou en mouvement, par exemple un train qui démarre le long d'un quai)."
-      - "Caractériser la trajectoire d'un objet (mouvements rectilignes et circulaires, y compris le modèle simplifié circulaire et uniforme des trajectoires des planètes) ainsi que l'évolution de la valeur de sa vitesse (mouvement uniforme, accéléré ou ralenti, par exemple sur une chronophotographie)."
-      - "Mesurer ou calculer une valeur de vitesse (v = d/t), calculer directement une distance (d = v·t) ou une durée simple (t = d/v), convertir des unités usuelles (m/s et km/h) dans un contexte de comparaison, estimer des ordres de grandeur de vitesses usuelles et caractériser la vitesse par sa valeur, sa direction et son sens."
-      - "Identifier de manière descriptive les interactions mécaniques mises en jeu (actions de contact et actions à distance : gravitationnelle, magnétique, électrostatique) sur un objet au repos ou en mouvement à l'aide d'un diagramme objet-interactions."
-    scope_exclusions:
-      - "Approche exclusivement scalaire de la vitesse déjà acquise au Cycle 3 et exercices de conversion d'unités purement mécaniques sans contexte de comparaison."
-      - "Manipulation algébrique abstraite systématique hors contexte (l'utilisation de v = d/t, d = v·t et t = d/v par proportionnalité ou application directe ainsi que les conversions contextualisées m/s ↔ km/h restent autorisées dès la 5ème ; approfondissement dans vitesse-relativite-et-caracterisation-des-mouvements)."
-      - "Notion de vecteur vitesse (explicitement réservée au Lycée selon Éduscol)."
-      - "Modélisation formelle d'une action mécanique par une force en newtons, relation poids-masse P = m·g et loi de gravitation universelle (traitées dans actions-mecaniques-et-modelisation-des-forces et poids-masse-et-gravitation-universelle)."
-    related_themes: ["vitesse-relativite-et-caracterisation-des-mouvements", "actions-mecaniques-et-modelisation-des-forces"]
 
   - theme_slug: "vitesse-relativite-et-caracterisation-des-mouvements"
-    title: "Relation vitesse-distance-durée et étude des mouvements"
+    title: "Mouvements, trajectoires, relativité et relation vitesse-distance-durée"
     macro_theme_bo: "Mouvements et interactions"
     reperes_levels: ["5eme", "4eme", "3eme"]
     attendus_bo:
-      - "Exploiter la relation liant vitesse, distance et durée dans le cas d'un mouvement uniforme (ou d'une propagation à vitesse constante) pour calculer l'une quelconque des trois grandeurs (d = v·t maîtrisée en fin de cycle) et convertir des unités usuelles (m/s et km/h) pour comparer des vitesses."
-      - "Caractériser la vitesse d'un objet par sa valeur, sa direction et son sens, et distinguer les mouvements rectilignes uniformes des mouvements dont la vitesse varie au cours du temps en valeur (accéléré ou ralenti) ou en direction (mouvement circulaire uniforme, notamment celui des planètes ou satellites)."
-      - "Réinvestir la relativité du mouvement sur des situations de la vie courante et sur l'observation du ciel (mouvements apparents des planètes, de la Lune et du Soleil vus depuis la Terre)."
+      - "Distinguer le mouvement du repos et expliquer la relativité du mouvement par rapport à un référentiel choisi (observateur immobile ou en mouvement, train sur un quai, mouvements apparents du Soleil, de la Lune et des planètes vus depuis la Terre)."
+      - "Caractériser un mouvement par sa trajectoire (rectiligne, circulaire — dont le modèle simplifié circulaire uniforme des planètes et satellites — ou curviligne) et distinguer les mouvements rectilignes uniformes des mouvements dont la vitesse varie au cours du temps en valeur (accéléré ou ralenti) ou en direction (mouvement circulaire uniforme), notamment en exploitant une chronophotographie ou des graphiques d(t) et v(t)."
+      - "Caractériser la vitesse d'un objet par sa valeur, sa direction et son sens (et représenter qualitativement un segment fléché vitesse tangent à la trajectoire), et exploiter la relation v = d/t (et ses inversions d = v·t et t = d/v) pour un mouvement uniforme ou une vitesse moyenne."
+      - "Convertir avec rigueur les unités usuelles de vitesse (m/s ↔ km/h via le facteur 3,6 et conversions raisonnées) et de durée (passage heures/minutes ↔ heures décimales, ex. 1 h 30 min = 1,5 h) et situer des ordres de grandeur de vitesses usuelles."
     scope_exclusions:
-      - "Notion de vecteur vitesse, construction géométrique du vecteur variation de vitesse, définition de l'accélération et deuxième loi de Newton (programme de Lycée)."
+      - "Notion formelle de vecteur vitesse, construction géométrique du vecteur variation de vitesse, définition de l'accélération et deuxième loi de Newton (programme de Lycée)."
       - "Calculs d'énergie cinétique liés à la vitesse (traités dans energie-cinetique-potentielle-et-bilans-energetiques)."
-    related_themes: ["mouvements-trajectoires-et-premieres-interactions", "propagation-et-vitesse-des-signaux-sonores"]
+    related_themes: ["systeme-solaire-structure-de-l-univers-et-distances-astronomiques", "actions-mecaniques-et-modelisation-des-forces", "energie-cinetique-potentielle-et-bilans-energetiques", "lumiere-propagation-rectiligne-ombres-et-eclipses", "propagation-et-vitesse-des-signaux-sonores"]
 
   - theme_slug: "actions-mecaniques-et-modelisation-des-forces"
-    title: "Actions mécaniques et modélisation par une force"
+    title: "Actions mécaniques, interactions et modélisation par une force"
     macro_theme_bo: "Mouvements et interactions"
-    reperes_levels: ["4eme", "3eme"]
+    reperes_levels: ["5eme", "4eme", "3eme"]
     attendus_bo:
-      - "Identifier les actions mécaniques de contact et à distance exercées sur un système (au repos ou en mouvement) à l'aide d'un diagramme objet-interactions et associer qualitativement la notion d'interaction à la notion de force."
-      - "Modéliser une action mécanique ponctuelle exercée sur un objet par une force (segment fléché) caractérisée par son point d'application, sa direction (droite d'action, distincte du sens), son sens et sa valeur exprimée en newtons et mesurée au dynamomètre."
-      - "Expérimenter des situations simples d'équilibre statique (balance, ressort, force musculaire) pour relier qualitativement l'état d'équilibre d'un objet aux actions mécaniques qu'il subit."
+      - "Identifier les interactions mécaniques de contact (localisées ou réparties) et à distance (gravitationnelle, magnétique, électrostatique) exercées sur un système au repos ou en mouvement à l'aide d'un diagramme objet-interactions (DOI : double flèche pleine pour le contact, en pointillés à distance) et identifier les effets d'une action mécanique (mise en mouvement, modification de la valeur ou direction de la vitesse, déformation)."
+      - "Modéliser une action mécanique par une force représentée par un segment fléché tracé à une échelle donnée (ex. 1 cm ↔ 2 N), caractérisée par son point d'application, sa direction (droite d'action, distincte du sens), son sens et sa valeur exprimée en newtons (N) et mesurée au dynamomètre."
+      - "Analyser des situations simples d'équilibre statique à deux forces (objet posé sur un support ou suspendu : même droite d'action, sens opposés et même valeur) et constater la réciprocité scalaire de deux forces d'interaction entre deux corps."
     scope_exclusions:
-      - "Point d'application pour des forces non ponctuelles ou réparties (limite explicite Éduscol Cycle 4, hors centre de gravité pour le poids)."
-      - "Principe d'inertie / persistance du mouvement rectiligne uniforme en l'absence de frottement (retiré du BO 2020 — programme de Seconde) et formulation formelle des trois lois de Newton (dont le principe des actions réciproques)."
-      - "Formalisation vectorielle ou algébrique des conditions d'équilibre statique, projection de forces sur des axes et travail mécanique d'une force (programme de Lycée)."
-    related_themes: ["poids-masse-et-gravitation-universelle", "mouvements-trajectoires-et-premieres-interactions"]
+      - "Point d'application géométrique complexe pour des forces réparties quelconques (limite explicite Éduscol Cycle 4, hors centre de gravité pour le poids)."
+      - "Principe d'inertie (retiré du BO 2020 — programme de Seconde) et formalisme vectoriel des trois lois de Newton (sans interdire l'étude simple de l'équilibre à deux forces ni la réciprocité scalaire entre deux corps en interaction)."
+      - "Projection vectorielle de forces sur des axes, équilibre à trois forces non colinéaires et travail mécanique d'une force (programme de Lycée)."
+    related_themes: ["vitesse-relativite-et-caracterisation-des-mouvements", "poids-masse-et-gravitation-universelle"]
 
   - theme_slug: "poids-masse-et-gravitation-universelle"
     title: "Poids, masse et loi de gravitation universelle"
     macro_theme_bo: "Mouvements et interactions"
     reperes_levels: ["4eme", "3eme"]
     attendus_bo:
-      - "Modéliser l'action mécanique à distance exercée par la Terre (ou un autre astre) sur un objet proche par la force de pesanteur (poids), distinguer poids (en newtons, dépendant du lieu) et masse (en kilogrammes, invariante) et exploiter expérimentalement puis formellement la relation de proportionnalité P = m·g (pesanteur sur la Terre et sur la Lune)."
-      - "Exploiter l'expression littérale scalaire fournie de la loi de gravitation universelle pour calculer la valeur de la force d'attraction mutuelle entre deux corps massiques et aborder qualitativement la notion d'interaction gravitationnelle."
-      - "Interpréter la satellisation et le mouvement des planètes par l'attraction gravitationnelle, relier gravitation et poids sur Terre ou sur un autre astre et décrire qualitativement l'impesanteur."
+      - "Distinguer poids (force d'attraction en newtons N mesurée au dynamomètre, dépendant de l'astre/du lieu) et masse (quantité de matière en kilogrammes kg mesurée à la balance, invariante quel que soit le lieu), connaître les quatre caractéristiques du poids (centre de gravité G, direction verticale du lieu, sens vers le bas, valeur P = m·g) et exploiter graphiquement (droite P = f(m)) et numériquement P = m·g avec conversions g → kg et valeurs de référence (g_Terre ≈ 9,8 N/kg, g_Lune ≈ 1,6 N/kg)."
+      - "Exploiter l'expression littérale scalaire fournie de la loi de gravitation universelle (F = G·m_A·m_B / d²) pour calculer la valeur de la force d'attraction mutuelle entre deux corps en veillant aux unités (masses en kg, distance d en mètres entre les centres) et à l'effet du carré de la distance (si d double, F est divisée par 4)."
+      - "Interpréter la satellisation et le mouvement des planètes autour du Soleil par l'attraction gravitationnelle, relier gravitation et poids sur Terre ou sur un autre astre et décrire qualitativement l'impesanteur."
     scope_exclusions:
       - "Mémorisation par cœur de l'expression de la loi de gravitation universelle et manipulation algébrique complexe pour isoler le carré de la distance (loi toujours fournie selon le BO 2020)."
       - "Exigibilité de l'expression littérale de l'intensité de la pesanteur g en fonction de la masse et du rayon d'un astre (non exigible en fin de Cycle 4 selon Éduscol ; programme de Lycée)."
       - "Formulation vectorielle de la gravitation universelle et lois quantitatives de Kepler (programme de Lycée)."
-    related_themes: ["actions-mecaniques-et-modelisation-des-forces"]
+    related_themes: ["systeme-solaire-structure-de-l-univers-et-distances-astronomiques", "origine-de-la-matiere-dans-l-univers-et-ressources-terrestres", "actions-mecaniques-et-modelisation-des-forces", "energie-cinetique-potentielle-et-bilans-energetiques"]
 
   # ===========================================================================
   # MACRO-THÈME 3 — L'ÉNERGIE, SES TRANSFERTS ET SES CONVERSIONS (6 thèmes)
@@ -259,92 +244,90 @@ themes:
   - theme_slug: "circuits-electriques-en-serie-et-en-derivation"
     title: "Circuits électriques en série ou en dérivation et sécurité"
     macro_theme_bo: "L'énergie, ses transferts et ses conversions"
-    reperes_levels: ["5eme"]
+    reperes_levels: ["5eme", "4eme"]
     attendus_bo:
-      - "Élaborer, schématiser à l'aide des symboles normalisés et réaliser en régime continu des circuits électriques répondant à un cahier des charges simple (objets du quotidien, automobile, installations domestiques) en distinguant dipôles branchés en série (une boucle) et dipôles branchés en dérivation (plusieurs boucles)."
-      - "Identifier le rôle des conducteurs et des isolants ainsi que le sens conventionnel du courant électrique à l'aide d'un dipôle polarisé (diode ou DEL)."
-      - "Identifier expérimentalement un court-circuit d'un dipôle récepteur ou d'un générateur et le relier aux risques d'échauffement et d'incendie ainsi qu'aux règles de sécurité électrique domestique."
+      - "Élaborer, schématiser selon les conventions normalisées (rectangle tracé à la règle, symboles des dipôles générateurs et récepteurs, aucun dipôle dans les coins, polarité du générateur) et réaliser en régime continu des circuits en distinguant circuit ouvert/fermé, montage en série (une seule boucle, dépendance des récepteurs et baisse d'éclat) et montage en dérivation (nœuds, branche principale et branches dérivées, fonctionnement indépendant comme dans l'installation domestique)."
+      - "Identifier le rôle des conducteurs et des isolants, déterminer le sens conventionnel du courant électrique (de la borne + vers la borne − à l'extérieur du générateur) à l'aide d'un dipôle polarisé (diode ou DEL) et observer l'inversion du sens de rotation d'un moteur lors de l'inversion des bornes."
+      - "Identifier expérimentalement le court-circuit d'un dipôle récepteur ou d'un générateur et le relier aux risques d'échauffement et d'incendie, aux règles de sécurité électrique domestique ainsi qu'au rôle protecteur d'un fusible ou d'un disjoncteur."
     scope_exclusions:
       - "Lois quantitatives d'unicité et d'additivité des intensités et des tensions électriques ainsi que la loi d'Ohm (traitées dans les chapitres dédiés intensite-tension-et-lois-des-circuits-electriques et resistance-electrique-et-loi-d-ohm)."
       - "Calculs de puissance électrique P = U·I et de consommation d'énergie électrique en joules ou kilowattheures (traités dans le chapitre dédié puissance-energie-electrique-et-securite-domestique)."
       - "Étude des tensions et courants alternatifs sinusoïdaux (hors programme du Cycle 4)."
       - "Conception de chaînes fonctionnelles d'énergie d'un objet technique et circuits électroniques à microcontrôleurs (programme de Technologie Cycle 4)."
-    related_themes: ["intensite-tension-et-lois-des-circuits-electriques"]
+    related_themes: ["sources-formes-transferts-et-conversions-d-energie", "intensite-tension-et-lois-des-circuits-electriques", "puissance-energie-electrique-et-securite-domestique"]
 
   - theme_slug: "sources-formes-transferts-et-conversions-d-energie"
-    title: "Sources, formes, transferts et conversions d'énergie"
+    title: "Sources, formes, transferts, conversions d'énergie et centrales électriques"
     macro_theme_bo: "L'énergie, ses transferts et ses conversions"
-    reperes_levels: ["5eme", "4eme"]
+    reperes_levels: ["5eme", "4eme", "3eme"]
     attendus_bo:
-      - "Distinguer sources d'énergie (renouvelables et non renouvelables), formes d'énergie (thermique, électrique, lumineuse, chimique, nucléaire, cinétique, potentielle introduites progressivement), transferts et conversions d'énergie dans des dispositifs de la vie courante représentés par des chaînes énergétiques."
-      - "Clarifier le vocabulaire scientifique par rapport au langage courant (chaleur, production, pertes et dissipation thermique, consommation, gaspillage, économie d'énergie, stockage d'énergie, énergies dites renouvelables) et comprendre que toutes les formes d'énergie ne sont pas équivalentes ni également utilisables."
-      - "Comparer qualitativement des ordres de grandeur d'énergies ou de puissances produites ou consommées par des dispositifs du quotidien."
-      - "Associer l'émission et l'absorption d'un rayonnement à un transfert d'énergie (chauffage par absorption d'un rayonnement solaire, interprétation d'images thermographiques d'habitations, d'objets ou d'êtres vivants)."
+      - "Distinguer sources d'énergie renouvelables (Soleil, vent, eau, biomasse, géothermie) et non renouvelables (fossiles : charbon, pétrole, gaz naturel ; fissile : uranium), formes d'énergie (mécanique : cinétique et potentielle ; thermique, électrique, lumineuse, chimique, nucléaire), transferts et conversions représentés par des chaînes et diagrammes énergétiques (réservoirs, convertisseurs, énergie utile et énergie thermique dissipée)."
+      - "Expliquer le rôle du couple turbine + alternateur (conversion d'énergie mécanique en énergie électrique avec dissipation thermique) dans les principaux modes de production d'électricité (centrales hydraulique, éolienne, thermique à flamme, nucléaire) par comparaison avec les panneaux solaires photovoltaïques."
+      - "Clarifier le vocabulaire scientifique par rapport au langage courant (chaleur, production, pertes et dissipation thermique, consommation, gaspillage, économie d'énergie, stockage, énergies dites renouvelables) et comparer qualitativement des ordres de grandeur d'énergies ou de puissances du quotidien."
+      - "Associer l'émission et l'absorption d'un rayonnement à un transfert d'énergie (chauffage par absorption d'un rayonnement solaire, interprétation d'images thermographiques infrarouges d'habitations, d'objets ou d'êtres vivants)."
     scope_exclusions:
-      - "Reprise purement descriptive des sources et besoins énergétiques déjà acquis au Cycle 3."
-      - "Relation littérale de l'énergie cinétique (Ec = 1/2 m·v²), bilans quantitatifs en joules et bilan radiatif qualitatif Terre-atmosphère avec effet de serre (traités dans energie-cinetique-potentielle-et-bilans-energetiques ; le principe qualitatif de conservation de l'énergie lors d'une conversion — énergie reçue convertie en énergie utile et énergie thermique dissipée — est mobilisé dès la 5ème/4ème)."
+      - "Approche introductive élémentaire limitée aux objets domestiques simples déjà vue au Cycle 3 (la typologie sources renouvelables/non renouvelables, les chaînes énergétiques et les centrales de production restent pleinement évaluées au Cycle 4 et au DNB)."
+      - "Relation littérale de l'énergie cinétique (Ec = 1/2 m·v²), bilans quantitatifs en joules et bilan radiatif qualitatif Terre-atmosphère avec effet de serre (traités dans energie-cinetique-potentielle-et-bilans-energetiques)."
       - "Calculs quantitatifs de puissance électrique P = U·I et de consommation en kWh (traités dans puissance-energie-electrique-et-securite-domestique)."
       - "Ingénierie des chaînes d'énergie d'un objet technique (blocs alimenter, distribuer, convertir, transmettre — programme de Technologie Cycle 4) et métabolisme énergétique cellulaire (SVT Cycle 4)."
-    related_themes: ["energie-cinetique-potentielle-et-bilans-energetiques", "puissance-energie-electrique-et-securite-domestique"]
+    related_themes: ["circuits-electriques-en-serie-et-en-derivation", "energie-cinetique-potentielle-et-bilans-energetiques", "puissance-energie-electrique-et-securite-domestique", "rayonnements-et-transmission-d-information"]
 
   - theme_slug: "intensite-tension-et-lois-des-circuits-electriques"
     title: "Intensité, tension et lois des circuits électriques"
     macro_theme_bo: "L'énergie, ses transferts et ses conversions"
     reperes_levels: ["4eme", "3eme"]
     attendus_bo:
-      - "Mesurer l'intensité d'un courant électrique en ampères à l'aide d'un ampèremètre branché en série et la tension électrique en volts à l'aide d'un voltmètre branché en dérivation dans un circuit en régime continu."
-      - "Élaborer un protocole expérimental et exploiter les lois de l'électricité : unicité de l'intensité et loi d'additivité des tensions dans un circuit en série à une seule maille ; loi d'unicité des tensions et loi d'additivité des intensités dans un circuit comportant des dérivations (à deux mailles)."
-      - "Mettre en relation la loi d'additivité des intensités dans un circuit en dérivation (multiprise) avec les risques de surintensité et les règles de sécurité électrique."
+      - "Mesurer correctement l'intensité du courant électrique en ampères (A, conversions A ↔ mA) avec un ampèremètre branché en série et la tension électrique en volts (V, conversions V ↔ mV/kV) avec un voltmètre branché en dérivation : symboles normalisés (A) et (V), branchement polarisé (borne COM côté −, borne A/mA ou V côté +) et choix méthodique du calibre (du plus grand au calibre immédiatement supérieur)."
+      - "Connaître et exploiter les tensions particulières (tension nulle 0 V aux bornes d'un fil de connexion ou d'un interrupteur fermé, tension non nulle égale à celle du générateur aux bornes d'un interrupteur ouvert dans un circuit alimenté) et vérifier l'adaptation d'un récepteur à un générateur (sous-tension, adaptation, surtension par comparaison à la tension nominale)."
+      - "Élaborer un protocole expérimental et exploiter les lois de l'électricité : unicité de l'intensité et loi d'additivité des tensions (loi des mailles) dans un circuit en série ; loi d'unicité des tensions et loi d'additivité des intensités (loi des nœuds) dans un circuit comportant des dérivations, en reliant cette dernière aux risques de surintensité d'une multiprise."
     scope_exclusions:
       - "Relation tension-courant d'un conducteur ohmique / loi d'Ohm (traitée dans resistance-electrique-et-loi-d-ohm)."
       - "Calculs de puissance électrique P = U·I et de consommation domestique (traités dans puissance-energie-electrique-et-securite-domestique)."
       - "Régimes alternatifs sinusoïdaux, lois générales de Kirchhoff sur réseaux complexes et générateur réel avec résistance interne (programme de Lycée)."
       - "Dimensionnement électronique et programmation de cartes d'acquisition (programme de Technologie Cycle 4)."
-    related_themes: ["circuits-electriques-en-serie-et-en-derivation", "resistance-electrique-et-loi-d-ohm"]
+    related_themes: ["circuits-electriques-en-serie-et-en-derivation", "resistance-electrique-et-loi-d-ohm", "puissance-energie-electrique-et-securite-domestique"]
 
   - theme_slug: "resistance-electrique-et-loi-d-ohm"
     title: "Résistance électrique, loi d'Ohm et effet thermique"
     macro_theme_bo: "L'énergie, ses transferts et ses conversions"
     reperes_levels: ["4eme", "3eme"]
     attendus_bo:
-      - "Caractériser expérimentalement l'influence d'un conducteur ohmique (résistance exprimée en ohms) sur l'intensité du courant dans un circuit en régime continu."
-      - "Vérifier expérimentalement et exploiter la relation de proportionnalité tension-courant traduite par la loi d'Ohm (U = R·I), graphiquement et numériquement."
-      - "Identifier le transfert thermique associé au passage du courant dans un conducteur ohmique (appareils de chauffage domestique, bouilloire, lampe à filament)."
+      - "Mesurer directement la valeur d'une résistance électrique en ohms (Ω, conversions Ω ↔ kΩ) hors circuit à l'aide d'un ohmmètre et caractériser expérimentalement l'influence d'un conducteur ohmique sur l'intensité du courant (diminution de I quand R augmente)."
+      - "Tracer et exploiter la caractéristique U = f(I) d'un conducteur ohmique (droite passant par l'origine, à distinguer de la courbe d'une lampe) et appliquer la loi d'Ohm (U = R·I et ses formes R = U/I, I = U/R) graphiquement et numériquement avec conversions mA → A et kΩ → Ω."
+      - "Identifier le transfert thermique par effet Joule associé au passage du courant dans un conducteur ohmique (appareils de chauffage domestique, bouilloire, grille-pain, lampe à filament)."
     scope_exclusions:
       - "Résistance équivalente d'associations de conducteurs ohmiques (en série ou en dérivation), pont diviseur de tension et expression formelle P = R·I² de l'effet Joule (programme de Lycée)."
-      - "Formalisation mathématique des fonctions linéaires avant la classe de 3ème (articulation avec le programme de Mathématiques)."
       - "Calculs de consommation énergétique domestique en kilowattheures (traités dans puissance-energie-electrique-et-securite-domestique)."
     related_themes: ["intensite-tension-et-lois-des-circuits-electriques", "puissance-energie-electrique-et-securite-domestique"]
 
   - theme_slug: "energie-cinetique-potentielle-et-bilans-energetiques"
-    title: "Énergie cinétique, conservation de l'énergie et bilan climatique"
+    title: "Énergie cinétique, énergie mécanique, bilans énergétiques et climat"
     macro_theme_bo: "L'énergie, ses transferts et ses conversions"
     reperes_levels: ["3eme"]
     attendus_bo:
-      - "Exploiter en application numérique directe la relation littérale de l'énergie cinétique (Ec = 1/2 m·v²) pour un objet en translation (application aux distances de freinage/d'arrêt et à la sécurité routière), analyser les conversions mutuelles entre énergie potentielle de position et énergie cinétique et mobiliser la conservation de l'énergie."
-      - "Utiliser la relation générale liant puissance, énergie et durée (E = P·t) en joules et en wattheures pour tout système simple, et établir un bilan énergétique identifiant sources, formes, transferts, conversions et dissipation."
-      - "Identifier un dispositif de conversion d'énergie dont le fonctionnement s'accompagne d'une émission de dioxyde de carbone et analyser une situation où les transferts d'énergie entrant et sortant sont différents, en particulier le bilan radiatif qualitatif du système Terre-atmosphère et l'absorption du rayonnement terrestre par les gaz à effet de serre."
+      - "Exploiter en application numérique directe la relation de l'énergie cinétique (Ec = 1/2 m·v², avec masse en kg et conversion obligatoire km/h → m/s par division par 3,6), appliquer ce calcul à la sécurité routière (distance d'arrêt DA = DR + DF, distance de réaction DR = v·tR avec tR ≈ 1 s et influence d'alcool/fatigue/téléphone, quadruplement de Ec et DF quand la vitesse double) et relier énergie cinétique, énergie potentielle de position et énergie mécanique (Em = Ec + Ep, conservée sans frottements et diminuant par dissipation thermique avec frottements : chute, pendule, montagnes russes)."
+      - "Utiliser la relation générale liant puissance, énergie et durée (E = P·t) avec conversions entre joules, wattheures et kilowattheures (1 Wh = 3 600 J, 1 kWh = 3,6 × 10⁶ J), établir un bilan énergétique (sources, formes, transferts, conversions, énergie utile/dissipée) et interpréter simplement la notion de rendement."
+      - "Identifier un dispositif de conversion d'énergie dont le fonctionnement s'accompagne d'une émission de dioxyde de carbone et analyser une situation où les transferts d'énergie entrant et sortant sont différents, en particulier le bilan climatique et radiatif qualitatif du système Terre-atmosphère et l'absorption du rayonnement terrestre par les gaz à effet de serre."
     scope_exclusions:
-      - "Inversion algébrique de la relation Ec = 1/2 m·v² pour calculer une vitesse par racine carrée (explicitement non envisageable au Cycle 4 selon Éduscol)."
-      - "Expression mathématique de l'énergie potentielle de pesanteur Ep = m·g·h et théorème de l'énergie cinétique (programme de Lycée)."
+      - "Inversion algébrique autonome de la relation Ec = 1/2 m·v² pour calculer une vitesse par racine carrée (explicitement non exigible au Cycle 4 selon Éduscol)."
+      - "Mémorisation par cœur de l'expression Ep = m·g·h et théorème de l'énergie cinétique (programme de Lycée ; l'exploitation numérique directe de Ep = m·g·h lorsqu'elle est fournie dans un énoncé reste autorisée)."
       - "Forçage radiatif quantitatif en W/m², physique moléculaire de l'absorption infrarouge et bilans thermodynamiques complets (programme de Lycée) ; cycle biologique du carbone et paléoclimats (SVT Cycle 4)."
-      - "Maîtrise abstraite complète du principe de conservation de l'énergie (construite progressivement jusqu'au Lycée selon Éduscol)."
-    related_themes: ["sources-formes-transferts-et-conversions-d-energie"]
+    related_themes: ["atomes-molecules-combustions-et-equations-de-reaction", "vitesse-relativite-et-caracterisation-des-mouvements", "poids-masse-et-gravitation-universelle", "sources-formes-transferts-et-conversions-d-energie", "puissance-energie-electrique-et-securite-domestique"]
 
   - theme_slug: "puissance-energie-electrique-et-securite-domestique"
     title: "Puissance, consommation d'énergie électrique et sécurité domestique"
     macro_theme_bo: "L'énergie, ses transferts et ses conversions"
     reperes_levels: ["3eme"]
     attendus_bo:
-      - "Exploiter en régime continu la relation de la puissance électrique (P = U·I) et la relation liant l'énergie, la puissance électrique et la durée (E = P·t) avec maîtrise des unités usuelles (watt, joule, wattheure et kilowattheure)."
-      - "Conduire un calcul de consommation et de coût d'énergie électrique relatif à des situations de la vie courante (appareils domestiques, éclairage, chauffage, coût énergétique des usages numériques) afin d'argumenter des comportements responsables d'économies d'énergie."
+      - "Exploiter la relation de la puissance électrique (P = U·I et ses formes I = P/U, U = P/I, en connaissant la puissance nominale d'un appareil et la valeur usuelle de la tension domestique 230 V pour les appareils résistifs) ainsi que la relation E = P·t (et t = E/P) avec maîtrise des conversions (1 Wh = 3 600 J, 1 kWh = 3,6 MJ)."
+      - "Conduire un calcul de consommation et de coût d'énergie électrique relatif à des situations de la vie courante (appareils domestiques, éclairage, chauffage, usages numériques) afin d'argumenter des comportements responsables d'économies d'énergie."
       - "Présenter des dispositifs permettant de convertir de l'énergie électrique dans un objectif de stockage (accumulateurs/batteries, stations de transfert d'énergie par pompage, dihydrogène)."
-      - "Mettre en relation les lois de l'électricité et les dispositifs de protection et de sécurité d'une installation domestique (fusible, coupe-circuit, disjoncteur face aux surintensités et courts-circuits)."
+      - "Mettre en relation les lois de l'électricité et les dispositifs de protection du matériel et des personnes dans une installation domestique : dimensionnement d'une multiprise ou d'un disjoncteur divisionnaire (I_max, P_max = U·I_max face aux surintensités et courts-circuits), fusible, prise de terre et disjoncteur différentiel contre les risques d'électrisation et d'électrocution."
     scope_exclusions:
-      - "Valeurs efficaces, déphasage, facteur de puissance et installations triphasées en régime alternatif sinusoïdal (hors programme du Cycle 4 ; Lycée et enseignement supérieur)."
+      - "Valeurs efficaces formalisées, déphasage, facteur de puissance et installations triphasées en régime alternatif sinusoïdal (programme de Lycée et supérieur ; l'utilisation pratique de U = 230 V pour les appareils domestiques résistifs dans P = U·I et le dimensionnement de multiprises ou disjoncteurs restent pleinement autorisés)."
       - "Fonctionnement électrochimique interne des piles, batteries et piles à combustible (programme de Lycée)."
       - "Normes réglementaires détaillées du bâtiment et ingénierie des chaînes d'énergie d'objets techniques (programme de Technologie Cycle 4)."
-    related_themes: ["resistance-electrique-et-loi-d-ohm", "sources-formes-transferts-et-conversions-d-energie"]
+    related_themes: ["circuits-electriques-en-serie-et-en-derivation", "sources-formes-transferts-et-conversions-d-energie", "intensite-tension-et-lois-des-circuits-electriques", "resistance-electrique-et-loi-d-ohm", "energie-cinetique-potentielle-et-bilans-energetiques"]
 
   # ===========================================================================
   # MACRO-THÈME 4 — DES SIGNAUX POUR OBSERVER ET COMMUNIQUER (4 thèmes)
@@ -353,17 +336,16 @@ themes:
   - theme_slug: "lumiere-propagation-rectiligne-ombres-et-eclipses"
     title: "Sources de lumière, propagation rectiligne, ombres et éclipses"
     macro_theme_bo: "Des signaux pour observer et communiquer"
-    reperes_levels: ["5eme", "4eme"]
+    reperes_levels: ["5eme", "4eme", "3eme"]
     attendus_bo:
-      - "Distinguer une source primaire de lumière (objet lumineux) d'un objet diffusant, énoncer les conditions de visibilité directe d'un objet par l'œil d'un observateur et expliquer les règles de sécurité liées aux sources lumineuses intenses (faisceau laser, observation du Soleil)."
-      - "Exploiter expérimentalement la propagation rectiligne de la lumière dans le vide et dans un milieu transparent homogène, connaître l'ordre de grandeur de sa vitesse de propagation dans le vide et l'air (environ 300 000 km/s), utiliser le modèle du rayon lumineux orienté pour tracer le trajet de la lumière, délimiter un faisceau et modéliser qualitativement la réflexion de la lumière sur un miroir plan."
-      - "Expliquer à l'aide du modèle du rayon lumineux la formation des zones d'ombre (ombre propre, cône d'ombre, ombre portée, pénombre) et modéliser les phases de la Lune ainsi que les éclipses de Soleil et de Lune dans le système Soleil-Terre-Lune."
+      - "Distinguer une source primaire de lumière d'un objet diffusant, énoncer les conditions de visibilité directe d'un objet (la lumière entre dans l'œil récepteur dans le sens objet → œil) et expliquer les règles de sécurité liées aux sources lumineuses intenses (laser, Soleil) ainsi que la mise en évidence d'un faisceau par diffusion (poussière, fumée)."
+      - "Exploiter expérimentalement la propagation rectiligne de la lumière dans le vide et un milieu transparent homogène (expérience des trois écrans percés alignés), tracer le trajet d'un rayon lumineux orienté, délimiter un faisceau, modéliser qualitativement la réflexion sur un miroir plan, connaître la vitesse de la lumière (c ≈ 300 000 km/s) et l'appliquer à des calculs simples de distance (aller simple d = c·t Soleil-Terre, aller-retour d = c·t/2 télémétrie laser Terre-Lune, définition simple de l'année-lumière)."
+      - "Expliquer par le modèle du rayon lumineux la formation des zones d'ombre (ombre propre, cône d'ombre, ombre portée, pénombre) et modéliser les quatre phases principales de la Lune ainsi que les alignements des éclipses de Soleil (Soleil-Lune-Terre) et de Lune (Soleil-Terre-Lune), en évoquant qualitativement la décomposition de la lumière blanche."
     scope_exclusions:
-      - "Conversion quantitative de l'année-lumière en kilomètres par les puissances de dix et notation scientifique (traitée dans systeme-solaire-structure-de-l-univers-et-distances-astronomiques ; la valeur de la vitesse de la lumière dans le vide et dans l'air, environ 300 000 km/s, reste mobilisée dès la 5ème)."
+      - "Conversions approfondies en puissances de dix à l'échelle galactique (traitées dans systeme-solaire-structure-de-l-univers-et-distances-astronomiques ; la définition de l'année-lumière et les calculs simples d = c·t restent autorisés)."
       - "Lois quantitatives de la réflexion (égalité des angles i1 = i2), lois de Snell-Descartes de la réfraction, spectroscopie quantitative de la lumière blanche et formation des images par les lentilles minces (programme de Lycée)."
-      - "Calculs géométriques de tailles d'ombres mobilisant le théorème de Thalès (programme de Mathématiques 3ème)."
       - "Anatomie et physiologie détaillées de l'œil et de la vision (programme de SVT) ; alternance jour/nuit et saisons déjà acquises au Cycle 3."
-    related_themes: ["systeme-solaire-structure-de-l-univers-et-distances-astronomiques", "propagation-et-vitesse-des-signaux-sonores"]
+    related_themes: ["systeme-solaire-structure-de-l-univers-et-distances-astronomiques", "vitesse-relativite-et-caracterisation-des-mouvements", "propagation-et-vitesse-des-signaux-sonores", "rayonnements-et-transmission-d-information"]
 
   - theme_slug: "propagation-et-vitesse-des-signaux-sonores"
     title: "Signaux sonores (1/2) : émission, propagation, vitesse et calculs de distance"
@@ -377,7 +359,7 @@ themes:
       - "Notion de fréquence (hauteur en hertz), domaines des sons audibles, infrasons et ultrasons, niveau sonore en décibels et risques auditifs (traités dans le volet complémentaire caracteristiques-des-signaux-sonores-et-risques-auditifs)."
       - "Longueur d'onde, équation d'onde acoustique et effet Doppler (programme de Lycée)."
       - "Anatomie de l'oreille interne et physiologie de la transmission nerveuse auditive (programme de SVT Cycle 4)."
-    related_themes: ["caracteristiques-des-signaux-sonores-et-risques-auditifs", "vitesse-relativite-et-caracterisation-des-mouvements"]
+    related_themes: ["caracteristiques-des-signaux-sonores-et-risques-auditifs", "vitesse-relativite-et-caracterisation-des-mouvements", "lumiere-propagation-rectiligne-ombres-et-eclipses", "rayonnements-et-transmission-d-information"]
 
   - theme_slug: "caracteristiques-des-signaux-sonores-et-risques-auditifs"
     title: "Signaux sonores (2/2) : hauteur (Hz), niveau sonore (dB) et risques auditifs"
@@ -391,16 +373,18 @@ themes:
       - "Exploitation exigible de la relation inverse entre fréquence et période (f = 1/T), décomposition spectrale en fondamental et harmoniques et formule logarithmique du niveau d'intensité sonore en décibels (programme de Lycée)."
       - "Longueur d'onde, effet Doppler, diffraction et équation d'onde acoustique (programme de Lycée)."
       - "Anatomie détaillée de l'oreille interne (osselets, cochlée) et physiologie du traitement cérébral du signal nerveux auditif (programme de SVT Cycle 4)."
-    related_themes: ["propagation-et-vitesse-des-signaux-sonores"]
+    related_themes: ["propagation-et-vitesse-des-signaux-sonores", "rayonnements-et-transmission-d-information"]
 
   - theme_slug: "rayonnements-et-transmission-d-information"
     title: "Rayonnements, signaux et chaînes de transmission d'information"
     macro_theme_bo: "Des signaux pour observer et communiquer"
-    reperes_levels: ["3eme"]
+    reperes_levels: ["5eme", "4eme", "3eme"]
     attendus_bo:
-      - "Caractériser et comparer différents types de signaux et de rayonnements (sonores, lumière visible, infrarouges, ondes radio, rayons X) ainsi que leurs propriétés de propagation dans des dispositifs d'observation, d'imagerie ou de communication."
-      - "Décrire une chaîne simple de transmission d'information (émetteur, signal porté par un milieu ou canal de propagation, récepteur), distinguer un signal et une information analogiques d'une information binaire simple (acquis du Cycle 3) et montrer comment l'exploitation d'un signal permet d'en extraire de l'information."
+      - "Caractériser et comparer différents types de signaux et de rayonnements (sonores, lumière visible, infrarouges, ultraviolets, ondes radio, micro-ondes, rayons X), savoir que tous les rayonnements électromagnétiques se propagent dans le vide à la vitesse de la lumière (≈ 300 000 km/s, contrairement aux signaux sonores) et identifier les risques sanitaires associés à certains rayonnements (ultraviolets, rayons X)."
+      - "Choisir un signal adapté au milieu et à l'usage dans des dispositifs d'observation, d'imagerie ou de communication (ondes radio ou lumière dans l'espace et l'air, fibre optique, ultrasons et sonar sous l'eau, imagerie médicale par rayons X ou échographie)."
+      - "Décrire une chaîne simple de transmission d'information (émetteur, signal porté par un canal de propagation, récepteur), distinguer un signal analogique d'un signal numérique ou binaire simple (codage à deux états 0/1, code Morse) et montrer comment l'exploitation d'un signal permet d'en extraire une information."
     scope_exclusions:
       - "Mémorisation des valeurs numériques de fréquences des différents rayonnements électromagnétiques (explicitement non exigible au Cycle 4 selon Éduscol), longueur d'onde, diffraction, interférences et énergie des photons (programme de Lycée)."
-      - "Chaînes d'information numériques techniques (codage binaire/ASCII, microcontrôleurs, capteurs et actionneurs programmables, protocoles réseaux IP/Wi-Fi/Bluetooth — programme de Technologie Cycle 4)."
+      - "Chaînes d'information numériques techniques (codage ASCII, microcontrôleurs, capteurs et actionneurs programmables, protocoles réseaux IP/Wi-Fi/Bluetooth — programme de Technologie Cycle 4)."
       - "Caractéristiques acoustiques des signaux sonores et risques auditifs (traités dans le thème dédié caracteristiques-des-signaux-sonores-et-risques-auditifs)."
+    related_themes: ["sources-formes-transferts-et-conversions-d-energie", "lumiere-propagation-rectiligne-ombres-et-eclipses", "propagation-et-vitesse-des-signaux-sonores", "caracteristiques-des-signaux-sonores-et-risques-auditifs"]
