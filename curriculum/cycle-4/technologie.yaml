@@ -1,0 +1,238 @@
+schema_version: 1
+cycle: "cycle-4"
+subject: "technologie"
+subject_code: "techno"
+subject_label: "Technologie"
+
+bo_sources:
+  - title: "Annexe — Programme de technologie du cycle 4 (BO n° 9 du 29 février 2024)"
+    producer: "Ministère de l'Éducation nationale"
+    publication_date: 2024-02-29
+    url: "https://www.education.gouv.fr/sites/default/files/document/Annexe%20%E2%80%94%20Programme%20de%20technologie%20du%20cycle%204-368016.pdf"
+    license_spdx: "Etalab-2.0"
+    license_url: "https://www.etalab.gouv.fr/licence-ouverte-open-licence/"
+    sha256: "60ed416d187fe449ca2639bc0efe289af61d88a32b618e05f5e5ee7dd08a4086"
+  - title: "Technologie Cycle 4 — Guide d'accompagnement du programme de technologie (Éduscol, mai 2024)"
+    producer: "Ministère de l'Éducation nationale (Éduscol)"
+    publication_date: 2024-05-01
+    url: "https://eduscol.education.gouv.fr/sites/default/files/document/guide-daccompagnement-du-programme-de-technologie-mai-2024pdf-106860.pdf"
+    license_spdx: "Etalab-2.0"
+    license_url: "https://www.etalab.gouv.fr/licence-ouverte-open-licence/"
+    sha256: "3657b14b508dff6e627264c837c060e6ae175c3f05923551c106e7c2d81d18d9"
+
+themes:
+  # ===========================================================================
+  # MACRO-THÈME 1 : Usages et interactions des objets et systèmes techniques (4 thèmes)
+  # ===========================================================================
+
+  - theme_slug: "besoin-interacteurs-ergonomie-et-cahier-des-charges"
+    title: "Besoin, interacteurs, ergonomie et cahier des charges"
+    macro_theme_bo: "Les objets et les systèmes techniques : leurs usages et leurs interactions à découvrir et à analyser"
+    reperes_levels: ["5eme", "4eme", "3eme"]
+    attendus_bo:
+      - "Distinguer objet technique et système technique (OST — recouvrant produits manufacturés, services, instruments scientifiques, ouvrages d'architecture et de construction, et logiciels) selon l'échelle d'observation et la complexité de ses interactions, identifier le triptyque matière, énergie et information (MEI) et formuler le besoin, la fonction d'usage (service rendu) et la fonction d'estime (design, ressenti)."
+      - "Décrire et représenter les interactions entre un objet ou un système technique, ses utilisateurs (expérience utilisateur — UX, facilité d'usage, ergonomie) et son environnement (interacteurs extérieurs : usagers, données, autres objets, milieu ambiant) en passant du langage naturel à un croquis, un schéma, un graphique, un algorithme, un diagramme d'interacteurs ou une modélisation."
+      - "Analyser un cahier des charges en identifiant ses exigences, ses contraintes (sécurité, environnement, formes et fonctions, ergonomie, qualité, fiabilité), ses critères d'appréciation et ses niveaux, ainsi que le rôle des normes (marquage CE), des labels et des certifications."
+      - "Mettre en service, manipuler, paramétrer et utiliser de façon raisonnée des objets et systèmes techniques du quotidien en respectant leurs notices et les règles de sécurité."
+    scope_exclusions:
+      - "Distinction élémentaire entre objet naturel et objet technique et description qualitative simple d'objets quotidiens déjà acquises au Cycle 3 (BO juin 2023)."
+      - "Analyse de cycle de vie, bilan carbone et choix multicritère en développement durable (traités dans `cycle-de-vie-developpement-durable-et-choix-d-un-ost`) ; planification d'un projet par diagramme de Gantt (traitée dans `demarche-de-projet-diagramme-de-gantt-et-ecoconception`)."
+      - "Maîtrise complète et normée des neuf diagrammes du langage d'ingénierie système SysML (programmes de Sciences de l'ingénieur et STI2D au Lycée)."
+    related_themes: ["evolution-des-objets-techniques-lignees-et-innovations", "cycle-de-vie-developpement-durable-et-choix-d-un-ost", "demarche-de-projet-diagramme-de-gantt-et-ecoconception", "modelisation-3d-procedes-de-fabrication-prototypage-et-validation"]
+
+  - theme_slug: "evolution-des-objets-techniques-lignees-et-innovations"
+    title: "Évolution des objets techniques, lignées et innovations"
+    macro_theme_bo: "Les objets et les systèmes techniques : leurs usages et leurs interactions à découvrir et à analyser"
+    reperes_levels: ["5eme", "4eme", "3eme"]
+    attendus_bo:
+      - "Relier l'évolution des objets et des systèmes techniques à l'évolution des besoins, des usages et des contraintes sociétales (environnement, sécurité, économie, modes de vie), en distinguant invention, innovation incrémentale et innovation de rupture."
+      - "Distinguer fonction technique et principe technique, comparer différents principes techniques répondant à une même fonction technique, et classer des objets ou systèmes techniques par familles et par lignées chronologiques."
+      - "Mettre en relation les découvertes scientifiques, les développements technologiques et les transformations de la société, et rédiger un argumentaire court évaluant les avantages, les inconvénients, les usages raisonnés ou détournés et les incidences sociétales et éthiques d'un OST."
+      - "Expliquer le rôle de la propriété industrielle (brevets d'invention, licences techniques libres ou propriétaires) dans la protection et la diffusion des innovations techniques."
+    scope_exclusions:
+      - "Frises chronologiques élémentaires d'objets du quotidien sans distinction de principe technique (Cycle 3)."
+      - "Étude dédiée des types d'apprentissage automatique, usages et biais de l'intelligence artificielle ainsi que du droit d'auteur sur les contenus numériques (traités dans `environnement-numerique-cybersecurite-et-intelligence-artificielle`)."
+      - "Histoire économique approfondie des révolutions industrielles (Histoire 4ème) et droit approfondi des brevets ou de la propriété industrielle (études supérieures et STI2D au Lycée)."
+    related_themes: ["besoin-interacteurs-ergonomie-et-cahier-des-charges", "cycle-de-vie-developpement-durable-et-choix-d-un-ost", "environnement-numerique-cybersecurite-et-intelligence-artificielle", "chaine-d-energie-conversions-et-transmission-de-mouvements"]
+
+  - theme_slug: "cycle-de-vie-developpement-durable-et-choix-d-un-ost"
+    title: "Cycle de vie, développement durable et choix d'un objet technique"
+    macro_theme_bo: "Les objets et les systèmes techniques : leurs usages et leurs interactions à découvrir et à analyser"
+    reperes_levels: ["5eme", "4eme", "3eme"]
+    attendus_bo:
+      - "Décrire les étapes du cycle de vie d'un objet ou d'un système technique (extraction des matières premières, traitement, fabrication, assemblage, transport, utilisation, fin de vie, valorisation et recyclage) et caractériser ses impacts environnementaux (air, eau, sol, santé, émissions de gaz à effet de serre, bilan et empreinte carbone)."
+      - "Articuler les trois piliers du développement durable (environnemental, économique, social) et lire de manière critique les notices, documentations techniques et indicateurs officiels : étiquette et indice énergétique, indice de réparabilité (loi AGEC : note sur 10, disponibilité de la documentation, démontabilité, pièces détachées et rapport de prix, évolution vers l'indice de durabilité) et lutte contre l'obsolescence."
+      - "Comparer plusieurs objets ou systèmes techniques et argumenter un choix multicritère selon la qualité, les performances, l'efficacité énergétique, le coût, la durabilité, la recyclabilité et le bilan carbone."
+      - "Caractériser les performances d'un OST à l'aide de grandeurs mesurables (vitesse, autonomie énergétique, tension, intensité, température, flux lumineux…), calculer et comparer ces grandeurs dans les unités adaptées, en suivant un protocole, en choisissant les appareils de mesure pertinents puis en concevant un protocole de mesure."
+    scope_exclusions:
+      - "Tri élémentaire des déchets et écogestes simples abordés au Cycle 3 ; fonctionnement biologique des écosystèmes et cycle biogéochimique du carbone (SVT Cycle 4)."
+      - "Démarche préventive d'écoconception dans la conduite d'un projet (traitée dans `demarche-de-projet-diagramme-de-gantt-et-ecoconception`) et réparation pratique d'une panne (traitée dans `diagnostic-de-panne-depannage-et-reparabilite`)."
+      - "Analyse de cycle de vie (ACV) quantitative normée ISO 14040 menée sur logiciels professionnels d'ingénierie (STI2D / SI au Lycée)."
+    related_themes: ["besoin-interacteurs-ergonomie-et-cahier-des-charges", "evolution-des-objets-techniques-lignees-et-innovations", "chaine-d-energie-conversions-et-transmission-de-mouvements", "diagnostic-de-panne-depannage-et-reparabilite", "demarche-de-projet-diagramme-de-gantt-et-ecoconception", "materiaux-proprietes-choix-et-tenue-mecanique", "modelisation-3d-procedes-de-fabrication-prototypage-et-validation"]
+
+  - theme_slug: "environnement-numerique-cybersecurite-et-intelligence-artificielle"
+    title: "Environnement numérique, cybersécurité et intelligence artificielle"
+    macro_theme_bo: "Les objets et les systèmes techniques : leurs usages et leurs interactions à découvrir et à analyser"
+    reperes_levels: ["5eme", "4eme", "3eme"]
+    attendus_bo:
+      - "Décrire le rôle d'un système d'information dans le partage et le stockage des données : fichiers (texte, image, tableur, CSV), dossiers, arborescence, extensions et formats, droits de lecture et d'écriture, unités de quantité d'information (bit, octet et multiples ko, Mo, Go, To), ordres de grandeur des tailles de fichiers (texte, image, son, vidéo) et incidences écologiques et stratégiques du stockage et des flux de données."
+      - "Identifier et appliquer les règles fondamentales de cybersécurité et de protection des données personnelles (CRCN, RGPD, CNIL) : distinction entre identification et authentification, mots de passe robustes, chiffrement, sauvegardes, mises à jour et antivirus, réseaux sécurisés, détection de l'hameçonnage (phishing), maîtrise des traces numériques (témoins de connexion ou cookies, géolocalisation) et de l'identité numérique."
+      - "Appréhender la responsabilité de chacun face aux dérives et usages détournés des outils numériques (cyberviolence, usurpation d'identité, atteinte à la vie privée, respect de la propriété intellectuelle et du droit d'auteur des contenus numériques) ainsi que les effets du numérique sur l'évolution des métiers et des modes de vie."
+      - "Présenter qualitativement par une entrée données les grands types d'apprentissage automatique des intelligences artificielles (supervisé, non supervisé, semi-supervisé, par renforcement — en précisant que l'IA englobe aussi d'autres approches comme les systèmes à règles ou l'IA générative), leurs usages courants (géolocalisation, identification, calcul, traduction, robotique, santé) et leurs incidences sociétales et éthiques, notamment l'origine et les effets des biais dans les bases d'apprentissage."
+    scope_exclusions:
+      - "Prise en main élémentaire du poste informatique et du traitement de texte au Cycle 3 ; cadre juridique et civique général de la haine en ligne et de la désinformation (EMC Cycle 4)."
+      - "Codage binaire détaillé, code ASCII et traitement de données structurées au tableur (traités dans `codage-binaire-donnees-structurees-et-tableur`) ; topologie, adressage IP et routage réseau (traités dans `reseaux-informatiques-routage-internet-et-objets-connectes`)."
+      - "Formalisme mathématique, conception et entraînement autonome de réseaux de neurones ou de modèles d'apprentissage automatique et cryptographie asymétrique mathématique (NSI / SNT au Lycée et Supérieur)."
+    related_themes: ["evolution-des-objets-techniques-lignees-et-innovations", "codage-binaire-donnees-structurees-et-tableur", "reseaux-informatiques-routage-internet-et-objets-connectes"]
+
+  # ===========================================================================
+  # MACRO-THÈME 2 : Structure, fonctionnement et comportement des OST (6 thèmes)
+  # ===========================================================================
+
+  - theme_slug: "chaine-d-energie-conversions-et-transmission-de-mouvements"
+    title: "Chaîne d'énergie, conversions et transmission de mouvements"
+    macro_theme_bo: "Structure, fonctionnement, comportement : des objets et des systèmes techniques à comprendre"
+    reperes_levels: ["5eme", "4eme", "3eme"]
+    attendus_bo:
+      - "Identifier, décrire et modéliser par un schéma-bloc l'organisation interne de la chaîne d'énergie d'un objet ou d'un système technique en associant chaque fonction générique (alimenter, distribuer, convertir, transmettre) aux solutions techniques et constituants réels (batterie, pile, réseau, relais, interrupteur, actionneurs)."
+      - "Identifier les différentes formes d'énergie (électrique, cinétique, potentielle, thermique, lumineuse, chimique) et caractériser les conversions d'énergie réalisées par les constituants usuels : moteur électrique, lampe, radiateur, génératrice et vérin."
+      - "Comparer différentes sources d'énergie (renouvelables et non renouvelables) et argumenter le choix d'une source et d'une forme d'énergie adaptées aux contraintes d'usage, d'efficacité énergétique et de rendement simple d'une conversion d'énergie (consommation et autonomie d'un OST)."
+      - "Décrire et analyser les mécanismes de transmission de mouvement (engrenages avec sens de rotation et rapport de transmission simple, poulies et courroies, pignons et chaînes) ainsi que les mécanismes de transformation de mouvement (rotation en translation : pignon-crémaillère, vis-écrou, bielle-manivelle)."
+    scope_exclusions:
+      - "Étude théorique et expérimentale des lois fondamentales des circuits électriques (lois des mailles et des nœuds, caractéristique d'un dipôle ohmique et loi d'Ohm U = R × I) et formule mécanique de l'énergie cinétique (traitées en Physique-Chimie Cycle 4 ; la mobilisation appliquée de P = U × I, E = P × t pour estimer une consommation ou une autonomie énergétique et d'un rendement simple sur un constituant d'OST reste autorisée)."
+      - "Étude interne détaillée de la chaîne d'information, des capteurs et de la numérisation des signaux (traitée dans `capteurs-microcontroleurs-signaux-et-chaine-d-information` ; la mention des ordres entrants sur le bloc distribuer reste autorisée)."
+      - "Calculs de couples, rendements globaux complexes en chaîne, cinématique vectorielle et torseurs mécaniques (Sciences de l'ingénieur et STI2D au Lycée)."
+    related_themes: ["evolution-des-objets-techniques-lignees-et-innovations", "cycle-de-vie-developpement-durable-et-choix-d-un-ost", "capteurs-microcontroleurs-signaux-et-chaine-d-information", "diagnostic-de-panne-depannage-et-reparabilite", "modelisation-3d-procedes-de-fabrication-prototypage-et-validation"]
+
+  - theme_slug: "capteurs-microcontroleurs-signaux-et-chaine-d-information"
+    title: "Capteurs, microcontrôleurs, signaux et chaîne d'information"
+    macro_theme_bo: "Structure, fonctionnement, comportement : des objets et des systèmes techniques à comprendre"
+    reperes_levels: ["5eme", "4eme", "3eme"]
+    attendus_bo:
+      - "Identifier, caractériser et représenter par un schéma-bloc la chaîne d'information d'un objet ou d'un système technique en reliant les fonctions acquérir, traiter et communiquer (ainsi que la transmission des ordres vers le bloc distribuer de la chaîne d'énergie) aux flux de données échangés avec l'environnement."
+      - "Connaître le rôle et le fonctionnement des constituants de la chaîne d'information : capteurs (température, présence, distance, luminosité, fin de course…), microcontrôleur (carte programmable traitant les informations selon un programme) et interfaces humain-machine (IHM : boutons, afficheurs, voyants DEL, avertisseurs sonores)."
+      - "Distinguer les natures de signaux circulant dans un système technique — signal logique (binaire 0 ou 1), signal analogique (continu dans le temps et en amplitude) et signal numérique — et décrire qualitativement le principe de la numérisation permettant de transformer une grandeur physique analogique en données exploitables par un microcontrôleur."
+    scope_exclusions:
+      - "Propagation physique détaillée des ondes sonores, lumineuses et électromagnétiques (Physique-Chimie Cycle 4)."
+      - "Représentation binaire détaillée, code ASCII et tableur (traités dans `codage-binaire-donnees-structurees-et-tableur`) ; écriture des programmes sur microcontrôleur (traitée dans `algorithmique-evenements-variables-conditions-et-boucles` et `programmation-structuree-listes-fonctions-et-code-textuel`)."
+      - "Électronique analogique et numérique avancée (transistors, amplificateurs opérationnels, algèbre de Boole et tableaux de Karnaugh, quantification et théorème d'échantillonnage de Nyquist-Shannon des CAN/CNA — SI et STI2D au Lycée)."
+    related_themes: ["chaine-d-energie-conversions-et-transmission-de-mouvements", "codage-binaire-donnees-structurees-et-tableur", "reseaux-informatiques-routage-internet-et-objets-connectes", "diagnostic-de-panne-depannage-et-reparabilite", "algorithmique-evenements-variables-conditions-et-boucles", "programmation-structuree-listes-fonctions-et-code-textuel"]
+
+  - theme_slug: "codage-binaire-donnees-structurees-et-tableur"
+    title: "Codage binaire, code ASCII, données structurées et tableur"
+    macro_theme_bo: "Structure, fonctionnement, comportement : des objets et des systèmes techniques à comprendre"
+    reperes_levels: ["5eme", "4eme", "3eme"]
+    attendus_bo:
+      - "Expliquer le principe de la représentation binaire de l'information à partir du bit (0 ou 1) et du regroupement en octets, et réaliser des conversions simples entre nombres entiers naturels en base décimale et en base binaire ainsi que le codage des booléens."
+      - "Expliquer le principe du codage des caractères par le code ASCII étendu (correspondance caractère ↔ entier ↔ séquence binaire) et situer la mise en forme et le stockage numérique des textes, des nombres et des images."
+      - "Manipuler le vocabulaire des données structurées (objet, descripteur, collection ou liste, types mot / chaîne de caractères, nombre et booléen) et lire, créer ou organiser des tables de données (notamment au format CSV) téléversées ou acquises par un OST."
+      - "Traiter et exploiter des tables de données à l'aide d'un tableur (formules de calcul usuelles, filtres, tris, représentations graphiques) afin d'analyser et d'interpréter le comportement ou les performances d'un objet ou système technique."
+    scope_exclusions:
+      - "Arborescence des fichiers, droits d'accès et enjeux de cybersécurité / RGPD (traités dans `environnement-numerique-cybersecurite-et-intelligence-artificielle`)."
+      - "Étude statistique théorique (médiane, étendue, fréquences et probabilités — Mathématiques Cycle 4 ; variance et écart-type — Lycée ; les formules usuelles de tableur SOMME, MOYENNE, MIN, MAX restent autorisées) et traitement des structures de listes dans un programme d'OST (traité dans `programmation-structuree-listes-fonctions-et-code-textuel`)."
+      - "Codage des entiers signés en complément à deux, nombres flottants IEEE 754, encodage UTF-8 complet, bases de données relationnelles et requêtes SQL (SNT et NSI au Lycée)."
+    related_themes: ["environnement-numerique-cybersecurite-et-intelligence-artificielle", "capteurs-microcontroleurs-signaux-et-chaine-d-information", "reseaux-informatiques-routage-internet-et-objets-connectes", "algorithmique-evenements-variables-conditions-et-boucles", "programmation-structuree-listes-fonctions-et-code-textuel"]
+
+  - theme_slug: "reseaux-informatiques-routage-internet-et-objets-connectes"
+    title: "Réseaux informatiques, adressage IP, routage Internet et objets connectés"
+    macro_theme_bo: "Structure, fonctionnement, comportement : des objets et des systèmes techniques à comprendre"
+    reperes_levels: ["5eme", "4eme", "3eme"]
+    attendus_bo:
+      - "Décrire la topologie et l'architecture d'un réseau local (LAN) et d'un réseau mondial (Internet) en identifiant le rôle de chaque composant : terminal, carte réseau, liaisons filaires (câble Ethernet, fibre optique) et sans fil (Wi-Fi, Bluetooth, radio-identification RFID, géolocalisation par satellite GPS), commutateur (switch), routeur et serveur."
+      - "Expliquer le rôle et la structure d'une adresse IP (IPv4), paramétrer une adresse IP fixe pour intégrer un objet technique ou connecté dans un réseau local, et diagnostiquer ou résoudre un dysfonctionnement de communication en simulation ou sur un réseau déconnecté."
+      - "Décrire la circulation de l'information sur Internet entre plusieurs réseaux interconnectés à l'aide des protocoles de routage et de la lecture de tables de routage, et calculer une durée de transfert simple à partir du débit (bit/s, Mbit/s, Gbit/s) en distinguant bit et octet."
+      - "Interfacer un objet technique avec un réseau local puis concevoir et tester la communication entre deux objets techniques communicants échangeant des données et des commandes via leurs interfaces (IHM et liaisons réseau)."
+    scope_exclusions:
+      - "Règles de cybersécurité, mots de passe, cookies et RGPD (traités dans `environnement-numerique-cybersecurite-et-intelligence-artificielle`) ; codage binaire et formats CSV (traités dans `codage-binaire-donnees-structurees-et-tableur`)."
+      - "Modèle OSI complet à sept couches, calcul binaire de masques de sous-réseau CIDR, protocole IPv6 avancé, langages Web HTML/CSS/HTTP et algorithmes de routage RIP/OSPF (SNT et NSI au Lycée)."
+    related_themes: ["environnement-numerique-cybersecurite-et-intelligence-artificielle", "capteurs-microcontroleurs-signaux-et-chaine-d-information", "codage-binaire-donnees-structurees-et-tableur", "modelisation-3d-procedes-de-fabrication-prototypage-et-validation"]
+
+  - theme_slug: "diagnostic-de-panne-depannage-et-reparabilite"
+    title: "Diagnostic de panne, dépannage, réparabilité et maintenance"
+    macro_theme_bo: "Structure, fonctionnement, comportement : des objets et des systèmes techniques à comprendre"
+    reperes_levels: ["5eme", "4eme", "3eme"]
+    attendus_bo:
+      - "Distinguer le dépannage (rétablissement provisoire permettant un fonctionnement d'urgence) de la réparation (rétablissement durable et permanent de la fonction attendue), et relier fiabilité, durabilité, maintenance et indice de réparabilité (démarches d'ateliers de réparation et de lutte contre le gaspillage)."
+      - "Conduire une démarche méthodique de diagnostic de dysfonctionnement sur un objet technique : repérage visuel d'un défaut simple et réparation selon un protocole fourni, élaboration et mise en œuvre d'un protocole de vérification pour identifier l'origine d'une panne, puis formulation d'hypothèses de panne et définition d'un protocole de dépannage et de réparation."
+      - "Remédier concrètement à une panne en remplaçant un composant défaillant (capteur, actionneur, microcontrôleur, générateur ou pièce mécanique issus de bibliothèques réelles ou virtuelles), en réalisant un essai sur matériel de prototypage électronique (plaque d'essai / breadboard, fils, composants, générateurs, multimètre) ou en fabriquant une pièce de rechange sur mesure."
+      - "Appliquer strictement les règles de sécurité lors des opérations de diagnostic, de démontage et de réparation (mise hors tension, équipements de protection individuelle — EPI, outillage manuel adapté, cartérisation et respect de la norme CE)."
+    scope_exclusions:
+      - "Étude générale du cycle de vie, des étiquettes énergie et du choix multicritère à l'achat (traitée dans `cycle-de-vie-developpement-durable-et-choix-d-un-ost`)."
+      - "Conception 3D complète (CAO) et procédés de fabrication industrielle hors réparation (traités dans `modelisation-3d-procedes-de-fabrication-prototypage-et-validation`)."
+      - "Maintenance prédictive industrielle, calcul probabiliste de taux de défaillance MTBF et dépannage sur systèmes haute tension (bac professionnel et STI2D / BTS au Lycée et Supérieur)."
+    related_themes: ["cycle-de-vie-developpement-durable-et-choix-d-un-ost", "chaine-d-energie-conversions-et-transmission-de-mouvements", "capteurs-microcontroleurs-signaux-et-chaine-d-information", "materiaux-proprietes-choix-et-tenue-mecanique", "modelisation-3d-procedes-de-fabrication-prototypage-et-validation"]
+
+  - theme_slug: "algorithmique-evenements-variables-conditions-et-boucles"
+    title: "Algorithmique d'un OST (1/2) : événements, variables, conditions et boucles"
+    macro_theme_bo: "Structure, fonctionnement, comportement : des objets et des systèmes techniques à comprendre"
+    reperes_levels: ["5eme", "4eme", "3eme"]
+    attendus_bo:
+      - "Lire, comprendre et traduire en algorithme en langage naturel (ou en organigramme) un programme conçu en programmation graphique par blocs associé à une fonctionnalité d'un OST, en identifiant les entrées (capteurs, IHM, fichiers), les sorties (actionneurs, afficheurs, fichiers) et les événements déclenchant des séquences ou blocs d'instructions."
+      - "Déclarer, affecter et modifier des variables typées (mot / chaîne de caractères, nombre, booléen) pour mémoriser des mesures de capteurs, des compteurs ou des états d'un système technique."
+      - "Comprendre, compléter et modifier des instructions conditionnelles (si… alors… sinon…) utilisant des opérateurs arithmétiques, de comparaison et logiques (ET, OU, NON) ainsi que des instructions itératives (boucles bornées, non bornées ou infinies) pour piloter un OST."
+      - "Tester un programme modifié en simulation ou sur un système technique réel afin de vérifier l'ajout ou l'évolution d'une fonctionnalité attendue."
+    scope_exclusions:
+      - "Programmation séquentielle élémentaire d'un robot sans variables ni conditions acquise au Cycle 3 ; algorithmique purement géométrique ou probabiliste (Mathématiques Cycle 4)."
+      - "Structures de données de type listes, modularité par sous-programmes/fonctions, conception autonome structurée et passage vers un langage textuel (traités dans `programmation-structuree-listes-fonctions-et-code-textuel`)."
+      - "Grafcet industriel normé, asservissements PID et algorithmique avancée de complexité ou récursivité (SI, STI2D et NSI au Lycée)."
+    related_themes: ["capteurs-microcontroleurs-signaux-et-chaine-d-information", "codage-binaire-donnees-structurees-et-tableur", "programmation-structuree-listes-fonctions-et-code-textuel"]
+
+  # ===========================================================================
+  # MACRO-THÈME 3 : Création, conception, réalisation et innovations (4 thèmes)
+  # ===========================================================================
+
+  - theme_slug: "demarche-de-projet-diagramme-de-gantt-et-ecoconception"
+    title: "Démarche de projet, diagramme de Gantt et écoconception"
+    macro_theme_bo: "Création, conception, réalisation, innovations : des objets à concevoir et à réaliser"
+    reperes_levels: ["5eme", "4eme", "3eme"]
+    attendus_bo:
+      - "Décrire et mettre en œuvre les grandes étapes d'une démarche de projet technique collaboratif (analyse du besoin et du cahier des charges, recherche d'idées dans une démarche de créativité individuelle et collective, conception, prototypage, validation) et préparer une revue de projet argumentée à l'aide de documents textuels et multimédias (CRCN)."
+      - "Lire, suivre, organiser puis élaborer un diagramme de planification des tâches (diagramme de Gantt) en identifiant les tâches, leurs durées, les contraintes d'antériorité, les tâches parallèles et les jalons de validation."
+      - "Intégrer l'écoconception comme démarche préventive dès la phase de création d'un OST afin de réduire son empreinte carbone et ses impacts sur l'ensemble du cycle de vie (sobriété matérielle et énergétique, démontabilité, réparabilité et recyclabilité)."
+    scope_exclusions:
+      - "Analyse externe initiale du besoin et des interacteurs hors planification de projet (traitée dans `besoin-interacteurs-ergonomie-et-cahier-des-charges`) et comparaison d'OST existants en fin de vie (traitée dans `cycle-de-vie-developpement-durable-et-choix-d-un-ost`)."
+      - "Méthodes industrielles avancées de gestion de projet (chemin critique PERT chiffré, gestion budgétaire analytique, analyse fonctionnelle normée complète — STI2D et Supérieur)."
+    related_themes: ["besoin-interacteurs-ergonomie-et-cahier-des-charges", "cycle-de-vie-developpement-durable-et-choix-d-un-ost", "materiaux-proprietes-choix-et-tenue-mecanique", "modelisation-3d-procedes-de-fabrication-prototypage-et-validation"]
+
+  - theme_slug: "materiaux-proprietes-choix-et-tenue-mecanique"
+    title: "Matériaux, propriétés physiques, recyclage et tenue mécanique"
+    macro_theme_bo: "Création, conception, réalisation, innovations : des objets à concevoir et à réaliser"
+    reperes_levels: ["5eme", "4eme", "3eme"]
+    attendus_bo:
+      - "Identifier les grandes familles de matériaux (métaux et alliages, polymères/plastiques, céramiques et verres, composites, matériaux organiques/bois) et caractériser leurs principales propriétés physiques et d'usage : conductibilités électrique et thermique, masse volumique, résistance à la corrosion, aptitude à la mise en forme et coût."
+      - "Comparer et justifier le choix d'un matériau constitutif d'un objet ou système technique en croisant ses propriétés techniques, sa disponibilité, son empreinte carbone et ses possibilités de valorisation et de recyclage."
+      - "Identifier les sollicitations mécaniques simples subies par une pièce (flexion et torsion) et valider le comportement mécanique d'un matériau par un protocole d'essai expérimental ou par une simulation numérique afin de vérifier le respect des exigences du cahier des charges."
+    scope_exclusions:
+      - "Tri élémentaire des matériaux au Cycle 3 ; mesure expérimentale de la masse volumique ρ = m / V comme grandeur physique générale (Physique-Chimie Cycle 4)."
+      - "Procédés de mise en forme, modélisation 3D et fabrication sur machines d'atelier (traités dans `modelisation-3d-procedes-de-fabrication-prototypage-et-validation`)."
+      - "Résistance des matériaux quantitative (contraintes mécaniques, module de Young, déformations élastiques/plastiques, moment quadratique et calculs par éléments finis avancés — SI et STI2D au Lycée)."
+    related_themes: ["cycle-de-vie-developpement-durable-et-choix-d-un-ost", "diagnostic-de-panne-depannage-et-reparabilite", "demarche-de-projet-diagramme-de-gantt-et-ecoconception", "modelisation-3d-procedes-de-fabrication-prototypage-et-validation"]
+
+  - theme_slug: "modelisation-3d-procedes-de-fabrication-prototypage-et-validation"
+    title: "Conception 3D (CAO), procédés de fabrication, prototypage et validation"
+    macro_theme_bo: "Création, conception, réalisation, innovations : des objets à concevoir et à réaliser"
+    reperes_levels: ["5eme", "4eme", "3eme"]
+    attendus_bo:
+      - "Utiliser un outil de modélisation numérique 3D (CAO) pour lire une représentation cotée, modifier la géométrie d'une pièce existante puis concevoir la forme 3D d'une pièce ou d'un prototype répondant à un cahier des charges."
+      - "Relier la forme d'une pièce et le matériau choisi aux procédés d'obtention (ajout de matière et enlèvement de matière), de mise en forme (pliage, thermoformage) et d'assemblage (fixes et démontables), et choisir le moyen de production adapté dans un atelier collaboratif de type FabLab (fabrication additive par imprimante 3D, découpe au laser, centre d'usinage) dans le strict respect des règles de sécurité et des EPI."
+      - "Prototyper une solution technique en assemblant ou en complétant les constituants matière, énergie et information (MEI) afin d'améliorer un OST existant, d'y ajouter une nouvelle fonction ou de réaliser un nouvel OST."
+      - "Valider les performances d'un prototype ou d'un OST par des simulations numériques ou des protocoles de tests expérimentaux en choisissant les instruments de mesure adaptés (pied à coulisse, réglet, multimètre, luxmètre, thermomètre, chronomètre, balance), en exploitant les documentations techniques constructeurs et en analysant les écarts et incertitudes par rapport aux exigences du cahier des charges."
+    scope_exclusions:
+      - "Étude approfondie des familles de matériaux, du recyclage et des essais de flexion/torsion (traitée dans `materiaux-proprietes-choix-et-tenue-mecanique` ; la mobilisation ponctuelle des propriétés utiles au choix d'un procédé reste autorisée) ; réparation et dépannage d'un OST en panne (traités dans `diagnostic-de-panne-depannage-et-reparabilite`)."
+      - "Dessin technique industriel normé complet (tolérancement géométrique ISO GPS, cotation fonctionnelle avancée, programmation ISO G-code complexe de machines-outils — bac professionnel, STI2D et Supérieur)."
+    related_themes: ["besoin-interacteurs-ergonomie-et-cahier-des-charges", "cycle-de-vie-developpement-durable-et-choix-d-un-ost", "chaine-d-energie-conversions-et-transmission-de-mouvements", "reseaux-informatiques-routage-internet-et-objets-connectes", "diagnostic-de-panne-depannage-et-reparabilite", "demarche-de-projet-diagramme-de-gantt-et-ecoconception", "materiaux-proprietes-choix-et-tenue-mecanique"]
+
+  - theme_slug: "programmation-structuree-listes-fonctions-et-code-textuel"
+    title: "Programmation d'un OST (2/2) : listes, sous-programmes, IHM et code textuel"
+    macro_theme_bo: "Création, conception, réalisation, innovations : des objets à concevoir et à réaliser"
+    reperes_levels: ["4eme", "3eme"]
+    attendus_bo:
+      - "Utiliser la structure de données de type liste (collection ordonnée d'éléments) pour stocker, parcourir et exploiter plusieurs mesures ou états dans le programme d'un objet ou système technique."
+      - "Mobiliser la pensée informatique (abstraction, décomposition d'un problème, modélisation, simulation) pour concevoir un algorithme complet en langage naturel répondant à un cahier des charges puis le traduire en un programme structuré et lisible utilisant la modularité (sous-programmes et fonctions), des commentaires explicites et un partage collaboratif des fonctionnalités à programmer."
+      - "Mettre au point, tester et valider un programme sur un système technique réel comportant une interface humain-machine (IHM : boutons, afficheurs) en identifiant et corrigeant les erreurs logiques ou matérielles."
+      - "Établir en fin de cycle le lien entre un programme conçu en langage par blocs et son équivalent dans un langage de programmation textuel (par exemple Python) afin de préparer la transition vers le lycée."
+    scope_exclusions:
+      - "Découverte des événements, variables simples, opérateurs logiques ET/OU/NON, conditions et boucles sur un programme existant (traitée dans `algorithmique-evenements-variables-conditions-et-boucles`)."
+      - "Algorithmique mathématique centrée sur les figures géométriques ou les simulations probabilistes (Mathématiques Cycle 4)."
+      - "Écriture autonome de programmes Python complexes, dictionnaires, programmation orientée objet, récursivité et analyse formelle de complexité (SNT et NSI au Lycée)."
+    related_themes: ["capteurs-microcontroleurs-signaux-et-chaine-d-information", "codage-binaire-donnees-structurees-et-tableur", "algorithmique-evenements-variables-conditions-et-boucles"]

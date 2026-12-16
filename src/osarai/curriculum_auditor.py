@@ -36,10 +36,10 @@ REQUIRED_THEME_FILENAMES: tuple[str, ...] = (
     "resources.yaml",
 )
 
-STRICT_ANNUAL_SUBJECTS: frozenset[str] = frozenset({"mathematiques", "histoire-geographie"})
-CYCLE_PROGRESSION_SUBJECTS: frozenset[str] = frozenset(
-    {"physique-chimie", "svt", "technologie", "emc", "francais", "anglais"}
+STRICT_ANNUAL_SUBJECTS: frozenset[str] = frozenset(
+    {"mathematiques", "histoire-geographie", "emc", "francais", "anglais"}
 )
+CYCLE_PROGRESSION_SUBJECTS: frozenset[str] = frozenset({"physique-chimie", "svt", "technologie"})
 
 INTRA_CYCLE_EXCLUSION_RE = re.compile(
     r"(?:r[eé]serv[eé]e?s?|trait[eé]e?s?|introduite?s?|travaill[eé]e?s?|abord[eé]e?s?|"
@@ -528,6 +528,13 @@ STATEMENT_SPLIT_RE = re.compile(
     r"Caractériser|Interpréter|Distinguer|Exploiter|Comparer|Définir|Calculer|Construire|"
     r"Résoudre|Modéliser|Connaître|Connaitre|Repérer|Reconnaitre|Reconnaître)\b))"
 )
+TECHNO_INFINITIVE_SPLIT_RE = re.compile(
+    r"(?<=[a-zàâéèêëîïôùûüç0-9)])\s+(?=[A-ZÉÈÊÀÔÛÇ][a-zàâéèêëîïôùûüç]{3,}(?:er|ir|re)\b)"
+)
+ANGLAIS_AXE_RE = re.compile(r"^Axe\s+[1-6]\.\s+.+$")
+IPA_SLASH_RE = re.compile(r"/[^/\s]{1,30}/")
+CECRL_LEVEL_CELLS: frozenset[str] = frozenset({"a1", "a1+", "a2", "a2+", "b1", "b1+"})
+TECHNO_GRADE_CELLS: frozenset[str] = frozenset({"5e", "4e", "3e"})
 
 # En-têtes de sections disciplinaires dans le BO consolidé du Cycle 4 (BO n° 31 du 30/07/2020)
 C4_CONSOLIDATED_HEADERS: dict[str, tuple[str, tuple[str, ...]]] = {
@@ -785,12 +792,87 @@ def _slice_pages_from_markdown(md_text: str) -> list[tuple[int, str]]:
     return pages
 
 
+def _filter_emc_pages(cycle: str, pages: list[tuple[int, str]]) -> list[tuple[int, str]]:
+    """Isole les pages du cycle cible dans le BO EMC 2024 (CP à Terminale, <= 50 pages)."""
+    start_prefix = "cinquieme :" if cycle == "cycle-4" else "sixieme :"
+    stop_marker = "lycee" if cycle == "cycle-4" else "cinquieme :"
+    selected: list[tuple[int, str]] = []
+    active = False
+    for p_num, body in pages:
+        if p_num < 2:
+            continue
+        lines = body.splitlines()
+        norm_non_table = [
+            normalize_search_text(ln)
+            for ln in lines
+            if ln.strip() and not ln.lstrip().startswith("|")
+        ]
+        if active and any(
+            (n == stop_marker if stop_marker == "lycee" else n.startswith(stop_marker))
+            for n in norm_non_table
+        ):
+            break
+        if not active and any(n.startswith(start_prefix) for n in norm_non_table):
+            active = True
+            if cycle == "cycle-4":
+                # Sur la page partagée 6e/5e, exclure le chapeau 6e et le 1er tableau 6e.
+                table_hdr_idxs = [
+                    idx
+                    for idx, ln in enumerate(lines)
+                    if ln.lstrip().startswith("|")
+                    and "notions abordees" in normalize_search_text(ln)
+                ]
+                start_idx = next(
+                    (
+                        idx
+                        for idx, ln in enumerate(lines)
+                        if not ln.lstrip().startswith("|")
+                        and normalize_search_text(ln).startswith(start_prefix)
+                    ),
+                    0,
+                )
+                if len(table_hdr_idxs) >= 2:
+                    first_tbl, second_tbl = table_hdr_idxs[0], table_hdr_idxs[1]
+                    kept = lines[start_idx:first_tbl] + lines[second_tbl:]
+                else:
+                    kept = lines[start_idx:]
+                selected.append((p_num, "\n".join(kept)))
+                continue
+        if active:
+            selected.append((p_num, body))
+    return selected or pages
+
+
+def _filter_anglais_pages(cycle: str, pages: list[tuple[int, str]]) -> list[tuple[int, str]]:
+    """Isole les classes du cycle cible dans le BO Anglais 2025 (6e à 3e, <= 50 pages)."""
+    start_hdr = "classe de cinquieme" if cycle == "cycle-4" else "classe de sixieme"
+    stop_hdr = None if cycle == "cycle-4" else "classe de cinquieme"
+    selected: list[tuple[int, str]] = []
+    active = False
+    for p_num, body in pages:
+        if p_num < 2:
+            continue
+        kept_lines: list[str] = []
+        for raw_ln in body.splitlines():
+            n_ln = normalize_search_text(raw_ln)
+            if not raw_ln.lstrip().startswith("|"):
+                if n_ln == start_hdr:
+                    active = True
+                elif stop_hdr is not None and n_ln == stop_hdr:
+                    active = False
+            if active:
+                kept_lines.append(raw_ln)
+        if kept_lines:
+            selected.append((p_num, "\n".join(kept_lines)))
+    return selected or pages
+
+
 def _filter_subject_pages(
     cycle: str,
     subject: str,
     pages: list[tuple[int, str]],
 ) -> list[tuple[int, str]]:
-    """Isole la tranche disciplinaire pertinente dans un BO multi-matières (C4 2020 ou C3 2023)."""
+    """Isole la tranche disciplinaire pertinente dans un BO multi-matières ou multi-cycles."""
     if len(pages) > 50 and cycle == "cycle-4" and subject in C4_CONSOLIDATED_HEADERS:
         start_hdr, stop_hdrs = C4_CONSOLIDATED_HEADERS[subject]
         selected: list[tuple[int, str]] = []
@@ -833,22 +915,172 @@ def _filter_subject_pages(
         if selected_c3:
             return selected_c3
 
+    if len(pages) <= 50 and subject == "emc":
+        return _filter_emc_pages(cycle, pages)
+
+    if len(pages) <= 50 and subject == "anglais":
+        return _filter_anglais_pages(cycle, pages)
+
     return pages
+
+
+def _append_bo_statement(
+    statements: list[tuple[int, str, dict[str, str]]],
+    p_num: int,
+    raw_text: str,
+    *,
+    stem_text: str | None = None,
+    min_chars: int = 40,
+    min_stems: int = 5,
+) -> None:
+    """Nettoie un fragment BO et l'ajoute à `statements` s'il porte assez de termes métier."""
+    clean_chunk = WHITESPACE_RE.sub(" ", raw_text).strip(" -•\uf0b7\uf0be\uf02d;:")
+    if len(clean_chunk) < min_chars:
+        return
+    stems = extract_domain_stems(stem_text if stem_text is not None else clean_chunk)
+    if len(stems) >= min_stems:
+        statements.append((p_num, clean_chunk, stems))
+
+
+def _extract_technologie_knowledge_bullets(
+    pages: list[tuple[int, str]],
+) -> list[tuple[int, str, dict[str, str]]]:
+    """Extrait les puces `Connaissances` (hors tableaux) du BO Technologie 2024."""
+    statements: list[tuple[int, str, dict[str, str]]] = []
+    in_knowledge = False
+    buf_page = 1
+    buf_parts: list[str] = []
+
+    def _flush() -> None:
+        if buf_parts:
+            _append_bo_statement(statements, buf_page, " ".join(buf_parts))
+            buf_parts.clear()
+
+    for p_num, body in pages:
+        for raw_line in body.splitlines():
+            line = raw_line.strip()
+            if not line or line.startswith("|"):
+                continue
+            n_ln = normalize_search_text(line)
+            if n_ln.startswith(("bulletin officiel", "ministere de l'education")):
+                continue
+            if n_ln in {"connaissances", "connaissances des deux autres themes a remobiliser"}:
+                _flush()
+                in_knowledge = True
+                continue
+            if n_ln.startswith(("reperes de progressivite", "liens avec le crcn")):
+                _flush()
+                in_knowledge = False
+                continue
+            if not in_knowledge:
+                continue
+            if line.startswith("\uf0be") or line.startswith("o "):
+                _flush()
+                buf_page = p_num
+                buf_parts.append(line.lstrip("\uf0be ").removeprefix("o "))
+            elif buf_parts and not line[0].isupper():
+                buf_parts.append(line)
+            else:
+                _flush()
+                in_knowledge = False
+    _flush()
+    return statements
+
+
+def _extract_anglais_non_table_statements(
+    pages: list[tuple[int, str]],
+) -> list[tuple[int, str, dict[str, str]]]:
+    """Extrait les axes culturels (`Axe 1..6`) et les règles de `Grammaire` du BO Anglais 2025."""
+    statements: list[tuple[int, str, dict[str, str]]] = []
+    in_grammar = False
+    axe_page = 1
+    axe_parts: list[str] = []
+    gram_page = 1
+    gram_parts: list[str] = []
+
+    def _flush_axe() -> None:
+        if axe_parts:
+            _append_bo_statement(
+                statements, axe_page, " ".join(axe_parts), min_chars=30, min_stems=4
+            )
+            axe_parts.clear()
+
+    def _flush_gram() -> None:
+        if not gram_parts:
+            return
+        full = WHITESPACE_RE.sub(" ", " ".join(gram_parts)).strip(" -\uf02d")
+        gram_parts.clear()
+        # Conserver la règle grammaticale française avant les exemples anglais illustratifs.
+        head = full.split(":", 1)[0].strip() if ":" in full else full
+        head_clean = re.sub(r"\([^)]*(?:/|etc\.?)[^)]*\)", "", head).strip()
+        if len(extract_domain_stems(head_clean)) >= 3:
+            _append_bo_statement(
+                statements, gram_page, head, stem_text=head_clean, min_chars=25, min_stems=3
+            )
+
+    for p_num, body in pages:
+        for raw_line in body.splitlines():
+            line = raw_line.strip()
+            if not line or line.startswith("|"):
+                continue
+            n_ln = normalize_search_text(line)
+            if ANGLAIS_AXE_RE.match(line):
+                _flush_axe()
+                _flush_gram()
+                in_grammar = False
+                axe_page = p_num
+                axe_parts.append(line)
+                continue
+            if n_ln.startswith(("objets d'etude", "reperes linguistiques", "classe de ")):
+                _flush_axe()
+                _flush_gram()
+                in_grammar = False
+                continue
+            if axe_parts:
+                axe_parts.append(line)
+                continue
+            if n_ln.startswith("grammaire "):
+                _flush_gram()
+                in_grammar = True
+                continue
+            if not in_grammar:
+                continue
+            if line.startswith("\uf02d"):
+                _flush_gram()
+                gram_page = p_num
+                gram_parts.append(line.lstrip("\uf02d "))
+            elif gram_parts and (
+                n_ln.startswith(("le verbe", "le nom", "les pronoms", "les adverbes", "la phrase"))
+            ):
+                _flush_gram()
+            elif gram_parts:
+                gram_parts.append(line)
+    _flush_axe()
+    _flush_gram()
+    return statements
 
 
 def _extract_atomic_bo_statements(
     cycle: str,
     pages: list[tuple[int, str]],
+    subject: str | None = None,
 ) -> list[tuple[int, str, dict[str, str]]]:
-    """Extrait `[(page, énoncé_brut, stems_disciplinaires)]` depuis les tableaux du BO."""
+    """Extrait `[(page, énoncé_brut, stems_disciplinaires)]` depuis le BO officiel extrait."""
     statements: list[tuple[int, str, dict[str, str]]] = []
-    in_competency_table = False
-    use_second_col_sixieme = False
+    table_mode: Literal["off", "col0", "col1", "all_cols"] = "off"
+    in_phonologie = False
 
     for p_num, body in pages:
         for raw_line in body.splitlines():
             line = raw_line.strip()
             if not line.startswith("|") or not line.endswith("|"):
+                if subject == "anglais" and line:
+                    n_ln = normalize_search_text(line)
+                    if n_ln == "phonologie et prosodie":
+                        in_phonologie = True
+                    elif n_ln.startswith(("lexique en lien", "grammaire ", "classe de ")):
+                        in_phonologie = False
+                        table_mode = "off"
                 continue
             cells = [c.strip() for c in line.strip("|").split("|")]
             if not cells or all(set(c) <= {"-", " ", ":"} for c in cells):
@@ -858,7 +1090,7 @@ def _extract_atomic_bo_statements(
             second_norm = normalize_search_text(cells[1]) if len(cells) >= 2 else ""
 
             if "competences travaillees" in first_norm or "domaines du socle" in second_norm:
-                in_competency_table = False
+                table_mode = "off"
                 continue
             if (
                 "connaissances et competences" in first_norm
@@ -867,30 +1099,64 @@ def _extract_atomic_bo_statements(
                 or "reperes annuels" in first_norm
                 or "demarches et contenus" in second_norm
             ):
-                in_competency_table = True
-                use_second_col_sixieme = cycle == "cycle-3" and "fin de sixieme" in second_norm
+                table_mode = (
+                    "col1" if (cycle == "cycle-3" and "fin de sixieme" in second_norm) else "col0"
+                )
+                continue
+            if "notions abordees" in first_norm and "contenus d'enseignement" in second_norm:
+                table_mode = "col1"
+                continue
+            non_empty_norm = {normalize_search_text(c) for c in cells if c}
+            if len(non_empty_norm) >= 2 and non_empty_norm <= TECHNO_GRADE_CELLS:
+                table_mode = "all_cols"
+                continue
+            if (
+                subject == "anglais"
+                and in_phonologie
+                and len(cells) == 1
+                and first_norm in CECRL_LEVEL_CELLS
+            ):
+                table_mode = "col0"
                 continue
             if first_norm in {"programmation", "classe de 5e", "classe de 4e", "classe de 3e"}:
                 continue
             if cycle == "cycle-3" and len(cells) == 2 and cells[1] == "" and len(cells[0]) > 200:
                 # Chapeau introductif narratif sur 1 colonne en Cycle 3 (avant Attendus)
-                in_competency_table = False
+                table_mode = "off"
                 continue
 
-            if not in_competency_table:
+            if table_mode == "off":
                 continue
 
-            target_cell = cells[1] if (use_second_col_sixieme and len(cells) >= 2) else cells[0]
+            if table_mode == "all_cols":
+                seen_cells: set[str] = set()
+                for cell in cells:
+                    if len(cell) < 35 or cell in seen_cells:
+                        continue
+                    seen_cells.add(cell)
+                    for part in STATEMENT_SPLIT_RE.split(cell):
+                        for sub in TECHNO_INFINITIVE_SPLIT_RE.split(part):
+                            _append_bo_statement(statements, p_num, sub)
+                continue
+
+            target_cell = cells[1] if (table_mode == "col1" and len(cells) >= 2) else cells[0]
             if len(target_cell) < 35:
                 continue
 
             for chunk in STATEMENT_SPLIT_RE.split(target_cell):
-                clean_chunk = WHITESPACE_RE.sub(" ", chunk).strip(" -•\uf0b7;:")
-                if len(clean_chunk) < 40:
-                    continue
-                stems = extract_domain_stems(clean_chunk)
-                if len(stems) >= 5:
-                    statements.append((p_num, clean_chunk, stems))
+                if subject == "anglais" and in_phonologie:
+                    no_ipa = IPA_SLASH_RE.sub(" ", chunk)
+                    head = no_ipa.split(":", 1)[0] if ":" in no_ipa else no_ipa
+                    _append_bo_statement(
+                        statements, p_num, chunk, stem_text=head, min_chars=25, min_stems=3
+                    )
+                else:
+                    _append_bo_statement(statements, p_num, chunk)
+
+    if subject == "technologie":
+        statements.extend(_extract_technologie_knowledge_bullets(pages))
+    elif subject == "anglais":
+        statements.extend(_extract_anglais_non_table_statements(pages))
 
     return statements
 
@@ -1253,7 +1519,7 @@ def audit_curricula(
                 for md_path in primary_mds:
                     pages = _slice_pages_from_markdown(md_path.read_text(encoding="utf-8"))
                     subj_pages = _filter_subject_pages(cyc, subj, pages)
-                    statements = _extract_atomic_bo_statements(cyc, subj_pages)
+                    statements = _extract_atomic_bo_statements(cyc, subj_pages, subject=subj)
                     for p_num, raw_stmt, stmt_stems in statements:
                         bo_checked += 1
                         # Un énoncé du BO doit être couvert par un thème (>= 40 %)

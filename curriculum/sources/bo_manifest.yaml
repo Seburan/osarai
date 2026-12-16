@@ -180,3 +180,69 @@ subjects:
         doc_type: "programme"
         publication_date: 2026-03-05
         sha256: e20a05da6c68a08c4487fc63a3345c902f5249b4bf6e950765bfb9c2da0aadb9
+
+  - cycle: "cycle-4"
+    subject: "emc"
+    documents:
+      - title: "Annexe — Programme d'enseignement moral et civique du cours préparatoire à la classe terminale (BO n° 24 du 13 juin 2024)"
+        url: "https://www.education.gouv.fr/sites/default/files/document/Annexe%20%E2%80%94%20Programme%20d%E2%80%99enseignement%20moral%20et%20civique%20du%20cours%20pr%C3%A9paratoire%20%C3%A0%20la%20classe%20terminale%20des%20voies%20g%C3%A9n%C3%A9rale,%20technologique%20et%20professionnelle%20et%20des%20classes%20pr%C3%A9parant%20au%20CAP-402159.pdf"
+        doc_type: "programme"
+        publication_date: 2024-06-13
+        sha256: 0f28566133a4d9b8a3da3ee5648fd3f2c1915fe25bea4d05aa8b9894a1544761
+      - title: "EMC 5e — Livret d'accompagnement du programme d'enseignement moral et civique (Éduscol)"
+        url: "https://eduscol.education.gouv.fr/sites/default/files/document/2024livretaccompagnementemc5ev4bpdf-111105.pdf"
+        doc_type: "ressource"
+        publication_date: 2024-09-01
+        sha256: b87993ce01c78bd072aa7715a3b93c9fc966ecf62d538ff7858dd9ac7191775b
+      - title: "EMC 4e — Livret d'accompagnement du programme d'enseignement moral et civique (Éduscol)"
+        url: "https://eduscol.education.gouv.fr/sites/default/files/document/2025livretaccompagnementemc4e-117084.pdf"
+        doc_type: "ressource"
+        publication_date: 2025-06-01
+        sha256: 93780da834a99596227f84540846864421781611f865ec10c6fc30bcd538bf4e
+      - title: "EMC 3e — Livret d'accompagnement du programme d'enseignement moral et civique (Éduscol)"
+        url: "https://eduscol.education.gouv.fr/sites/default/files/document/2026livretaccompagnementemc3e-127532.pdf"
+        doc_type: "ressource"
+        publication_date: 2026-06-01
+        sha256: 7f8faad73d04c870858d1a2a33a57980eec50f31d1ee324f8216f686b6d55932
+      - title: "Vademecum — Éduquer à la citoyenneté au cycle 4 (Éduscol)"
+        url: "https://eduscol.education.gouv.fr/sites/default/files/document/vademecum-eduquer-la-citoyennete-au-cycle-4-106743.pdf"
+        doc_type: "ressource"
+        publication_date: 2026-06-01
+        sha256: f9156ca9382a5ef4d45dc9fda3f4b5b674c20ca8c6ee176ce2c28f84672577cf
+
+  - cycle: "cycle-4"
+    subject: "francais"
+    documents:
+      - title: "Annexe 1 — Programme de français pour le cycle 4 (BO n° 10 du 5 mars 2026)"
+        url: "https://www.education.gouv.fr/sites/default/files/document/Annexe%201%20%E2%80%93%20Programme%20de%20fran%C3%A7ais%20pour%20le%20cycle%204-480713.pdf"
+        doc_type: "programme"
+        publication_date: 2026-03-05
+        sha256: 19359a2d376f73f4d41ceb1098bff9ea4f69ab2abb63dc486e67ea30cd338187
+
+  - cycle: "cycle-4"
+    subject: "anglais"
+    documents:
+      - title: "Annexe 3 — Programme d'anglais pour les classes de collège (BO n° 22 du 29 mai 2025)"
+        url: "https://www.education.gouv.fr/sites/default/files/annexe-3-programme-d-anglais-pour-les-classes-de-coll-ge-440358.pdf"
+        doc_type: "programme"
+        publication_date: 2025-05-29
+        sha256: 2484ed439d3dc22aeba62f266f6de69f84d0ae563e64054e4bba2bb2c4735a6f
+      - title: "Anglais 6e, 5e, 4e, 3e — Livret d'accompagnement de programme (Éduscol, 2026)"
+        url: "https://eduscol.education.gouv.fr/sites/default/files/document/2026livretaccompagnementanglais6e5e4e3e-127310.pdf"
+        doc_type: "ressource"
+        publication_date: 2026-06-01
+        sha256: f793a9cac3bb8ec1902db4a9e015ff3fd2477ff78abd5bc57818574ba7b93ffd
+
+  - cycle: "cycle-4"
+    subject: "technologie"
+    documents:
+      - title: "Annexe — Programme de technologie du cycle 4 (BO n° 9 du 29 février 2024)"
+        url: "https://www.education.gouv.fr/sites/default/files/document/Annexe%20%E2%80%94%20Programme%20de%20technologie%20du%20cycle%204-368016.pdf"
+        doc_type: "programme"
+        publication_date: 2024-02-29
+        sha256: 60ed416d187fe449ca2639bc0efe289af61d88a32b618e05f5e5ee7dd08a4086
+      - title: "Technologie Cycle 4 — Guide d'accompagnement du programme de technologie (Éduscol, mai 2024)"
+        url: "https://eduscol.education.gouv.fr/sites/default/files/document/guide-daccompagnement-du-programme-de-technologie-mai-2024pdf-106860.pdf"
+        doc_type: "ressource"
+        publication_date: 2024-05-01
+        sha256: 3657b14b508dff6e627264c837c060e6ae175c3f05923551c106e7c2d81d18d9
