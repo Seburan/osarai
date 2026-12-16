@@ -1,0 +1,234 @@
+schema_version: 1
+cycle: "cycle-4"
+subject: "emc"
+subject_code: "emc"
+subject_label: "Enseignement moral et civique (EMC)"
+
+bo_sources:
+  - title: "Annexe — Programme d'enseignement moral et civique du cours préparatoire à la classe terminale (BO n° 24 du 13 juin 2024)"
+    producer: "Ministère de l'Éducation nationale"
+    publication_date: 2024-06-13
+    url: "https://www.education.gouv.fr/sites/default/files/document/Annexe%20%E2%80%94%20Programme%20d%E2%80%99enseignement%20moral%20et%20civique%20du%20cours%20pr%C3%A9paratoire%20%C3%A0%20la%20classe%20terminale%20des%20voies%20g%C3%A9n%C3%A9rale,%20technologique%20et%20professionnelle%20et%20des%20classes%20pr%C3%A9parant%20au%20CAP-402159.pdf"
+    license_spdx: "Etalab-2.0"
+    license_url: "https://www.etalab.gouv.fr/licence-ouverte-open-licence/"
+    sha256: "0f28566133a4d9b8a3da3ee5648fd3f2c1915fe25bea4d05aa8b9894a1544761"
+  - title: "EMC 5e — Livret d'accompagnement du programme d'enseignement moral et civique (Éduscol)"
+    producer: "Ministère de l'Éducation nationale (Éduscol)"
+    publication_date: 2024-09-01
+    url: "https://eduscol.education.gouv.fr/sites/default/files/document/2024livretaccompagnementemc5ev4bpdf-111105.pdf"
+    license_spdx: "Etalab-2.0"
+    license_url: "https://www.etalab.gouv.fr/licence-ouverte-open-licence/"
+    sha256: "b87993ce01c78bd072aa7715a3b93c9fc966ecf62d538ff7858dd9ac7191775b"
+  - title: "EMC 4e — Livret d'accompagnement du programme d'enseignement moral et civique (Éduscol)"
+    producer: "Ministère de l'Éducation nationale (Éduscol)"
+    publication_date: 2025-06-01
+    url: "https://eduscol.education.gouv.fr/sites/default/files/document/2025livretaccompagnementemc4e-117084.pdf"
+    license_spdx: "Etalab-2.0"
+    license_url: "https://www.etalab.gouv.fr/licence-ouverte-open-licence/"
+    sha256: "93780da834a99596227f84540846864421781611f865ec10c6fc30bcd538bf4e"
+  - title: "EMC 3e — Livret d'accompagnement du programme d'enseignement moral et civique (Éduscol)"
+    producer: "Ministère de l'Éducation nationale (Éduscol)"
+    publication_date: 2026-06-01
+    url: "https://eduscol.education.gouv.fr/sites/default/files/document/2026livretaccompagnementemc3e-127532.pdf"
+    license_spdx: "Etalab-2.0"
+    license_url: "https://www.etalab.gouv.fr/licence-ouverte-open-licence/"
+    sha256: "7f8faad73d04c870858d1a2a33a57980eec50f31d1ee324f8216f686b6d55932"
+  - title: "Vademecum — Éduquer à la citoyenneté au cycle 4 (Éduscol)"
+    producer: "Ministère de l'Éducation nationale (Éduscol)"
+    publication_date: 2026-06-01
+    url: "https://eduscol.education.gouv.fr/sites/default/files/document/vademecum-eduquer-la-citoyennete-au-cycle-4-106743.pdf"
+    license_spdx: "Etalab-2.0"
+    license_url: "https://www.etalab.gouv.fr/licence-ouverte-open-licence/"
+    sha256: "f9156ca9382a5ef4d45dc9fda3f4b5b674c20ca8c6ee176ce2c28f84672577cf"
+
+themes:
+  # ===========================================================================
+  # CLASSE DE CINQUIÈME — Égalité, fraternité et solidarité (4 thèmes)
+  # ===========================================================================
+
+  - theme_slug: "egalite-femmes-hommes-et-parite"
+    title: "Égalité femmes-hommes : conquêtes juridiques, parité et lutte contre le sexisme"
+    macro_theme_bo: "Cinquième : Égalité, fraternité et solidarité"
+    reperes_levels: ["5eme"]
+    attendus_bo:
+      - "Expliquer que l'égalité entre les femmes et les hommes est un principe fondamental de la République française garanti par la Constitution (3e alinéa du Préambule de la Constitution de 1946 : « La loi garantit à la femme, dans tous les domaines, des droits égaux à ceux de l'homme », article 6 de la DDHC) et un objectif de développement durable (ODD 5), en distinguant égalité en droits, équité et parité."
+      - "Connaître les grandes conquêtes juridiques et législatives de l'égalité femmes-hommes en France : droit de vote et d'éligibilité des femmes (1944), droit d'exercer une profession et d'ouvrir un compte sans autorisation maritale (1965), égalité salariale (1972) et loi Roudy (1983), loi Veil sur l'IVG (1975), autorité parentale conjointe (1987), révision constitutionnelle de 1999 et loi sur la parité en politique (2000) ainsi que les limites persistantes de son application."
+      - "Identifier la persistance d'inégalités dans la vie professionnelle et quotidienne (écarts de salaires, partage des tâches, sous-représentation dans certains métiers et postes à responsabilité) ainsi que le rôle des stéréotypes de genre dans les choix d'orientation scolaire et professionnelle (Parcours Avenir)."
+      - "Comprendre que les violences sexistes et sexuelles (y compris au collège et en ligne, en lien avec l'ÉVARS) contreviennent à l'égalité et à la dignité humaine, et expliquer l'action complémentaire des pouvoirs publics, de l'École (label Égalité filles-garçons) et de la société civile (associations) pour faire progresser l'égalité réelle."
+    scope_exclusions:
+      - "Approche initiale de l'égalité dans la dignité en CM1 (Cycle 3) et histoire chronologique détaillée de la condition féminine au XIXe siècle ou de 1950 à 1980 (traitées en Histoire 4ème et 3ème)."
+      - "Étude constitutionnelle du parcours législatif de la loi Veil ou de la constitutionnalisation de l'IVG en 2024 (traitées dans `constitution-separation-des-pouvoirs-et-laicite` et `elections-citoyennete-active-et-engagement-collectif`)."
+      - "Analyse approfondie des atteintes à la cohésion sociale par les violences sexistes et sexuelles et débats sociétaux sur la parité au travail (programmes de Seconde et Première au Lycée)."
+    related_themes: ["discriminations-exclusion-inclusion-et-harcelement", "constitution-separation-des-pouvoirs-et-laicite", "elections-citoyennete-active-et-engagement-collectif"]
+
+  - theme_slug: "discriminations-exclusion-inclusion-et-harcelement"
+    title: "Discriminations, mécanismes d'exclusion, inclusion et lutte contre le harcèlement"
+    macro_theme_bo: "Cinquième : Égalité, fraternité et solidarité"
+    reperes_levels: ["5eme"]
+    attendus_bo:
+      - "Définir juridiquement la discrimination comme un délit qui contrevient au principe d'égalité (articles 225-1 et 225-2 du Code pénal, loi du 27 mai 2008 distinguant discrimination directe et indirecte, Code du travail L1132-1) réunissant trois conditions cumulatives (traitement défavorable, domaine prévu par la loi et l'un des critères prohibés : origine, sexe, orientation sexuelle, identité de genre, nationalité, religion, apparence physique, handicap, grossesse, santé, activité syndicale…), distinguer la discrimination au sens juridique des agissements à caractère discriminatoire (injures, harcèlements, violences), et connaître les recours dont le Défenseur des droits."
+      - "Expliquer le principe d'inclusion scolaire et sociale, notamment pour les personnes en situation de handicap (article 23 de la CIDE, loi handicap du 11 février 2005, loi de refondation de l'École du 8 juillet 2013), comme mécanisme compensant et réduisant les inégalités."
+      - "Analyser les mécanismes psychologiques et sociaux d'exclusion à la racine des agissements discriminatoires (stéréotypes, préjugés réduisant un individu à un groupe stigmatisé, essentialisation) et expliquer que le racisme, l'antisémitisme, l'antitsiganisme, la xénophobie et la haine anti-LGBT (en lien avec l'ÉVARS pour les discriminations liées au sexe, à l'orientation sexuelle et à l'identité de genre) sont des délits punis par la loi."
+      - "Comprendre que les agissements discriminatoires alimentent le harcèlement scolaire (reconnu comme un délit depuis 2022) et le cyberharcèlement / les discours de haine en ligne (EMI, loi du 24 juin 2020 et Observatoire de la haine en ligne rattaché à l'ARCOM, règlement européen Digital Services Act — DSA), et connaître les dispositifs de prévention et de signalement (programme pHARe, 3018, plateforme Pharos, concours « Non au harcèlement »)."
+    scope_exclusions:
+      - "Découverte élémentaire des stéréotypes et du respect numérique en CM1–CM2 ainsi que le droit à la vie privée et la majorité numérique en 6ème (Cycle 3)."
+      - "Histoire des génocides, de l'esclavage ou des régimes totalitaires (Histoire 4ème et 3ème) ; encadrement légal général de la liberté d'expression et de l'ordre public (traité dans `libertes-fondamentales-ordre-public-et-limites-de-la-loi`)."
+      - "Analyse juridique approfondie de la régulation des plateformes numériques, du traitement médiatique des minorités et des procédures pénales spécialisées (programmes de Seconde et Première au Lycée)."
+    related_themes: ["egalite-femmes-hommes-et-parite", "libertes-fondamentales-ordre-public-et-limites-de-la-loi", "opinion-publique-medias-desinformation-et-lanceurs-d-alerte"]
+
+  - theme_slug: "fraternite-solidarite-impot-et-echelles-d-action"
+    title: "Fraternité, solidarité nationale, impôt et échelles de la solidarité"
+    macro_theme_bo: "Cinquième : Égalité, fraternité et solidarité"
+    reperes_levels: ["5eme"]
+    attendus_bo:
+      - "Expliquer le principe de solidarité et le projet social de la République (article 1er de la Constitution : République sociale), reliés à l'idéal de fraternité qui suppose de considérer autrui comme son égal et de lui venir en aide, en distinguant solidarité juridique et civique, assistance, bienfaisance et charité."
+      - "Décrire la complémentarité des acteurs publics et privés de la solidarité pour réduire les inégalités et protéger les citoyennes et citoyens : État (notamment Éducation nationale et services publics), collectivités territoriales (communes, départements, régions) et société civile (associations d'intérêt général et reconnues d'utilité publique, exonération fiscale des dons)."
+      - "Expliquer que l'impôt traduit la participation collective et obligatoire des citoyennes et des citoyens à la solidarité nationale et au financement des services publics, en distinguant impôts directs (impôt sur le revenu, impôts locaux) et impôts indirects (TVA) en lien avec l'éducation financière (Éducfi)."
+      - "Caractériser la solidarité à l'échelle de l'Union européenne (fonds de cohésion, entraide entre États membres) et à l'échelle mondiale : aide au développement et au développement durable, action des institutions internationales et des ONG, et mise en œuvre de l'Accord de Paris sur le climat (soutien des pays développés aux pays en développement pour l'atténuation et l'adaptation au changement climatique)."
+    scope_exclusions:
+      - "Découverte initiale du rôle du maire et de l'intérêt général à l'école primaire et en 6ème (Cycles 2 et 3)."
+      - "Étude géographique de la répartition richesse/pauvreté dans le monde ou de l'aménagement du territoire français (Géographie 5ème et 3ème) ; fonctionnement institutionnel détaillé de l'Union européenne (traité dans `institutions-europeennes-et-citoyennete-europeenne`)."
+      - "Mécanismes macroéconomiques de redistribution, courbe de Lorenz, fiscalité comparée et politiques sociales approfondies (SES et EMC Première au Lycée)."
+    related_themes: ["risques-sociaux-sante-publique-et-risques-environnementaux", "institutions-europeennes-et-citoyennete-europeenne", "elections-citoyennete-active-et-engagement-collectif"]
+
+  - theme_slug: "risques-sociaux-sante-publique-et-risques-environnementaux"
+    title: "Protection face aux risques sociaux, santé publique et risques environnementaux"
+    macro_theme_bo: "Cinquième : Égalité, fraternité et solidarité"
+    reperes_levels: ["5eme"]
+    attendus_bo:
+      - "Identifier les principaux risques sociaux auxquels les individus ne peuvent faire face seuls (maladie, accident, invalidité, grossesse non désirée, perte d'emploi, perte d'autonomie liée à l'âge) et expliquer le rôle protecteur de la Sécurité sociale et du système public de santé, garanti notamment pour les enfants par les articles 24 à 26 de la CIDE."
+      - "Expliquer l'articulation entre solidarité nationale, politiques de prévention en santé publique (ODD 3 « Bonne santé et bien-être », campagnes de vaccination contre la grippe ou les papillomavirus HPV en 5ème, Programme national nutrition santé — PNNS, lutte contre les déserts médicaux, soutien au grand âge et aux liens intergénérationnels) et responsabilité individuelle (gestes de prévention, don de sang)."
+      - "Caractériser les risques environnementaux (pollutions visibles ou lentes et invisibles telles que les perturbateurs endocriniens et la dégradation de la qualité des eaux, incendies, catastrophes naturelles liées ou non au changement climatique) et montrer qu'ils exigent une mobilisation solidaire coordonnée à toutes les échelles."
+      - "Décrire le rôle de la sécurité civile (loi du 13 août 2004 de modernisation de la sécurité civile : prévention, mise en sécurité, aide aux victimes, reconstruction et principe « la sécurité civile, affaire de tous »), l'intervention coordonnée des services de l'État, des collectivités et des forces de sécurité intérieure (sécurité civile, police, gendarmerie) face aux catastrophes, ainsi que l'engagement citoyen des secours et des cadets de la sécurité civile."
+    scope_exclusions:
+      - "Écogestes quotidiens et découverte élémentaire des risques en Cycle 3 ; étude géographique des risques majeurs et du changement global (Géographie 5ème) ; mécanismes biologiques de l'immunité et des vaccins (SVT Cycle 4)."
+      - "Missions générales de maintien de l'ordre des forces de sécurité intérieure, droit à la sûreté et police de l'environnement / OFB (traitées en 4ème dans `surete-securite-interieure-et-police-de-l-environnement`)."
+      - "Financement comptable détaillé des branches de la Sécurité sociale, responsabilité sociétale des entreprises (RSE) et négociations climatiques internationales approfondies (Seconde et Première au Lycée)."
+    related_themes: ["fraternite-solidarite-impot-et-echelles-d-action", "surete-securite-interieure-et-police-de-l-environnement"]
+
+  # ===========================================================================
+  # CLASSE DE QUATRIÈME — Défendre les droits et les libertés (4 thèmes)
+  # ===========================================================================
+
+  - theme_slug: "libertes-fondamentales-ordre-public-et-limites-de-la-loi"
+    title: "Libertés fondamentales, ordre public et encadrement par la loi"
+    macro_theme_bo: "Quatrième : Défendre les droits et les libertés"
+    reperes_levels: ["4eme"]
+    attendus_bo:
+      - "Distinguer les libertés individuelles (liberté d'aller et venir / circulation, liberté du mariage, liberté d'opinion, liberté de conscience, liberté d'expression y compris en ligne) et les libertés collectives (droit de réunion, liberté d'association, droit de manifestation, droit syndical, liberté de la presse), qui constituent des libertés fondamentales et des droits inconditionnels attachés à la dignité humaine."
+      - "Mobiliser les textes fondateurs garantissant ces droits et libertés : Déclaration des droits de l'homme et du citoyen de 1789 (préambule, articles 2, 4, 10 et 11), Déclaration universelle des droits de l'homme de 1948 (préambule, articles 1 et 2) et Convention internationale des droits de l'enfant (CIDE : article 3 intérêt supérieur de l'enfant, article 13 liberté d'expression, article 15 association et réunion, article 17 accès à l'information)."
+      - "Expliquer pourquoi les libertés sont encadrées et limitées par la loi (principe selon lequel la liberté reste la règle et la limitation l'exception, soumise au principe de proportionnalité contrôlé par le juge administratif : mesure nécessaire, adaptée et proportionnée) : d'abord par le respect des libertés d'autrui (article 4 de la DDHC), puis par la préservation de l'ordre public (sécurité, tranquillité, salubrité publiques et respect de la dignité de la personne humaine, illustré par le rôle de la police administrative)."
+      - "Analyser les fondements juridiques, enjeux, menaces et limites légales de la liberté d'expression et de la liberté de la presse (loi du 29 juillet 1881 ; en ligne et hors ligne : diffamation, injure, incitation à la haine, atteinte à la vie privée et au droit à l'image — art. 226-1 du Code pénal — EMI), en lien avec l'ÉVARS (protection des personnes et des mineurs contre le harcèlement, le cyberharcèlement et les atteintes à la dignité telles que la prostitution), et expliquer comment la loi protège la liberté de conscience sans définir les « sectes » tout en réprimant les dérives sectaires (déstabilisation mentale, loi About-Picard du 12 juin 2001 renforcée le 10 mai 2024, rôle de la Miviludes)."
+    scope_exclusions:
+      - "Découverte initiale des libertés en CM2 ainsi que la laïcité scolaire et le droit à la vie privée en 6ème (Cycle 3)."
+      - "Genèse historique de la DDHC en 1789 et des libertés au XIXe siècle (Histoire 4ème) ; laïcité constitutionnelle de l'État (traitée dans `constitution-separation-des-pouvoirs-et-laicite`)."
+      - "Déontologie approfondie du journalisme, pluralisme audiovisuel régulé par l'ARCOM et histoire des nouveaux droits sociétaux depuis les années 1960 (programme de Seconde au Lycée)."
+    related_themes: ["discriminations-exclusion-inclusion-et-harcelement", "etat-de-droit-hierarchie-des-normes-et-justice", "surete-securite-interieure-et-police-de-l-environnement", "constitution-separation-des-pouvoirs-et-laicite"]
+
+  - theme_slug: "etat-de-droit-hierarchie-des-normes-et-justice"
+    title: "État de droit, hiérarchie des normes et organisation de la justice"
+    macro_theme_bo: "Quatrième : Défendre les droits et les libertés"
+    reperes_levels: ["4eme"]
+    attendus_bo:
+      - "Définir l'État de droit (système dans lequel la puissance publique et l'action de l'État sont elles-mêmes soumises au droit et au contrôle de la justice) et expliquer la hiérarchie des normes garantissant les libertés fondamentales dans le bloc de constitutionnalité reconnu par le Conseil constitutionnel."
+      - "Expliquer les grands principes qui garantissent un traitement équitable des justiciables et font de l'indépendance de la justice une condition de l'État de droit : gratuité, publicité des audiences, présomption d'innocence, respect du contradictoire, droit à un procès équitable, double degré de juridiction, contrôle des lieux de privation de liberté (Conseil constitutionnel, Défenseur des droits) et culture juridique (Passeport Éducdroit)."
+      - "Décrire l'organisation juridictionnelle française : dualité entre ordre judiciaire (juridictions civiles et pénales distinguant contraventions au tribunal de police, délits au tribunal correctionnel et crimes en cour d'assises avec jurys populaires, et Cour de cassation au sommet) et ordre administratif (tribunaux administratifs, cours administratives d'appel et Conseil d'État), rôle des trois niveaux (première instance, appel et cassation qui contrôle l'application du droit sans rejuger les faits) et spécificité de la justice des mineurs (droit à la protection et primauté éducative)."
+      - "Expliquer que les droits et libertés fondamentaux sont aussi garantis à l'échelle internationale par les traités et conventions ratifiés par la France, et contrôlés par des juridictions supranationales, en particulier la Cour européenne des droits de l'homme (CEDH)."
+    scope_exclusions:
+      - "Compréhension élémentaire de la règle et de la sanction dans la vie scolaire (Cycles 2 et 3)."
+      - "Étude détaillée de la Constitution de 1958, de la QPC et des institutions de l'Union européenne / CJUE (traitées dans `constitution-separation-des-pouvoirs-et-laicite` et `institutions-europeennes-et-citoyennete-europeenne`)."
+      - "Genèse philosophique et historique de l'État de droit (sécularisation), question pénitentiaire approfondie, droits civiques des détenus et théories du sens de la peine (programme de Seconde au Lycée)."
+    related_themes: ["libertes-fondamentales-ordre-public-et-limites-de-la-loi", "constitution-separation-des-pouvoirs-et-laicite", "institutions-europeennes-et-citoyennete-europeenne"]
+
+  - theme_slug: "surete-securite-interieure-et-police-de-l-environnement"
+    title: "Sûreté, forces de sécurité intérieure et police de l'environnement"
+    macro_theme_bo: "Quatrième : Défendre les droits et les libertés"
+    reperes_levels: ["4eme"]
+    attendus_bo:
+      - "Expliquer le droit fondamental à la « sûreté » affirmé à l'article 2 de la DDHC de 1789 dans sa double signification : protection des droits du citoyen contre l'arbitraire et garantie de sa sécurité physique et matérielle dans le cadre de l'État de droit."
+      - "Identifier les principales forces de sécurité intérieure (police nationale, gendarmerie nationale, sapeurs-pompiers et sécurité civile, douanes) et décrire leurs missions complémentaires pour maintenir l'ordre public et protéger les populations face aux menaces et aux crises (plan Vigipirate, gestion de crises sanitaires comme celle du Covid, lutte contre les incendies de forêt et sécurisation des habitations)."
+      - "Expliquer le rôle de la police de l'environnement qui assure la protection du droit constitutionnel de chacun à vivre dans un environnement équilibré et respectueux de la santé (article 1er de la Charte de l'environnement de 2004 — EDD), en présentant l'action des inspecteurs de l'environnement (pouvoirs de police administrative et judiciaire) et des acteurs publics comme l'Office français de la biodiversité (OFB), l'ONF ou les gardes des parcs nationaux."
+    scope_exclusions:
+      - "Solidarité nationale face aux catastrophes naturelles et loi de modernisation de la sécurité civile de 2004 centrée sur l'aide aux victimes et la reconstruction (traitées dans `risques-sociaux-sante-publique-et-risques-environnementaux`)."
+      - "Missions militaires extérieures des forces armées, souveraineté nationale et guerre informationnelle (traitées dans `defense-nationale-souverainete-et-guerre-informationnelle`)."
+      - "Droit pénal de l'environnement spécialisé, contentieux administratif technique et gouvernance écologique mondiale approfondie (Seconde et Terminale au Lycée)."
+    related_themes: ["risques-sociaux-sante-publique-et-risques-environnementaux", "libertes-fondamentales-ordre-public-et-limites-de-la-loi", "defense-nationale-souverainete-et-guerre-informationnelle"]
+
+  - theme_slug: "defense-nationale-souverainete-et-guerre-informationnelle"
+    title: "Défense nationale, souveraineté, cyberdéfense et guerre informationnelle"
+    macro_theme_bo: "Quatrième : Défendre les droits et les libertés"
+    reperes_levels: ["4eme"]
+    attendus_bo:
+      - "Définir la souveraineté nationale (souveraineté interne et indépendance externe, principe de non-ingérence inscrit dans la Charte de l'ONU) et expliquer l'ancrage démocratique et les missions des forces armées (placées sous l'autorité du président de la République, chef des armées) : défendre le territoire et la souveraineté nationale menacée, et servir la Nation dans le cadre de ses engagements par traités (UE, OTAN) ou d'opérations internationales sous mandat de l'ONU."
+      - "Caractériser les nouveaux enjeux hybrides de la défense nationale : cyberdéfense (protection des réseaux, infrastructures critiques et données face aux cyberattaques) et guerre informationnelle visant à déstabiliser les démocraties."
+      - "Expliquer les mécanismes et les enjeux des tentatives d'ingérences numériques étrangères (campagnes de manipulation de l'information), le rôle de l'agence nationale VIGINUM (rattachée au SGDSN, agissant dans le cadre de l'État de droit sur sources ouvertes et sans pouvoir répressif) pour les détecter et les caractériser, et l'importance de la résilience cognitive des citoyens (EMI)."
+      - "Situer les dispositifs scolaires et civiques d'éducation à la défense et de résilience (exercices de sécurité au collège, classes de défense et de sécurité globale — CDSG, rencontres avec les acteurs de la défense et de la sécurité)."
+    scope_exclusions:
+      - "Missions quotidiennes des forces de sécurité intérieure et police de l'environnement (traitées dans `surete-securite-interieure-et-police-de-l-environnement`) ; engagement civique et SNU (traités dans `elections-citoyennete-active-et-engagement-collectif`)."
+      - "Géopolitique événementielle de la Guerre froide et des conflits depuis 1989 (Histoire 3ème) ; lecture critique des sondages et complotisme interne (traités dans `opinion-publique-medias-desinformation-et-lanceurs-d-alerte`)."
+      - "Stratégie militaire approfondie, doctrine nucléaire détaillée et géopolitique des puissances (HGGSP et EMC Lycée)."
+    related_themes: ["surete-securite-interieure-et-police-de-l-environnement", "opinion-publique-medias-desinformation-et-lanceurs-d-alerte", "elections-citoyennete-active-et-engagement-collectif"]
+
+  # ===========================================================================
+  # CLASSE DE TROISIÈME — Faire vivre la démocratie (4 thèmes)
+  # ===========================================================================
+
+  - theme_slug: "constitution-separation-des-pouvoirs-et-laicite"
+    title: "La Constitution de la Ve République : séparation des pouvoirs, loi et laïcité de l'État"
+    macro_theme_bo: "Troisième : Faire vivre la démocratie"
+    reperes_levels: ["3eme"]
+    attendus_bo:
+      - "Expliquer que la Constitution est la norme juridique fondamentale de la République (sommet de la pyramide des normes), connaître les principes fondateurs de l'article 1er (République indivisible, laïque, démocratique et sociale) et de la souveraineté nationale (article 3, exercée par les représentants et par le référendum), ainsi que la composition du bloc de constitutionnalité (Constitution du 4 octobre 1958, DDHC de 1789, Préambule de 1946 et Charte de l'environnement de 2004 — EDD)."
+      - "Décrire la séparation et l'équilibre des pouvoirs (article 16 de la DDHC : exécutif, législatif, judiciaire), le parcours d'élaboration et de vote d'une loi (projet de loi du Gouvernement ou proposition de loi parlementaire, amendements, navette parlementaire entre Assemblée nationale et Sénat, promulgation par le président de la République), le contrôle du Gouvernement par le Parlement (questions, commissions d'enquête parlementaires, motion de censure) ainsi que le rôle du Conseil constitutionnel et de la question prioritaire de constitutionnalité (QPC)."
+      - "Montrer le caractère évolutif de la Constitution depuis 1958 à travers ses grandes évolutions et révisions : élection du président de la République au suffrage universel direct (révision de 1962), reconnaissance du bloc de constitutionnalité par le Conseil constitutionnel (décision jurisprudentielle de 1971) et élargissement de sa saisine à 60 députés ou 60 sénateurs (révision de 1974), parité (1999), quinquennat (2000), décentralisation (2003), intégration de la Charte de l'environnement de 2004 au bloc de constitutionnalité (révision du 1er mars 2005), réforme institutionnelle créant la QPC (2008) et constitutionnalisation de la liberté garantie de recourir à l'IVG (8 mars 2024)."
+      - "Définir la laïcité de l'État comme principe constitutionnel garantissant l'indépendance de l'autorité politique vis-à-vis des autorités religieuses (aucune référence religieuse dans le lien entre l'autorité politique et la Nation), tout en expliquant que les autorités religieuses peuvent participer au débat public dans les limites fixées par la loi (articles 35-1 et 36-3 de la loi du 9 décembre 1905)."
+    scope_exclusions:
+      - "Découverte de la laïcité scolaire et de la Charte de la laïcité à l'école en CM2 et 6ème (Cycle 3) ; organisation détaillée des tribunaux (traitée dans `etat-de-droit-hierarchie-des-normes-et-justice`)."
+      - "Histoire politique chronologique de la Ve République, de la décolonisation et des alternances (Histoire 3ème)."
+      - "Régime juridique de la laïcité en entreprise privée face aux services publics (Seconde) et crises constitutionnelles ou démocraties comparées approfondies (Terminale au Lycée)."
+    related_themes: ["egalite-femmes-hommes-et-parite", "libertes-fondamentales-ordre-public-et-limites-de-la-loi", "etat-de-droit-hierarchie-des-normes-et-justice", "institutions-europeennes-et-citoyennete-europeenne", "elections-citoyennete-active-et-engagement-collectif"]
+
+  - theme_slug: "institutions-europeennes-et-citoyennete-europeenne"
+    title: "Institutions européennes, droit communautaire et citoyenneté européenne"
+    macro_theme_bo: "Troisième : Faire vivre la démocratie"
+    reperes_levels: ["3eme"]
+    attendus_bo:
+      - "Situer l'inscription de la démocratie française dans deux ensembles européens distincts : le Conseil de l'Europe (46 États membres, Convention européenne des droits de l'homme et Cour européenne des droits de l'homme — CEDH) et l'Union européenne (27 États membres)."
+      - "Expliquer l'articulation entre souveraineté des États membres et logique supranationale au sein des institutions de l'Union européenne : rôle et processus décisionnel partagé entre Commission européenne, Parlement européen, Conseil de l'Union européenne et Conseil européen."
+      - "Caractériser le droit communautaire et son caractère obligatoire pour les États membres : traités, règlements, directives et décisions de la Cour de justice de l'Union européenne (CJUE)."
+      - "Définir la citoyenneté européenne (qui complète sans la remplacer la citoyenneté nationale), identifier les droits garantis par les traités et la Charte des droits fondamentaux de l'Union européenne (libre circulation, droit de vote et d'éligibilité aux élections municipales et européennes, pétition, initiative citoyenne européenne — ICE, protection consulaire) ainsi que les voies de recours devant la CJUE et la CEDH."
+    scope_exclusions:
+      - "Étapes historiques de la construction européenne depuis 1945 et géographie économique ou territoriale de l'Union européenne (Histoire et Géographie 3ème)."
+      - "Organisation juridictionnelle interne française (traitée dans `etat-de-droit-hierarchie-des-normes-et-justice`) et solidarité européenne budgétaire étudiée en 5ème (traitée dans `fraternite-solidarite-impot-et-echelles-d-action`)."
+      - "Contentieux constitutionnel avancé sur la primauté entre ordre interne et ordre communautaire et délibération européenne approfondie (Seconde et Terminale au Lycée)."
+    related_themes: ["fraternite-solidarite-impot-et-echelles-d-action", "etat-de-droit-hierarchie-des-normes-et-justice", "constitution-separation-des-pouvoirs-et-laicite", "elections-citoyennete-active-et-engagement-collectif"]
+
+  - theme_slug: "opinion-publique-medias-desinformation-et-lanceurs-d-alerte"
+    title: "Opinion publique, médias, désinformation et lanceurs d'alerte"
+    macro_theme_bo: "Troisième : Faire vivre la démocratie"
+    reperes_levels: ["3eme"]
+    attendus_bo:
+      - "Expliquer que la démocratie est un régime délibératif dans lequel l'opinion publique joue un rôle capital, s'exprime notamment à travers les médias traditionnels et les médias sociaux, et se mesure par des sondages d'opinion dont il faut exercer une lecture critique (échantillonnage par méthode des quotas ou méthode aléatoire, marge d'erreur, identification du commanditaire, formulation des questions, caractère non prédictif et encadrement par la loi du 19 juillet 1977 et la Commission des sondages)."
+      - "Analyser l'enjeu essentiel de la qualité de l'information à l'ère du numérique et des intelligences artificielles (EMI) : établissement rigoureux des faits, croisement des sources, culture statistique et distinction fondamentale entre croyance, opinion subjective et savoir rationnel ou scientifique (sans tomber dans le relativisme ni la méfiance généralisée)."
+      - "Identifier les mécanismes de la désinformation, de la déstabilisation démocratique (loi du 22 décembre 2018 relative à la lutte contre la manipulation de l'information) et du complotisme (en soulignant ses liens fréquents avec le racisme et l'antisémitisme)."
+      - "Expliquer le rôle des médias sociaux comme espaces de débats et de mobilisations citoyennes (par exemple #MeToo ou des révélations d'affaires financières) ainsi que le rôle et la protection juridique des lanceurs d'alerte agissant de bonne foi et de façon désintéressée dans l'intérêt général (exemples d'Irène Frachon sur le Mediator ou de Chelsea Manning ; loi Sapin II de 2016 et loi du 21 mars 2022)."
+    scope_exclusions:
+      - "Initiation élémentaire à la désinformation en CM2 et usages numériques ou traces personnelles en 6ème (Cycle 3) ; ingérences numériques étatiques étrangères et VIGINUM (traitées dans `defense-nationale-souverainete-et-guerre-informationnelle`)."
+      - "Calculs statistiques avancés d'intervalles de confiance et d'échantillonnage probabiliste (Mathématiques au Lycée)."
+      - "Régulation économique détaillée des groupes de presse, déontologie journalistique approfondie et réception des savoirs scientifiques dans le débat climatique (Seconde et Terminale au Lycée)."
+    related_themes: ["discriminations-exclusion-inclusion-et-harcelement", "defense-nationale-souverainete-et-guerre-informationnelle", "elections-citoyennete-active-et-engagement-collectif"]
+
+  - theme_slug: "elections-citoyennete-active-et-engagement-collectif"
+    title: "Élections, référendum, citoyenneté active et formes d'engagement collectif"
+    macro_theme_bo: "Troisième : Faire vivre la démocratie"
+    reperes_levels: ["3eme"]
+    attendus_bo:
+      - "Expliquer que les campagnes électorales et les campagnes référendaires (le référendum étant une consultation directe des citoyens sur un texte) sont des occasions décisives de débat démocratique encadrées par la loi (Code électoral, rôle constitutionnel des partis politiques à l'article 4, pluralisme et équité audiovisuelle veillés par l'ARCOM, règles numériques, interdiction des sondages la veille et le jour du scrutin, lutte contre la manipulation de l'information) et que le vote, bien que non obligatoire en France, constitue un acte fondamental d'engagement citoyen face au défi de l'abstention."
+      - "Connaître le panorama, les temporalités et les modalités des différentes élections en France (présidentielles, législatives, sénatoriales, régionales, départementales, municipales et européennes : suffrage universel direct ou indirect, scrutin majoritaire ou proportionnel, conditions pour être électeur) ainsi que le caractère public des délibérations (notamment des conseils municipaux)."
+      - "Identifier la diversité des formes d'engagement collectif et de citoyenneté active : engagement politique et exercice d'un mandat, engagement syndical, associatif ou humanitaire (par exemple pour la cause animale ou la solidarité), démocratie scolaire (Conseil de la vie collégienne — CVC), ainsi que l'engagement au service des institutions (armée, police, justice, éducation) et les dispositifs jeunesse (Service national universel — SNU, service civique)."
+      - "Expliquer le rôle de la liberté de manifester pour exprimer des opinions et peser sur les décisions publiques, et savoir retracer de manière synthétique le parcours complet d'une grande loi depuis la mobilisation citoyenne jusqu'au vote et au contrôle de l'action publique (par exemple la loi Veil de 1975 ou la loi sur le mariage pour tous de 2013, en lien avec l'ÉVARS)."
+    scope_exclusions:
+      - "Découverte du rôle de délégué de classe et de la représentation en CM1–6ème (Cycle 3) ; histoire chronologique de la conquête du suffrage universel au XIXe siècle et du droit de vote des femmes en 1944 (Histoire 4ème et 3ème)."
+      - "Règles constitutionnelles de la séparation des pouvoirs et révisions de la Constitution de 1958 (traitées dans `constitution-separation-des-pouvoirs-et-laicite`)."
+      - "Sociologie électorale approfondie (déterminants sociologiques du vote, volatilité électorale, calculs mathématiques avancés de répartition proportionnelle et typologie comparée des systèmes électoraux étrangers) et engagement politique au lycée (SES et EMC Première et Terminale)."
+    related_themes: ["egalite-femmes-hommes-et-parite", "fraternite-solidarite-impot-et-echelles-d-action", "defense-nationale-souverainete-et-guerre-informationnelle", "constitution-separation-des-pouvoirs-et-laicite", "institutions-europeennes-et-citoyennete-europeenne", "opinion-publique-medias-desinformation-et-lanceurs-d-alerte"]

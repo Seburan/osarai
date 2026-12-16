@@ -1,0 +1,388 @@
+schema_version: 1
+cycle: "cycle-4"
+subject: "anglais"
+subject_code: "en"
+subject_label: "Anglais"
+
+bo_sources:
+  - title: "Annexe 3 — Programme d'anglais pour les classes de collège (BO n° 22 du 29 mai 2025)"
+    producer: "Ministère de l'Éducation nationale"
+    publication_date: 2025-05-29
+    url: "https://www.education.gouv.fr/sites/default/files/annexe-3-programme-d-anglais-pour-les-classes-de-coll-ge-440358.pdf"
+    license_spdx: "Etalab-2.0"
+    license_url: "https://www.etalab.gouv.fr/licence-ouverte-open-licence/"
+    sha256: "2484ed439d3dc22aeba62f266f6de69f84d0ae563e64054e4bba2bb2c4735a6f"
+  - title: "Anglais 6e, 5e, 4e, 3e — Livret d'accompagnement de programme (Éduscol, 2026)"
+    producer: "Ministère de l'Éducation nationale (Éduscol)"
+    publication_date: 2026-06-01
+    url: "https://eduscol.education.gouv.fr/sites/default/files/document/2026livretaccompagnementanglais6e5e4e3e-127310.pdf"
+    license_spdx: "Etalab-2.0"
+    license_url: "https://www.etalab.gouv.fr/licence-ouverte-open-licence/"
+    sha256: "f793a9cac3bb8ec1902db4a9e015ff3fd2477ff78abd5bc57818574ba7b93ffd"
+
+themes:
+  # ===========================================================================
+  # MACRO-THÈME 1 : Outils linguistiques — verbes, temps et modalité (6 thèmes)
+  # ===========================================================================
+
+  - theme_slug: "presents-imperatif-et-questions"
+    title: "Présent simple, présent en be + V-ing, impératif et questions"
+    macro_theme_bo: "Outils linguistiques : verbes, temps et modalité"
+    reperes_levels: ["5eme", "4eme", "3eme"]
+    attendus_bo:
+      - "Maîtriser la formation et les emplois du présent simple (formes affirmative, négative avec do/does + not et interrogative, marque -s à la 3ème personne du singulier, adverbes de fréquence) pour exprimer vérités générales, habitudes, goûts et faits permanents (A1+ à B1)."
+      - "Maîtriser le présent en be + V-ing pour décrire une action en cours de déroulement (commentaire d'image, situation immédiate) ainsi que pour exprimer un futur proche planifié, et choisir à bon escient entre présent simple et présent en be + V-ing (incluant les verbes d'état et de perception look/see, listen/hear, smell)."
+      - "Employer l'impératif à la forme affirmative et négative (Do not / Don't) ainsi que le gérondif d'interdiction (No diving!, No smoking!) pour formuler consignes, conseils et interdictions."
+      - "Formuler des questions fermées et ouvertes à l'aide des mots interrogatifs simples (who, what, where, when, why, which, how) puis des interrogatifs composés portant sur la fréquence (How often?, How many times?), le degré (How much?, How well?) et les mesures (How tall?, How long?, How wide?)."
+      - "Situer dans le temps en maîtrisant l'expression des dates (nombres ordinaux, lecture des années, décennies et siècles : on 14th October, in 1963, during the 21st century), de l'heure (at two o'clock, half past one, a quarter to four, a.m./p.m.) et des prépositions temporelles usuelles (at, on, in, until, during)."
+    scope_exclusions:
+      - "Bases élémentaires de 6ème (présentation avec be et have got au niveau A1, Cycle 3)."
+      - "Temps du passé et aspect perfectif (traités dans `preterit-simple-et-verbes-irreguliers` et `present-perfect-et-past-perfect`) ; futur avec will et conditionnel (traités dans `futur-souhait-et-conditionnel`)."
+      - "Valeurs modales, stylistiques ou de commentaire métalinguistique avancé du présent en be + V-ing (always + V-ing d'agacement approfondi au Lycée B1+/B2)."
+    related_themes: ["preterit-simple-et-verbes-irreguliers", "futur-souhait-et-conditionnel", "present-perfect-et-past-perfect", "discours-indirect-et-questions-rapportees", "phonologie-prononciation-accentuation-et-intonation", "quotidien-saisons-transports-et-cuisine"]
+
+  - theme_slug: "preterit-simple-et-verbes-irreguliers"
+    title: "Prétérit simple, verbes irréguliers et prétérit en be + V-ing"
+    macro_theme_bo: "Outils linguistiques : verbes, temps et modalité"
+    reperes_levels: ["5eme", "4eme", "3eme"]
+    attendus_bo:
+      - "Conjuguer et utiliser le prétérit simple (auxiliaire was/were, verbes réguliers en -ed avec leurs règles orthographiques, formes négative et interrogative avec did/didn't + base verbale) pour raconter des faits passés datés et révolus (yesterday, last month, six months ago, in 1963)."
+      - "Mémoriser et mobiliser en contexte les verbes irréguliers essentiels du collège regroupés par familles morphologiques (be, go, have, do, make, take, see, write, meet, find, come, become, give, speak, know, think, feel, leave, win, build…) dans des récits, biographies et comptes rendus historiques."
+      - "Former et employer le prétérit en be + V-ing (was/were + V-ing, niveau A2+ dès la 4ème) pour décrire une action en cours ou un arrière-plan dans le passé, et l'articuler au prétérit simple dans un récit d'événement simultané ou d'interruption (when, while, as)."
+    scope_exclusions:
+      - "Listes encyclopédiques hors contexte de verbes irréguliers rares ou archaïques (Lycée B2 / Supérieur)."
+      - "Emploi du present perfect, du past perfect et opposition avec le prétérit simple (traités dans `present-perfect-et-past-perfect`) ; prononciation détaillée des terminaisons -ed (traitée dans `phonologie-prononciation-accentuation-et-intonation`)."
+    related_themes: ["presents-imperatif-et-questions", "present-perfect-et-past-perfect", "voix-passive-et-phrasal-verbs", "discours-indirect-et-questions-rapportees", "phonologie-prononciation-accentuation-et-intonation", "reel-imaginaire-et-histoires-des-langues", "voyages-explorations-et-conquete-spatiale"]
+
+  - theme_slug: "futur-souhait-et-conditionnel"
+    title: "Futur (will, be going to, be + V-ing), souhait et conditionnel"
+    macro_theme_bo: "Outils linguistiques : verbes, temps et modalité"
+    reperes_levels: ["5eme", "4eme", "3eme"]
+    attendus_bo:
+      - "Exprimer l'avenir avec nuance en distinguant le présent en be + V-ing (projet planifié proche), be going to + base verbale (intention ou prédiction fondée sur un indice) et will / won't + base verbale (prédiction, promesse, décision spontanée), avec des marqueurs temporels d'avenir (in two years, in the coming month, over the next few hours, in a couple of days)."
+      - "Exprimer une intention ou un souhait sous forme lexicalisée (I want to, I would like to, I wish to, I would love to) puis employer le prétérit modal de souhait ou de regret au niveau B1 (I wish I knew, he wishes he were, I wish I had)."
+      - "Maîtriser le conditionnel présent (would / wouldn't + base verbale) et formuler des phrases hypothétiques de type 1 (If + présent simple, will + base verbale) dès la 5ème–4ème puis de type 2 (If + prétérit simple / were, would + base verbale) en 4ème–3ème."
+    scope_exclusions:
+      - "Conditionnel passé et phrases hypothétiques de type 3 (If I had known, I would have…), futur continu (will be + V-ing) et futur antérieur (will have + V-en) (Lycée B1+/B2)."
+      - "Auxiliaires de modalité d'obligation, de permission et de probabilité (traités dans `modaux-obligation-permission-et-probabilite`)."
+    related_themes: ["presents-imperatif-et-questions", "modaux-obligation-permission-et-probabilite", "phrases-complexes-relatives-et-connecteurs", "travailler-hier-aujourd-hui-et-demain"]
+
+  - theme_slug: "modaux-obligation-permission-et-probabilite"
+    title: "Auxiliaires de modalité et équivalents (can, must, should, may, might)"
+    macro_theme_bo: "Outils linguistiques : verbes, temps et modalité"
+    reperes_levels: ["5eme", "4eme", "3eme"]
+    attendus_bo:
+      - "Appliquer les propriétés syntaxiques invariables des auxiliaires de modalité (suivis de la base verbale sans to, pas de -s à la 3ème personne, négation directe et inversion à l'interrogative) et choisir le modal adapté à l'intention de communication."
+      - "Exprimer capacité, permission, interdiction, obligation et conseil avec can/can't, could/couldn't, must/mustn't, should/shouldn't, may, would/wouldn't et ought to / ought not to."
+      - "Utiliser les équivalents semi-modaux pour exprimer obligation, absence d'obligation, capacité ou autorisation à tous les temps : have to / had to, be able to, be allowed to / is not allowed to, not compulsory."
+      - "Exprimer les degrés de probabilité, de doute ou de déduction logique au présent (niveau A2+ / B1) à l'aide de must (quasi-certitude), may, might/mightn't (éventualité), can et can't (impossibilité)."
+    scope_exclusions:
+      - "Modaux au passé de reproche, regret ou déduction rétrospective (should have + V-en, must have + V-en, might have + V-en, needn't have + V-en — Lycée B1+/B2)."
+      - "Conditionnel hypothétique et souhait modal avec wish (traités dans `futur-souhait-et-conditionnel`)."
+    related_themes: ["futur-souhait-et-conditionnel", "activites-langagieres-decrire-argumenter-et-medier", "sport-et-societe-dans-le-monde-anglophone"]
+
+  - theme_slug: "present-perfect-et-past-perfect"
+    title: "Present perfect, past perfect et choix des temps du passé"
+    macro_theme_bo: "Outils linguistiques : verbes, temps et modalité"
+    reperes_levels: ["4eme", "3eme"]
+    attendus_bo:
+      - "Former et employer le present perfect (have/has + participe passé) à partir de la 4ème (A2+) pour exprimer un bilan présent, une expérience de vie ou un fait passé ayant un lien ou une conséquence dans le présent."
+      - "Utiliser correctement les marqueurs temporels clés du présent et du passé : for (durée) vs since (point de départ) vs ago (date révolue), over the past years, already, yet, ever, never, just, et choisir avec rigueur entre present perfect et prétérit simple."
+      - "Former et employer le past perfect (had + participe passé, niveau B1 en 3ème) pour marquer l'antériorité d'un fait par rapport à un repère passé dans un récit, en articulant antériorité, concomitance et postériorité (when, while, as soon as, in the meantime, the following year)."
+      - "Effectuer un choix raisonné entre l'ensemble des temps du Cycle 4 (présent simple, présent en be + V-ing, prétérit simple, prétérit en be + V-ing, present perfect, past perfect) pour structurer un récit cohérent."
+    scope_exclusions:
+      - "Aspect be + V-ing combiné au perfect (present perfect continuous have been + V-ing et past perfect continuous had been + V-ing — Lycée B1+/B2)."
+      - "Bases morphologiques du prétérit simple et liste des verbes irréguliers (traitées dans `preterit-simple-et-verbes-irreguliers`)."
+    related_themes: ["presents-imperatif-et-questions", "preterit-simple-et-verbes-irreguliers", "voix-passive-et-phrasal-verbs", "phrases-complexes-relatives-et-connecteurs", "discours-indirect-et-questions-rapportees", "voyages-explorations-et-conquete-spatiale", "innovations-et-langages-artistiques", "rencontre-de-l-autre-voyages-et-migrations"]
+
+  - theme_slug: "voix-passive-et-phrasal-verbs"
+    title: "Voix passive et verbes à particule (phrasal verbs)"
+    macro_theme_bo: "Outils linguistiques : verbes, temps et modalité"
+    reperes_levels: ["4eme", "3eme"]
+    attendus_bo:
+      - "Comprendre et former la voix passive (be conjugué au temps voulu + participe passé + complément d'agent facultatif introduit par by) au présent simple, au prétérit simple et avec un auxiliaire modal (was born and raised, was arrested, was installed, is called, can be seen) pour mettre en valeur l'objet de l'action ou présenter des faits historiques et documentaires."
+      - "Comprendre le fonctionnement sémantique et syntaxique des verbes à particule (phrasal verbs : verbe + particule adverbiale ou prépositionnelle modifiant le sens) et réinvestir les phrasal verbs usuels du collège (give up, look forward to, get down, break into, carry on, sum up, come across, settle in, set foot in, speak up, grow up, end up)."
+      - "Passer d'un énoncé actif à un énoncé passif simple et mobiliser voix passive et phrasal verbs (repérage en contexte dès la 4ème A2+, maîtrise active en compréhension et en production en 3ème B1) pour enrichir l'authenticité et la précision de la langue."
+    scope_exclusions:
+      - "Passif aux formes continues (is being built, was being repaired), passif impersonnel à montée du sujet (is said to have been…) et stylistique idiomatique exhaustive des verbes à particule (Lycée B1+/B2)."
+      - "Mémorisation générale des participes passés irréguliers (traitée dans `preterit-simple-et-verbes-irreguliers`)."
+    related_themes: ["preterit-simple-et-verbes-irreguliers", "present-perfect-et-past-perfect", "langages-varietes-linguistiques-et-medias"]
+
+  # ===========================================================================
+  # MACRO-THÈME 2 : Groupe nominal, syntaxe, phonologie et communication (6 thèmes)
+  # ===========================================================================
+
+  - theme_slug: "groupe-nominal-articles-genitif-et-pronoms"
+    title: "Groupe nominal : articles, pluriels, génitif, pronoms et quantifieurs"
+    macro_theme_bo: "Outils linguistiques : groupe nominal, syntaxe, phonologie et communication"
+    reperes_levels: ["5eme", "4eme", "3eme"]
+    attendus_bo:
+      - "Utiliser à bon escient les articles (a/an, the, article zéro Ø), les déterminants démonstratifs (this/these, that/those), les déterminants possessifs (dont la distinction entre it's et its) et maîtriser les accords et pluriels réguliers et irréguliers (person/people, knife/knives, mouse/mice, box/boxes, child/children, tooth/teeth, foot/feet, woman/women)."
+      - "Employer le génitif simple (Greg's neighbour, William's children) et le double génitif / possessif particulier (a friend of mine, a book of hers), ainsi que la dérivation lexicale par préfixes et suffixes (recognise/recognisable/unrecognisable), les synonymes et antonymes (en contexte, A2/B1) et les adjectifs composés (a black-haired man, a ten-minute break)."
+      - "Maîtriser l'ensemble des pronoms : personnels sujets et compléments, possessifs (mine, his, hers…), pronoms personnels réfléchis (myself… themselves) et verbes réfléchis ou réciproques (She introduced herself, each other)."
+      - "Employer les quantifieurs (much, many, some, any, a lot of) en distinguant noms dénombrables et indénombrables, les structures partitives (some of them, most of us) et les déterminants distributifs (both, either, every, each)."
+    scope_exclusions:
+      - "Repérage élémentaire de 6ème (place simple de l'adjectif épithète et structure there is / there are au niveau A1, Cycle 3)."
+      - "Valeurs discursives fines de l'article Ø sur noms abstraits rares et quantifieurs littéraires soutenus (Lycée B1+/B2)."
+      - "Comparatifs, superlatifs et degrés d'intensité (traités dans `comparatifs-superlatifs-et-degres-d-intensite`)."
+    related_themes: ["comparatifs-superlatifs-et-degres-d-intensite", "phrases-complexes-relatives-et-connecteurs", "phonologie-prononciation-accentuation-et-intonation", "portraits-ecole-et-loisirs-anglophones"]
+
+  - theme_slug: "comparatifs-superlatifs-et-degres-d-intensite"
+    title: "Comparatifs, superlatifs, adverbes de degré et emphase"
+    macro_theme_bo: "Outils linguistiques : groupe nominal, syntaxe, phonologie et communication"
+    reperes_levels: ["5eme", "4eme", "3eme"]
+    attendus_bo:
+      - "Construire et utiliser toute la gamme des comparatifs (supériorité en -er than ou more… than, égalité as… as, infériorité less… than) et des superlatifs (the -est, the most…, the greatest one of all, the highest ever), incluant les formes irrégulières (good/better/best, bad/worse/worst, far/farther/further)."
+      - "Nuancer la qualité et faire varier le degré d'intensité grâce aux adverbes de degré de complexité croissante : very, much, too, so, enough (good enough, so much better), really, completely, almost, quite (5ème–4ème), puis extremely, barely, absolutely, undoubtedly (3ème B1)."
+      - "Employer les structures exclamatives (What a…!, How…!, such an…!) et les procédés d'emphase (notamment l'auxiliaire emphatique do/did : I do like, I did visit en 3ème) pour exprimer l'étonnement, l'enthousiasme ou renforcer une affirmation."
+    scope_exclusions:
+      - "Double comparatif progressif (the more…, the more…), structures comparatives inversées littéraires et clivées emphatiques complexes (It was X who… / What I mean is… au Lycée B1+/B2)."
+      - "Déterminants, articles et structure générale du groupe nominal (traités dans `groupe-nominal-articles-genitif-et-pronoms`)."
+    related_themes: ["groupe-nominal-articles-genitif-et-pronoms", "activites-langagieres-decrire-argumenter-et-medier", "quotidien-saisons-transports-et-cuisine", "sport-et-societe-dans-le-monde-anglophone"]
+
+  - theme_slug: "phrases-complexes-relatives-et-connecteurs"
+    title: "Phrases complexes : relatives, subordonnées et connecteurs logiques"
+    macro_theme_bo: "Outils linguistiques : groupe nominal, syntaxe, phonologie et communication"
+    reperes_levels: ["5eme", "4eme", "3eme"]
+    attendus_bo:
+      - "Articuler un propos cohérent à l'aide des conjonctions de coordination (and, but, or) et d'une gamme progressive de connecteurs chronologiques, logiques et argumentatifs : cause et conséquence (because, since, as, so, consequently, as a result), illustration et addition (like, for example, for instance, such as, besides, moreover), chronologie (first, then, before, afterwards)."
+      - "Exprimer l'opposition, la concession et le contraste (but, whereas, however, yet, on the contrary, on the one hand… on the other hand, even if, while) pour nuancer un point de vue et structurer une argumentation."
+      - "Construire des propositions relatives (who, which, that, where) dès la 4ème–3ème ainsi que des subordonnées temporelles (when, while, as, as soon as), des propositions de but (to / in order to + BV, so that) et des propositions infinitives (want sb to + BV, expect sb to + BV, would like sb to + BV) pour produire des phrases complexes (A2+ / B1)."
+    scope_exclusions:
+      - "Propositions relatives soutenues avec whom/whose, propositions participiales absolues et subordonnées concessives littéraires (albeit, notwithstanding — Lycée B1+/B2)."
+      - "Subordonnées conditionnelles avec if (traitées dans `futur-souhait-et-conditionnel`) et subordonnées de discours rapporté (traitées dans `discours-indirect-et-questions-rapportees`)."
+    related_themes: ["futur-souhait-et-conditionnel", "present-perfect-et-past-perfect", "groupe-nominal-articles-genitif-et-pronoms", "discours-indirect-et-questions-rapportees", "activites-langagieres-decrire-argumenter-et-medier", "villes-quartiers-et-vivre-ensemble", "formes-de-l-engagement-et-droits-fondamentaux"]
+
+  - theme_slug: "discours-indirect-et-questions-rapportees"
+    title: "Discours indirect et questions rapportées"
+    macro_theme_bo: "Outils linguistiques : groupe nominal, syntaxe, phonologie et communication"
+    reperes_levels: ["5eme", "4eme", "3eme"]
+    attendus_bo:
+      - "Passer du discours direct au discours indirect (et inversement) à l'aide des verbes introducteurs usuels (say, tell, ask, answer, wonder) en maîtrisant la distinction entre say (to sb) et tell sb."
+      - "Opérer les transformations nécessaires du discours rapporté au présent puis au passé (4ème–3ème) : ajustement des pronoms personnels et possessifs, adaptation des repères spatio-temporels et concordance des temps quand le verbe introducteur est au prétérit."
+      - "Formuler des questions indirectes ou rapportées (interrogation totale avec if / whether et interrogation partielle avec un mot interrogatif : The author wonders if…, He asked me if I wanted to…, I wonder how/why…) en respectant l'ordre affirmatif sujet-verbe sans auxiliaire do/did."
+    scope_exclusions:
+      - "Discours indirect libre littéraire et transposition complexe de modaux composés au passé (would have, might have — Lycée B1+/B2)."
+      - "Questions directes simples et interrogatifs composés (traités dans `presents-imperatif-et-questions`)."
+    related_themes: ["presents-imperatif-et-questions", "preterit-simple-et-verbes-irreguliers", "present-perfect-et-past-perfect", "phrases-complexes-relatives-et-connecteurs"]
+
+  - theme_slug: "phonologie-prononciation-accentuation-et-intonation"
+    title: "Phonologie : prononciation (-s, -ed, sons clés), accentuation et intonation"
+    macro_theme_bo: "Outils linguistiques : groupe nominal, syntaxe, phonologie et communication"
+    reperes_levels: ["5eme", "4eme", "3eme"]
+    attendus_bo:
+      - "Maîtriser les trois réalisations phonologiques du -s final (3ème personne du singulier, génitif et pluriel : /s/, /z/, /ɪz/) et les trois prononciations de la terminaison -ed du prétérit et du participe passé (/t/, /d/, /ɪd/), ainsi que la prononciation /ðiː/ de the devant un son voyelle."
+      - "Distinguer et articuler les phonèmes clés de l'anglais : opposition voyelles longues et courtes (sheep/ship, cat/car, door, good/blue), diphtongues, consonnes fricatives dentales (/θ/ et /ð/), consonnes affriquées (/tʃ/ et /dʒ/), /h/ aspiré et lettres muettes."
+      - "Respecter le rythme de la phrase anglaise (alternance mots porteurs de sens accentués et formes faibles of, to, at, from, formes contractées) et les règles d'accentuation tonique des mots polysyllabiques et dérivés (préfixes et suffixes -tion, -ic, -ly)."
+      - "Appliquer les schémas intonatifs pertinents — intonation montante (questions fermées, étonnement, opposition, sympathie) vs descendante (questions ouvertes, ordres, exclamations), intonation des question tags et mise en relief emphatique — et repérer les grandes variétés d'accents anglophones (britannique, américain, indien, australien) pour situer un locuteur."
+    scope_exclusions:
+      - "Transcription phonétique autonome d'un texte long en alphabet phonétique international (API) et phonologie articulatoire universitaire (Lycée spécialité LLCER / Supérieur)."
+      - "Étude sociolinguistique et culturelle des registres et variantes lexicales GB/US (traitée dans `langages-varietes-linguistiques-et-medias`)."
+    related_themes: ["presents-imperatif-et-questions", "preterit-simple-et-verbes-irreguliers", "groupe-nominal-articles-genitif-et-pronoms", "langages-varietes-linguistiques-et-medias"]
+
+  - theme_slug: "activites-langagieres-decrire-argumenter-et-medier"
+    title: "Décrire une image, exprimer son opinion, argumenter et médier"
+    macro_theme_bo: "Outils linguistiques : groupe nominal, syntaxe, phonologie et communication"
+    reperes_levels: ["5eme", "4eme", "3eme"]
+    attendus_bo:
+      - "Situer des éléments dans l'espace et décrire méthodiquement une image, un tableau ou une affiche (under, above, next to, in the foreground/background, at the top/bottom, on the right/left, in the top left-hand corner, in the south, north of) tout en développant un regard critique progressif sur les œuvres (ressenti étayé en 5ème, intention de l'artiste en 4ème, portée sociale et historique en 3ème)."
+      - "Exprimer ses goûts, ses sentiments, son opinion nuancée et son degré de certitude grâce aux verbes d'opinion (I think, I believe, to my mind, I'm fond of, I can't stand), aux modalisateurs (maybe, perhaps, undoubtedly) et aux formules d'accord, de désaccord courtois (I beg to differ) et d'interaction (question tags, politesse épistolaire Dear / Best regards / Yours sincerely)."
+      - "Mobiliser des stratégies de compréhension orale et écrite (anticipation, repérage de mots-clés, inférence du sens par le contexte et la formation des mots) et construire un propos argumenté pesant le pour et le contre (niveaux A2 à B1)."
+      - "Mobiliser des stratégies d'expression orale en continu, d'expression écrite et d'interaction (préparer un exposé ou une critique de film ou de livre, compenser un mot manquant par périphrase ou synonyme, s'autocorriger, relancer un échange, demander de répéter ou clarifier) et repérer l'implicite pragmatique d'un énoncé (intention, humour, ironie) de A1+ à B1."
+      - "Exercer la médiation linguistique et interculturelle (reformuler, résumer, relayer une information essentielle ou expliciter un implicite culturel pour un tiers) et adopter un regard critique face aux médias, à la désinformation et aux outils numériques ou d'intelligence artificielle (dès la 4ème)."
+    scope_exclusions:
+      - "Essai argumentatif long type Baccalauréat (300+ mots) et synthèse de dossier documentaire complexe (Lycée B1+/B2)."
+      - "Étude détaillée des connecteurs logiques et propositions relatives (traitée dans `phrases-complexes-relatives-et-connecteurs`)."
+    related_themes: ["modaux-obligation-permission-et-probabilite", "comparatifs-superlatifs-et-degres-d-intensite", "phrases-complexes-relatives-et-connecteurs", "innovations-et-langages-artistiques", "langages-varietes-linguistiques-et-medias"]
+
+  # ===========================================================================
+  # MACRO-THÈME 3 : Repères culturels et lexique du monde anglophone (14 thèmes)
+  # ===========================================================================
+
+  # --- Cinquième (4 thèmes — Axes 1 à 6, A1+ -> A2) ---
+
+  - theme_slug: "portraits-ecole-et-loisirs-anglophones"
+    title: "Portraits, école et loisirs dans le monde anglophone"
+    macro_theme_bo: "Repères culturels et lexique du monde anglophone"
+    reperes_levels: ["5eme"]
+    attendus_bo:
+      - "Découvrir la tradition du portrait et de l'autoportrait dans le monde anglophone, du musée à l'ère numérique (Axe 1 : les yearbooks et la valorisation des talents des élèves, les familles présidentielles américaines comme Lincoln ou JFK, la National Portrait Gallery de Londres, l'écriture poétique sur soi et sur autrui)."
+      - "Comparer la vie scolaire, les rythmes et les loisirs des élèves anglophones (Axe 4 : formes scolaires inhabituelles, clubs à l'école, cliques, fraternités et sororités, représentations de l'école dans la littérature et le cinéma) et s'interroger sur l'équilibre école/loisirs et la citoyenneté."
+      - "Mobiliser en réception et en production (A1+/A2) le lexique officiel de la description physique et morale, de l'école, de l'emploi du temps, des loisirs et des sentiments pour présenter une personne, un personnage ou un établissement."
+    scope_exclusions:
+      - "Présentation identitaire élémentaire de 6ème (nom, âge, famille proche au niveau A1, Cycle 3)."
+      - "Sociologie universitaire détaillée et politiques éducatives anglo-saxonnes contemporaines (Lycée)."
+    related_themes: ["le-royaume-uni-nations-patrimoine-et-institutions", "quotidien-saisons-transports-et-cuisine", "groupe-nominal-articles-genitif-et-pronoms"]
+
+  - theme_slug: "quotidien-saisons-transports-et-cuisine"
+    title: "Vie quotidienne, saisons, transports et traditions culinaires"
+    macro_theme_bo: "Repères culturels et lexique du monde anglophone"
+    reperes_levels: ["5eme"]
+    attendus_bo:
+      - "Explorer les modes de vie, lieux de vie, rythmes et saisons dans les pays anglophones (Axe 2 : représentation des rythmes et saisons dans la peinture avec Constable, Hockney ou Hopper, vacances au rythme des saisons)."
+      - "Comparer les moyens de déplacement et rythmes de vie quotidiens entre pays anglophones (Tube, coach, subway, carpool…) ainsi que les rituels conviviaux et traditions culinaires autour de la table (spécialités régionales, repas de famille, Thanksgiving)."
+      - "Mobiliser en contexte (A1+/A2) le lexique officiel des paysages et saisons, des lieux, des transports et déplacements, et des traditions culinaires pour décrire un mode de vie ou raconter une expérience."
+    scope_exclusions:
+      - "Routine matinale élémentaire de 6ème (niveau A1, Cycle 3) ; grammaire systématique des dates et de l'heure (traitée dans `presents-imperatif-et-questions`)."
+      - "Enjeux macroéconomiques et transition énergétique globale des transports ou de l'agro-industrie (Lycée)."
+    related_themes: ["presents-imperatif-et-questions", "portraits-ecole-et-loisirs-anglophones", "le-royaume-uni-nations-patrimoine-et-institutions", "comparatifs-superlatifs-et-degres-d-intensite"]
+
+  - theme_slug: "reel-imaginaire-et-histoires-des-langues"
+    title: "Réel, imaginaire, langues et mémoires du monde anglophone"
+    macro_theme_bo: "Repères culturels et lexique du monde anglophone"
+    reperes_levels: ["5eme"]
+    attendus_bo:
+      - "Explorer le dialogue entre réel et imaginaire dans les sociétés et la littérature anglophones (Axe 3 : de la cité idéale de la famille Cadbury à l'imaginaire de Roald Dahl, les clichés véhiculés par les médias sur les pays anglophones, la littérature fantastique et policière victorienne telle que Sherlock Holmes, les rêveries initiatiques de Mark Twain)."
+      - "Découvrir la géographie, la diversité et le dynamisme de la langue anglaise et comprendre comment elle évolue et s'enrichit au gré des lieux, des populations, des évolutions techniques et des migrations (Axe 5 : lieux de passage et traces de mémoire comme Ellis Island, écrire sur et dans la ville, déclinaisons de l'anglais, fêtes patrimoniales Columbus Day, Thanksgiving et Juneteenth aux États-Unis)."
+      - "Mobiliser le lexique officiel de l'imaginaire, de l'aventure et de la découverte, de l'art et des lieux (A1+/A2) pour raconter une histoire, décrire un monde fictif ou présenter un repère patrimonial."
+    scope_exclusions:
+      - "Contes merveilleux élémentaires de 6ème (personnages féeriques simples au niveau A1, Cycle 3)."
+      - "Histoire linguistique diachronique savante (vieil et moyen anglais) et analyse narratologique universitaire (Lycée / Supérieur) ; variétés contemporaines et multilinguisme approfondi (traités en 3ème dans `langages-varietes-linguistiques-et-medias`)."
+    related_themes: ["le-royaume-uni-nations-patrimoine-et-institutions", "l-irlande-identite-traditions-et-europe", "preterit-simple-et-verbes-irreguliers", "langages-varietes-linguistiques-et-medias"]
+
+  - theme_slug: "le-royaume-uni-nations-patrimoine-et-institutions"
+    title: "Le Royaume-Uni : nations, patrimoine, monarchie et BBC"
+    macro_theme_bo: "Repères culturels et lexique du monde anglophone"
+    reperes_levels: ["5eme"]
+    attendus_bo:
+      - "Situer géographiquement et culturellement le Royaume-Uni (Axe 6 obligatoire de 5ème) dans sa pluralité : les quatre nations constitutives (Angleterre, Écosse, pays de Galles, Irlande du Nord), ses régions et identités multiples du Nord au Sud (Londres, Bristol, le Kent), ses accents et ses liens historiques avec la France."
+      - "Connaître le patrimoine historique et naturel britannique valorisé notamment par le National Trust (Chartwell, Petworth Castle, sites patrimoniaux et maritimes) ainsi que l'iconographie et les symboles de la monarchie britannique (famille royale, Hampton Court, Tower of London, livre sterling £)."
+      - "Comprendre le rôle culturel et social de la BBC comme institution dans la vie des familles britanniques (séries, programmes, patrimoine théâtral dont le Globe Theatre) et mobiliser le lexique associé (lieux, patrimoine, arts, vie quotidienne) aux niveaux A1+/A2."
+    scope_exclusions:
+      - "Repères élémentaires sur Londres en 6ème (monuments basiques au niveau A1, Cycle 3)."
+      - "Histoire constitutionnelle détaillée du Parlement britannique, processus de dévolution et géopolitique du Brexit (Lycée)."
+    related_themes: ["portraits-ecole-et-loisirs-anglophones", "quotidien-saisons-transports-et-cuisine", "reel-imaginaire-et-histoires-des-langues", "l-irlande-identite-traditions-et-europe"]
+
+  # --- Quatrième (5 thèmes — Axes 1 à 6, A1+ -> A2+) ---
+
+  - theme_slug: "sport-et-societe-dans-le-monde-anglophone"
+    title: "Sport et société dans le monde anglophone"
+    macro_theme_bo: "Repères culturels et lexique du monde anglophone"
+    reperes_levels: ["4eme"]
+    attendus_bo:
+      - "Analyser la place du sport comme marqueur identitaire, historique et vecteur de valeurs collectives dans l'aire anglophone (Axe 1 de 4ème) : sport universitaire américain (NCAA), hockey sur glace au Canada, cricket dans les pays du Commonwealth et football australien (Aussie Rules football / footy)."
+      - "S'interroger sur les enjeux économiques, médiatiques et sociaux du sport (esprit d'équipe, fair-play, dépassement de soi, professionnalisation et identité nationale, en lien avec les sports gaéliques tels que le hurling)."
+      - "Mobiliser le lexique officiel des sports, des règles et de la description physique et morale (A1+/A2+) pour présenter une discipline, comparer des pratiques sportives ou débattre des valeurs du sport."
+    scope_exclusions:
+      - "Vocabulaire élémentaire des sports et loisirs de 6ème (A1, Cycle 3)."
+      - "Économie financière du sport professionnel et géopolitique approfondie des Jeux olympiques (Lycée)."
+    related_themes: ["l-irlande-identite-traditions-et-europe", "modaux-obligation-permission-et-probabilite", "comparatifs-superlatifs-et-degres-d-intensite"]
+
+  - theme_slug: "voyages-explorations-et-conquete-spatiale"
+    title: "Voyages, grandes explorations et conquête spatiale"
+    macro_theme_bo: "Repères culturels et lexique du monde anglophone"
+    reperes_levels: ["4eme"]
+    attendus_bo:
+      - "Connaître des grandes figures et expéditions emblématiques de l'histoire britannique et américaine (Axe 2 de 4ème) : les grands voyages de découverte du capitaine James Cook, l'expédition polaire d'Ernest Shackleton à bord de l'Endurance (fin de l'ère héroïque de l'exploration) et la rencontre de Stanley et Livingstone en Afrique (Empire britannique)."
+      - "Explorer les enjeux scientifiques, politiques et symboliques de la conquête spatiale (« l'espace de tous les possibles ») dans le monde anglophone et comprendre les motivations des récits d'exploration (aventure, prestige, enjeux économiques et scientifiques)."
+      - "Mobiliser le lexique officiel de l'aventure, des voyages, des transports et de la géographie (A1+/A2+) pour retracer une expédition, raconter un récit de voyage au passé ou exprimer un bilan d'expérience."
+    scope_exclusions:
+      - "Histoire coloniale exhaustive de l'Empire britannique et géopolitique détaillée de la course à l'espace durant la Guerre froide (Histoire 3ème et Lycée)."
+      - "Migrations contemporaines et rencontres postcoloniales (traitées en 3ème dans `rencontre-de-l-autre-voyages-et-migrations`)."
+    related_themes: ["preterit-simple-et-verbes-irreguliers", "present-perfect-et-past-perfect", "rencontre-de-l-autre-voyages-et-migrations"]
+
+  - theme_slug: "villes-quartiers-et-vivre-ensemble"
+    title: "Villes, villages, quartiers et vivre-ensemble"
+    macro_theme_bo: "Repères culturels et lexique du monde anglophone"
+    reperes_levels: ["4eme"]
+    attendus_bo:
+      - "Analyser comment les villes, villages et quartiers du monde anglophone reflètent l'histoire, les modes de vie et les choix de vivre-ensemble (Axe 3 de 4ème) à travers des exemples contrastés : Melbourne (« the Garden City » en Australie), la ville nouvelle britannique de Poundbury (Dorset), Soweto (Johannesburg) et la mémoire de la lutte contre l'apartheid (Nelson Mandela), et les gated communities aux États-Unis."
+      - "Questionner les dynamiques urbaines de voisinage, d'ouverture, d'écologie urbaine ou au contraire de ségrégation socio-spatiale dans les sociétés anglophones."
+      - "Mobiliser le lexique officiel des espaces urbains, des paysages et de la vie de quartier (A1+/A2+) pour décrire un cadre de vie, comparer deux modèles urbains et formuler un avis argumenté."
+    scope_exclusions:
+      - "Vocabulaire domestique élémentaire de la maison en 6ème (Cycle 3)."
+      - "Sociologie urbaine approfondie et histoire constitutionnelle complète de l'Afrique du Sud post-apartheid (Lycée)."
+    related_themes: ["formes-de-l-engagement-et-droits-fondamentaux", "les-etats-unis-territoires-histoire-et-soft-power", "phrases-complexes-relatives-et-connecteurs"]
+
+  - theme_slug: "innovations-et-langages-artistiques"
+    title: "Innovations, numérique et langages artistiques"
+    macro_theme_bo: "Repères culturels et lexique du monde anglophone"
+    reperes_levels: ["4eme"]
+    attendus_bo:
+      - "Étudier comment l'invention, l'innovation scientifique et la révolution numérique transforment les sociétés anglophones (Axe 4 de 4ème : la figure de l'inventeur, révolution numérique et évolution sociale, la mode à l'avant-garde, la création artistique pour sensibiliser le regard comme le dripping de Jackson Pollock)."
+      - "Comprendre comment les arts constituent un langage universel porteur d'émotions, de mémoire et de messages politiques ou sociaux (Axe 5 de 4ème : la musique comme langage artistique et politique, la mécanique du gag chez Charlie Chaplin et Buster Keaton, des planches de Shakespeare ou Broadway aux plateaux de cinéma et à Bollywood, transmission des traditions par l'art)."
+      - "Mobiliser le lexique officiel des sciences et de l'innovation, de l'art et des sentiments (A1+/A2+) pour présenter un inventeur ou une œuvre, interpréter l'intention d'un artiste et exprimer un jugement critique."
+    scope_exclusions:
+      - "Théorie esthétique approfondie, histoire exhaustive du cinéma anglo-saxon et droit ou éthique avancée des algorithmes (Lycée)."
+      - "Engagement artistique militant pour les droits civiques en 3ème (traité dans `formes-de-l-engagement-et-droits-fondamentaux`)."
+    related_themes: ["activites-langagieres-decrire-argumenter-et-medier", "present-perfect-et-past-perfect", "formes-de-l-engagement-et-droits-fondamentaux"]
+
+  - theme_slug: "l-irlande-identite-traditions-et-europe"
+    title: "L'Irlande : identité, traditions gaéliques, paysages et Europe"
+    macro_theme_bo: "Repères culturels et lexique du monde anglophone"
+    reperes_levels: ["4eme"]
+    attendus_bo:
+      - "Situer l'Irlande (Axe 6 obligatoire de 4ème) dans ses repères géographiques, historiques et politiques essentiels : île de l'aire anglophone, État indépendant depuis 1922, membre de l'Union européenne depuis 1973 (rôle et rayonnement de l'Irlande sur la scène européenne), et terre d'accueil (« Céad míle fáilte »)."
+      - "Découvrir la vitalité des traditions irlandaises à l'heure de la modernité (langue et prénoms gaéliques, danse et musique, sports gaéliques dont le hurling, la GAA et Croke Park) ainsi que la richesse des paysages qui inspirent les arts et le tourisme (The Wild Atlantic Way)."
+      - "Mobiliser le lexique des paysages, des traditions, des sports et du voyage (A1+/A2+) pour présenter l'identité irlandaise et dépasser les clichés médiatiques."
+    scope_exclusions:
+      - "Contes et créatures folkloriques élémentaires de 6ème (leprechaun, légendes simples au niveau A1, Cycle 3)."
+      - "Étude historique approfondie de la Grande Famine du XIXe siècle et du conflit nord-irlandais (The Troubles) au Lycée."
+    related_themes: ["le-royaume-uni-nations-patrimoine-et-institutions", "sport-et-societe-dans-le-monde-anglophone", "reel-imaginaire-et-histoires-des-langues"]
+
+  # --- Troisième (5 thèmes — Axes 1 à 6, A2 -> B1) ---
+
+  - theme_slug: "rencontre-de-l-autre-voyages-et-migrations"
+    title: "À la rencontre de l'autre, voyages et migrations"
+    macro_theme_bo: "Repères culturels et lexique du monde anglophone"
+    reperes_levels: ["3eme"]
+    attendus_bo:
+      - "Analyser comment les rencontres — recherchées ou subies — entre peuples et entre cultures ont façonné le monde anglophone et interrogent la construction identitaire et l'altérité dans la fiction, les arts et l'histoire (Axe 1 de 3ème : couples et duos célèbres de la littérature et du cinéma, rencontre et intégration chez Norman Rockwell, regard sur la marginalité chez Johnny Cash avec Man in Black, rencontre entre James Cook et les Maoris en Nouvelle-Zélande entre violence et réconciliation)."
+      - "Confronter rêves de départ et réalités complexes des voyages et migrations dans l'aire anglophone (Axe 3 de 3ème : migrations internes aux États-Unis vers la Sun Belt, colonisation et migration vers l'Australie autour d'Australia Day et des revendications aborigènes, figure littéraire du vagabond, enjeux du surtourisme dans les Caraïbes)."
+      - "Mobiliser le lexique officiel de la rencontre, de l'entente et du conflit, de l'amour, de l'amitié et de l'hospitalité, ainsi que des voyages et des migrations (A2/B1) pour analyser un document à distance critique et argumenter."
+    scope_exclusions:
+      - "Politiques migratoires contemporaines comparées, droit international de l'asile et études postcoloniales universitaires (Lycée B1+/B2)."
+      - "Grandes expéditions historiques du XIXe siècle et conquête spatiale (traitées en 4ème dans `voyages-explorations-et-conquete-spatiale`)."
+    related_themes: ["voyages-explorations-et-conquete-spatiale", "les-etats-unis-territoires-histoire-et-soft-power", "present-perfect-et-past-perfect"]
+
+  - theme_slug: "travailler-hier-aujourd-hui-et-demain"
+    title: "Travailler hier, aujourd'hui et demain"
+    macro_theme_bo: "Repères culturels et lexique du monde anglophone"
+    reperes_levels: ["3eme"]
+    attendus_bo:
+      - "Interroger un monde du travail en constante mutation, source d'émancipation et d'épanouissement mais aussi parfois d'aliénation, dans les pays anglophones (Axe 2 de 3ème) : travail des enfants hier et aujourd'hui (Oliver Twist et workhouses, sweatshops), organisation et flexibilité du travail aux États-Unis (travail à la chaîne, Silicon Valley, télétravail / remote work) et enjeux éthiques."
+      - "Analyser la lutte contre les stéréotypes de genre et les assignations professionnelles ainsi que la culture des petits boulots adolescents aux États-Unis (teen jobs / odd jobs, rédaction d'un CV ou résumé, lettre de motivation / cover letter et entretien d'embauche / job interview)."
+      - "Mobiliser le lexique officiel du monde du travail et de la description morale nuancée (qualités professionnelles, faux-amis courants tels que sensible/sensitive) aux niveaux A2/B1 pour présenter un parcours, argumenter ou simuler un entretien."
+    scope_exclusions:
+      - "Noms de métiers élémentaires de 6ème (A1, Cycle 3)."
+      - "Droit du travail anglo-saxon comparé et analyse macroéconomique de l'emploi ou du syndicalisme (Lycée)."
+    related_themes: ["formes-de-l-engagement-et-droits-fondamentaux", "les-etats-unis-territoires-histoire-et-soft-power", "futur-souhait-et-conditionnel"]
+
+  - theme_slug: "langages-varietes-linguistiques-et-medias"
+    title: "Langages, variétés de l'anglais, grands discours et médias"
+    macro_theme_bo: "Repères culturels et lexique du monde anglophone"
+    reperes_levels: ["3eme"]
+    attendus_bo:
+      - "Mesurer le statut mondial de l'anglais (langue officielle dans plus de 50 pays, environ 400 millions de locuteurs natifs) et la place du multilinguisme dans l'aire anglophone (Axe 4 de 3ème)."
+      - "Identifier les codes sociolinguistiques comme marqueurs sociaux, géographiques ou générationnels (Cockney, slang, registres) et reconnaître les principales variantes lexicales et orthographiques entre anglais britannique et américain (pavement/sidewalk, lift/elevator, colour/color, flat/apartment)."
+      - "Analyser le pouvoir persuasif des mots à travers les grands discours d'orateurs qui ont marqué l'histoire ainsi que les mécanismes de la publicité, des médias et du soft power, et mobiliser le lexique officiel des langages et des médias (fake news, social networks, newspaper, ad/commercial, hard facts, gossip, mass consumption, to convince/influence/manipulate) aux niveaux A2/B1."
+    scope_exclusions:
+      - "Analyse rhétorique exhaustive de discours politiques longs et sociolinguistique variationniste académique (Lycée spécialité LLCER / Supérieur)."
+      - "Règles articulatoires et prosodiques détaillées (traitées dans `phonologie-prononciation-accentuation-et-intonation`)."
+    related_themes: ["phonologie-prononciation-accentuation-et-intonation", "activites-langagieres-decrire-argumenter-et-medier", "voix-passive-et-phrasal-verbs", "reel-imaginaire-et-histoires-des-langues", "les-etats-unis-territoires-histoire-et-soft-power"]
+
+  - theme_slug: "formes-de-l-engagement-et-droits-fondamentaux"
+    title: "Formes de l'engagement, droits fondamentaux et résistance"
+    macro_theme_bo: "Repères culturels et lexique du monde anglophone"
+    reperes_levels: ["3eme"]
+    attendus_bo:
+      - "Étudier des combats historiques et contemporains pour les droits fondamentaux, la démocratie et l'égalité dans le monde anglophone (Axe 5 de 3ème) : engagement pour les droits des femmes (Emmeline Pankhurst et les suffragettes), lutte contre la ségrégation raciale et les lois Jim Crow (Ruby Bridges et Norman Rockwell — The Problem We All Live With), résistance aux régimes totalitaires."
+      - "Analyser l'engagement des artistes comme relais des luttes civiques et sociales (Nina Simone, Maya Angelou, Johnny Cash) ainsi que les formes d'engagement individuel et collectif au service de la communauté (bénévolat / volunteering, philanthropie et débats qu'elle suscite)."
+      - "Mobiliser le lexique officiel de l'engagement, des droits et de la description morale (A2/B1) pour expliquer une cause, analyser une œuvre engagée et défendre un point de vue structuré."
+    scope_exclusions:
+      - "Étude juridique approfondie de la Constitution américaine, de ses amendements et histoire exhaustive des mouvements civiques du XXe siècle (Lycée HGGSP / LLCER)."
+      - "L'apartheid étudié par l'entrée urbaine de Soweto en 4ème (traité dans `villes-quartiers-et-vivre-ensemble`)."
+    related_themes: ["les-etats-unis-territoires-histoire-et-soft-power", "villes-quartiers-et-vivre-ensemble", "innovations-et-langages-artistiques", "travailler-hier-aujourd-hui-et-demain", "phrases-complexes-relatives-et-connecteurs"]
+
+  - theme_slug: "les-etats-unis-territoires-histoire-et-soft-power"
+    title: "Les États-Unis : territoires, grande Histoire et soft power"
+    macro_theme_bo: "Repères culturels et lexique du monde anglophone"
+    reperes_levels: ["3eme"]
+    attendus_bo:
+      - "Découvrir la diversité géographique, paysagère et régionale des États-Unis au-delà d'une vision uniforme (Axe 6 obligatoire de 3ème) : grandes régions, expédition de Lewis et Clark à travers l'Ouest américain jusqu'au Pacifique et rencontre avec les peuples amérindiens, et portrait urbain et culturel de Chicago (« America's pulse », Art Institute of Chicago)."
+      - "Situer des repères majeurs de l'histoire américaine contemporaine de la Seconde Guerre mondiale à nos jours (rôle dans la Seconde Guerre mondiale, présidence de John F. Kennedy, mouvement des droits civiques)."
+      - "Expliquer comment la culture américaine (cinéma, musique, littérature, médias, musées) constitue un puissant outil de rayonnement mondial (soft power) et mobiliser le lexique des paysages naturels et urbains, de l'histoire et de la culture aux niveaux A2/B1."
+    scope_exclusions:
+      - "Fonctionnement détaillé des institutions fédérales américaines (Congrès, Cour suprême, collège électoral) et politique étrangère contemporaine approfondie (Lycée)."
+      - "Étude dédiée des luttes pour les droits civiques et des artistes engagés (traitée dans `formes-de-l-engagement-et-droits-fondamentaux`)."
+    related_themes: ["formes-de-l-engagement-et-droits-fondamentaux", "rencontre-de-l-autre-voyages-et-migrations", "travailler-hier-aujourd-hui-et-demain", "villes-quartiers-et-vivre-ensemble", "langages-varietes-linguistiques-et-medias"]

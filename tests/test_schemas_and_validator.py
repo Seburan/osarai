@@ -2018,3 +2018,163 @@ def test_related_themes_intra_cycle_exclusions_and_methods_section(
     )
     rep_with_methods = validate_target(sample_repo, against_ref="HEAD")
     assert rep_with_methods.ok
+
+
+def test_curriculum_auditor_bo_2024_2025_emc_anglais_technologie() -> None:
+    """Vérifie le tranchage Cycle 4 et l'extraction BO 2024–2025 (EMC, Anglais, Technologie)."""
+    from osarai.curriculum_auditor import (
+        CYCLE_PROGRESSION_SUBJECTS,
+        STRICT_ANNUAL_SUBJECTS,
+        _extract_atomic_bo_statements,
+        _filter_subject_pages,
+    )
+
+    assert {"emc", "francais", "anglais"} <= STRICT_ANNUAL_SUBJECTS
+    assert "technologie" in CYCLE_PROGRESSION_SUBJECTS
+
+    # 1) EMC 2024 : page 1 sommaire ignorée, page partagée 6e/5e nettoyée, coupure à LYCÉE
+    emc_pages = [
+        (1, "Sommaire\nCinquième : Égalité, fraternité et solidarité\n"),
+        (
+            14,
+            "Sixième : Apprendre à vivre dans une société démocratique\n"
+            "| Notions abordées | Contenus d’enseignement | Démarches |\n"
+            "| --- | --- |\n"
+            "| Vie privée | L’enfant a droit au respect de sa vie privée "
+            "numérique et familiale. | |\n",
+        ),
+        (
+            16,
+            "Avoir des droits (6e)\n"
+            "Cinquième : Égalité, fraternité et solidarité\n"
+            "| Notions abordées | Contenus d’enseignement | Démarches |\n"
+            "| --- | --- |\n"
+            "| Vie privée | Contenu de sixième à exclure impérativement du cycle quatre. | |\n"
+            "| Notions abordées | Contenus d’enseignement | Démarches |\n"
+            "| --- | --- |\n"
+            "| Égalité | \uf0b7 L’égalité entre les femmes et les hommes est garantie "
+            "par la Constitution et la loi. | |\n",
+        ),
+        (
+            20,
+            "Troisième : Faire vivre la démocratie\n"
+            "| Notions abordées | Contenus d’enseignement | Démarches |\n"
+            "| --- | --- |\n"
+            "| Constitution | \uf0b7 La Constitution garantit la séparation des pouvoirs "
+            "et la laïcité républicaine. | |\n",
+        ),
+        (
+            22,
+            "LYCÉE\n"
+            "| Notions abordées | Contenus d’enseignement | Démarches |\n"
+            "| --- | --- |\n"
+            "| Cohésion | Contenu lycée à ignorer pour le collège et le cycle quatre. | |\n",
+        ),
+    ]
+    emc_c4 = _filter_subject_pages("cycle-4", "emc", emc_pages)
+    assert [p for p, _ in emc_c4] == [16, 20]
+    emc_stmts = _extract_atomic_bo_statements("cycle-4", emc_c4, subject="emc")
+    assert len(emc_stmts) == 2
+    assert all(
+        "sixième" not in txt.lower() and "lycée" not in txt.lower() for _, txt, _ in emc_stmts
+    )
+
+    emc_c3 = _filter_subject_pages("cycle-3", "emc", emc_pages)
+    assert [p for p, _ in emc_c3] == [14]
+
+    # EMC page unique sans double tableau sur la page de départ
+    emc_single = _filter_subject_pages(
+        "cycle-4",
+        "emc",
+        [
+            (1, "Sommaire\n"),
+            (
+                2,
+                "Cinquième : Égalité\n"
+                "| Notions abordées | Contenus d’enseignement |\n"
+                "| --- | --- |\n"
+                "| Parité | La parité garantit une représentation équilibrée "
+                "des citoyennes et citoyens. |\n",
+            ),
+        ],
+    )
+    assert len(_extract_atomic_bo_statements("cycle-4", emc_single, subject="emc")) == 1
+
+    # 2) Anglais 2025 : sommaire ignoré, 6e isolée vs 5e-3e, Axes + Phonologie + Grammaire
+    anglais_pages = [
+        (1, "Sommaire\nClasse de sixième\nClasse de cinquième\n"),
+        (
+            5,
+            "Classe de sixième\n"
+            "Axe 1. Contes de sixième\n"
+            "Cet axe de sixième explore les personnages imaginaires élémentaires du primaire.\n"
+            "Objets d’étude possibles\n",
+        ),
+        (
+            13,
+            "Fin de grammaire sixième hors cycle quatre.\n"
+            "Classe de cinquième\n"
+            "Axe 6. Le Royaume-Uni\n"
+            "Découvrir les nations constitutives, le patrimoine britannique "
+            "et la monarchie parlementaire.\n"
+            "Objets d’étude possibles\n"
+            "Phonologie et prosodie\n"
+            "| A1+ |\n"
+            "| --- |\n"
+            "| La prononciation du -s final et de la terminaison -ed régulière : "
+            "played /pleɪd/ ; watched /wɒtʃt/. |\n"
+            "| A2 |\n"
+            "| Les voyelles longues et courtes et les diphtongues anglophones : "
+            "sheep /iː/, ship /ɪ/. |\n"
+            "Lexique en lien avec les axes culturels\n"
+            "Grammaire A1+ / A2\n"
+            "Le verbe\n"
+            "\uf02d (A2) Utiliser le prétérit simple régulier et irrégulier\n"
+            "pour raconter des événements passés datés : I watched a film.\n"
+            "Le nom : forme et fonction du groupe nominal\n"
+            "\uf02d (A2) Employer comparatifs, superlatifs et antonymes "
+            "(quiet/noisy, urban/rural, etc.)\n",
+        ),
+    ]
+    en_c4 = _filter_subject_pages("cycle-4", "anglais", anglais_pages)
+    assert [p for p, _ in en_c4] == [13]
+    en_stmts = _extract_atomic_bo_statements("cycle-4", en_c4, subject="anglais")
+    assert len(en_stmts) == 5
+    assert all("sixième" not in txt.lower() for _, txt, _ in en_stmts)
+
+    en_c3 = _filter_subject_pages("cycle-3", "anglais", anglais_pages)
+    assert [p for p, _ in en_c3] == [5, 13]
+    en_c3_stmts = _extract_atomic_bo_statements("cycle-3", en_c3, subject="anglais")
+    assert any("sixième" in txt.lower() for _, txt, _ in en_c3_stmts)
+
+    # 3) Technologie 2024 : tableaux `5e | 4e | 3e` (y compris fusionnés) + puces `Connaissances`
+    techno_pages = [
+        (
+            4,
+            "Bulletin officiel n° 9 du 29 février 2024\n"
+            "Connaissances\n"
+            "\uf0be Les grands types d’apprentissage automatique des intelligences artificielles\n"
+            "et leurs usages sociétaux et éthiques ;\n"
+            "o unités de quantité d’information : bit, octet, multiples "
+            "et taille des fichiers numériques ;\n"
+            "Autre rubrique hors connaissances.\n"
+            "Liens avec le CRCN\n"
+            "\uf0be Item CRCN à ne pas extraire comme connaissance disciplinaire principale.\n"
+            "© Ministère de l’Éducation nationale\n"
+            "|  | 5e |  |  | 4e |  |  | 3e |  |\n"
+            "| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n"
+            "|  | Collecter, trier et classer des fichiers numériques mesurés par capteurs "
+            "Comparer des principes techniques de motorisation mécanique "
+            "par poulies et engrenages |  "
+            "| Paramétrer une adresse IPv4 fixe sur un commutateur de réseau local connecté "
+            "| Paramétrer une adresse IPv4 fixe sur un commutateur de réseau local connecté |  "
+            "| Élaborer un schéma-bloc complet de la chaîne d’énergie et d’information |  |\n",
+        ),
+    ]
+    tec_stmts = _extract_atomic_bo_statements("cycle-4", techno_pages, subject="technologie")
+    texts = [txt for _, txt, _ in tec_stmts]
+    assert len(tec_stmts) == 6
+    assert sum("IPv4 fixe" in t for t in texts) == 1  # déduplication cellule fusionnée
+    assert any("intelligences artificielles" in t for t in texts)
+    assert any("bit, octet" in t for t in texts)
+    assert not any("Item CRCN" in t for t in texts)

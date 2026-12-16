@@ -1,0 +1,492 @@
+schema_version: 1
+cycle: "cycle-4"
+subject: "francais"
+subject_code: "fr"
+subject_label: "Français"
+
+bo_sources:
+  - title: "Annexe 1 — Programme de français pour le cycle 4 (BO n° 10 du 5 mars 2026)"
+    producer: "Ministère de l'Éducation nationale"
+    publication_date: 2026-03-05
+    url: "https://www.education.gouv.fr/sites/default/files/document/Annexe%201%20%E2%80%93%20Programme%20de%20fran%C3%A7ais%20pour%20le%20cycle%204-480713.pdf"
+    license_spdx: "Etalab-2.0"
+    license_url: "https://www.etalab.gouv.fr/licence-ouverte-open-licence/"
+    sha256: "19359a2d376f73f4d41ceb1098bff9ea4f69ab2abb63dc486e67ea30cd338187"
+
+themes:
+  # ===========================================================================
+  # MACRO-THÈME 1 : Culture littéraire et artistique (12 thèmes mono-niveau)
+  # ===========================================================================
+
+  # --- Cinquième : Éprouver, expérimenter : la découverte de soi, d'autrui et du monde ---
+
+  - theme_slug: "devenir-heroine-heros-destins-romanesques"
+    title: "Devenir héroïne ou héros : destins romanesques (épopée et récit)"
+    macro_theme_bo: "Culture littéraire et artistique"
+    reperes_levels: ["5eme"]
+    attendus_bo:
+      - "Caractériser les figures héroïques hors-normes (bravoure, exploits extraordinaires, destins édifiants) mises au service d'une communauté, d'une société ou d'une civilisation dont elles fondent ou défendent les valeurs."
+      - "Mesurer, de l'Antiquité à nos jours (récits mythologiques ou bibliques, épopée, romans de chevalerie, romans d'aventures et superhéroïnes ou superhéros modernes), la diversité des représentations héroïques ainsi que les stéréotypes et figurations canoniques à l'œuvre."
+      - "Saisir l'évolution du personnage héroïque, de l'épopée au roman moderne où le héros perd en superbe et gagne en banalité, et interroger la transmission contemporaine des valeurs héroïques."
+    scope_exclusions:
+      - "Approche narrative élémentaire des contes et récits de héros du Cycle 3."
+      - "Étude approfondie du roman réaliste et de l'autobiographie (traitée en 3ème dans `montrer-temoigner-reparer-roman-et-recit-a-l-epreuve-du-reel`)."
+      - "Théorie narratologique universitaire et histoire exhaustive du roman moderne ou de l'antihéros du XXe siècle (programme du Lycée)."
+    related_themes: ["genres-histoire-litteraire-et-dialogue-des-arts", "ecrire-un-texte-narratif-descriptif-et-creatif", "montrer-temoigner-reparer-roman-et-recit-a-l-epreuve-du-reel"]
+
+  - theme_slug: "voyager-en-poesie-du-monde-entier-au-coeur-du-monde"
+    title: "Voyager en poésie : « Du monde entier au cœur du monde »"
+    macro_theme_bo: "Culture littéraire et artistique"
+    reperes_levels: ["5eme"]
+    attendus_bo:
+      - "Explorer la double invitation au voyage en poésie (horizons réels ou imaginaires et continents intérieurs, selon la formule de Blaise Cendrars) et montrer comment le dépaysement langagier renouvelle le regard du lecteur bien au-delà du pittoresque."
+      - "Analyser la force expressive des mots, des sonorités, des rythmes et des images dans des textes poétiques issus de traditions diverses (patrimoniales, contemporaines et francophones) ouvrant à la découverte de soi, d'autrui et du monde."
+      - "Expérimenter les jeux de langue et les contraintes formelles de l'écriture poétique créative ainsi que la lecture expressive et la mise en voix de poèmes."
+    scope_exclusions:
+      - "Poésie du regard sur la nature et le monde en 4ème (traitée dans `contempler-celebrer-veiller-habiter-la-terre-en-poete`) et poésie lyrique amoureuse en 3ème (traitée dans `s-unir-se-desunir-se-reunir-l-amour-en-poesie`)."
+      - "Métrique syllabique exhaustive (diérèse, synérèse avancées, césures complexes) et commentaire composé poétique de Première (programme du Lycée)."
+    related_themes: ["lexique-de-l-analyse-litteraire-et-outils-stylistiques", "contempler-celebrer-veiller-habiter-la-terre-en-poete", "oral-prise-de-parole-ecoute-debat-et-jeu-theatral"]
+
+  - theme_slug: "experimenter-et-jouer-au-theatre-societe-sens-dessus-dessous"
+    title: "Expérimenter et jouer au théâtre : la société sens dessus dessous"
+    macro_theme_bo: "Culture littéraire et artistique"
+    reperes_levels: ["5eme"]
+    attendus_bo:
+      - "Analyser comment la comédie théâtrale renverse l'ordre établi, conteste conformismes sociaux et pensée dominante dans l'héritage carnavalesque, et met en scène le renversement des rapports entre dominants et dominés (valets et maîtres, laquais et souverains)."
+      - "Approfondir la connaissance des spécificités de l'écriture et de la représentation théâtrales (actes, scènes, répliques, didascalies, double énonciation, quiproquo, aparté) et identifier les différents ressorts du comique (gestes, mots, situation, caractère, mœurs)."
+      - "Expérimenter la mécanique du rire et en comprendre le sens et les valeurs critiques (miroir grossissant tendu aux spectateurs) en articulant lecture, mise en voix, écriture et jeu scénique."
+    scope_exclusions:
+      - "Conflits de valeurs et dilemmes sur scène en 4ème (traités dans `obeir-desobeir-trahir-conflits-de-valeurs-sur-scene`) et réécriture politique des mythes en 3ème (traitée dans `representer-penser-questionner-la-societe-au-theatre-scene-et-cite`)."
+      - "Histoire exhaustive des doctrines classiques (règle des trois unités formalisée en dissertation) et dramaturgie théorique de Première (programme du Lycée)."
+    related_themes: ["oral-prise-de-parole-ecoute-debat-et-jeu-theatral", "obeir-desobeir-trahir-conflits-de-valeurs-sur-scene", "lexique-de-l-analyse-litteraire-et-outils-stylistiques"]
+
+  - theme_slug: "imaginer-sentir-raisonner-contes-fables-et-apologues"
+    title: "Imaginer, sentir, raisonner : contes, fables et apologues"
+    macro_theme_bo: "Culture littéraire et artistique"
+    reperes_levels: ["5eme"]
+    attendus_bo:
+      - "Expliquer comment les contes, fables et apologues (issus de traditions patrimoniales, contemporaines et francophones) allient le plaisir narratif et imaginaire à la réflexion morale (« plaire et instruire »)."
+      - "Analyser les personnages comme incarnations de facettes humaines et de conduites sociales, interroger le fonctionnement social dévoilé par le récit et formuler un regard réflexif sur sa morale explicite ou implicite."
+      - "Mobiliser les récits brefs à visée morale dans des débats interprétatifs et des écritures ou réécritures d'apologues, en lien le cas échéant avec des questions relationnelles et citoyennes (ÉVARS)."
+    scope_exclusions:
+      - "Contes philosophiques et combats humanistes des Lumières en 4ème (traités dans `critiquer-denoncer-penser-les-lumieres-en-heritage`)."
+      - "Rhétorique exhaustive de l'argumentation indirecte et dissertation sur l'apologue au Baccalauréat (programme du Lycée)."
+    related_themes: ["critiquer-denoncer-penser-les-lumieres-en-heritage", "ecrire-un-texte-argumentatif-et-une-analyse-litteraire", "comprendre-interpreter-et-analyser-un-texte-litteraire"]
+
+  # --- Quatrième : Rêver, délibérer, développer son jugement : en quête de valeurs et de vérité ---
+
+  - theme_slug: "sonder-explorer-anticiper-fiction-aux-limites-du-monde"
+    title: "Sonder, explorer, anticiper : fantastique, anticipation et enquête"
+    macro_theme_bo: "Culture littéraire et artistique"
+    reperes_levels: ["4eme"]
+    attendus_bo:
+      - "Explorer les frontières mouvantes entre réel, imaginaire, rêve et étrange à travers les récits fantastiques, les récits d'anticipation ou de science-fiction et les enquêtes policières ou paranormales."
+      - "Analyser comment ces fictions expriment des peurs profondes, interrogent les limites de la raison et questionnent l'avenir ou la survie de l'humanité face aux mutations technologiques, naturelles ou sociales."
+      - "Exercer son esprit critique et son discernement face à l'étrange (fascination et répulsion), situer les récits dans leur époque et contexte de création et réinvestir leurs codes dans des pratiques d'écriture créative."
+    scope_exclusions:
+      - "Distinction élémentaire limitée au conte merveilleux du Cycle 3 ; roman réaliste et autobiographie en 3ème (traités dans `montrer-temoigner-reparer-roman-et-recit-a-l-epreuve-du-reel`)."
+      - "Théorie universitaire exhaustive du fantastique (typologie complète de Todorov) et histoire approfondie des courants littéraires du XIXe au XXe siècle (programme du Lycée)."
+    related_themes: ["ecrire-un-texte-narratif-descriptif-et-creatif", "comprendre-interpreter-et-analyser-un-texte-litteraire", "montrer-temoigner-reparer-roman-et-recit-a-l-epreuve-du-reel"]
+
+  - theme_slug: "contempler-celebrer-veiller-habiter-la-terre-en-poete"
+    title: "Contempler, célébrer, veiller : habiter la terre en poète"
+    macro_theme_bo: "Culture littéraire et artistique"
+    reperes_levels: ["4eme"]
+    attendus_bo:
+      - "Découvrir, de la poésie orphique à la poésie contemporaine (notamment Victor Hugo, René Char, Emily Dickinson), la figure du poète qui contemple, s'émerveille, célèbre le monde et veille avec attention sur son époque."
+      - "Analyser comment le regard poétique saisit la beauté de la nature, de la vie et des émotions humaines tout en mettant en lumière les tensions, injustices, inégalités, contradictions sociales et la fragilité de l'environnement."
+      - "Approfondir la lecture et l'interprétation de poèmes (images, rythmes, tonalités, contextes de création) pour comprendre comment habiter le monde en poète invite à observer, célébrer et questionner ce qui nous entoure."
+    scope_exclusions:
+      - "Poésie du voyage et jeux formels de 5ème (traités dans `voyager-en-poesie-du-monde-entier-au-coeur-du-monde`) et poésie lyrique amoureuse de 3ème (traitée dans `s-unir-se-desunir-se-reunir-l-amour-en-poesie`)."
+      - "Commentaire composé et étude monographique complète d'un recueil poétique de Première (programme du Lycée)."
+    related_themes: ["voyager-en-poesie-du-monde-entier-au-coeur-du-monde", "s-unir-se-desunir-se-reunir-l-amour-en-poesie", "lexique-de-l-analyse-litteraire-et-outils-stylistiques"]
+
+  - theme_slug: "obeir-desobeir-trahir-conflits-de-valeurs-sur-scene"
+    title: "Obéir, désobéir, trahir ? Conflits de valeurs sur scène"
+    macro_theme_bo: "Culture littéraire et artistique"
+    reperes_levels: ["4eme"]
+    attendus_bo:
+      - "Analyser le conflit dramatique comme moteur de l'action théâtrale et espace de délibération dans lequel des systèmes de valeurs morales, familiales ou politiques s'incarnent, s'opposent et se dépassent."
+      - "Étudier les conflits de loyauté, dilemmes, débats intérieurs et rapports de force engagés par l'obéissance, la désobéissance ou la trahison, en mesurant leur portée dramatique, politique et axiologique (relative aux valeurs philosophiques ou morales)."
+      - "Prendre en compte la dimension scénique au-delà du seul texte (mises en scène, scénographie, jeu théâtral) et mettre ces dilemmes en écho avec des chocs de valeurs historiques ou romanesques en lecture cursive."
+    scope_exclusions:
+      - "Comique et renversement carnavalesque de 5ème (traités dans `experimenter-et-jouer-au-theatre-societe-sens-dessus-dessous`) et mythes/Cité de 3ème (traités dans `representer-penser-questionner-la-societe-au-theatre-scene-et-cite`)."
+      - "Analyse dramaturgique universitaire et dissertation sur le tragique classique ou moderne de Première (programme du Lycée)."
+    related_themes: ["experimenter-et-jouer-au-theatre-societe-sens-dessus-dessous", "representer-penser-questionner-la-societe-au-theatre-scene-et-cite", "oral-prise-de-parole-ecoute-debat-et-jeu-theatral"]
+
+  - theme_slug: "critiquer-denoncer-penser-les-lumieres-en-heritage"
+    title: "Critiquer, dénoncer, penser : les Lumières en héritage"
+    macro_theme_bo: "Culture littéraire et artistique"
+    reperes_levels: ["4eme"]
+    attendus_bo:
+      - "Comprendre la force émancipatrice des idées des Lumières au-delà du XVIIIe siècle et l'actualité vivante et fragile de leurs combats humanistes en faveur de l'égalité, de la justice, de la tolérance et de l'accès au savoir."
+      - "Analyser les procédés critiques et argumentatifs mis en œuvre dans des discours, essais, contes philosophiques ou récits d'hier et d'aujourd'hui pour examiner, douter, dénoncer les dogmes et les préjugés et penser par soi-même (en lien avec l'ÉVARS)."
+      - "Développer la dimension réflexive et argumentative de ses écrits et prises de parole en dialoguant avec l'héritage des Lumières pour formuler une pensée juste, nuancée et étayée."
+    scope_exclusions:
+      - "Presse moderne et écrivains-journalistes des XIXe–XXIe siècles en 3ème (traités dans `defendre-les-valeurs-humanistes-ecrivains-et-journalistes`)."
+      - "Étude philosophique systématique des traités politiques du XVIIIe siècle et dissertation littéraire de Première (programme du Lycée)."
+    related_themes: ["imaginer-sentir-raisonner-contes-fables-et-apologues", "defendre-les-valeurs-humanistes-ecrivains-et-journalistes", "ecrire-un-texte-argumentatif-et-une-analyse-litteraire"]
+
+  # --- Troisième : S'affirmer, s'émanciper : l'engagement humaniste ---
+
+  - theme_slug: "montrer-temoigner-reparer-roman-et-recit-a-l-epreuve-du-reel"
+    title: "Montrer, témoigner, réparer : roman et autobiographie face au réel"
+    macro_theme_bo: "Culture littéraire et artistique"
+    reperes_levels: ["3eme"]
+    attendus_bo:
+      - "Analyser le rapport privilégié et complexe que le roman et le récit — du plus fictif au plus autobiographique — entretiennent avec le réel en s'affranchissant de l'héritage épique."
+      - "Comprendre comment l'écriture de témoignage et de fiction met des mots sur ce qui est perdu, invisible ou indicible, porte une voix singulière dans le tissu collectif en ouvrant à l'altérité (Alain Mabanckou) et cherche à comprendre ou réparer blessures intimes et catastrophes humanitaires, sociales ou environnementales."
+      - "Mesurer que l'écriture romanesque ou autobiographique peut constituer un acte de justice symbolique et de recomposition des identités brisées, donnant matière à sentir, connaître et penser."
+    scope_exclusions:
+      - "Récits héroïques et épiques de 5ème (traités dans `devenir-heroine-heros-destins-romanesques`) et fictions fantastiques ou d'anticipation de 4ème (traitées dans `sonder-explorer-anticiper-fiction-aux-limites-du-monde`)."
+      - "Théorie poussée du pacte autobiographique, autofiction universitaire et histoire exhaustive du réalisme et du naturalisme (programme du Lycée)."
+    related_themes: ["devenir-heroine-heros-destins-romanesques", "sonder-explorer-anticiper-fiction-aux-limites-du-monde", "defendre-les-valeurs-humanistes-ecrivains-et-journalistes", "comprendre-interpreter-et-analyser-un-texte-litteraire"]
+
+  - theme_slug: "s-unir-se-desunir-se-reunir-l-amour-en-poesie"
+    title: "S'unir, se désunir, se réunir en mots : l'amour en poésie"
+    macro_theme_bo: "Culture littéraire et artistique"
+    reperes_levels: ["3eme"]
+    attendus_bo:
+      - "Découvrir la richesse de la poésie amoureuse et lyrique — dans le sillage d'Orphée et des grandes figures de muses (Lesbie, Marie, Délie, Aurélia, Nadja, Elsa, Hélène…) — traversée par la tension entre célébration de l'amour fou, joie de vivre et douleur de l'absence, de la distance ou de la perte."
+      - "Analyser comment l'alliance singulière de la parole et de la musique (« hésitation prolongée entre le son et le sens » selon Paul Valéry), les sonorités, les rythmes et la polysémie ouverte donnent à la poésie un pouvoir expressif capable de partager l'intime et de consoler."
+      - "Éprouver par la lecture expressive, la mise en voix et l'écriture comment la poésie lyrique accompagne la sensibilité adolescente et la réflexion sur les relations affectives (en lien avec l'ÉVARS)."
+    scope_exclusions:
+      - "Poésie du voyage de 5ème (traitée dans `voyager-en-poesie-du-monde-entier-au-coeur-du-monde`) et poésie du monde et de la nature de 4ème (traitée dans `contempler-celebrer-veiller-habiter-la-terre-en-poete`)."
+      - "Histoire exhaustive des mouvements poétiques (pétrarquisme, Pléiade, romantisme, surréalisme en dissertation) et explication linéaire du Baccalauréat (programme du Lycée)."
+    related_themes: ["contempler-celebrer-veiller-habiter-la-terre-en-poete", "lexique-de-l-analyse-litteraire-et-outils-stylistiques", "oral-prise-de-parole-ecoute-debat-et-jeu-theatral"]
+
+  - theme_slug: "representer-penser-questionner-la-societe-au-theatre-scene-et-cite"
+    title: "Représenter, penser, questionner la société au théâtre : la scène et la Cité"
+    macro_theme_bo: "Culture littéraire et artistique"
+    reperes_levels: ["3eme"]
+    attendus_bo:
+      - "Comprendre comment, depuis les tragédies antiques jusqu'aux dramaturges français, francophones et étrangers contemporains, le théâtre puise dans les mythes pour « relier des éléments du présent à des questions éternelles » (Olivier Py) et interroger les valeurs de la Cité."
+      - "Analyser la puissance d'incarnation scénique du théâtre qui expose les forces antagonistes de la société et agit sur le public, en s'appuyant sur des textes intégraux ou extraits associés à des photogrammes, des captations et le spectacle vivant."
+      - "Développer son regard de spectateur et sa réflexion sur la dramaturgie et la scénographie tout en éprouvant par la lecture, la mise en voix, le jeu et la mise en scène la dynamique du débat et des conflits de valeurs."
+    scope_exclusions:
+      - "Comique carnavalesque de 5ème (traité dans `experimenter-et-jouer-au-theatre-societe-sens-dessus-dessous`) et dilemmes moraux de 4ème (traités dans `obeir-desobeir-trahir-conflits-de-valeurs-sur-scene`)."
+      - "Poétique aristotélicienne approfondie (catharsis, tragédie grecque en langue ancienne) et dissertation théâtrale de Première (programme du Lycée)."
+    related_themes: ["obeir-desobeir-trahir-conflits-de-valeurs-sur-scene", "genres-histoire-litteraire-et-dialogue-des-arts", "oral-prise-de-parole-ecoute-debat-et-jeu-theatral"]
+
+  - theme_slug: "defendre-les-valeurs-humanistes-ecrivains-et-journalistes"
+    title: "Défendre les valeurs humanistes : écrivains et journalistes engagés"
+    macro_theme_bo: "Culture littéraire et artistique"
+    reperes_levels: ["3eme"]
+    attendus_bo:
+      - "Comprendre comment l'essor de la presse depuis le XIXe siècle transforme le champ littéraire par la porosité entre écrivains, écrivaines et journalistes qui prennent position pour défendre des valeurs humanistes et « porter la plume dans la plaie » (Hugo, Cendrars, Albert Londres…)."
+      - "Analyser des recueils d'articles, reportages et témoignages en mesurant comment la langue et la subjectivité de l'auteur construisent toujours le réel à partir du fait brut, et développer un regard critique sur les médias d'information contemporains (en lien avec l'ÉVARS)."
+      - "S'initier aux genres et pratiques de l'écriture journalistique engagée (chronique, reportage, tribune, lettre ouverte) pour comprendre comment les mots peuvent toucher les consciences et agir sur le réel."
+    scope_exclusions:
+      - "Héritage et combats des Lumières du XVIIIe siècle en 4ème (traités dans `critiquer-denoncer-penser-les-lumieres-en-heritage`)."
+      - "Histoire institutionnelle et droit détaillé de la presse (HGGSP / Lycée / Supérieur) et essai philosophique de Terminale."
+    related_themes: ["critiquer-denoncer-penser-les-lumieres-en-heritage", "ecrire-un-texte-argumentatif-et-une-analyse-litteraire", "montrer-temoigner-reparer-roman-et-recit-a-l-epreuve-du-reel"]
+
+  # ===========================================================================
+  # MACRO-THÈME 2 : Grammaire et orthographe grammaticale (12 thèmes)
+  # ===========================================================================
+
+  # --- Cinquième (4 thèmes mono-niveau) ---
+
+  - theme_slug: "phrase-simple-phrase-complexe-types-formes-et-ponctuation"
+    title: "Types, formes de phrases, ponctuation, juxtaposition et coordination"
+    macro_theme_bo: "Grammaire et orthographe grammaticale"
+    reperes_levels: ["5eme"]
+    attendus_bo:
+      - "Identifier et réinvestir le rôle syntaxique et expressif des différents signes de ponctuation en lien avec les constituants de la phrase, et organiser la progression et la cohérence d'un texte par l'enchaînement des phrases."
+      - "Identifier les trois types de phrases (déclaratif, interrogatif, impératif) et analyser leurs effets dans un texte, et reconnaître les formes de phrases et leurs caractéristiques travaillées en 5ème (négative et exclamative, avant la voix/forme passive en 4ème et la forme emphatique en 3ème)."
+      - "Comprendre et expliciter la différence entre phrase simple (un seul verbe conjugué), phrase complexe (plusieurs verbes conjugués) et phrase non verbale."
+      - "Identifier et employer les relations de juxtaposition et de coordination entre propositions (mots coordonnants et leurs rôles syntaxique et sémantique) et comprendre les effets de sens qu'elles produisent."
+    scope_exclusions:
+      - "Apprentissage élémentaire de la majuscule et du point final (Cycle 3)."
+      - "Analyse de la subordination et emploi du point-virgule en 4ème (traités dans `phrase-complexe-subordination-et-fonctions-avancees`), construction de la voix passive en 4ème (traitée dans `temps-composes-voix-passive-conditionnel-et-valeurs-aspectuelles`) et forme emphatique en 3ème (traitée dans `syntaxe-complexe-forme-emphatique-et-connecteurs-logiques`)."
+      - "Typologie linguistique universitaire des actes de langage (Lycée / Supérieur)."
+    related_themes: ["classes-grammaticales-groupe-nominal-et-fonctions-essentielles", "phrase-complexe-subordination-et-fonctions-avancees", "syntaxe-complexe-forme-emphatique-et-connecteurs-logiques"]
+
+  - theme_slug: "classes-grammaticales-groupe-nominal-et-fonctions-essentielles"
+    title: "Classes grammaticales, groupe nominal étendu et fonctions dans la phrase"
+    macro_theme_bo: "Grammaire et orthographe grammaticale"
+    reperes_levels: ["5eme"]
+    attendus_bo:
+      - "Analyser les grands constituants de la phrase (groupe sujet, groupe verbal, groupe circonstanciel) et comprendre la structure du groupe nominal minimal et du groupe nominal étendu (expansions du nom)."
+      - "Identifier à l'aide de manipulations syntaxiques verbalisées les fonctions essentielles : sujet, compléments d'objet direct (COD) et indirect (COI), attribut du sujet (avec verbes attributifs et verbes occasionnellement attributifs) et compléments circonstanciels de lieu, de cause, de temps et de manière."
+      - "Distinguer les classes grammaticales fondamentales : déterminants vs pronoms (pronoms personnels, démonstratifs et indéfinis, sans chercher l'exhaustivité), prépositions, adverbes, mots coordonnants et mots subordonnants."
+    scope_exclusions:
+      - "Reconnaissance élémentaire nom/verbe/adjectif du Cycle 3 ; classification exhaustive de toutes les sous-classes de pronoms et d'adverbes (limite explicite du BO 2026 : sans exhaustivité)."
+      - "Fonctions des propositions subordonnées, compléments circonstanciels d'opposition et de condition et fonction apposition en 4ème (traités dans `phrase-complexe-subordination-et-fonctions-avancees`) ; structures complexes du GV et du GN en 3ème (traitées dans `syntaxe-complexe-forme-emphatique-et-connecteurs-logiques`)."
+    related_themes: ["phrase-simple-phrase-complexe-types-formes-et-ponctuation", "accords-dans-le-groupe-nominal-verbe-et-participe-passe", "phrase-complexe-subordination-et-fonctions-avancees"]
+
+  - theme_slug: "conjugaison-et-valeurs-indicatif-et-imperatif"
+    title: "Morphologie verbale, indicatif, impératif et valeurs des temps"
+    macro_theme_bo: "Grammaire et orthographe grammaticale"
+    reperes_levels: ["5eme"]
+    attendus_bo:
+      - "Décomposer et mémoriser les éléments d'une forme verbale — radical verbal et terminaison (marques de temps et de personne) — et consolider la conjugaison des verbes réguliers et des principaux verbes irréguliers selon les variations de leur radical."
+      - "Maîtriser la morphologie des temps simples (présent, futur simple, imparfait, passé simple et conditionnel présent de l'indicatif, et présent de l'impératif) et des temps composés (passé composé et plus-que-parfait de l'indicatif), ainsi que la conjugaison par imitation au passé antérieur et au futur antérieur de l'indicatif."
+      - "Approfondir la maîtrise des valeurs temporelles et aspectuelles des temps simples et composés ainsi que l'emploi des modes indicatif et impératif en contexte de lecture et d'écriture."
+    scope_exclusions:
+      - "Conjugaison élémentaire des verbes usuels au présent, futur et imparfait du Cycle 3."
+      - "Morphologie complète des temps composés avancés, voix passive, valeurs modales du conditionnel et valeurs du subjonctif en 4ème (traitées dans `temps-composes-voix-passive-conditionnel-et-valeurs-aspectuelles`) et conjugaison du subjonctif présent et passé en 3ème (traitée dans `subjonctif-conditionnel-voix-et-systeme-verbal-complet`)."
+      - "Temps surcomposés et subjonctif imparfait ou plus-que-parfait (Lycée / hors programme du Cycle 4)."
+    related_themes: ["accords-dans-le-groupe-nominal-verbe-et-participe-passe", "temps-composes-voix-passive-conditionnel-et-valeurs-aspectuelles", "orthographe-lexicale-radicaux-verbaux-et-homophones"]
+
+  - theme_slug: "accords-dans-le-groupe-nominal-verbe-et-participe-passe"
+    title: "Accords dans la phrase : groupe nominal, attribut, verbe et participe passé"
+    macro_theme_bo: "Grammaire et orthographe grammaticale"
+    reperes_levels: ["5eme"]
+    attendus_bo:
+      - "Maîtriser et justifier par le raisonnement les chaînes d'accord au sein du groupe nominal ainsi que les chaînes d'accord de l'attribut du sujet (en identifiant les verbes attributifs et occasionnellement attributifs et les caractéristiques spécifiques de l'attribut)."
+      - "Maîtriser les cas complexes de l'accord sujet-verbe : sujet séparé du verbe par un complément ou un écran, sujet inversé et sujet comportant plusieurs noms coordonnés."
+      - "Justifier à l'oral et à l'écrit l'accord du participe passé employé avec l'auxiliaire être et avec l'auxiliaire avoir lorsque le complément d'objet direct est antéposé (notamment pronom personnel COD, en le distinguant rigoureusement du COI)."
+    scope_exclusions:
+      - "Accords élémentaires déterminant-nom-adjectif et sujet immédiat du Cycle 3."
+      - "Accords avec déterminant indéfini, pronom relatif sujet et participe passé des verbes pronominaux en 4ème (traités dans `accords-complexes-determinants-indefinis-relatif-et-pronominaux`) ; accord du participe passé avec COD pronom relatif et sujets collectifs/distributifs en 3ème (traités dans `accords-complexes-et-maitrise-orthographique-fin-de-cycle`)."
+      - "Cas rares d'accord du participe passé suivi d'un infinitif ou précédé du pronom en (programme du Lycée)."
+    related_themes: ["classes-grammaticales-groupe-nominal-et-fonctions-essentielles", "conjugaison-et-valeurs-indicatif-et-imperatif", "accords-complexes-determinants-indefinis-relatif-et-pronominaux", "orthographe-lexicale-radicaux-verbaux-et-homophones"]
+
+  # --- Quatrième (3 thèmes mono-niveau) ---
+
+  - theme_slug: "phrase-complexe-subordination-et-fonctions-avancees"
+    title: "Subordination, propositions subordonnées et fonctions avancées"
+    macro_theme_bo: "Grammaire et orthographe grammaticale"
+    reperes_levels: ["4eme"]
+    attendus_bo:
+      - "Employer à bon escient le point-virgule, comprendre la relation de subordination (liens entre proposition principale et proposition subordonnée) et analyser l'enchaînement et l'imbrication des propositions subordonnées pour organiser la progression, la cohérence et la cohésion d'un texte."
+      - "Identifier et nommer les conjonctions de subordination et les pronoms relatifs (sans chercher l'exhaustivité), comprendre et identifier les fonctions grammaticales des propositions subordonnées relatives et conjonctives ainsi que la proposition subordonnée interrogative indirecte (interrogation totale ou partielle)."
+      - "Identifier les fonctions avancées de complément circonstanciel d'opposition, de complément circonstanciel de condition et la fonction apposition, et approfondir l'analyse de la structure et des fonctions grammaticales du groupe nominal étendu."
+    scope_exclusions:
+      - "Bases de la phrase simple, juxtaposition et coordination en 5ème (traitées dans `phrase-simple-phrase-complexe-types-formes-et-ponctuation`) ; forme emphatique, fonctionnement approfondi du pronom relatif et structures complexes de 3ème (traités dans `syntaxe-complexe-forme-emphatique-et-connecteurs-logiques`)."
+      - "Inventaire exhaustif des locutions conjonctives et propositions participiales ou infinitives rares (limite explicite du BO 2026 / Lycée)."
+    related_themes: ["phrase-simple-phrase-complexe-types-formes-et-ponctuation", "classes-grammaticales-groupe-nominal-et-fonctions-essentielles", "syntaxe-complexe-forme-emphatique-et-connecteurs-logiques", "paroles-rapportees-discours-direct-indirect-et-indirect-libre"]
+
+  - theme_slug: "temps-composes-voix-passive-conditionnel-et-valeurs-aspectuelles"
+    title: "Temps composés, voix passive, conditionnel et valeurs aspectuelles"
+    macro_theme_bo: "Grammaire et orthographe grammaticale"
+    reperes_levels: ["4eme"]
+    attendus_bo:
+      - "Découvrir, mémoriser et identifier la morphologie des temps composés (plus-que-parfait, passé antérieur, futur antérieur et conditionnel passé de l'indicatif) en explicitant sa démarche, mémoriser les particularités orthographiques des participes passés en -é, -i, -u et à consonne finale muette, et consolider la conjugaison des verbes réguliers et irréguliers (sans exhaustivité)."
+      - "Comprendre la construction et le fonctionnement syntaxique et sémantique de la voix passive (auxiliaire être au temps de la phrase active + participe passé, complément d'agent)."
+      - "Étudier la valeur temporelle (futur dans le passé) et les valeurs modales du conditionnel, approfondir les valeurs aspectuelles des temps étudiés (borné et non borné, accompli et non accompli) et identifier les valeurs du mode subjonctif."
+    scope_exclusions:
+      - "Conjugaison exhaustive de tous les verbes irréguliers rares (limite explicite du BO 2026)."
+      - "Morphologie et emplois élargis du subjonctif présent et passé en 3ème (traités dans `subjonctif-conditionnel-voix-et-systeme-verbal-complet`) ; subjonctif imparfait/plus-que-parfait, temps surcomposés et aspectologie universitaire (Lycée / Supérieur)."
+    related_themes: ["conjugaison-et-valeurs-indicatif-et-imperatif", "subjonctif-conditionnel-voix-et-systeme-verbal-complet", "accords-complexes-determinants-indefinis-relatif-et-pronominaux"]
+
+  - theme_slug: "accords-complexes-determinants-indefinis-relatif-et-pronominaux"
+    title: "Accords complexes : déterminants indéfinis, pronom relatif sujet et verbes pronominaux"
+    macro_theme_bo: "Grammaire et orthographe grammaticale"
+    reperes_levels: ["4eme"]
+    attendus_bo:
+      - "Comprendre et maîtriser le fonctionnement des chaînes d'accord dans un groupe nominal présentant un déterminant indéfini (chaque, aucun, quelques, plusieurs, tout, certain…)."
+      - "Comprendre, mémoriser et maîtriser l'accord du verbe avec le sujet dans des cas complexes : sujet comportant plusieurs personnes grammaticales coordonnées et sujet constitué d'un pronom relatif (qui reprenant son antécédent en personne, genre et nombre)."
+      - "Découvrir et raisonner sur l'accord du participe passé des verbes pronominaux en distinguant les verbes essentiellement pronominaux et l'identification de la fonction du pronom réfléchi (COD ou COI)."
+    scope_exclusions:
+      - "Chaînes d'accord de base et participe passé avec être/avoir en 5ème (traités dans `accords-dans-le-groupe-nominal-verbe-et-participe-passe`) ; accord du participe passé avec COD pronom relatif et sujets collectifs/distributifs en 3ème (traités dans `accords-complexes-et-maitrise-orthographique-fin-de-cycle`)."
+      - "Taxonomie exhaustive des exceptions rares des verbes pronominaux (se plaire, se succéder, se rire de… — Lycée / Supérieur)."
+    related_themes: ["accords-dans-le-groupe-nominal-verbe-et-participe-passe", "accords-complexes-et-maitrise-orthographique-fin-de-cycle", "temps-composes-voix-passive-conditionnel-et-valeurs-aspectuelles"]
+
+  # --- Troisième (3 thèmes mono-niveau) ---
+
+  - theme_slug: "syntaxe-complexe-forme-emphatique-et-connecteurs-logiques"
+    title: "Syntaxe complexe, forme emphatique, pronom relatif et connecteurs logiques"
+    macro_theme_bo: "Grammaire et orthographe grammaticale"
+    reperes_levels: ["3eme"]
+    attendus_bo:
+      - "Employer à bon escient le point-virgule et la virgule dans des phrases aux structures complexes, identifier la phrase de forme emphatique et ses différents modes de construction (présentatifs c'est… qui/que, détachement avec reprise pronominale), et employer des connecteurs logiques variés pour assurer la progression logique d'un texte."
+      - "Comprendre le fonctionnement double du pronom relatif (représentant d'un antécédent et titulaire d'une fonction propre dans la relative) ainsi que les fonctions grammaticales des propositions subordonnées conjonctives (complétives et circonstancielles, en évitant l'exhaustivité)."
+      - "Consolider l'identification des fonctions grammaticales dans des structures complexes : groupe verbal complexe comprenant des subordonnées conjonctives ou des groupes prépositionnels, et groupe nominal étendu complexe comportant propositions subordonnées relatives, groupes prépositionnels et groupes adjectivaux."
+    scope_exclusions:
+      - "Introduction à la subordination et à l'interrogative indirecte en 4ème (traitée dans `phrase-complexe-subordination-et-fonctions-avancees`)."
+      - "Inventaire exhaustif des nuances circonstancielles rares et question de grammaire du Baccalauréat (programme du Lycée)."
+    related_themes: ["phrase-simple-phrase-complexe-types-formes-et-ponctuation", "phrase-complexe-subordination-et-fonctions-avancees", "accords-complexes-et-maitrise-orthographique-fin-de-cycle", "ecrire-un-texte-argumentatif-et-une-analyse-litteraire"]
+
+  - theme_slug: "subjonctif-conditionnel-voix-et-systeme-verbal-complet"
+    title: "Système verbal, subjonctif présent et passé, conditionnel et voix"
+    macro_theme_bo: "Grammaire et orthographe grammaticale"
+    reperes_levels: ["3eme"]
+    attendus_bo:
+      - "Identifier tous les temps connus dans un texte en raisonnant sur la morphologie des verbes (verbes réguliers et principaux verbes irréguliers selon la variation de leur radical, sans viser l'exhaustivité)."
+      - "Connaître la morphologie, identifier et employer le présent et le passé du subjonctif à l'écrit et à l'oral, et maîtriser ses emplois élargis (notamment après certaines conjonctions de subordination de but, concession, condition ou temps)."
+      - "Maîtriser l'emploi des voix (active, passive, pronominale), des modes et des valeurs aspectuelles et temporelles des temps, et consolider la maîtrise du conditionnel comme temps verbal de l'indicatif présentant des valeurs temporelles et modales."
+    scope_exclusions:
+      - "Subjonctif imparfait et subjonctif plus-que-parfait, ainsi que la concordance littéraire exhaustive des temps (programme du Lycée)."
+      - "Initiation aux temps simples de 5ème (traitée dans `conjugaison-et-valeurs-indicatif-et-imperatif`) et découverte de la voix passive et des valeurs aspectuelles en 4ème (traitée dans `temps-composes-voix-passive-conditionnel-et-valeurs-aspectuelles`)."
+    related_themes: ["temps-composes-voix-passive-conditionnel-et-valeurs-aspectuelles", "orthographe-lexicale-radicaux-verbaux-et-homophones", "accords-complexes-et-maitrise-orthographique-fin-de-cycle"]
+
+  - theme_slug: "accords-complexes-et-maitrise-orthographique-fin-de-cycle"
+    title: "Accords complexes en 3e : GN étendu, adjectif, participe passé et sujet collectif"
+    macro_theme_bo: "Grammaire et orthographe grammaticale"
+    reperes_levels: ["3eme"]
+    attendus_bo:
+      - "Maîtriser l'accord au sein du groupe nominal minimal et étendu — y compris lorsqu'une proposition subordonnée relative est comprise dans le groupe nominal — ainsi que l'accord de l'adjectif ou du groupe adjectival dans toutes ses fonctions (épithète, attribut et apposition)."
+      - "Maîtriser l'accord du participe passé employé avec l'auxiliaire avoir lorsque le complément d'objet direct placé avant le verbe est un pronom relatif (que / qu'), en identifiant avec rigueur son antécédent."
+      - "Maîtriser l'accord sujet-verbe dans des cas complexes — pronom collectif ou distributif comme sujet (chacun, tout le monde, personne, tous, la plupart, beaucoup…) et groupe nominal sujet incluant un complément du nom (écran grammatical ou nom collectif : une foule de spectateurs, la porte des chambres…) — et réinvestir l'ensemble des chaînes d'accord en dictée et en exercice de réécriture (changement de temps, de personne, de nombre ou de voix au DNB)."
+    scope_exclusions:
+      - "Accords de base en 5ème (traités dans `accords-dans-le-groupe-nominal-verbe-et-participe-passe`) et déterminants indéfinis ou verbes pronominaux en 4ème (traités dans `accords-complexes-determinants-indefinis-relatif-et-pronominaux`)."
+      - "Cas d'accord rares ou figés (ci-joint, demi, nu, participe passé suivi d'un infinitif ou avec en — Lycée / Supérieur)."
+    related_themes: ["accords-complexes-determinants-indefinis-relatif-et-pronominaux", "syntaxe-complexe-forme-emphatique-et-connecteurs-logiques", "subjonctif-conditionnel-voix-et-systeme-verbal-complet", "orthographe-lexicale-radicaux-verbaux-et-homophones"]
+
+  # --- Cycle 4 spiralaire (2 thèmes transversaux de langue) ---
+
+  - theme_slug: "paroles-rapportees-discours-direct-indirect-et-indirect-libre"
+    title: "Paroles rapportées : discours direct, indirect et indirect libre"
+    macro_theme_bo: "Grammaire et orthographe grammaticale"
+    reperes_levels: ["5eme", "4eme", "3eme"]
+    attendus_bo:
+      - "Identifier les paroles rapportées aux discours direct et indirect et insérer correctement des paroles au discours direct dans un récit dès la 5ème (ponctuation du dialogue, guillemets, tirets, incises et verbes de parole variés)."
+      - "Insérer en 4ème des paroles rapportées au discours indirect en alternance avec le discours direct, en opérant avec justesse les transpositions syntaxiques, pronominales, temporelles et spatio-temporelles (y compris dans les interrogations indirectes)."
+      - "Identifier en 3ème des paroles rapportées au discours indirect libre, apprécier ses effets littéraires (ironie, subjectivité, fusion des voix) et comprendre l'alternance des différentes formes de paroles rapportées dans un récit (notamment pour la réécriture au DNB)."
+    scope_exclusions:
+      - "Simple repérage élémentaire des guillemets de dialogue au Cycle 3."
+      - "Discours narrativisé théorisé en narratologie universitaire et concordance littéraire exhaustive des temps (Lycée / Supérieur)."
+    related_themes: ["phrase-complexe-subordination-et-fonctions-avancees", "ecrire-un-texte-narratif-descriptif-et-creatif", "grammaire-de-l-ecrit-de-l-oral-et-registres-de-langue"]
+
+  - theme_slug: "grammaire-de-l-ecrit-de-l-oral-et-registres-de-langue"
+    title: "Grammaire de l'écrit, grammaire de l'oral et registres de langue"
+    macro_theme_bo: "Grammaire et orthographe grammaticale"
+    reperes_levels: ["5eme", "4eme", "3eme"]
+    attendus_bo:
+      - "Découvrir et comprendre les différences entre grammaire de l'écrit et grammaire de l'oral (contexte d'énonciation, langue écrite ou parlée plus ou moins normée, phénomènes propres à l'oral spontané tels que pauses, redites, répétitions, thématisation et mise en relief emphatique)."
+      - "Identifier et distinguer les différents registres de langue (familier, courant, soutenu) et ajuster ses choix à la situation de communication, à l'écrit comme à l'oral, en employant le registre courant, contrôlé voire soutenu dans un oral scolaire et en excluant volontairement le registre familier."
+      - "Comprendre que les écrivains peuvent employer tous les registres de langue — y compris des formes familières, régionales ou argotiques — selon les effets recherchés sur le lecteur (réalisme, comique, caractérisation sociale, expressivité)."
+    scope_exclusions:
+      - "Sociolinguistique universitaire, pragmatique énonciative formalisée et analyse dialectologique poussée (Lycée / Supérieur)."
+      - "Pratique scénique, gestion de la voix et conduite d'un débat oral (traitées dans `oral-prise-de-parole-ecoute-debat-et-jeu-theatral`)."
+    related_themes: ["oral-prise-de-parole-ecoute-debat-et-jeu-theatral", "paroles-rapportees-discours-direct-indirect-et-indirect-libre", "relations-de-sens-reseaux-lexicaux-et-connotation"]
+
+  # ===========================================================================
+  # MACRO-THÈME 3 : Vocabulaire et orthographe lexicale (4 thèmes spiralaires)
+  # ===========================================================================
+
+  - theme_slug: "formation-des-mots-etymologie-et-dictionnaires"
+    title: "Formation des mots, étymologie et usage des dictionnaires"
+    macro_theme_bo: "Vocabulaire et orthographe lexicale"
+    reperes_levels: ["5eme", "4eme", "3eme"]
+    attendus_bo:
+      - "Maîtriser la formation des mots (dérivation par préfixe, radical et suffixe, composition, familles de mots, néologismes de forme et de sens) en connaissant le sens, les régularités, les exceptions et l'incidence orthographique des affixes les plus fréquents."
+      - "Appréhender la dimension historique et étymologique du lexique français en identifiant des racines latines, grecques et des emprunts aux langues étrangères ainsi que des exemples d'évolutions de sens et de graphies, et observer l'écart entre code oral et code écrit."
+      - "Développer une stratégie autonome de déduction du sens et d'appréciation de la précision d'un énoncé par la formation des mots, et maîtriser la consultation raisonnée de dictionnaires variés (papier et numérique, encyclopédie, dictionnaires historique, étymologique et culturel) pour enrichir et organiser son lexique interdisciplinaire."
+    scope_exclusions:
+      - "Apprentissage initial de l'ordre alphabétique au Cycle 3."
+      - "Phonétique historique diachronique, philologie romane et morphologie générative (Supérieur)."
+    related_themes: ["orthographe-lexicale-radicaux-verbaux-et-homophones", "relations-de-sens-reseaux-lexicaux-et-connotation", "processus-d-ecriture-brouillon-prise-de-notes-et-relecture"]
+
+  - theme_slug: "relations-de-sens-reseaux-lexicaux-et-connotation"
+    title: "Relations de sens, réseaux lexicaux, dénotation et connotation"
+    macro_theme_bo: "Vocabulaire et orthographe lexicale"
+    reperes_levels: ["5eme", "4eme", "3eme"]
+    attendus_bo:
+      - "Reconnaître, nommer et analyser en contexte les relations de sens entre les mots (polysémie, synonymie, antonymie, homonymie, glissements de sens, locutions, champs lexicaux) et classer le vocabulaire par degré d'intensité et de généralité pour nuancer son expression à l'écrit et à l'oral."
+      - "Distinguer dénotation et connotation (et comprendre les différents types de connotations), mettre les mots en réseau pour interpréter leurs effets dans un texte et affiner sa compréhension de l'implicite, et questionner les conditions d'emploi d'un lexique (époque, lieu, variations en traduction et en adaptation)."
+      - "Identifier et employer à bon escient les mots de liaison et connecteurs articulant la pensée, ainsi que les jeux créatifs sur les mots comme matériau sonore ou visuel (expansion, reprise, déplacement, imitation, augmentation et effets sémantiques de la disposition sur la page)."
+    scope_exclusions:
+      - "Appariement élémentaire synonyme/contraire isolé hors contexte (Cycle 3)."
+      - "Sémantique lexicale formelle, sémiotique universitaire et traductologie approfondie (Lycée / Supérieur)."
+    related_themes: ["formation-des-mots-etymologie-et-dictionnaires", "lexique-de-l-analyse-litteraire-et-outils-stylistiques", "comprendre-interpreter-et-analyser-un-texte-litteraire", "grammaire-de-l-ecrit-de-l-oral-et-registres-de-langue"]
+
+  - theme_slug: "orthographe-lexicale-radicaux-verbaux-et-homophones"
+    title: "Orthographe lexicale, radicaux verbaux et homophones"
+    macro_theme_bo: "Vocabulaire et orthographe lexicale"
+    reperes_levels: ["5eme", "4eme", "3eme"]
+    attendus_bo:
+      - "Mémoriser l'orthographe du vocabulaire rencontré et développer des réflexes d'écriture en mobilisant les régularités orthographiques, la morphologie et l'étymologie (mots de même radical), tout en connaissant le principe d'acceptation égale des graphies ancienne et rectifiée de 1990."
+      - "Développer un raisonnement méthodique pour résoudre les difficultés orthographiques liées aux radicaux verbaux (à l'indicatif et à l'impératif en 4ème, puis au conditionnel et au subjonctif en 3ème)."
+      - "Construire et consolider les réflexes orthographiques permettant de distinguer et d'orthographier avec justesse les conjonctions et leurs homophones ainsi que les principaux homophones lexicaux (en contexte de rédaction et de dictée)."
+    scope_exclusions:
+      - "Dictée phonétique élémentaire et homophones grammaticaux basiques isolés du Cycle 3 ; accords grammaticaux sujet-verbe, GN et participe passé (traités dans `accords-dans-le-groupe-nominal-verbe-et-participe-passe`, `accords-complexes-determinants-indefinis-relatif-et-pronominaux` et `accords-complexes-et-maitrise-orthographique-fin-de-cycle`)."
+      - "Pièges archaïques de concours orthographiques hors usage courant."
+    related_themes: ["formation-des-mots-etymologie-et-dictionnaires", "conjugaison-et-valeurs-indicatif-et-imperatif", "subjonctif-conditionnel-voix-et-systeme-verbal-complet", "accords-dans-le-groupe-nominal-verbe-et-participe-passe", "accords-complexes-et-maitrise-orthographique-fin-de-cycle", "processus-d-ecriture-brouillon-prise-de-notes-et-relecture"]
+
+  - theme_slug: "lexique-de-l-analyse-litteraire-et-outils-stylistiques"
+    title: "Lexique de l'analyse littéraire et outils d'analyse stylistique (figures de style)"
+    macro_theme_bo: "Vocabulaire et orthographe lexicale"
+    reperes_levels: ["5eme", "4eme", "3eme"]
+    attendus_bo:
+      - "S'approprier et enrichir progressivement le lexique précis de l'analyse littéraire : mots clés de l'univers des œuvres dès la 5ème, vocabulaire spécifique du roman et du théâtre en 4ème, puis vocabulaire de la poésie et de l'argumentation en 3ème."
+      - "Identifier quelques caractéristiques du style d'un auteur et comparer le vocabulaire et le sens des mots entre textes de même genre ou de même période."
+      - "Maîtriser les outils d'analyse stylistique essentiels (principales figures de style d'analogie, d'opposition, d'insistance, d'atténuation et d'exagération, tonalités et procédés d'écriture) pour interpréter leurs effets de sens dans un texte littéraire."
+    scope_exclusions:
+      - "Inventaire encyclopédique de rhétorique savante (hypallage, chleuasme, anacoluthe, paronomase avancée) et commentaire stylistique approfondi de Première (programme du Lycée)."
+    related_themes: ["voyager-en-poesie-du-monde-entier-au-coeur-du-monde", "experimenter-et-jouer-au-theatre-societe-sens-dessus-dessous", "contempler-celebrer-veiller-habiter-la-terre-en-poete", "s-unir-se-desunir-se-reunir-l-amour-en-poesie", "comprendre-interpreter-et-analyser-un-texte-litteraire", "ecrire-un-texte-argumentatif-et-une-analyse-litteraire", "relations-de-sens-reseaux-lexicaux-et-connotation"]
+
+  # ===========================================================================
+  # MACRO-THÈMES 4, 5 ET 6 : Lecture, Écriture et Oral (6 thèmes spiralaires)
+  # ===========================================================================
+
+  - theme_slug: "comprendre-interpreter-et-analyser-un-texte-litteraire"
+    title: "Comprendre, interpréter et analyser un texte littéraire (explicite et implicite)"
+    macro_theme_bo: "Lecture"
+    reperes_levels: ["5eme", "4eme", "3eme"]
+    attendus_bo:
+      - "Développer son autonomie de lecteur en lecture silencieuse, contrôler sa compréhension, mettre en relation des informations pour comprendre l'implicite et identifier la ou les visées de textes et supports variés (littéraires, documentaires, composites)."
+      - "Rédiger un écrit d'appropriation personnel (progressivement d'une dizaine à une quinzaine de lignes) pour rendre compte de sa réception, formuler un jugement fondé (émotions, critères esthétiques, idées, valeurs, contexte historique) et savoir le justifier ou le réviser."
+      - "Défendre et justifier son interprétation dans un débat interprétatif ou une réponse construite en s'appuyant sur des éléments textuels variés, des notions littéraires pertinentes et la perception des effets esthétiques et significatifs de la langue littéraire (méthode de compréhension du DNB)."
+    scope_exclusions:
+      - "Décodage de base de la lecture fluide (Cycle 3) et approches technicistes systématiques réduites à des questionnaires fermés (mise en garde explicite du BO 2026)."
+      - "Commentaire composé structuré en axes problématisés et explication linéaire du Baccalauréat (programme du Lycée)."
+    related_themes: ["imaginer-sentir-raisonner-contes-fables-et-apologues", "sonder-explorer-anticiper-fiction-aux-limites-du-monde", "montrer-temoigner-reparer-roman-et-recit-a-l-epreuve-du-reel", "lexique-de-l-analyse-litteraire-et-outils-stylistiques", "genres-histoire-litteraire-et-dialogue-des-arts", "ecrire-un-texte-argumentatif-et-une-analyse-litteraire", "relations-de-sens-reseaux-lexicaux-et-connotation", "oral-prise-de-parole-ecoute-debat-et-jeu-theatral"]
+
+  - theme_slug: "genres-histoire-litteraire-et-dialogue-des-arts"
+    title: "Genres, histoire littéraire, motifs et dialogue entre les arts"
+    macro_theme_bo: "Lecture"
+    reperes_levels: ["5eme", "4eme", "3eme"]
+    attendus_bo:
+      - "Appréhender le parcours des personnages, la structure globale, les thèmes et motifs d'une œuvre, connaître les caractéristiques des grands genres littéraires et comprendre qu'une œuvre propose une représentation subjective."
+      - "Se constituer des repères chronologiques et culturels d'histoire littéraire : situer les œuvres dans leur contexte historique, géographique, culturel et de publication, identifier les caractéristiques majeures de périodes et courants rencontrés et comparer les échos d'une œuvre à l'autre."
+      - "Analyser le dialogue des arts en comparant les langages différents d'une œuvre littéraire et d'une œuvre artistique (peinture, cinéma, photographie, spectacle vivant) avec un vocabulaire adapté, et mémoriser des passages choisis d'œuvres intégrales (d'une dizaine à une vingtaine de lignes ou vers)."
+    scope_exclusions:
+      - "Histoire littéraire exhaustive et analyse esthétique universitaire d'histoire des arts (Lycée / Supérieur)."
+      - "Étude monographique détaillée d'une entrée littéraire précise (traitée dans les douze thèmes dédiés de `Culture littéraire et artistique`)."
+    related_themes: ["comprendre-interpreter-et-analyser-un-texte-litteraire", "devenir-heroine-heros-destins-romanesques", "representer-penser-questionner-la-societe-au-theatre-scene-et-cite"]
+
+  - theme_slug: "processus-d-ecriture-brouillon-prise-de-notes-et-relecture"
+    title: "Processus d'écriture : brouillon, prise de notes, outils et relecture"
+    macro_theme_bo: "Écriture"
+    reperes_levels: ["5eme", "4eme", "3eme"]
+    attendus_bo:
+      - "Écrire pour réfléchir, apprendre et mémoriser dans toutes les disciplines : choisir des supports adaptés, repérer l'idée principale d'un message oral ou écrit, maîtriser la prise de notes (organisation du propos et enchaînement des idées) et produire en autonomie écrits de travail (listes, synthèses, brouillons d'oral) et écrits réflexifs."
+      - "Planifier un écrit de plus en plus autonome et exploiter le brouillon et les versions intermédiaires pour retravailler, enrichir et faire évoluer son texte selon de nouvelles consignes ou à partir de ses lectures."
+      - "Construire des objectifs de relecture, auto-évaluer son écrit selon le respect de la consigne et des normes orthographiques et syntaxiques, et mobiliser de façon raisonnée et critique les outils d'aide (dictionnaires imprimés ou en ligne, grammaires, vérificateurs orthographiques et regard critique et distancié sur les outils numériques et l'intelligence artificielle dès la 4ème : formulation des instructions adressées à l'algorithme et évaluation critique des textes produits)."
+    scope_exclusions:
+      - "Copie mécanique et maîtrise graphique élémentaire du Cycle 3 ; usage non critique de génération automatique de textes par intelligence artificielle (exclu par le BO 2026)."
+      - "Contraction de texte, essai argumentatif long et dissertation de Première (programme du Lycée)."
+    related_themes: ["ecrire-un-texte-narratif-descriptif-et-creatif", "ecrire-un-texte-argumentatif-et-une-analyse-litteraire", "formation-des-mots-etymologie-et-dictionnaires", "orthographe-lexicale-radicaux-verbaux-et-homophones"]
+
+  - theme_slug: "ecrire-un-texte-narratif-descriptif-et-creatif"
+    title: "Écrire un texte narratif, descriptif et créatif (sujet d'imagination)"
+    macro_theme_bo: "Écriture"
+    reperes_levels: ["5eme", "4eme", "3eme"]
+    attendus_bo:
+      - "Rédiger des textes narratifs et descriptifs cohérents de longueur croissante (d'une trentaine de lignes en 5ème à une soixantaine en 3ème) en mobilisant les ressources du personnage, du portrait, du point de vue, des temps du récit et de l'implicite."
+      - "Mêler avec maîtrise narration, description et paroles rapportées (discours direct et indirect) en respectant les codes propres aux genres variés rencontrés (récit, poésie, théâtre, scénario, article ou lettre) en vue notamment du sujet d'imagination du DNB."
+      - "Développer une pratique artistique et créative de l'écriture (seul ou avec ses pairs), produire des textes libres exprimant sentiments et idées, et enrichir son écrit par l'imitation, l'augmentation d'un texte et l'intertextualité."
+    scope_exclusions:
+      - "Courtes rédactions narratives élémentaires du Cycle 3 ; écriture d'invention universitaire ou atelier critique de Lycée."
+      - "Structuration de l'argumentation et du sujet de réflexion (traitée dans `ecrire-un-texte-argumentatif-et-une-analyse-litteraire`)."
+    related_themes: ["processus-d-ecriture-brouillon-prise-de-notes-et-relecture", "paroles-rapportees-discours-direct-indirect-et-indirect-libre", "devenir-heroine-heros-destins-romanesques", "sonder-explorer-anticiper-fiction-aux-limites-du-monde"]
+
+  - theme_slug: "ecrire-un-texte-argumentatif-et-une-analyse-litteraire"
+    title: "Écrire un texte argumentatif structuré et une analyse littéraire (sujet de réflexion)"
+    macro_theme_bo: "Écriture"
+    reperes_levels: ["5eme", "4eme", "3eme"]
+    attendus_bo:
+      - "Construire progressivement un texte à visée argumentative : répondre à des consignes simples en 5ème, présenter au moins un argument étayé par un exemple précis (notamment littéraire) en 4ème, puis rédiger en 3ème un texte argumentatif structuré mobilisant des stratégies variées (thèse, arguments organisés, exemples, connecteurs, nuance et réfutation pour le sujet de réflexion du DNB)."
+      - "S'initier en 3ème à la rédaction de courts textes d'analyse littéraire prenant appui sur un ou plusieurs faits de langue et de style simples et explicites pour justifier une interprétation et préparer la transition vers le lycée."
+      - "Adapter son argumentation et ses effets de style au destinataire et à la situation de communication (tribune, lettre ouverte, réponse argumentée, dialogue d'idées)."
+    scope_exclusions:
+      - "Dissertation littéraire complète en plan dialectique et commentaire composé intégral du Baccalauréat (programme du Lycée)."
+      - "Textes purement narratifs ou créatifs (traités dans `ecrire-un-texte-narratif-descriptif-et-creatif`)."
+    related_themes: ["processus-d-ecriture-brouillon-prise-de-notes-et-relecture", "lexique-de-l-analyse-litteraire-et-outils-stylistiques", "comprendre-interpreter-et-analyser-un-texte-litteraire", "syntaxe-complexe-forme-emphatique-et-connecteurs-logiques", "imaginer-sentir-raisonner-contes-fables-et-apologues", "critiquer-denoncer-penser-les-lumieres-en-heritage", "defendre-les-valeurs-humanistes-ecrivains-et-journalistes"]
+
+  - theme_slug: "oral-prise-de-parole-ecoute-debat-et-jeu-theatral"
+    title: "Oral : prise de parole, écoute, débat, lecture expressive et jeu théâtral"
+    macro_theme_bo: "Oral"
+    reperes_levels: ["5eme", "4eme", "3eme"]
+    attendus_bo:
+      - "Prendre la parole en continu de façon fluide, construite et maîtrisée (jusqu'à cinq minutes en 3ème pour l'oral du DNB) dans des genres variés (exposé, restitution de recherche, éloquence), interagir en s'ajustant à son auditoire, prendre la parole sans préparation et participer activement à un débat argumentatif (jusqu'à l'animer ou l'arbitrer, y compris sur des sujets ÉVARS)."
+      - "Écouter, comprendre et analyser une production orale en autonomie : mémoriser les idées principales, repérer les visées et l'organisation du propos, identifier thème, thèses, arguments et exemples, et distinguer l'explicite de l'implicite."
+      - "Lire à voix haute avec aisance et intention expressive (une vingtaine de lignes) pour exprimer sa compréhension et son interprétation, réciter un texte en vers ou en prose (d'une dizaine à une vingtaine de lignes ou vers en s'appuyant sur la ponctuation) et mobiliser voix, souffle, rythme, silences, regard et gestuelle."
+      - "Pratiquer le jeu théâtral et la mise en scène (répéter, interpréter une scène, occuper l'espace scénique, comparer et apprécier différentes lectures ou mises en scène et repérer des pistes d'amélioration entre pairs)."
+    scope_exclusions:
+      - "Grand Oral de Terminale, rhétorique oratoire antique exhaustive et formation professionnelle d'art dramatique (Lycée / Supérieur)."
+      - "Étude linguistique de la syntaxe de l'oral et des registres de langue (traitée dans `grammaire-de-l-ecrit-de-l-oral-et-registres-de-langue`)."
+    related_themes: ["comprendre-interpreter-et-analyser-un-texte-litteraire", "grammaire-de-l-ecrit-de-l-oral-et-registres-de-langue", "voyager-en-poesie-du-monde-entier-au-coeur-du-monde", "experimenter-et-jouer-au-theatre-societe-sens-dessus-dessous", "obeir-desobeir-trahir-conflits-de-valeurs-sur-scene", "s-unir-se-desunir-se-reunir-l-amour-en-poesie", "representer-penser-questionner-la-societe-au-theatre-scene-et-cite"]
