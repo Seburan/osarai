@@ -1,0 +1,276 @@
+schema_version: 1
+questions:
+  # ===========================================================================
+  # Concept 1 : egalite-division-euclidienne-et-condition-reste — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-divisibilite-multiples-et-diviseurs-q0001
+    concept_id: "egalite-division-euclidienne-et-condition-reste"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Quelle égalité traduit correctement la division euclidienne de \\(47\\) par \\(6\\) ?"
+    choices:
+      - "\\(47 = 6 \\times 6 + 11\\)"
+      - "\\(47 = 6 \\times 7 + 5\\)"
+      - "\\(47 = 6 \\times 8 - 1\\)"
+      - "\\(47 = 7 \\times 6 + 5\\) avec quotient \\(6\\) et reste \\(7\\)"
+    answer_index: 1
+    explanation: "\\(6 \\times 7 + 5 = 42 + 5 = 47\\) et le reste vérifie bien \\(0 \\le 5 < 6\\)."
+
+  - id: c4-maths-divisibilite-multiples-et-diviseurs-q0002
+    concept_id: "egalite-division-euclidienne-et-condition-reste"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "On sait que \\(125 = 12 \\times 9 + 17\\). Quels sont le **véritable quotient** et le **véritable reste** de la division euclidienne de \\(125\\) par \\(12\\) ?"
+    choices:
+      - "Quotient \\(9\\) et reste \\(17\\)."
+      - "Quotient \\(10\\) et reste \\(5\\)."
+      - "Quotient \\(11\\) et reste \\(5\\)."
+      - "Quotient \\(10\\) et reste \\(7\\)."
+    answer_index: 1
+    explanation: "Comme \\(17 \\ge 12\\), on retire un paquet supplémentaire de \\(12\\) : \\(17 = 12 \\times 1 + 5\\), donc \\(125 = 12 \\times 10 + 5\\) (quotient \\(10\\), reste \\(5 < 12\\))."
+
+  - id: c4-maths-divisibilite-multiples-et-diviseurs-q0003
+    concept_id: "egalite-division-euclidienne-et-condition-reste"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Dans la division euclidienne d'un entier par \\(8\\), quelles sont **toutes** les valeurs possibles du reste \\(r\\) ?"
+    choices:
+      - "\\(1, 2, 3, 4, 5, 6, 7\\) ou \\(8\\)"
+      - "\\(0, 1, 2, 3, 4, 5, 6\\) ou \\(7\\)"
+      - "\\(0, 1, 2, 3, 4, 5, 6, 7\\) ou \\(8\\)"
+      - "N'importe quel entier positif."
+    answer_index: 1
+    explanation: "Le reste vérifie toujours \\(0 \\le r < 8\\), donc \\(r\\) ne peut valoir que \\(0, 1, 2, 3, 4, 5, 6\\) ou \\(7\\)."
+
+  - id: c4-maths-divisibilite-multiples-et-diviseurs-q0004
+    concept_id: "egalite-division-euclidienne-et-condition-reste"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Dans une division euclidienne, le diviseur est \\(9\\), le quotient est \\(14\\) et le reste est \\(7\\). Quel est le dividende ?"
+    choices:
+      - "\\(119\\)"
+      - "\\(126\\)"
+      - "\\(133\\)"
+      - "\\(140\\)"
+    answer_index: 2
+    explanation: "D'après \\(a = b \\times q + r\\), on calcule \\(a = 9 \\times 14 + 7 = 126 + 7 = 133\\) (avec bien \\(7 < 9\\))."
+
+  # ===========================================================================
+  # Concept 2 : problemes-de-partage-et-groupement — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-divisibilite-multiples-et-diviseurs-q0005
+    concept_id: "problemes-de-partage-et-groupement"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Un pâtissier range \\(80\\) macarons dans des boîtes de \\(12\\). Combien de boîtes **complètes** peut-il remplir ?"
+    choices:
+      - "\\(5\\) boîtes"
+      - "\\(6\\) boîtes"
+      - "\\(7\\) boîtes"
+      - "\\(8\\) boîtes"
+    answer_index: 1
+    explanation: "\\(80 = 12 \\times 6 + 8\\) : il remplit \\(6\\) boîtes complètes et il reste \\(8\\) macarons."
+
+  - id: c4-maths-divisibilite-multiples-et-diviseurs-q0006
+    concept_id: "problemes-de-partage-et-groupement"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Pour une sortie scolaire, \\(130\\) élèves doivent voyager dans des bus de \\(42\\) places. Combien de bus faut-il réserver au minimum ?"
+    choices:
+      - "\\(3\\) bus"
+      - "\\(4\\) bus"
+      - "\\(5\\) bus"
+      - "\\(126\\) bus"
+    answer_index: 1
+    explanation: "\\(130 = 42 \\times 3 + 4\\). Trois bus ne suffisent que pour \\(126\\) élèves : il faut un \\(4^{\\text{e}}\\) bus pour les \\(4\\) derniers élèves."
+
+  - id: c4-maths-divisibilite-multiples-et-diviseurs-q0007
+    concept_id: "problemes-de-partage-et-groupement"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Avec \\(95\\) œufs, un fermier remplit des boîtes de \\(6\\) œufs (\\(95 = 6 \\times 15 + 5\\)). Combien d'œufs lui **manque-t-il** pour remplir une \\(16^{\\text{e}}\\) boîte complète ?"
+    choices:
+      - "\\(1\\) œuf"
+      - "\\(5\\) œufs"
+      - "\\(6\\) œufs"
+      - "\\(15\\) œufs"
+    answer_index: 0
+    explanation: "Il reste \\(5\\) œufs sur les \\(6\\) nécessaires pour une boîte : il manque \\(b - r = 6 - 5 = 1\\) œuf."
+
+  - id: c4-maths-divisibilite-multiples-et-diviseurs-q0008
+    concept_id: "problemes-de-partage-et-groupement"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Une documentaliste range \\(250\\) livres sur des étagères pouvant contenir chacune \\(24\\) livres. Quelle affirmation est exacte ?"
+    choices:
+      - "Elle remplit \\(10\\) étagères complètes et il reste \\(10\\) livres ; il faut \\(11\\) étagères au total et il reste \\(14\\) places sur la dernière."
+      - "Elle remplit \\(10\\) étagères complètes et il reste \\(14\\) livres ; il faut \\(10\\) étagères au total."
+      - "Elle remplit \\(11\\) étagères complètes sans aucun reste."
+      - "Elle remplit \\(9\\) étagères complètes et il reste \\(34\\) livres."
+    answer_index: 0
+    explanation: "\\(250 = 24 \\times 10 + 10\\) (reste \\(10 < 24\\)) : \\(10\\) étagères pleines + \\(1\\) onzième étagère contenant \\(10\\) livres, donc \\(24 - 10 = 14\\) places libres."
+
+  # ===========================================================================
+  # Concept 3 : multiples-diviseurs-et-liste-par-paires — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-divisibilite-multiples-et-diviseurs-q0009
+    concept_id: "multiples-diviseurs-et-liste-par-paires"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Sachant que \\(54 = 9 \\times 6\\), quelle phrase est **exacte** ?"
+    choices:
+      - "\\(9\\) est un multiple de \\(54\\)."
+      - "\\(54\\) est un diviseur de \\(9\\)."
+      - "\\(6\\) est un diviseur de \\(54\\)."
+      - "\\(6\\) est divisible par \\(54\\)."
+    answer_index: 2
+    explanation: "Comme le reste de \\(54 \\div 6\\) vaut \\(0\\), \\(6\\) est un diviseur de \\(54\\) (et \\(54\\) est un multiple de \\(6\\) et de \\(9\\))."
+
+  - id: c4-maths-divisibilite-multiples-et-diviseurs-q0010
+    concept_id: "multiples-diviseurs-et-liste-par-paires"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Quelle est la **liste complète** des diviseurs de \\(24\\) ?"
+    choices:
+      - "\\(2, 3, 4, 6, 8, 12\\)"
+      - "\\(1, 2, 3, 4, 6, 8, 12, 24\\)"
+      - "\\(1, 2, 3, 4, 6, 12, 24\\)"
+      - "\\(0, 1, 2, 3, 4, 6, 8, 12, 24\\)"
+    answer_index: 1
+    explanation: "Par paires : \\(1 \\times 24\\), \\(2 \\times 12\\), \\(3 \\times 8\\), \\(4 \\times 6\\). On n'oublie ni \\(1\\) ni \\(24\\), et on n'inclut jamais \\(0\\)."
+
+  - id: c4-maths-divisibilite-multiples-et-diviseurs-q0011
+    concept_id: "multiples-diviseurs-et-liste-par-paires"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Combien de diviseurs possède l'entier \\(36\\) ?"
+    choices:
+      - "\\(6\\) diviseurs"
+      - "\\(8\\) diviseurs"
+      - "\\(9\\) diviseurs"
+      - "\\(10\\) diviseurs"
+    answer_index: 2
+    explanation: "Paires : \\(1 \\times 36\\), \\(2 \\times 18\\), \\(3 \\times 12\\), \\(4 \\times 9\\) et \\(6 \\times 6\\) (\\(6\\) ne se compte qu'une fois), soit \\(9\\) diviseurs : \\(1, 2, 3, 4, 6, 9, 12, 18, 36\\)."
+
+  - id: c4-maths-divisibilite-multiples-et-diviseurs-q0012
+    concept_id: "multiples-diviseurs-et-liste-par-paires"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Parmi ces affirmations sur \\(0\\) et \\(1\\), laquelle est **vraie** ?"
+    choices:
+      - "\\(0\\) est un diviseur de \\(12\\)."
+      - "\\(0\\) est un multiple de \\(12\\) et \\(1\\) est un diviseur de \\(12\\)."
+      - "\\(1\\) est un multiple de \\(12\\)."
+      - "\\(12\\) est un diviseur de \\(1\\)."
+    answer_index: 1
+    explanation: "\\(0 = 12 \\times 0\\) (donc \\(0\\) est multiple de \\(12\\)) et \\(12 = 1 \\times 12\\) (donc \\(1\\) est diviseur de \\(12\\)). En revanche, on ne peut jamais diviser par \\(0\\)."
+
+  # ===========================================================================
+  # Concept 4 : criteres-de-divisibilite — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-divisibilite-multiples-et-diviseurs-q0013
+    concept_id: "criteres-de-divisibilite"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "D'après les critères de divisibilité par \\(2\\) et par \\(5\\), quel nombre ci-dessous est divisible **à la fois par \\(2\\) et par \\(5\\)** ?"
+    choices:
+      - "\\(345\\)"
+      - "\\(348\\)"
+      - "\\(350\\)"
+      - "\\(352\\)"
+    answer_index: 2
+    explanation: "Un nombre divisible par \\(2\\) (chiffre des unités pair) et par \\(5\\) (chiffre des unités \\(0\\) ou \\(5\\)) se termine obligatoirement par \\(0\\) (il est divisible par \\(10\\))."
+
+  - id: c4-maths-divisibilite-multiples-et-diviseurs-q0014
+    concept_id: "criteres-de-divisibilite"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Pourquoi le nombre \\(531\\) est-il divisible par \\(9\\) ?"
+    choices:
+      - "Parce qu'il est impair."
+      - "Parce que la somme de ses chiffres vaut \\(5 + 3 + 1 = 9\\), qui est un multiple de \\(9\\)."
+      - "Parce que son chiffre des centaines est \\(5\\)."
+      - "Parce que \\(531\\) se termine par \\(1\\)."
+    answer_index: 1
+    explanation: "Le critère de divisibilité par \\(9\\) porte sur la somme des chiffres : \\(5 + 3 + 1 = 9\\), multiple de \\(9\\), donc \\(531 = 9 \\times 59\\)."
+
+  - id: c4-maths-divisibilite-multiples-et-diviseurs-q0015
+    concept_id: "criteres-de-divisibilite"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "En appliquant les critères de divisibilité par \\(3\\) et par \\(9\\), quel nombre ci-dessous est divisible par \\(3\\) **mais pas par \\(9\\)** ?"
+    choices:
+      - "\\(414\\)"
+      - "\\(522\\)"
+      - "\\(615\\)"
+      - "\\(729\\)"
+    answer_index: 2
+    explanation: "Sommes des chiffres : \\(4+1+4=9\\) (divisible par \\(9\\)), \\(5+2+2=9\\) (divisible par \\(9\\)), \\(6+1+5=12\\) (multiple de \\(3\\) mais pas de \\(9\\)), \\(7+2+9=18\\) (divisible par \\(9\\))."
+
+  - id: c4-maths-divisibilite-multiples-et-diviseurs-q0016
+    concept_id: "criteres-de-divisibilite"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "D'après les critères de divisibilité, quel chiffre placer dans la case \\(\\square\\) du nombre \\(2\\,7\\square 0\\) pour qu'il soit divisible par \\(2\\), \\(5\\), \\(10\\) **et** \\(9\\) ?"
+    choices:
+      - "\\(0\\) ou \\(9\\)"
+      - "\\(3\\) ou \\(6\\)"
+      - "\\(5\\) uniquement"
+      - "\\(2\\) uniquement"
+    answer_index: 0
+    explanation: "Comme il finit par \\(0\\), il est déjà divisible par \\(2\\), \\(5\\) et \\(10\\). La somme des chiffres est \\(2 + 7 + \\square + 0 = 9 + \\square\\), multiple de \\(9\\) pour \\(\\square = 0\\) (\\(2\\,700\\)) ou \\(\\square = 9\\) (\\(2\\,790\\))."
+
+  # ===========================================================================
+  # Concept 5 : algorithme-et-tableur-division-euclidienne — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-divisibilite-multiples-et-diviseurs-q0017
+    concept_id: "algorithme-et-tableur-division-euclidienne"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Dans un tableur, la cellule `A2` contient \\(85\\), `B2` contient \\(9\\) et `C2` contient le quotient entier \\(9\\). Quelle formule saisie en `D2` calcule le reste de la division euclidienne ?"
+    choices:
+      - "`=A2/B2`"
+      - "`=A2-B2*C2`"
+      - "`=A2+B2*C2`"
+      - "`=B2-A2*C2`"
+    answer_index: 1
+    explanation: "D'après \\(a = b \\times q + r\\), le reste vaut \\(r = a - b \\times q\\), soit `=A2-B2*C2` (ici \\(85 - 9 \\times 9 = 4\\))."
+
+  - id: c4-maths-divisibilite-multiples-et-diviseurs-q0018
+    concept_id: "algorithme-et-tableur-division-euclidienne"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Dans un tableur, on saisit `=MOD(112;7)` et la cellule affiche `0`. Que peut-on conclure ?"
+    choices:
+      - "Le quotient de \\(112\\) par \\(7\\) vaut \\(0\\)."
+      - "Le reste de la division euclidienne de \\(112\\) par \\(7\\) vaut \\(0\\), donc \\(112\\) est divisible par \\(7\\)."
+      - "La formule contient une erreur de syntaxe."
+      - "\\(7\\) est un multiple de \\(112\\)."
+    answer_index: 1
+    explanation: "La fonction `MOD(a;b)` renvoie le reste de la division euclidienne de \\(a\\) par \\(b\\) : un reste nul prouve que \\(112\\) est divisible par \\(7\\) (\\(112 = 7 \\times 16\\))."
+
+  - id: c4-maths-divisibilite-multiples-et-diviseurs-q0019
+    concept_id: "algorithme-et-tableur-division-euclidienne"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "On exécute pas à pas l'algorithme suivant avec \\(a = 69\\) et \\(b = 8\\) : « Calculer le quotient entier \\(q\\) de \\(a\\) par \\(b\\) ; calculer \\(r = a - b \\times q\\) ; calculer \\(m = b - r\\) ». Que vaut \\(m\\) ?"
+    choices:
+      - "\\(3\\)"
+      - "\\(5\\)"
+      - "\\(8\\)"
+      - "\\(64\\)"
+    answer_index: 0
+    explanation: "\\(69 = 8 \\times 8 + 5\\), donc \\(q = 8\\), \\(r = 69 - 64 = 5\\) et \\(m = 8 - 5 = 3\\) (le nombre manquant pour un paquet complet)."
+
+  - id: c4-maths-divisibilite-multiples-et-diviseurs-q0020
+    concept_id: "algorithme-et-tableur-division-euclidienne"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Un élève crée une feuille de calcul pour vérifier la division euclidienne de `A2 = 73` par `B2 = 6`. En `C2`, il tape par erreur `11` au lieu du quotient entier, et `=A2-B2*C2` affiche `7`. Comment repère-t-il immédiatement son erreur ?"
+    choices:
+      - "Parce que le reste affiché (`7`) est supérieur ou égal au diviseur (`6`), ce qui viole \\(0 \\le r < b\\)."
+      - "Parce qu'un reste ne peut jamais être un nombre impair."
+      - "Parce que `C2` doit toujours être plus grand que `A2`."
+      - "Il n'y a aucune erreur puisque \\(6 \\times 11 + 7 = 73\\)."
+    answer_index: 0
+    explanation: "Même si l'égalité \\(6 \\times 11 + 7 = 73\\) est exacte, le reste `7` ne vérifie pas \\(r < 6\\) ; le vrai quotient est `12` et le vrai reste est `1`."

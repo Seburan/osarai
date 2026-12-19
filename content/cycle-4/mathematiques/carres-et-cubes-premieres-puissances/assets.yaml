@@ -1,0 +1,30 @@
+schema_version: 1
+assets:
+  - asset_id: carre-geometrique
+    filename: c4-maths-carres-et-cubes-premieres-puissances--carre-geometrique.webp
+    width: 1280
+    height: 1280
+    sha256: f597e60ca8a1029989d73205fc5a999dcda96755d2826b1353b34faf32d5c592
+    commons_title: File:Square number 16 with gnomon.svg
+    source_url: https://commons.wikimedia.org/wiki/File:Square_number_16_with_gnomon.svg
+    license_spdx: CC-BY-SA-3.0
+    license_url: https://creativecommons.org/licenses/by-sa/3.0
+    author: Stefan Friedrich Birkner
+    title: Square number 16 with gnomon
+    modifications_note: Rendu Wikimedia Commons (SVG langfr 1280 px) converti en WebP (qualité 85) sans modification éditoriale.
+    has_labels: false
+    hitl_verified: true
+  - asset_id: cube-10-cm
+    filename: c4-maths-carres-et-cubes-premieres-puissances--cube-10-cm.webp
+    width: 1280
+    height: 1023
+    sha256: 2a6c04068067d111ff6a6f4c89456c10b1016dfe60ba2d11a19b05cea0c16dcb
+    commons_title: File:CubeLitre.svg
+    source_url: https://commons.wikimedia.org/wiki/File:CubeLitre.svg
+    license_spdx: CC-BY-SA-2.5
+    license_url: https://creativecommons.org/licenses/by-sa/2.5
+    author: 'Cube.svg: Image created by H McKenna based on source code by Marcelo Reis. derivative work: Cristianrodenas (talk)'
+    title: CubeLitre
+    modifications_note: Rendu Wikimedia Commons (SVG langfr 1280 px) converti en WebP (qualité 85) sans modification éditoriale.
+    has_labels: true
+    hitl_verified: true

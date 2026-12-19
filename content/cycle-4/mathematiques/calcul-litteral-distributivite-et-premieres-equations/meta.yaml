@@ -1,0 +1,56 @@
+schema_version: 2
+cycle: "cycle-4"
+subject: "mathematiques"
+subject_code: "maths"
+theme_slug: "calcul-litteral-distributivite-et-premieres-equations"
+title: "Calcul littéral, distributivité simple et premières équations"
+reperes_levels:
+  - "5eme"
+scope_exclusions:
+  - "Résolution algébrique générale des équations du premier degré du type ax + b = c et ax + b = cx + d par opérations membres à membres (réservée à la classe de 4ème)."
+  - "Double distributivité, identités remarquables, équations produits nuls et inéquations du premier degré (réservées à la classe de 3ème)."
+curriculum_sha256: "ae6fe63f1018fda394446cc5f3b3cfb3f5f654cf2fa5fd9a38191a2afdc9233e"
+qa_status: "hitl_verified"
+key_concepts:
+  - concept_id: "motifs-formules-et-conventions-ecriture"
+    label: "Suites de motifs évolutifs, production de formules littérales et conventions d'écriture simplifiée (3x, 1x = x, x²)"
+    reperes_level: "5eme"
+    attendus_indices: [1]
+  - concept_id: "substitution-et-calcul-valeur-numerique"
+    label: "Calculer la valeur numérique d'une expression littérale par substitution (sans confondre 3x pour x = 5 avec 35)"
+    reperes_level: "5eme"
+    attendus_indices: [1]
+  - concept_id: "tester-une-egalite"
+    label: "Tester si une égalité est vraie ou fausse en calculant séparément chaque membre avant de comparer"
+    reperes_level: "5eme"
+    attendus_indices: [2]
+  - concept_id: "distributivite-simple-et-reduction-ax-plus-b"
+    label: "Distinguer somme et produit, développer ou factoriser par distributivité simple et réduire une expression de la forme ax + b"
+    reperes_level: "5eme"
+    attendus_indices: [2]
+  - concept_id: "demonstration-litterale-contre-exemple-et-tableur"
+    label: "Démontrer une propriété générale par le calcul littéral, réfuter par contre-exemple et conjecturer au tableur ou par blocs"
+    reperes_level: "5eme"
+    attendus_indices: [3]
+  - concept_id: "modelisation-et-premieres-equations"
+    label: "Donner à la lettre le statut d'inconnue, modéliser et résoudre des équations élémentaires ax = c ou x + b = c"
+    reperes_level: "5eme"
+    attendus_indices: [4]
+sources_used:
+  - title: Calcul littéral — Vikidia
+    url: https://fr.vikidia.org/wiki/Calcul_litt%C3%A9ral
+    source_domain: fr.vikidia.org
+    authors_or_history_url: https://fr.vikidia.org/wiki/Special:History/Calcul_litt%C3%A9ral
+    license_spdx: CC-BY-SA-3.0
+    license_url: https://creativecommons.org/licenses/by-sa/3.0/
+    revision_or_date: '2388955'
+  - title: Calcul algébrique — Wikipédia
+    url: https://fr.wikipedia.org/wiki/Calcul_alg%C3%A9brique
+    source_domain: fr.wikipedia.org
+    authors_or_history_url: https://fr.wikipedia.org/wiki/Special:History/Calcul_alg%C3%A9brique
+    license_spdx: CC-BY-SA-4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0/deed.fr
+    revision_or_date: '240950569'
+last_card_seq: 24
+last_quiz_seq: 24
+retired_ids: []

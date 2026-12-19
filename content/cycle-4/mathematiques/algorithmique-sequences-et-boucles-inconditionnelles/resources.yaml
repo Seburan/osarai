@@ -1,0 +1,27 @@
+schema_version: 1
+resources:
+  - title: "MathALÉA 5e (5I10) — Lire et analyser des scripts par blocs Scratch (CoopMaths)"
+    url: "https://coopmaths.fr/alea/?id=5I10"
+    source_domain: "coopmaths.fr"
+    type: "exercice"
+    last_verified_at: 2026-12-19
+  - title: "Manuels et cahiers numériques libres 5e — Sésamath"
+    url: "https://manuel.sesamath.net/"
+    source_domain: "manuel.sesamath.net"
+    type: "cours"
+    last_verified_at: 2026-12-19
+  - title: "Algorithme — Encyclopédie Vikidia (8-13 ans)"
+    url: "https://fr.vikidia.org/wiki/Algorithme"
+    source_domain: "fr.vikidia.org"
+    type: "article"
+    last_verified_at: 2026-12-19
+  - title: "Scratch (logiciel) — Encyclopédie Vikidia (8-13 ans)"
+    url: "https://fr.vikidia.org/wiki/Scratch_(logiciel)"
+    source_domain: "fr.vikidia.org"
+    type: "article"
+    last_verified_at: 2026-12-19
+  - title: "Scratch (langage) — Encyclopédie Wikipédia"
+    url: "https://fr.wikipedia.org/wiki/Scratch_(langage)"
+    source_domain: "fr.wikipedia.org"
+    type: "article"
+    last_verified_at: 2026-12-19

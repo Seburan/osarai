@@ -1,0 +1,176 @@
+schema_version: 1
+cards:
+  # ===========================================================================
+  # Concept 1 : vocabulaire-hasard-et-modele — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-probabilites-hasard-echelle-et-equiprobabilite-c0001
+    concept_id: "vocabulaire-hasard-et-modele"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Une expérience dont on connaît tous les résultats possibles sans pouvoir prévoir celui qui va se produire s'appelle une {{c1::expérience aléatoire}} ; chacun des résultats possibles est une {{c2::issue}}."
+    back: ""
+
+  - id: c4-maths-probabilites-hasard-echelle-et-equiprobabilite-c0002
+    concept_id: "vocabulaire-hasard-et-modele"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Lors du lancer d'un dé classique à \\(6\\) faces, donnez la différence entre une **issue** et un **évènement**, avec un exemple pour chacun."
+    back: "Une **issue** est un résultat élémentaire unique (par exemple : obtenir \\(4\\)). Un **évènement** est une condition réalisée par une ou plusieurs issues (par exemple : « obtenir un nombre pair », réalisé par les issues \\(2\\), \\(4\\) et \\(6\\))."
+
+  - id: c4-maths-probabilites-hasard-echelle-et-equiprobabilite-c0003
+    concept_id: "vocabulaire-hasard-et-modele"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Quelle est la différence entre une **situation réelle** et un **modèle probabiliste** ?"
+    back: "La **situation réelle** est l'expérience matérielle concrète (une vraie pièce), tandis que le **modèle probabiliste** est l'idéalisation mathématique choisie pour la décrire (pièce équilibrée : \\(P(\\text{Pile}) = P(\\text{Face}) = 0{,}5\\))."
+
+  - id: c4-maths-probabilites-hasard-echelle-et-equiprobabilite-c0004
+    concept_id: "vocabulaire-hasard-et-modele"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "L'expérience « mesurer la longueur d'une feuille A4 neuve avec une règle graduée » est-elle une **expérience aléatoire** ? Justifiez."
+    back: "**Non** : le résultat est déterminé à l'avance (\\(29{,}7\\,\\text{cm}\\)) et ne dépend pas du hasard ; ce n'est donc pas une expérience aléatoire."
+
+  # ===========================================================================
+  # Concept 2 : ecritures-probabilite-et-formulations — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-probabilites-hasard-echelle-et-equiprobabilite-c0005
+    concept_id: "ecritures-probabilite-et-formulations"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "L'expression « une chance sur quatre » correspond à la probabilité \\(\\frac{1}{4}\\), qui s'écrit {{c1::0,25::nombre}} en écriture décimale et {{c2::25 %::pourcentage}} en pourcentage."
+    back: ""
+
+  - id: c4-maths-probabilites-hasard-echelle-et-equiprobabilite-c0006
+    concept_id: "ecritures-probabilite-et-formulations"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Exprimez la probabilité « **trois chances sur dix** » sous forme de fraction, d'écriture décimale et de pourcentage."
+    back: "Fraction : **\\(\\frac{3}{10}\\)** ; écriture décimale : **\\(0{,}3\\)** ; pourcentage : **\\(30\\,\\%\\)**."
+
+  - id: c4-maths-probabilites-hasard-echelle-et-equiprobabilite-c0007
+    concept_id: "ecritures-probabilite-et-formulations"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Comment traduire en langage courant (« ... chances sur ... ») une probabilité égale à \\(0{,}75\\) ou \\(75\\,\\%\\) ?"
+    back: "Comme \\(0{,}75 = \\frac{75}{100} = \\frac{3}{4}\\), cela signifie **trois chances sur quatre**."
+
+  - id: c4-maths-probabilites-hasard-echelle-et-equiprobabilite-c0008
+    concept_id: "ecritures-probabilite-et-formulations"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Pourquoi l'écriture **\\(0{,}2\\,\\%\\)** n'est-elle pas égale à \\(\\frac{1}{5}\\) ? Corrigez l'erreur."
+    back: "\\(\\frac{1}{5} = 0{,}2 = \\frac{20}{100} = 20\\,\\%\\). Écrire \\(0{,}2\\,\\%\\) correspond à \\(\\frac{0{,}2}{100} = 0{,}002\\), soit cent fois trop petit !"
+
+  # ===========================================================================
+  # Concept 3 : echelle-probabilite-et-proprietes — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-probabilites-hasard-echelle-et-equiprobabilite-c0009
+    concept_id: "echelle-probabilite-et-proprietes"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Une probabilité est toujours comprise entre {{c1::0::nombre}} (évènement **impossible**) et {{c2::1::nombre}} (évènement **certain**)."
+    back: ""
+
+  - id: c4-maths-probabilites-hasard-echelle-et-equiprobabilite-c0010
+    concept_id: "echelle-probabilite-et-proprietes"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Que vaut toujours la **somme des probabilités** de toutes les issues élémentaires d'une expérience aléatoire ?"
+    back: "Elle vaut toujours **\\(1\\)** (soit **\\(100\\,\\%\\)**). Exemple : pour une roue à trois secteurs rouge, bleu et vert, \\(P(\\text{rouge}) + P(\\text{bleu}) + P(\\text{vert}) = 1\\)."
+
+  - id: c4-maths-probabilites-hasard-echelle-et-equiprobabilite-c0011
+    concept_id: "echelle-probabilite-et-proprietes"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Où place-t-on sur l'échelle de probabilité de \\(0\\) à \\(1\\) l'évènement « obtenir \\(10\\) fois de suite la face \\(1\\) en lançant un dé équilibré » ? Est-il **impossible** ?"
+    back: "Il se place **très près de \\(0\\)** (**quasi impossible**), mais **non**, il n'est pas impossible car sa probabilité est strictement supérieure à \\(0\\)."
+
+  - id: c4-maths-probabilites-hasard-echelle-et-equiprobabilite-c0012
+    concept_id: "echelle-probabilite-et-proprietes"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Une roue truquée possède \\(3\\) couleurs : rouge (probabilité \\(0{,}5\\)), bleue (probabilité \\(0{,}35\\)) et jaune. Quelle est la probabilité de la couleur jaune ?"
+    back: "La somme des probabilités des trois issues vaut \\(1\\), donc \\(P(\\text{jaune}) = 1 - (0{,}5 + 0{,}35) = 1 - 0{,}85 = 0{,}15\\) (soit \\(15\\,\\%\\))."
+
+  # ===========================================================================
+  # Concept 4 : calcul-equiprobabilite-et-symetrie — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-probabilites-hasard-echelle-et-equiprobabilite-c0013
+    concept_id: "calcul-equiprobabilite-et-symetrie"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "En situation d'**équiprobabilité**, la probabilité d'un évènement \\(E\\) vaut le nombre d'issues {{c1::favorables}} divisé par le nombre {{c2::total}} d'issues possibles."
+    back: ""
+
+  - id: c4-maths-probabilites-hasard-echelle-et-equiprobabilite-c0014
+    concept_id: "calcul-equiprobabilite-et-symetrie"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Comment justifie-t-on qu'on peut utiliser le modèle d'**équiprobabilité** pour un dé cubique ou une urne de boules ?"
+    back: "Par un **argument de symétrie** : le dé est supposé **équilibré** (ses \\(6\\) faces sont géométriquement identiques) et les boules de l'urne sont **indiscernables au toucher**. C'est une hypothèse de modélisation, pas un théorème qui se démontre."
+
+  - id: c4-maths-probabilites-hasard-echelle-et-equiprobabilite-c0015
+    concept_id: "calcul-equiprobabilite-et-symetrie"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "On lance un dé équilibré à \\(6\\) faces (modèle d'**équiprobabilité**). Calculez la probabilité d'obtenir un nombre **strictement supérieur à \\(4\\)**."
+    back: "Les issues favorables sont \\(5\\) et \\(6\\) (soit \\(2\\) issues sur \\(6\\) équiprobables) : \\(P(E) = \\frac{2}{6} = \\frac{1}{3}\\)."
+
+  - id: c4-maths-probabilites-hasard-echelle-et-equiprobabilite-c0016
+    concept_id: "calcul-equiprobabilite-et-symetrie"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Une urne contient \\(7\\) boules noires et \\(3\\) boules blanches indiscernables au toucher. Y a-t-il **équiprobabilité** entre « tirer noir » et « tirer blanc » ?"
+    back: "**Non !** L'**équiprobabilité** porte sur les \\(10\\) boules individuelles (\\(\\frac{1}{10}\\) chacune), pas sur les couleurs : \\(P(\\text{noire}) = \\frac{7}{10} = 0{,}7\\) et \\(P(\\text{blanche}) = \\frac{3}{10} = 0{,}3\\)."
+
+  # ===========================================================================
+  # Concept 5 : repetitions-effectifs-et-frequences — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-probabilites-hasard-echelle-et-equiprobabilite-c0017
+    concept_id: "repetitions-effectifs-et-frequences"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Lorsqu'on répète matériellement une expérience aléatoire, on enregistre les résultats dans un tableau d'{{c1::effectifs}} et de {{c2::fréquences}}."
+    back: ""
+
+  - id: c4-maths-probabilites-hasard-echelle-et-equiprobabilite-c0018
+    concept_id: "repetitions-effectifs-et-frequences"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "On lance \\(50\\) fois un dé et la face \\(6\\) sort \\(9\\) fois. Calculez la **fréquence observée** de la face \\(6\\) en écriture décimale et en pourcentage."
+    back: "La fréquence observée vaut \\(f = \\frac{9}{50} = 0{,}18 = 18\\,\\%\\)."
+
+  - id: c4-maths-probabilites-hasard-echelle-et-equiprobabilite-c0019
+    concept_id: "repetitions-effectifs-et-frequences"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "On vient d'obtenir « Pile » \\(4\\) fois de suite avec une pièce équilibrée. Quelle est la probabilité d'obtenir « Pile » au \\(5\\)e lancer ?"
+    back: "Elle vaut toujours **\\(\\frac{1}{2} = 0{,}5\\)** : la pièce n'a pas de mémoire et les lancers ne se compensent pas."
+
+  - id: c4-maths-probabilites-hasard-echelle-et-equiprobabilite-c0020
+    concept_id: "repetitions-effectifs-et-frequences"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Pourquoi la **fréquence observée** sur \\(30\\) lancers d'un dé équilibré diffère-t-elle presque toujours de la **probabilité théorique** \\(\\frac{1}{6}\\) ?"
+    back: "Parce que la fréquence mesure les résultats concrets d'une série finie de lancers soumis au **hasard** (fluctuations d'un essai à l'autre), alors que la probabilité \\(\\frac{1}{6}\\) est une valeur théorique fixe du modèle."

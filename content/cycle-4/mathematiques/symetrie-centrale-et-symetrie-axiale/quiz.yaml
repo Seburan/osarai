@@ -1,0 +1,276 @@
+schema_version: 1
+questions:
+  # ===========================================================================
+  # Concept 1 : symetrie-axiale-construction-et-axes — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-symetrie-centrale-et-symetrie-axiale-q0001
+    concept_id: "symetrie-axiale-construction-et-axes"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "En **symétrie axiale**, deux points \\(M\\) et \\(M'\\) sont symétriques par rapport à une droite \\((d)\\). Quelle propriété relie \\((d)\\) au segment \\([MM']\\) ?"
+    choices:
+      - "\\((d)\\) est parallèle au segment \\([MM']\\)."
+      - "\\((d)\\) est la médiatrice du segment \\([MM']\\)."
+      - "\\((d)\\) passe par \\(M\\) et par \\(M'\\)."
+      - "\\(M\\) est le milieu de \\([dM']\\)."
+    answer_index: 1
+    explanation: "Par définition de la symétrie axiale, l'axe \\((d)\\) coupe \\([MM']\\) perpendiculairement en son milieu : c'est sa médiatrice."
+
+  - id: c4-maths-symetrie-centrale-et-symetrie-axiale-q0002
+    concept_id: "symetrie-axiale-construction-et-axes"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Combien d'axes de symétrie possède un **rectangle qui n'est pas un carré** ?"
+    choices:
+      - "\\(0\\) axe"
+      - "\\(2\\) axes (les médiatrices de ses côtés)"
+      - "\\(2\\) axes (ses diagonales)"
+      - "\\(4\\) axes (médiatrices et diagonales)"
+    answer_index: 1
+    explanation: "Un rectangle non carré a exactement \\(2\\) axes de symétrie : les médiatrices de ses côtés (ses diagonales ne sont pas des axes de symétrie)."
+
+  - id: c4-maths-symetrie-centrale-et-symetrie-axiale-q0003
+    concept_id: "symetrie-axiale-construction-et-axes"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Parmi ces figures, laquelle possède exactement **\\(4\\) axes de symétrie** ?"
+    choices:
+      - "Un losange quelconque."
+      - "Un triangle équilatéral."
+      - "Un carré."
+      - "Un rectangle quelconque."
+    answer_index: 2
+    explanation: "Le carré possède \\(4\\) axes de symétrie : les \\(2\\) médiatrices de ses côtés et ses \\(2\\) diagonales."
+
+  - id: c4-maths-symetrie-centrale-et-symetrie-axiale-q0004
+    concept_id: "symetrie-axiale-construction-et-axes"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Sur papier uni, on veut construire par **symétrie axiale** le symétrique \\(A'\\) de \\(A\\) par rapport à une droite \\((d)\\). Quels instruments suffisent ?"
+    choices:
+      - "Un rapporteur uniquement."
+      - "Une équerre (pour tracer la perpendiculaire à \\((d)\\)) et un compas ou une règle graduée (pour reporter la distance)."
+      - "Une règle non graduée uniquement."
+      - "Aucun instrument, on trace une parallèle à \\((d)\\)."
+    answer_index: 1
+    explanation: "La symétrie axiale exige de tracer la perpendiculaire à \\((d)\\) passant par \\(A\\), puis de reporter la distance \\(AH\\) de l'autre côté de \\((d)\\)."
+
+  # ===========================================================================
+  # Concept 2 : centre-de-symetrie-et-distinction-axe-centre — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-symetrie-centrale-et-symetrie-axiale-q0005
+    concept_id: "centre-de-symetrie-et-distinction-axe-centre"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Quelle figure possède **un centre de symétrie** mais **aucun axe de symétrie** ?"
+    choices:
+      - "Un triangle équilatéral."
+      - "Un parallélogramme quelconque."
+      - "Un rectangle."
+      - "Un triangle isocèle."
+    answer_index: 1
+    explanation: "Un parallélogramme quelconque se superpose à lui-même par demi-tour autour du milieu de ses diagonales (centre de symétrie), mais n'a aucun axe de symétrie."
+
+  - id: c4-maths-symetrie-centrale-et-symetrie-axiale-q0006
+    concept_id: "centre-de-symetrie-et-distinction-axe-centre"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Quelle figure possède **\\(3\\) axes de symétrie** mais **aucun centre de symétrie** ?"
+    choices:
+      - "Un carré."
+      - "Un cercle."
+      - "Un triangle équilatéral."
+      - "Un losange."
+    answer_index: 2
+    explanation: "Un triangle équilatéral possède \\(3\\) axes de symétrie mais ne se superpose pas à lui-même après un demi-tour."
+
+  - id: c4-maths-symetrie-centrale-et-symetrie-axiale-q0007
+    concept_id: "centre-de-symetrie-et-distinction-axe-centre"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Parmi ces lettres majuscules d'imprimerie symétriques (A, H, N, T), laquelle possède un **centre de symétrie** mais **aucun axe de symétrie** ?"
+    choices:
+      - "A"
+      - "H"
+      - "N"
+      - "T"
+    answer_index: 2
+    explanation: "La lettre **N** reste identique après un demi-tour (centre de symétrie), mais n'a aucun axe de symétrie (contrairement à A et T qui n'ont qu'un axe, et H qui a deux axes et un centre)."
+
+  - id: c4-maths-symetrie-centrale-et-symetrie-axiale-q0008
+    concept_id: "centre-de-symetrie-et-distinction-axe-centre"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Parmi les figures usuelles suivantes, laquelle possède à la fois **une infinité d'axes de symétrie** et **un centre de symétrie** ?"
+    choices:
+      - "Le carré."
+      - "Le segment."
+      - "Le cercle."
+      - "Le losange."
+    answer_index: 2
+    explanation: "Toute droite passant par le centre d'un cercle est un axe de symétrie (une infinité), et son centre est son unique centre de symétrie."
+
+  # ===========================================================================
+  # Concept 3 : definition-symetrie-centrale-et-image-point-segment — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-symetrie-centrale-et-symetrie-axiale-q0009
+    concept_id: "definition-symetrie-centrale-et-image-point-segment"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Dire que \\(B'\\) est le symétrique de \\(B\\) par rapport au point \\(O\\) signifie que :"
+    choices:
+      - "\\(B\\) est le milieu de \\([OB']\\)."
+      - "\\(O\\) est le milieu de \\([BB']\\)."
+      - "\\(B'\\) est le milieu de \\([OB]\\)."
+      - "\\((OB) \\perp (OB')\\)."
+    answer_index: 1
+    explanation: "Par définition de la symétrie centrale de centre \\(O\\), le centre \\(O\\) est le milieu du segment \\([BB']\\)."
+
+  - id: c4-maths-symetrie-centrale-et-symetrie-axiale-q0010
+    concept_id: "definition-symetrie-centrale-et-image-point-segment"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "On sait que \\(A'\\) est le symétrique de \\(A\\) par rapport à \\(O\\) et que \\(OA = 3{,}4\\,\\text{cm}\\). Quelle est la longueur du segment \\([AA']\\) ?"
+    choices:
+      - "\\(1{,}7\\,\\text{cm}\\)"
+      - "\\(3{,}4\\,\\text{cm}\\)"
+      - "\\(6{,}8\\,\\text{cm}\\)"
+      - "On ne peut pas savoir sans l'angle."
+    answer_index: 2
+    explanation: "Comme \\(O\\) est le milieu de \\([AA']\\), on a \\(OA' = OA = 3{,}4\\,\\text{cm}\\), donc \\(AA' = 2 \\times 3{,}4 = 6{,}8\\,\\text{cm}\\)."
+
+  - id: c4-maths-symetrie-centrale-et-symetrie-axiale-q0011
+    concept_id: "definition-symetrie-centrale-et-image-point-segment"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Sur quadrillage, pour aller du point \\(M\\) au centre \\(O\\), on avance de \\(4\\) carreaux vers la droite et on descend de \\(1\\) carreau. Comment trouver \\(M'\\) à partir de \\(O\\) ?"
+    choices:
+      - "4 carreaux vers la gauche et 1 carreau vers le haut."
+      - "4 carreaux vers la droite et 1 carreau vers le bas."
+      - "4 carreaux vers la droite et 1 carreau vers le haut."
+      - "1 carreau vers la droite et 4 carreaux vers le bas."
+    answer_index: 1
+    explanation: "Comme \\(O\\) est le milieu de \\([MM']\\), le déplacement de \\(O\\) vers \\(M'\\) est identique à celui de \\(M\\) vers \\(O\\) : \\(4\\) à droite et \\(1\\) vers le bas."
+
+  - id: c4-maths-symetrie-centrale-et-symetrie-axiale-q0012
+    concept_id: "definition-symetrie-centrale-et-image-point-segment"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Quel est le symétrique du point \\(O\\) par la symétrie centrale de centre \\(O\\) ?"
+    choices:
+      - "Il n'existe pas."
+      - "Le point \\(O\\) lui-même."
+      - "N'importe quel point situé à \\(1\\,\\text{cm}\\) de \\(O\\)."
+      - "Une droite passant par \\(O\\)."
+    answer_index: 1
+    explanation: "Le centre \\(O\\) est l'unique point invariant d'une symétrie centrale : son symétrique est \\(O\\) lui-même."
+
+  # ===========================================================================
+  # Concept 4 : image-droite-cercle-et-figure-symetrie-centrale — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-symetrie-centrale-et-symetrie-axiale-q0013
+    concept_id: "image-droite-cercle-et-figure-symetrie-centrale"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Quelle est toujours l'image d'une droite \\((d)\\) par une symétrie centrale de centre \\(O\\) ?"
+    choices:
+      - "Une droite perpendiculaire à \\((d)\\)."
+      - "Une droite parallèle à \\((d)\\)."
+      - "Un segment passant par \\(O\\)."
+      - "Une droite sécante à \\((d)\\) en un point différent de \\(O\\)."
+    answer_index: 1
+    explanation: "Par symétrie centrale, l'image d'une droite est toujours une droite parallèle (et confondue avec elle-même si \\(O \\in (d)\\))."
+
+  - id: c4-maths-symetrie-centrale-et-symetrie-axiale-q0014
+    concept_id: "image-droite-cercle-et-figure-symetrie-centrale"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Un cercle \\(\\mathcal{C}\\) a pour centre \\(I\\) et pour diamètre \\(10\\,\\text{cm}\\). Quel est le rayon de son symétrique \\(\\mathcal{C}'\\) par rapport à un point \\(O\\) ?"
+    choices:
+      - "\\(20\\,\\text{cm}\\)"
+      - "\\(10\\,\\text{cm}\\)"
+      - "\\(5\\,\\text{cm}\\)"
+      - "\\(2{,}5\\,\\text{cm}\\)"
+    answer_index: 2
+    explanation: "Le rayon de \\(\\mathcal{C}\\) vaut \\(10 \\div 2 = 5\\,\\text{cm}\\). La symétrie centrale conserve les longueurs : \\(\\mathcal{C}'\\) a aussi pour rayon \\(5\\,\\text{cm}\\)."
+
+  - id: c4-maths-symetrie-centrale-et-symetrie-axiale-q0015
+    concept_id: "image-droite-cercle-et-figure-symetrie-centrale"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Une droite \\((d)\\) passe par le point \\(O\\). Quelle est sa symétrique \\((d')\\) par rapport à \\(O\\) ?"
+    choices:
+      - "La droite perpendiculaire à \\((d)\\) passant par \\(O\\)."
+      - "La droite \\((d)\\) elle-même."
+      - "Une droite strictement parallèle à \\((d)\\) ne passant pas par \\(O\\)."
+      - "Uniquement le point \\(O\\)."
+    answer_index: 1
+    explanation: "Tout point de \\((d)\\) a son symétrique par rapport à \\(O\\) aligné avec \\(O\\), donc encore sur \\((d)\\) : la droite \\((d)\\) est globalement invariante."
+
+  - id: c4-maths-symetrie-centrale-et-symetrie-axiale-q0016
+    concept_id: "image-droite-cercle-et-figure-symetrie-centrale"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "On construit le symétrique \\(\\mathcal{C}'\\) d'un cercle \\(\\mathcal{C}(I ; r)\\) par rapport à un point \\(O\\) situé sur \\(\\mathcal{C}\\). Que vaut la distance \\(II'\\) entre les deux centres ?"
+    choices:
+      - "\\(II' = r\\)"
+      - "\\(II' = 2r\\)"
+      - "\\(II' = 0\\)"
+      - "\\(II' = \\frac{r}{2}\\)"
+    answer_index: 1
+    explanation: "Comme \\(O \\in \\mathcal{C}\\), on a \\(IO = r\\). Comme \\(O\\) est le milieu de \\([II']\\), on obtient \\(II' = 2 \\times IO = 2r\\)."
+
+  # ===========================================================================
+  # Concept 5 : proprietes-de-conservation-et-demonstration — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-symetrie-centrale-et-symetrie-axiale-q0017
+    concept_id: "proprietes-de-conservation-et-demonstration"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Les points \\(E', F', G'\\) sont les symétriques de \\(E, F, G\\) par rapport à \\(O\\). Sachant que \\(EF = 7\\,\\text{cm}\\) et \\(\\widehat{EFG} = 48^\\circ\\), que vaut \\(\\widehat{E'F'G'}\\) ?"
+    choices:
+      - "\\(132^\\circ\\)"
+      - "\\(48^\\circ\\)"
+      - "\\(96^\\circ\\)"
+      - "\\(42^\\circ\\)"
+    answer_index: 1
+    explanation: "La symétrie centrale conserve les mesures d'angles, donc \\(\\widehat{E'F'G'} = \\widehat{EFG} = 48^\\circ\\)."
+
+  - id: c4-maths-symetrie-centrale-et-symetrie-axiale-q0018
+    concept_id: "proprietes-de-conservation-et-demonstration"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Deux droites \\((d_1)\\) et \\((d_2)\\) sont perpendiculaires. Quelle est la position relative de leurs symétriques \\((d'_1)\\) et \\((d'_2)\\) par rapport à un point \\(O\\) ?"
+    choices:
+      - "Elles sont parallèles."
+      - "Elles sont perpendiculaires."
+      - "Elles forment un angle de \\(45^\\circ\\)."
+      - "On ne peut pas conclure."
+    answer_index: 1
+    explanation: "La symétrie centrale conserve les mesures d'angles, en particulier l'angle droit (\\(90^\\circ\\)) : les deux droites images sont donc perpendiculaires."
+
+  - id: c4-maths-symetrie-centrale-et-symetrie-axiale-q0019
+    concept_id: "proprietes-de-conservation-et-demonstration"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Le quadrilatère \\(A'B'C'D'\\) est le symétrique d'un carré \\(ABCD\\) de côté \\(5\\,\\text{cm}\\) par rapport à un point \\(O\\). Quelle est l'aire de \\(A'B'C'D'\\) ?"
+    choices:
+      - "\\(10\\,\\text{cm}^2\\)"
+      - "\\(20\\,\\text{cm}^2\\)"
+      - "\\(25\\,\\text{cm}^2\\)"
+      - "\\(50\\,\\text{cm}^2\\)"
+    answer_index: 2
+    explanation: "L'aire de \\(ABCD\\) est \\(5^2 = 25\\,\\text{cm}^2\\). La symétrie centrale conserve les aires, donc \\(A'B'C'D'\\) a une aire de \\(25\\,\\text{cm}^2\\)."
+
+  - id: c4-maths-symetrie-centrale-et-symetrie-axiale-q0020
+    concept_id: "proprietes-de-conservation-et-demonstration"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "On sait que \\(I\\) est le milieu de \\([AB]\\), et que \\(A', B', I'\\) sont les symétriques de \\(A, B, I\\) par rapport à \\(O\\). Quelle propriété de la symétrie centrale prouve que \\(I'\\) est le milieu de \\([A'B']\\) ?"
+    choices:
+      - "Uniquement la conservation des aires."
+      - "La conservation de l'alignement (\\(I' \\in [A'B']\\)) et la conservation des longueurs (\\(A'I' = AI = IB = I'B'\\))."
+      - "Le fait que \\(O\\) appartienne à \\([AB]\\)."
+      - "Uniquement la conservation du parallélisme."
+    answer_index: 1
+    explanation: "L'alignement conservé place \\(I'\\) sur \\([A'B']\\) et la conservation des longueurs assure \\(A'I' = I'B'\\), donc \\(I'\\) est bien le milieu de \\([A'B']\\)."

@@ -1,0 +1,53 @@
+schema_version: 2
+cycle: "cycle-4"
+subject: "mathematiques"
+subject_code: "maths"
+theme_slug: "symetrie-centrale-et-symetrie-axiale"
+title: "Symétrie centrale et symétrie axiale"
+reperes_levels:
+  - "5eme"
+scope_exclusions:
+  - "Découverte initiale de la symétrie axiale par pliage déjà acquise au Cycle 3."
+  - "Translations et propriétés de conservation des translations (réservées à la classe de 4ème), vecteurs et relation de Chasles (réservés à la classe de 3ème)."
+  - "Rotations d'angle quelconque et homothéties (absentes du programme du BO 2026)."
+curriculum_sha256: "7c9bee1a73fcc1ef032fc5efec31ba12fd8564ea450f62d75ce4eba002faf8de"
+qa_status: "hitl_verified"
+key_concepts:
+  - concept_id: "symetrie-axiale-construction-et-axes"
+    label: "Reconnaissance et construction du symétrique par symétrie axiale (quadrillage et papier uni) et axes de symétrie usuels"
+    reperes_level: "5eme"
+    attendus_indices: [1]
+  - concept_id: "centre-de-symetrie-et-distinction-axe-centre"
+    label: "Distinction entre axes de symétrie et centre de symétrie sur des figures usuelles (parallélogramme, triangle équilatéral, cercle)"
+    reperes_level: "5eme"
+    attendus_indices: [1]
+  - concept_id: "definition-symetrie-centrale-et-image-point-segment"
+    label: "Définition du demi-tour (symétrie centrale) par la propriété du milieu et construction de l'image d'un point ou d'un segment"
+    reperes_level: "5eme"
+    attendus_indices: [2]
+  - concept_id: "image-droite-cercle-et-figure-symetrie-centrale"
+    label: "Image d'une droite (parallèle), d'un cercle (centre symétrique et même rayon) et d'une figure par symétrie centrale"
+    reperes_level: "5eme"
+    attendus_indices: [2]
+  - concept_id: "proprietes-de-conservation-et-demonstration"
+    label: "Propriétés de conservation de la symétrie centrale (alignement, longueurs, parallélisme, angles, aires) dans une démonstration"
+    reperes_level: "5eme"
+    attendus_indices: [3]
+sources_used:
+  - title: Symétrie centrale — Vikidia
+    url: https://fr.vikidia.org/wiki/Sym%C3%A9trie_centrale
+    source_domain: fr.vikidia.org
+    authors_or_history_url: https://fr.vikidia.org/wiki/Special:History/Sym%C3%A9trie_centrale
+    license_spdx: CC-BY-SA-3.0
+    license_url: https://creativecommons.org/licenses/by-sa/3.0/
+    revision_or_date: '2199956'
+  - title: Symétrie — Vikidia
+    url: https://fr.vikidia.org/wiki/Sym%C3%A9trie
+    source_domain: fr.vikidia.org
+    authors_or_history_url: https://fr.vikidia.org/wiki/Special:History/Sym%C3%A9trie
+    license_spdx: CC-BY-SA-3.0
+    license_url: https://creativecommons.org/licenses/by-sa/3.0/
+    revision_or_date: '2031219'
+last_card_seq: 20
+last_quiz_seq: 20
+retired_ids: []

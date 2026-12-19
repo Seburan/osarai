@@ -1,0 +1,178 @@
+schema_version: 1
+cards:
+  # ===========================================================================
+  # Concept 1 : classification-angles-equerre-et-bissectrice — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-angles-et-parallelisme-c0001
+    concept_id: "classification-angles-equerre-et-bissectrice"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Un angle nul mesure \\(0^\\circ\\), un angle aigu est compris entre \\(0^\\circ\\) et {{c1::90::nombre}}° (l'angle droit), un angle obtus est strictement compris entre l'angle droit et l'angle plat qui vaut {{c2::180::nombre}}°, et un angle plein vaut {{c3::360::nombre}}°."
+    back: ""
+
+  - id: c4-maths-angles-et-parallelisme-c0002
+    concept_id: "classification-angles-equerre-et-bissectrice"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Quelles sont les mesures des angles des deux modèles d'**équerres** usuelles de géométrie ?"
+    back: "L'équerre standard possède des angles de **\\(30^\\circ\\), \\(60^\\circ\\) et \\(90^\\circ\\)** ; l'équerre isocèle possède des angles de **\\(45^\\circ\\), \\(45^\\circ\\) et \\(90^\\circ\\)**."
+
+  - id: c4-maths-angles-et-parallelisme-c0003
+    concept_id: "classification-angles-equerre-et-bissectrice"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Quelle est la définition de la **bissectrice** d'un angle \\(\\widehat{xOy}\\) ?"
+    back: "C'est la demi-droite (issue du sommet \\(O\\)) qui partage l'angle en **deux angles adjacents de même mesure** : c'est son axe de symétrie."
+
+  - id: c4-maths-angles-et-parallelisme-c0004
+    concept_id: "classification-angles-equerre-et-bissectrice"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Quelle est la différence entre la **bissectrice** d'un angle et la **médiatrice** d'un segment ?"
+    back: "La **bissectrice** partage un **angle** en deux angles égaux ; la **médiatrice** coupe un **segment** perpendiculairement en son milieu."
+
+  # ===========================================================================
+  # Concept 2 : angles-adjacents-supplementaires-et-opposes — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-angles-et-parallelisme-c0005
+    concept_id: "angles-adjacents-supplementaires-et-opposes"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Deux angles sont **supplémentaires** lorsque la somme de leurs mesures est égale à {{c1::180::nombre}}° ; deux angles sont **complémentaires** lorsque leur somme vaut {{c2::90::nombre}}°."
+    back: ""
+
+  - id: c4-maths-angles-et-parallelisme-c0006
+    concept_id: "angles-adjacents-supplementaires-et-opposes"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Quelles sont les trois conditions pour que deux angles soient **adjacents** ?"
+    back: "Ils doivent avoir : 1) le **même sommet** ; 2) un **côté commun** ; 3) être situés **de part et d'autre** de ce côté commun."
+
+  - id: c4-maths-angles-et-parallelisme-c0007
+    concept_id: "angles-adjacents-supplementaires-et-opposes"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Que peut-on toujours affirmer de deux **angles opposés par le sommet** ?"
+    back: "Deux angles opposés par le sommet ont **toujours la même mesure** (car ils sont symétriques par rapport à leur sommet commun)."
+
+  - id: c4-maths-angles-et-parallelisme-c0008
+    concept_id: "angles-adjacents-supplementaires-et-opposes"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Deux droites sécantes en \\(O\\) forment un angle de \\(63^\\circ\\). Quelles sont les mesures des trois autres angles formés autour de \\(O\\) ?"
+    back: "L'angle opposé par le sommet mesure **\\(63^\\circ\\)**, et les deux angles adjacents supplémentaires mesurent chacun **\\(180^\\circ - 63^\\circ = 117^\\circ\\)**."
+
+  # ===========================================================================
+  # Concept 3 : angles-alternes-internes-et-correspondants — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-angles-et-parallelisme-c0009
+    concept_id: "angles-alternes-internes-et-correspondants"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Deux droites coupées par une sécante forment des angles **alternes-internes** situés {{c1::entre}} les deux droites et de {{c2::part et d'autre}} de la sécante (sans être adjacents)."
+    back: ""
+
+  - id: c4-maths-angles-et-parallelisme-c0010
+    concept_id: "angles-alternes-internes-et-correspondants"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Comment reconnaît-on deux **angles correspondants** formés par deux droites coupées par une sécante ?"
+    back: "Ils sont situés du **même côté** de la sécante, l'un à l'intérieur de la bande délimitée par les deux droites et l'autre à l'extérieur (ils regardent dans la même direction, motif en F)."
+    asset_id: "angles-correspondants"
+    asset_role: "back_reference"
+
+  - id: c4-maths-angles-et-parallelisme-c0011
+    concept_id: "angles-alternes-internes-et-correspondants"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Deux angles alternes-internes ou deux angles correspondants ont-ils **toujours** la même mesure ?"
+    back: "**Non !** Ces noms décrivent uniquement leur position. Ils n'ont la même mesure **que si les deux droites coupées sont parallèles**."
+
+  - id: c4-maths-angles-et-parallelisme-c0012
+    concept_id: "angles-alternes-internes-et-correspondants"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Combien de paires d'angles **correspondants** existe-t-il autour de deux droites coupées par une sécante ?"
+    back: "Il existe **\\(4\\) paires** d'angles correspondants (une pour chacune des \\(4\\) orientations autour d'un sommet d'intersection)."
+
+  # ===========================================================================
+  # Concept 4 : propriete-directe-et-reciproque-parallelisme — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-angles-et-parallelisme-c0013
+    concept_id: "propriete-directe-et-reciproque-parallelisme"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "**Propriété directe du parallélisme** : si deux droites sont {{c1::parallèles}}, alors les angles alternes-internes (ou correspondants) qu'elles forment avec une sécante ont {{c2::la même mesure}}."
+    back: ""
+
+  - id: c4-maths-angles-et-parallelisme-c0014
+    concept_id: "propriete-directe-et-reciproque-parallelisme"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Énoncez la **propriété réciproque** permettant de démontrer le **parallélisme** de deux droites à l'aide des angles."
+    back: "Si deux droites coupées par une sécante forment deux angles **alternes-internes** (ou deux angles **correspondants**) **de même mesure**, alors ces deux droites sont **parallèles**."
+
+  - id: c4-maths-angles-et-parallelisme-c0015
+    concept_id: "propriete-directe-et-reciproque-parallelisme"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Comment choisir entre la **propriété directe** et la **propriété réciproque** du parallélisme au contrôle ?"
+    back: "Si on **sait déjà** que les droites sont parallèles et qu'on cherche une mesure d'angle → **propriété directe**. Si on **connaît** deux angles égaux et qu'on veut prouver le parallélisme → **réciproque**."
+
+  - id: c4-maths-angles-et-parallelisme-c0016
+    concept_id: "propriete-directe-et-reciproque-parallelisme"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Deux droites parallèles sont coupées par une sécante. Un angle alterne-interne mesure \\(118^\\circ\\). Que mesure l'angle aigu adjacent à son alterne-interne ?"
+    back: "L'angle alterne-interne mesure aussi \\(118^\\circ\\) (propriété directe), donc son angle adjacent supplémentaire mesure **\\(180^\\circ - 118^\\circ = 62^\\circ\\)**."
+
+  # ===========================================================================
+  # Concept 5 : contraposee-vocabulaire-logique-et-calculs-d-angles — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-angles-et-parallelisme-c0017
+    concept_id: "contraposee-vocabulaire-logique-et-calculs-d-angles"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Pour prouver le non-parallélisme par **contraposée** : si deux droites coupées par une sécante forment deux angles alternes-internes ou correspondants de mesures {{c1::différentes}}, alors ces droites ne sont pas {{c2::parallèles}}."
+    back: ""
+
+  - id: c4-maths-angles-et-parallelisme-c0018
+    concept_id: "contraposee-vocabulaire-logique-et-calculs-d-angles"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Distinguez le statut logique d'une **définition**, d'une **propriété** et de sa **réciproque**."
+    back: "Une **définition** explique le sens d'un mot ; une **propriété** énonce « Si \\(P\\) alors \\(Q\\) » ; sa **réciproque** inverse les deux propositions en « Si \\(Q\\) alors \\(P\\) » (qui peut être vraie ou fausse selon les cas)."
+
+  - id: c4-maths-angles-et-parallelisme-c0019
+    concept_id: "contraposee-vocabulaire-logique-et-calculs-d-angles"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Deux droites \\((d_1)\\) et \\((d_2)\\) coupées par une sécante forment deux angles correspondants de \\(56^\\circ\\) et \\(58^\\circ\\). Rédigez la conclusion par contraposée."
+    back: "Les deux angles correspondants n'ont pas la même mesure (\\(56^\\circ \\neq 58^\\circ\\)). Or si \\((d_1)\\) et \\((d_2)\\) étaient parallèles, ils seraient égaux. Donc \\((d_1)\\) et \\((d_2)\\) **ne sont pas parallèles**."
+
+  - id: c4-maths-angles-et-parallelisme-c0020
+    concept_id: "contraposee-vocabulaire-logique-et-calculs-d-angles"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "On sait que \\((d_1) \\parallel (d_2)\\), que \\((s)\\) est perpendiculaire à \\((d_1)\\) (angle \\(90^\\circ\\)). Comment les angles correspondants retrouvent-ils que \\((s) \\perp (d_2)\\) ?"
+    back: "L'angle correspondant sur \\((d_2)\\) a la même mesure que l'angle droit sur \\((d_1)\\), soit \\(90^\\circ\\) : la sécante \\((s)\\) est donc aussi perpendiculaire à \\((d_2)\\)."

@@ -1,0 +1,178 @@
+schema_version: 1
+cards:
+  # ===========================================================================
+  # Concept 1 : effectifs-et-organisation-donnees — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-statistiques-effectifs-frequences-et-moyenne-c0001
+    concept_id: "effectifs-et-organisation-donnees"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Dans une série statistique, le nombre d'apparitions d'une valeur s'appelle son {{c1::effectif}} ; l'ensemble des individus étudiés forme la {{c2::population}}."
+    back: ""
+
+  - id: c4-maths-statistiques-effectifs-frequences-et-moyenne-c0002
+    concept_id: "effectifs-et-organisation-donnees"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Dans un sondage auprès de \\(30\\) élèves sur leur sport préféré, \\(11\\) choisissent le football, \\(8\\) le basket et \\(5\\) la natation. Quel est l'effectif de la catégorie « autres sports » ?"
+    back: "\\(30 - (11 + 8 + 5) = 30 - 24 = 6\\) élèves."
+
+  - id: c4-maths-statistiques-effectifs-frequences-et-moyenne-c0003
+    concept_id: "effectifs-et-organisation-donnees"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "On relève les pointures de \\(8\\) élèves : `37 ; 39 ; 38 ; 37 ; 40 ; 38 ; 37 ; 39`. Quel est l'effectif de la pointure `37` et quel est l'effectif total ?"
+    back: "La pointure `37` apparaît **\\(3\\) fois** (effectif \\(= 3\\)) ; l'effectif total de la série est **\\(8\\)**."
+
+  - id: c4-maths-statistiques-effectifs-frequences-et-moyenne-c0004
+    concept_id: "effectifs-et-organisation-donnees"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Pourquoi organise-t-on une longue liste brute de données dans un **tableau d'effectifs** avant de calculer ou de tracer un graphique ?"
+    back: "Le tableau regroupe les valeurs identiques, évite les oublis en vérifiant que la somme des effectifs égale l'effectif total, et prépare directement le calcul des fréquences et des angles."
+
+  # ===========================================================================
+  # Concept 2 : frequences-et-coherence — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-statistiques-effectifs-frequences-et-moyenne-c0005
+    concept_id: "frequences-et-coherence"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "La **fréquence** d'une valeur est toujours comprise entre {{c1::0::nombre}} et {{c2::1::nombre}}, et la somme de toutes les fréquences d'une série vaut toujours {{c3::1::nombre}} (soit \\(100\\,\\%\\))."
+    back: ""
+
+  - id: c4-maths-statistiques-effectifs-frequences-et-moyenne-c0006
+    concept_id: "frequences-et-coherence"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Quelle est la formule de la **fréquence** d'une valeur, et comment passe-t-on de la fréquence décimale à la fréquence en **pourcentage** ?"
+    back: "\\(f = \\frac{\\text{effectif de la valeur}}{\\text{effectif total}}\\). Pour l'exprimer en pourcentage, on **multiplie la fréquence décimale par \\(100\\)** (ex. \\(0{,}35 = 35\\,\\%\\))."
+
+  - id: c4-maths-statistiques-effectifs-frequences-et-moyenne-c0007
+    concept_id: "frequences-et-coherence"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Dans une classe de \\(25\\) élèves, \\(7\\) élèves font partie du club théâtre. Donnez la fréquence correspondante en fraction, en nombre décimal et en pourcentage."
+    back: "Fraction : **\\(\\frac{7}{25}\\)** ; écriture décimale : **\\(0{,}28\\)** ; pourcentage : **\\(28\\,\\%\\)**."
+
+  - id: c4-maths-statistiques-effectifs-frequences-et-moyenne-c0008
+    concept_id: "frequences-et-coherence"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Dans un tableau de \\(4\\) catégories, les trois premières fréquences sont \\(0{,}4\\), \\(0{,}25\\) et \\(0{,}15\\). Quelle est la quatrième fréquence (en décimal et en pourcentage) ?"
+    back: "La somme des fréquences vaut \\(1\\), donc \\(f_4 = 1 - (0{,}4 + 0{,}25 + 0{,}15) = 1 - 0{,}8 = 0{,}2 = 20\\,\\%\\)."
+
+  # ===========================================================================
+  # Concept 3 : graphiques-statistiques-et-tableur — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-statistiques-effectifs-frequences-et-moyenne-c0009
+    concept_id: "graphiques-statistiques-et-tableur"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Dans un **tableur**, toute formule commence obligatoirement par le signe {{c1::=}} : on utilise `=SOMME(B2:B6)` pour additionner une plage et {{c2::=MOYENNE(B2:B6)}} pour calculer sa moyenne."
+    back: ""
+
+  - id: c4-maths-statistiques-effectifs-frequences-et-moyenne-c0010
+    concept_id: "graphiques-statistiques-et-tableur"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Quel type de graphique choisir pour : 1) comparer le nombre d'élèves dans \\(5\\) clubs différents ; 2) suivre l'évolution de la température au fil des heures d'une journée ?"
+    back: "1) Un **diagramme en barres** (catégories distinctes à comparer). 2) Un **graphique cartésien** (courbe d'évolution en fonction du temps)."
+
+  - id: c4-maths-statistiques-effectifs-frequences-et-moyenne-c0011
+    concept_id: "graphiques-statistiques-et-tableur"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Dans un diagramme en barres bien construit, quelle grandeur est proportionnelle aux effectifs représentés ?"
+    back: "La **hauteur** des barres (toutes les barres ayant la même largeur, avec un axe vertical gradué régulièrement à partir de \\(0\\))."
+
+  - id: c4-maths-statistiques-effectifs-frequences-et-moyenne-c0012
+    concept_id: "graphiques-statistiques-et-tableur"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Dans un tableur, les effectifs sont en `B2:B5` et l'effectif total calculé en `B6`. Quelle formule saisir en `C2` pour obtenir la fréquence de la ligne `2` ?"
+    back: "`=B2/B6` (la division s'écrit avec `/` ; on obtient une fréquence décimale entre \\(0\\) et \\(1\\), que l'on peut aussi afficher en pourcentage)."
+
+  # ===========================================================================
+  # Concept 4 : diagramme-circulaire-et-graphiques-trompeurs — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-statistiques-effectifs-frequences-et-moyenne-c0013
+    concept_id: "diagramme-circulaire-et-graphiques-trompeurs"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Dans un **diagramme circulaire**, la somme des angles de tous les secteurs vaut {{c1::360::nombre}}°, et chaque angle s'obtient en multipliant ce tour complet par la {{c2::fréquence}}."
+    back: ""
+
+  - id: c4-maths-statistiques-effectifs-frequences-et-moyenne-c0014
+    concept_id: "diagramme-circulaire-et-graphiques-trompeurs"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Dans un diagramme circulaire, quel angle en degrés correspond à une catégorie représentant **\\(25\\,\\%\\)** ? Et à une catégorie représentant **\\(15\\,\\%\\)** ?"
+    back: "Pour \\(25\\,\\% = 0{,}25\\) : \\(0{,}25 \\times 360^\\circ = 90^\\circ\\). Pour \\(15\\,\\% = 0{,}15\\) : \\(0{,}15 \\times 360^\\circ = 54^\\circ\\)."
+
+  - id: c4-maths-statistiques-effectifs-frequences-et-moyenne-c0015
+    concept_id: "diagramme-circulaire-et-graphiques-trompeurs"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Citez **trois procédés** qui peuvent rendre un graphique statistique **trompeur**."
+    back: "1) Un **axe vertical tronqué** (qui ne part pas de \\(0\\)) ; 2) une **échelle irrégulière** sur un axe ; 3) un **effet de perspective 3D** qui grossit visuellement les parts au premier plan."
+
+  - id: c4-maths-statistiques-effectifs-frequences-et-moyenne-c0016
+    concept_id: "diagramme-circulaire-et-graphiques-trompeurs"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    asset_id: "diagramme-circulaire-3d-trompeur"
+    asset_role: "back_reference"
+    front: "Pourquoi un **diagramme circulaire en 3D** fausse-t-il la comparaison visuelle entre deux secteurs ?"
+    back: "L'inclinaison en perspective agrandit artificiellement les secteurs situés au premier plan (ex. \\(5\\,\\%\\) en bleu paraît plus gros que \\(11\\,\\%\\) en noir au fond). Il faut toujours privilégier un diagramme **2D à plat**."
+
+  # ===========================================================================
+  # Concept 5 : moyenne-simple-et-interpretation — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-statistiques-effectifs-frequences-et-moyenne-c0017
+    concept_id: "moyenne-simple-et-interpretation"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "La **moyenne simple** d'une série est égale à la {{c1::somme}} de toutes les valeurs divisée par le nombre de valeurs ; elle est toujours comprise entre le {{c2::minimum}} et le {{c3::maximum}}."
+    back: ""
+
+  - id: c4-maths-statistiques-effectifs-frequences-et-moyenne-c0018
+    concept_id: "moyenne-simple-et-interpretation"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Calculez la moyenne simple de la série de quatre températures suivantes : \\(12\\,\\text{°C}\\), \\(16\\,\\text{°C}\\), \\(15\\,\\text{°C}\\) et \\(17\\,\\text{°C}\\)."
+    back: "\\(\\frac{12 + 16 + 15 + 17}{4} = \\frac{60}{4} = 15\\,\\text{°C}\\) (on vérifie bien \\(12 \\le 15 \\le 17\\))."
+
+  - id: c4-maths-statistiques-effectifs-frequences-et-moyenne-c0019
+    concept_id: "moyenne-simple-et-interpretation"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Quatre amis ont en moyenne \\(13\\) billes chacun. Quelle est la **somme totale** des billes possédées par les quatre amis ?"
+    back: "\\(\\text{somme} = \\text{moyenne} \\times \\text{nombre de valeurs} = 13 \\times 4 = 52\\) billes."
+
+  - id: c4-maths-statistiques-effectifs-frequences-et-moyenne-c0020
+    concept_id: "moyenne-simple-et-interpretation"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Un élève tape `12 + 14 + 16 / 3` sur sa calculatrice pour trouver la moyenne de \\(12\\), \\(14\\) et \\(16\\), et obtient environ \\(31{,}33\\). Comment repérer immédiatement l'erreur et la corriger ?"
+    back: "Une moyenne ne peut pas dépasser le maximum (\\(16\\)) ! Sans parenthèses, la calculatrice n'a divisé que \\(16\\) par \\(3\\). Il faut taper `(12 + 14 + 16) / 3 = 42 / 3 = 14`."

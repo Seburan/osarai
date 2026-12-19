@@ -1,0 +1,276 @@
+schema_version: 1
+questions:
+  # ===========================================================================
+  # Concept 1 : repere-orthogonal-et-axes — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-reperage-et-dependance-entre-grandeurs-q0001
+    concept_id: "repere-orthogonal-et-axes"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Dans les coordonnées \\(M(-4\\,;\\,7)\\) d'un point du plan, quel nombre est l'**abscisse** et sur quel axe se lit-il ?"
+    choices:
+      - "\\(7\\), lu sur l'axe vertical."
+      - "\\(-4\\), lu sur l'axe horizontal."
+      - "\\(-4\\), lu sur l'axe vertical."
+      - "\\(7\\), lu sur l'axe horizontal."
+    answer_index: 1
+    explanation: "L'abscisse est toujours la **première coordonnée** (ici \\(-4\\)) et se lit sur l'**axe horizontal**."
+
+  - id: c4-maths-reperage-et-dependance-entre-grandeurs-q0002
+    concept_id: "repere-orthogonal-et-axes"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Quelles sont les coordonnées de l'**origine \\(O\\)** d'un repère orthogonal ?"
+    choices:
+      - "\\((0\\,;\\,0)\\)"
+      - "\\((1\\,;\\,1)\\)"
+      - "\\((0\\,;\\,1)\\)"
+      - "\\((1\\,;\\,0)\\)"
+    answer_index: 0
+    explanation: "L'origine \\(O\\) est le point d'intersection des deux axes au niveau de la graduation \\(0\\) de chacun : \\(O(0\\,;\\,0)\\)."
+
+  - id: c4-maths-reperage-et-dependance-entre-grandeurs-q0003
+    concept_id: "repere-orthogonal-et-axes"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Sur un axe horizontal gradué régulièrement, \\(2\\) carreaux séparent \\(0\\) et \\(1\\). Quelle est l'abscisse d'un point situé \\(5\\) carreaux à **gauche** de l'origine ?"
+    choices:
+      - "\\(-5\\)"
+      - "\\(+2{,}5\\)"
+      - "\\(-2{,}5\\)"
+      - "\\(-1{,}5\\)"
+    answer_index: 2
+    explanation: "Chaque carreau vaut \\(1 \\div 2 = 0{,}5\\). À \\(5\\) carreaux vers la gauche (sens négatif), on obtient \\(-5 \\times 0{,}5 = -2{,}5\\)."
+
+  - id: c4-maths-reperage-et-dependance-entre-grandeurs-q0004
+    concept_id: "repere-orthogonal-et-axes"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Que signifie le mot **orthogonal** dans l'expression « repère orthogonal » ?"
+    choices:
+      - "Les deux axes sont parallèles."
+      - "Les deux axes ont forcément la même unité de longueur."
+      - "Les coordonnées doivent être uniquement positives."
+      - "Les deux axes gradués sont perpendiculaires."
+    answer_index: 3
+    explanation: "Un repère orthogonal possède deux axes **perpendiculaires** (les graduations sur chaque axe peuvent être différentes)."
+
+  # ===========================================================================
+  # Concept 2 : lire-et-placer-coordonnees-relatives — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-reperage-et-dependance-entre-grandeurs-q0005
+    concept_id: "lire-et-placer-coordonnees-relatives"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Dans quel quadrant du repère orthogonal se situe le point \\(A(-2\\,;\\,5)\\) ?"
+    choices:
+      - "En haut à gauche (abscisse négative, ordonnée positive)."
+      - "En haut à droite (abscisse positive, ordonnée positive)."
+      - "En bas à gauche (abscisse négative, ordonnée négative)."
+      - "En bas à droite (abscisse positive, ordonnée négative)."
+    answer_index: 0
+    explanation: "Abscisse \\(-2 < 0\\) (à gauche de \\(O\\)) et ordonnée \\(+5 > 0\\) (au-dessus de \\(O\\)) : le point est en haut à gauche."
+
+  - id: c4-maths-reperage-et-dependance-entre-grandeurs-q0006
+    concept_id: "lire-et-placer-coordonnees-relatives"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Parmi les points suivants, lequel est situé **sur l'axe des ordonnées** (axe vertical) ?"
+    choices:
+      - "\\(A(3\\,;\\,0)\\)"
+      - "\\(B(0\\,;\\,-4)\\)"
+      - "\\(C(-4\\,;\\,-4)\\)"
+      - "\\(D(1\\,;\\,-4)\\)"
+    answer_index: 1
+    explanation: "Un point est sur l'axe vertical des ordonnées si et seulement si son abscisse vaut \\(0\\) : seul \\(B(0\\,;\\,-4)\\) vérifie \\(x = 0\\)."
+
+  - id: c4-maths-reperage-et-dependance-entre-grandeurs-q0007
+    concept_id: "lire-et-placer-coordonnees-relatives"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Parmi les points suivants, lequel appartient à l'**axe des abscisses** (axe horizontal) ?"
+    choices:
+      - "\\(E(0\\,;\\,2{,}5)\\)"
+      - "\\(F(2{,}5\\,;\\,2{,}5)\\)"
+      - "\\(G(-2{,}5\\,;\\,0)\\)"
+      - "\\(H(0\\,;\\,-2{,}5)\\)"
+    answer_index: 2
+    explanation: "Un point est sur l'axe horizontal des abscisses si et seulement si son ordonnée vaut \\(0\\) : c'est le cas de \\(G(-2{,}5\\,;\\,0)\\)."
+
+  - id: c4-maths-reperage-et-dependance-entre-grandeurs-q0008
+    concept_id: "lire-et-placer-coordonnees-relatives"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Dans un repère orthogonal, \\(A(-2\\,;\\,3)\\), \\(B(4\\,;\\,3)\\) et \\(C(4\\,;\\,-1)\\) sont trois sommets d'un rectangle \\(ABCD\\) à côtés parallèles aux axes. Quelles sont les coordonnées du quatrième sommet \\(D\\) ?"
+    choices:
+      - "\\(D(3\\,;\\,-1)\\)"
+      - "\\(D(4\\,;\\,-2)\\)"
+      - "\\(D(-1\\,;\\,-2)\\)"
+      - "\\(D(-2\\,;\\,-1)\\)"
+    answer_index: 3
+    explanation: "\\(D\\) a la même abscisse que \\(A\\) (\\(-2\\)) et la même ordonnée que \\(C\\) (\\(-1\\)), donc \\(D(-2\\,;\\,-1)\\)."
+
+  # ===========================================================================
+  # Concept 3 : dependance-en-fonction-de-et-tableaux — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-reperage-et-dependance-entre-grandeurs-q0009
+    concept_id: "dependance-en-fonction-de-et-tableaux"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "On trace le graphique représentant **la distance parcourue par un vélo en fonction de la durée du trajet**. Quelle grandeur place-t-on sur l'axe horizontal (abscisses) ?"
+    choices:
+      - "La durée du trajet."
+      - "La distance parcourue."
+      - "Le choix est totalement indifférent."
+      - "La masse du vélo."
+    answer_index: 0
+    explanation: "La grandeur citée après « en fonction de » (ici la durée) est la grandeur de départ : elle se place toujours sur l'axe horizontal (abscisses)."
+
+  - id: c4-maths-reperage-et-dependance-entre-grandeurs-q0010
+    concept_id: "dependance-en-fonction-de-et-tableaux"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "On donne le tableau de valeurs de la température \\(T\\) (en \\(\\text{°C}\\)) en fonction de l'altitude \\(a\\) (en \\(\\text{km}\\)) : `(a : 0 ; 1 ; 2 ; 3)` et `(T : 15 ; 9 ; 3 ; -3)`. Quelle est la température à \\(3\\,\\text{km}\\) d'altitude ?"
+    choices:
+      - "\\(3\\,\\text{°C}\\)"
+      - "\\(-3\\,\\text{°C}\\)"
+      - "\\(9\\,\\text{°C}\\)"
+      - "\\(0\\,\\text{°C}\\)"
+    answer_index: 1
+    explanation: "Dans la colonne correspondant à \\(a = 3\\,\\text{km}\\), on lit directement \\(T = -3\\,\\text{°C}\\)."
+
+  - id: c4-maths-reperage-et-dependance-entre-grandeurs-q0011
+    concept_id: "dependance-en-fonction-de-et-tableaux"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Un tableau donne la température \\(T\\) (en \\(\\text{°C}\\)) en fonction de l'altitude \\(a\\) (en \\(\\text{km}\\)) : `(a : 0 ; 1 ; 2 ; 3)` et `(T : 15 ; 9 ; 3 ; -3)`. À quelle **altitude** relève-t-on une température de \\(9\\,\\text{°C}\\) ?"
+    choices:
+      - "\\(0\\,\\text{km}\\)"
+      - "\\(2\\,\\text{km}\\)"
+      - "\\(1\\,\\text{km}\\)"
+      - "\\(9\\,\\text{km}\\)"
+    answer_index: 2
+    explanation: "On repère \\(9\\) sur la ligne des températures \\(T\\) et on remonte à la ligne des altitudes \\(a\\) : on lit \\(a = 1\\,\\text{km}\\)."
+
+  - id: c4-maths-reperage-et-dependance-entre-grandeurs-q0012
+    concept_id: "dependance-en-fonction-de-et-tableaux"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Dans le tableau de la température \\(T\\) en fonction de l'altitude \\(a\\) (`a = 2`, `T = 3`), quelles coordonnées doit-on placer dans le repère orthogonal ?"
+    choices:
+      - "\\((3\\,;\\,2)\\)"
+      - "\\((2\\,;\\,-3)\\)"
+      - "\\((0\\,;\\,3)\\)"
+      - "\\((2\\,;\\,3)\\)"
+    answer_index: 3
+    explanation: "L'altitude \\(a\\) est en abscisse et la température \\(T\\) en ordonnée, d'où le point \\((2\\,;\\,3)\\)."
+
+  # ===========================================================================
+  # Concept 4 : lecture-graphique-dans-les-deux-sens — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-reperage-et-dependance-entre-grandeurs-q0013
+    concept_id: "lecture-graphique-dans-les-deux-sens"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "La courbe de température d'une journée monte le matin jusqu'à \\(15\\,\\text{h}\\) puis redescend l'après-midi, en passant par \\((4\\,;\\,8)\\), \\((9\\,;\\,14)\\), \\((15\\,;\\,22)\\) et \\((21\\,;\\,14)\\). À quelle(s) heure(s) la température est-elle de **\\(14\\,\\text{°C}\\)** ?"
+    choices:
+      - "Uniquement à \\(9\\,\\text{h}\\)."
+      - "À \\(9\\,\\text{h}\\) et à \\(21\\,\\text{h}\\)."
+      - "À \\(14\\,\\text{h}\\)."
+      - "À \\(4\\,\\text{h}\\) et à \\(15\\,\\text{h}\\)."
+    answer_index: 1
+    explanation: "Deux points de la courbe ont pour ordonnée \\(14\\) : \\((9\\,;\\,14)\\) et \\((21\\,;\\,14)\\). Il fait donc \\(14\\,\\text{°C}\\) à \\(9\\,\\text{h}\\) et à \\(21\\,\\text{h}\\)."
+
+  - id: c4-maths-reperage-et-dependance-entre-grandeurs-q0014
+    concept_id: "lecture-graphique-dans-les-deux-sens"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Sur un graphique donnant la hauteur d'un ballon (en mètres) en fonction du temps (en secondes), le point le plus haut de la courbe a pour coordonnées \\((2{,}5\\,;\\,12)\\). Que signifie ce point ?"
+    choices:
+      - "Le ballon atteint sa hauteur maximale de \\(12\\,\\text{m}\\) au bout de \\(2{,}5\\,\\text{s}\\)."
+      - "Le ballon atteint sa hauteur maximale de \\(2{,}5\\,\\text{m}\\) au bout de \\(12\\,\\text{s}\\)."
+      - "Le ballon reste bloqué à \\(12\\,\\text{m}\\) pendant \\(2{,}5\\,\\text{s}\\)."
+      - "Le ballon retombe au sol à \\(2{,}5\\,\\text{s}\\)."
+    answer_index: 0
+    explanation: "L'abscisse \\(2{,}5\\) est le temps (en secondes) et l'ordonnée \\(12\\) est la hauteur maximale (en mètres)."
+
+  - id: c4-maths-reperage-et-dependance-entre-grandeurs-q0015
+    concept_id: "lecture-graphique-dans-les-deux-sens"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Le graphique de la distance parcourue (en km) par un cycliste en fonction du temps (en h) comporte un segment **horizontal** entre \\(t = 1\\,\\text{h}\\) et \\(t = 1{,}5\\,\\text{h}\\) à l'ordonnée \\(20\\,\\text{km}\\). Que fait le cycliste ?"
+    choices:
+      - "Il roule à \\(20\\,\\text{km/h}\\)."
+      - "Il fait demi-tour."
+      - "Il est à l'arrêt (pause de \\(30\\,\\text{min}\\) au kilomètre \\(20\\))."
+      - "Il accélère fortement."
+    answer_index: 2
+    explanation: "La distance reste fixe à \\(20\\,\\text{km}\\) entre \\(1\\,\\text{h}\\) et \\(1{,}5\\,\\text{h}\\) : le cycliste n'avance pas, il fait une pause de \\(0{,}5\\,\\text{h} = 30\\,\\text{min}\\)."
+
+  - id: c4-maths-reperage-et-dependance-entre-grandeurs-q0016
+    concept_id: "lecture-graphique-dans-les-deux-sens"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Pour représenter le coût total en fonction du nombre entier de billets de spectacle achetés (\\(1, 2, 3, 4, 5\\)), quelle représentation est la plus rigoureuse ?"
+    choices:
+      - "Un diagramme circulaire."
+      - "Une courbe en cloche."
+      - "Une demi-droite continue incluant \\(1{,}3\\) billet."
+      - "Un nuage de points isolés (car le nombre de billets est une grandeur discrète entière)."
+    answer_index: 3
+    explanation: "On ne peut pas acheter une fraction de billet : le nuage de points discrets représente exactement les couples entiers possibles."
+
+  # ===========================================================================
+  # Concept 5 : formules-et-caracterisation-proportionnalite — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-reperage-et-dependance-entre-grandeurs-q0017
+    concept_id: "formules-et-caracterisation-proportionnalite"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "La masse \\(M\\) (en g) d'un bocal rempli de \\(n\\) billes identiques de \\(12\\,\\text{g}\\) est donnée par la formule \\(M = 12n + 150\\) (le bocal vide pèse \\(150\\,\\text{g}\\)). Quelle est la masse totale pour \\(n = 10\\) billes ?"
+    choices:
+      - "\\(270\\,\\text{g}\\)"
+      - "\\(120\\,\\text{g}\\)"
+      - "\\(172\\,\\text{g}\\)"
+      - "\\(1\\,620\\,\\text{g}\\)"
+    answer_index: 0
+    explanation: "\\(M = 12 \\times 10 + 150 = 120 + 150 = 270\\,\\text{g}\\)."
+
+  - id: c4-maths-reperage-et-dependance-entre-grandeurs-q0018
+    concept_id: "formules-et-caracterisation-proportionnalite"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Un jardin rectangulaire a une largeur fixe de \\(6\\,\\text{m}\\) et une longueur variable \\(L\\) (en mètres). Quelle formule donne son **périmètre \\(P\\)** en fonction de \\(L\\) ?"
+    choices:
+      - "\\(P = 6L\\)"
+      - "\\(P = 2L + 12\\)"
+      - "\\(P = L + 6\\)"
+      - "\\(P = 12L\\)"
+    answer_index: 1
+    explanation: "Le périmètre d'un rectangle vaut \\(2 \\times \\text{longueur} + 2 \\times \\text{largeur} = 2L + 2 \\times 6 = 2L + 12\\)."
+
+  - id: c4-maths-reperage-et-dependance-entre-grandeurs-q0019
+    concept_id: "formules-et-caracterisation-proportionnalite"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Parmi les formules suivantes donnant \\(y\\) en fonction de \\(x\\), laquelle se représente graphiquement par des points **alignés avec l'origine \\(O(0\\,;\\,0)\\)** (situation de proportionnalité) ?"
+    choices:
+      - "\\(y = x + 4\\)"
+      - "\\(y = x^2\\)"
+      - "\\(y = 2{,}5x\\)"
+      - "\\(y = 3x - 1\\)"
+    answer_index: 2
+    explanation: "Seule \\(y = 2{,}5x\\) multiplie \\(x\\) par un coefficient constant sans terme ajouté : pour \\(x = 0\\), \\(y = 0\\) et tous les points sont alignés avec l'origine."
+
+  - id: c4-maths-reperage-et-dependance-entre-grandeurs-q0020
+    concept_id: "formules-et-caracterisation-proportionnalite"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "On observe un tableau de valeurs : `(x : 0 ; 1 ; 2 ; 4)` et `(y : 0 ; 3 ; 6 ; 12)`. Quelle formule simple traduit la dépendance de \\(y\\) en fonction de \\(x\\) ?"
+    choices:
+      - "\\(y = x + 3\\)"
+      - "\\(y = x^2 + 2\\)"
+      - "\\(y = 2x + 1\\)"
+      - "\\(y = 3x\\)"
+    answer_index: 3
+    explanation: "Pour chaque colonne, \\(y\\) est égal au triple de \\(x\\) (\\(3 \\times 0 = 0\\), \\(3 \\times 1 = 3\\), \\(3 \\times 2 = 6\\), \\(3 \\times 4 = 12\\)) : \\(y = 3x\\)."

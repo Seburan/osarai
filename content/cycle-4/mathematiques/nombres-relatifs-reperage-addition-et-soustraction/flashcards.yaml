@@ -1,0 +1,180 @@
+schema_version: 1
+cards:
+  # ===========================================================================
+  # Concept 1 : definition-relatifs-oppose-distance-a-zero — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-nombres-relatifs-reperage-addition-et-soustraction-c0001
+    concept_id: "definition-relatifs-oppose-distance-a-zero"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Un nombre relatif est caractérisé par son {{c1::signe}} (\\(+\\) ou \\(-\\)) et sa {{c2::distance à zéro}} (ou valeur absolue), qui est toujours un nombre positif ou nul."
+    back: ""
+
+  - id: c4-maths-nombres-relatifs-reperage-addition-et-soustraction-c0002
+    concept_id: "definition-relatifs-oppose-distance-a-zero"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Quel est le statut particulier du nombre \\(0\\) parmi les nombres relatifs ?"
+    back: "\\(0\\) est **à la fois positif et négatif** (mais ni strictement positif, ni strictement négatif), et il est **son propre opposé**."
+
+  - id: c4-maths-nombres-relatifs-reperage-addition-et-soustraction-c0003
+    concept_id: "definition-relatifs-oppose-distance-a-zero"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Quels sont l'**opposé** et la **distance à zéro** (valeur absolue) du nombre \\(-6{,}4\\) ?"
+    back: "Son opposé est **\\(+6{,}4\\)** (ou \\(6{,}4\\)) et sa distance à zéro est **\\(6{,}4\\)**. La somme de deux opposés vaut toujours \\(0\\) : \\((-6{,}4) + 6{,}4 = 0\\)."
+
+  - id: c4-maths-nombres-relatifs-reperage-addition-et-soustraction-c0004
+    concept_id: "definition-relatifs-oppose-distance-a-zero"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Traduisez par un nombre relatif : « une profondeur de \\(35\\,\\text{m}\\) sous la mer » et « l'an \\(52\\) avant Jésus-Christ »."
+    back: "**\\(-35\\,\\text{m}\\)** (altitude négative sous le niveau \\(0\\) de la mer) et **\\(-52\\)** (date antérieure à l'origine chronologique)."
+
+  # ===========================================================================
+  # Concept 2 : reperage-droite-graduee-et-distance — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-nombres-relatifs-reperage-addition-et-soustraction-c0005
+    concept_id: "reperage-droite-graduee-et-distance"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Sur une droite graduée, le nombre relatif qui repère la position d'un point \\(A\\) s'appelle son {{c1::abscisse}} ; la distance entre deux points \\(A\\) et \\(B\\) se calcule par {{c2::\\(x_{\\max} - x_{\\min}\\)::formule}}."
+    back: ""
+
+  - id: c4-maths-nombres-relatifs-reperage-addition-et-soustraction-c0006
+    concept_id: "reperage-droite-graduee-et-distance"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Sur une droite graduée, quelle est la distance entre les points \\(A(-4)\\) et \\(B(+3)\\) ?"
+    back: "On soustrait la plus petite abscisse à la plus grande : \\(AB = (+3) - (-4) = 3 + 4 = 7\\) unités."
+    asset_id: "droite-graduee-entiers"
+    asset_role: "back_reference"
+
+  - id: c4-maths-nombres-relatifs-reperage-addition-et-soustraction-c0007
+    concept_id: "reperage-droite-graduee-et-distance"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Quelle est l'amplitude thermique entre une température minimale de \\(-6{,}5\\,\\text{°C}\\) et une température maximale de \\(+4{,}5\\,\\text{°C}\\) ?"
+    back: "\\((+4{,}5) - (-6{,}5) = 4{,}5 + 6{,}5 = 11\\,\\text{°C}\\)."
+
+  - id: c4-maths-nombres-relatifs-reperage-addition-et-soustraction-c0008
+    concept_id: "reperage-droite-graduee-et-distance"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Sur une droite graduée, \\(C\\) a pour abscisse \\(-8{,}5\\) et \\(D\\) a pour abscisse \\(-2{,}5\\). Quelle est la distance \\(CD\\) ?"
+    back: "Comme \\(-2{,}5 > -8{,}5\\), on calcule \\(CD = (-2{,}5) - (-8{,}5) = -2{,}5 + 8{,}5 = 6\\)."
+
+  # ===========================================================================
+  # Concept 3 : comparaison-et-rangement-relatifs — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-nombres-relatifs-reperage-addition-et-soustraction-c0009
+    concept_id: "comparaison-et-rangement-relatifs"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Entre deux nombres négatifs, le plus grand est celui qui a la plus {{c1::petite::petite ou grande ?}} distance à zéro (le plus proche de \\(0\\)) : ainsi \\(-3\\) est {{c2::supérieur::supérieur ou inférieur ?}} à \\(-8\\)."
+    back: ""
+
+  - id: c4-maths-nombres-relatifs-reperage-addition-et-soustraction-c0010
+    concept_id: "comparaison-et-rangement-relatifs"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Comparez \\(-4{,}5\\) et \\(-4{,}12\\) en justifiant."
+    back: "**\\(-4{,}5 < -4{,}12\\)**, car pour deux nombres négatifs l'ordre est inversé par rapport aux distances à zéro : \\(4{,}50 > 4{,}12\\), donc \\(-4{,}5\\) est plus à gauche que \\(-4{,}12\\)."
+
+  - id: c4-maths-nombres-relatifs-reperage-addition-et-soustraction-c0011
+    concept_id: "comparaison-et-rangement-relatifs"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Rangez dans l'ordre **croissant** : \\(-3{,}2\\), \\(+1{,}5\\), \\(-3{,}05\\), \\(0\\), \\(-7\\)."
+    back: "**\\(-7 < -3{,}2 < -3{,}05 < 0 < +1{,}5\\)**."
+
+  - id: c4-maths-nombres-relatifs-reperage-addition-et-soustraction-c0012
+    concept_id: "comparaison-et-rangement-relatifs"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Quels sont tous les entiers relatifs strictement compris entre \\(-3{,}4\\) et \\(+1{,}2\\) ?"
+    back: "**\\(-3\\), \\(-2\\), \\(-1\\), \\(0\\) et \\(+1\\)** (attention : \\(-4 < -3{,}4\\) est en dehors de l'intervalle)."
+
+  # ===========================================================================
+  # Concept 4 : addition-de-nombres-relatifs — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-nombres-relatifs-reperage-addition-et-soustraction-c0013
+    concept_id: "addition-de-nombres-relatifs"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Pour additionner deux nombres relatifs de **même signe**, on garde le signe commun et on {{c1::additionne::additionne ou soustrait ?}} leurs distances à zéro ; ainsi \\((-4) + (-7) =\\) {{c2::-11::nombre}}."
+    back: ""
+
+  - id: c4-maths-nombres-relatifs-reperage-addition-et-soustraction-c0014
+    concept_id: "addition-de-nombres-relatifs"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Comment additionner deux nombres relatifs de **signes contraires** ? Illustrez avec \\((-8) + (+5)\\) et \\((-1) + (+3)\\)."
+    back: "On garde le signe de celui qui a la **plus grande distance à zéro** et on **soustrait** les distances à zéro : \\((-8) + (+5) = -3\\) et \\((-1) + (+3) = +2\\)."
+    asset_id: "addition-droite-graduee"
+    asset_role: "back_reference"
+
+  - id: c4-maths-nombres-relatifs-reperage-addition-et-soustraction-c0015
+    concept_id: "addition-de-nombres-relatifs"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Calculez \\((-3{,}5) + (+1{,}2) + (-6{,}5) + (+3{,}5)\\) de manière astucieuse."
+    back: "On élimine d'abord les opposés \\((-3{,}5) + (+3{,}5) = 0\\), puis il reste \\((+1{,}2) + (-6{,}5) = -5{,}3\\)."
+
+  - id: c4-maths-nombres-relatifs-reperage-addition-et-soustraction-c0016
+    concept_id: "addition-de-nombres-relatifs"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Calculez \\((-7) + (+4) + (-5) + (+9) + (-2)\\) en regroupant les positifs et les négatifs."
+    back: "Positifs : \\(4 + 9 = +13\\). Négatifs : \\((-7) + (-5) + (-2) = -14\\). Total : \\((+13) + (-14) = -1\\)."
+
+  # ===========================================================================
+  # Concept 5 : soustraction-et-sommes-algebriques — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-nombres-relatifs-reperage-addition-et-soustraction-c0017
+    concept_id: "soustraction-et-sommes-algebriques"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Règle de soustraction : soustraire un nombre relatif revient à {{c1::ajouter}} son {{c2::opposé}} : ainsi \\(5 - (-3) = 5 +\\) {{c3::3::nombre}} \\(= 8\\)."
+    back: ""
+
+  - id: c4-maths-nombres-relatifs-reperage-addition-et-soustraction-c0018
+    concept_id: "soustraction-et-sommes-algebriques"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Dans la soustraction \\(6 - (-4)\\) et l'addition \\(2 + (-9)\\), pourquoi les parenthèses sont-elles indispensables ?"
+    back: "Parce qu'en mathématiques on ne peut jamais écrire **deux signes opératoires consécutifs** collés (\\(6 - -4\\) et \\(2 + -9\\) sont des écritures interdites)."
+
+  - id: c4-maths-nombres-relatifs-reperage-addition-et-soustraction-c0019
+    concept_id: "soustraction-et-sommes-algebriques"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Transformez les soustractions puis simplifiez et calculez la somme algébrique \\(A = (-4) - (-9) + (-7) - (+2)\\)."
+    back: "On transforme en additions : \\((-4) + (+9) + (-7) + (-2) = -4 + 9 - 7 - 2\\). Positifs : \\(+9\\) ; négatifs : \\(-13\\). Résultat : \\(9 - 13 = -4\\)."
+
+  - id: c4-maths-nombres-relatifs-reperage-addition-et-soustraction-c0020
+    concept_id: "soustraction-et-sommes-algebriques"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Calculez \\(-12 - (-5) - 8 + 12\\) en repérant un regroupement astucieux."
+    back: "\\(-12 + 5 - 8 + 12\\) : les opposés \\(-12\\) et \\(+12\\) s'annulent, il reste \\(5 - 8 = -3\\)."

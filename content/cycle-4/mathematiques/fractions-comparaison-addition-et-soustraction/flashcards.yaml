@@ -1,0 +1,213 @@
+schema_version: 1
+cards:
+  # ===========================================================================
+  # Concept 1 : sens-fraction-quotient-et-operateur — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-fractions-comparaison-addition-et-soustraction-c0001
+    concept_id: "sens-fraction-quotient-et-operateur"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Par définition du nombre quotient, la fraction \\(\\frac{7}{3}\\) est le nombre qui, multiplié par {{c1::3::nombre}}, donne {{c2::7::nombre}} ; autrement dit \\(3 \\times \\frac{7}{3} =\\) {{c3::7::nombre}}."
+    back: ""
+
+  - id: c4-maths-fractions-comparaison-addition-et-soustraction-c0002
+    concept_id: "sens-fraction-quotient-et-operateur"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Comment calculer \\(\\frac{2}{3}\\) de \\(18\\,\\text{€}\\) (sens opérateur de la fraction) ?"
+    back: "On partage \\(18\\) en \\(3\\) parts égales puis on en prend \\(2\\) : \\((18 \\div 3) \\times 2 = 6 \\times 2 = 12\\,\\text{€}\\)."
+
+  - id: c4-maths-fractions-comparaison-addition-et-soustraction-c0003
+    concept_id: "sens-fraction-quotient-et-operateur"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Comment calculer mentalement \\(50\\,\\%\\), \\(10\\,\\%\\) et \\(1\\,\\%\\) d'une quantité \\(Q\\) ?"
+    back: "\\(50\\,\\% = \\frac{1}{2}\\) (on divise par \\(2\\)), \\(10\\,\\% = \\frac{1}{10}\\) (on divise par \\(10\\)) et \\(1\\,\\% = \\frac{1}{100}\\) (on divise par \\(100\\))."
+
+  - id: c4-maths-fractions-comparaison-addition-et-soustraction-c0004
+    concept_id: "sens-fraction-quotient-et-operateur"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Complétez l'égalité à trou \\(7 \\times \\dots = 5\\) en valeur **exacte**."
+    back: "La valeur exacte est la fraction **\\(\\frac{5}{7}\\)** (car \\(5 \\div 7\\) ne s'arrête pas en écriture décimale)."
+
+  # ===========================================================================
+  # Concept 2 : egalite-simplification-et-ecritures-multiples — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-fractions-comparaison-addition-et-soustraction-c0005
+    concept_id: "egalite-simplification-et-ecritures-multiples"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "On obtient une fraction égale en {{c1::multipliant}} ou en {{c2::divisant}} le numérateur et le dénominateur par un même nombre non nul (jamais en additionnant ou soustrayant)."
+    back: ""
+
+  - id: c4-maths-fractions-comparaison-addition-et-soustraction-c0006
+    concept_id: "egalite-simplification-et-ecritures-multiples"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Donnez quatre autres écritures du nombre \\(1{,}2\\) : fraction décimale, fraction simplifiée, somme d'un entier et d'une fraction \\(< 1\\), et pourcentage."
+    back: "\\(1{,}2 = \\frac{12}{10} = \\frac{6}{5} = 1 + \\frac{1}{5} = 120\\,\\%\\)."
+
+  - id: c4-maths-fractions-comparaison-addition-et-soustraction-c0007
+    concept_id: "egalite-simplification-et-ecritures-multiples"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Comment écrire \\(\\frac{17}{5}\\) comme la somme d'un entier et d'une fraction inférieure à \\(1\\) ?"
+    back: "On utilise la division euclidienne \\(17 = 5 \\times 3 + 2\\) : **\\(\\frac{17}{5} = 3 + \\frac{2}{5}\\)**."
+
+  - id: c4-maths-fractions-comparaison-addition-et-soustraction-c0008
+    concept_id: "egalite-simplification-et-ecritures-multiples"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Simplifiez \\(\\frac{36}{48}\\) le plus possible à l'aide des critères de divisibilité ou des tables."
+    back: "En divisant numérateur et dénominateur par \\(12\\) (ou par \\(4\\) puis par \\(3\\)) : \\(\\frac{36}{48} = \\frac{36 \\div 12}{48 \\div 12} = \\frac{3}{4}\\)."
+
+  # ===========================================================================
+  # Concept 3 : reperage-fraction-droite-graduee — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-fractions-comparaison-addition-et-soustraction-c0009
+    concept_id: "reperage-fraction-droite-graduee"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Sur une droite graduée où chaque unité (de \\(0\\) à \\(1\\)) est partagée en \\(4\\) segments égaux, le point placé à \\(7\\) graduations à droite de \\(0\\) a pour abscisse {{c1::\\(\\frac{7}{4}\\)}} (soit \\(1 + \\frac{3}{4}\\))."
+    back: ""
+
+  - id: c4-maths-fractions-comparaison-addition-et-soustraction-c0010
+    concept_id: "reperage-fraction-droite-graduee"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Comment placer rapidement \\(\\frac{11}{3}\\) sur une droite graduée en tiers ?"
+    back: "On décompose \\(\\frac{11}{3} = 3 + \\frac{2}{3}\\) (car \\(11 = 3 \\times 3 + 2\\)), puis on avance de **\\(2\\) tiers après l'entier \\(3\\)**."
+
+  - id: c4-maths-fractions-comparaison-addition-et-soustraction-c0011
+    concept_id: "reperage-fraction-droite-graduee"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Sur une droite graduée en dixièmes, à quelle graduation placer la fraction \\(\\frac{3}{5}\\) ?"
+    back: "On écrit \\(\\frac{3}{5}\\) avec le dénominateur \\(10\\) : \\(\\frac{3}{5} = \\frac{3 \\times 2}{5 \\times 2} = \\frac{6}{10}\\), soit à **\\(6\\) dixièmes** après \\(0\\)."
+
+  - id: c4-maths-fractions-comparaison-addition-et-soustraction-c0012
+    concept_id: "reperage-fraction-droite-graduee"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Entre quels deux entiers consécutifs se situe la fraction \\(\\frac{23}{6}\\) sur une droite graduée ?"
+    back: "Comme \\(6 \\times 3 = 18\\) et \\(6 \\times 4 = 24\\), \\(\\frac{23}{6} = 3 + \\frac{5}{6}\\) se situe entre **\\(3\\) et \\(4\\)**."
+
+  # ===========================================================================
+  # Concept 4 : comparaison-de-fractions — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-fractions-comparaison-addition-et-soustraction-c0013
+    concept_id: "comparaison-de-fractions"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Lorsque deux fractions positives ont le **même numérateur**, la plus grande est celle qui a le plus {{c1::petit::petit ou grand ?}} dénominateur : ainsi \\(\\frac{5}{6}\\) est {{c2::supérieure::supérieure ou inférieure ?}} à \\(\\frac{5}{9}\\)."
+    back: ""
+
+  - id: c4-maths-fractions-comparaison-addition-et-soustraction-c0014
+    concept_id: "comparaison-de-fractions"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Comparez rapidement \\(\\frac{7}{8}\\) et \\(\\frac{9}{7}\\) sans calculer de dénominateur commun."
+    back: "**\\(\\frac{7}{8} < \\frac{9}{7}\\)** par comparaison à \\(1\\) : \\(7 < 8\\) donc \\(\\frac{7}{8} < 1\\), tandis que \\(9 > 7\\) donc \\(\\frac{9}{7} > 1\\)."
+
+  - id: c4-maths-fractions-comparaison-addition-et-soustraction-c0015
+    concept_id: "comparaison-de-fractions"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Comment comparer \\(\\frac{3}{4}\\) et \\(\\frac{7}{10}\\) ?"
+    back: "On réduit au même dénominateur \\(20\\) : \\(\\frac{3}{4} = \\frac{15}{20}\\) et \\(\\frac{7}{10} = \\frac{14}{20}\\). Comme \\(15 > 14\\), on a **\\(\\frac{3}{4} > \\frac{7}{10}\\)**."
+
+  - id: c4-maths-fractions-comparaison-addition-et-soustraction-c0016
+    concept_id: "comparaison-de-fractions"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Expliquez visuellement pourquoi \\(\\frac{1}{4} > \\frac{1}{6}\\) à l'aide du partage d'un disque."
+    back: "Pour un même disque, partager en \\(4\\) parts égales produit des parts plus grandes que partager en \\(6\\) parts égales, donc \\(\\frac{1}{4} > \\frac{1}{6}\\)."
+    asset_id: "disques-fractions"
+    asset_role: "back_reference"
+
+  # ===========================================================================
+  # Concept 5 : addition-soustraction-fractions-denominateurs-egaux-ou-multiples — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-fractions-comparaison-addition-et-soustraction-c0017
+    concept_id: "addition-soustraction-fractions-denominateurs-egaux-ou-multiples"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Pour une addition ou une soustraction de deux fractions ayant le même nombre \\(d\\) sous le trait, on opère uniquement sur les {{c1::numérateurs}} et on conserve le {{c2::dénominateur}} commun : \\(\\frac{a}{d} + \\frac{c}{d} = \\frac{a + c}{d}\\)."
+    back: ""
+
+  - id: c4-maths-fractions-comparaison-addition-et-soustraction-c0018
+    concept_id: "addition-soustraction-fractions-denominateurs-egaux-ou-multiples"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Calculez la soustraction \\(1 - \\frac{2}{3}\\) et l'addition \\(2 + \\frac{3}{5}\\) en détaillant la méthode."
+    back: "On écrit chaque entier sous forme de fraction : \\(1 - \\frac{2}{3} = \\frac{3}{3} - \\frac{2}{3} = \\frac{1}{3}\\) et \\(2 + \\frac{3}{5} = \\frac{10}{5} + \\frac{3}{5} = \\frac{13}{5}\\)."
+
+  - id: c4-maths-fractions-comparaison-addition-et-soustraction-c0019
+    concept_id: "addition-soustraction-fractions-denominateurs-egaux-ou-multiples"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Calculez la soustraction \\(\\frac{4}{7} - \\frac{2}{21}\\) en expliquant le choix du dénominateur commun."
+    back: "\\(21\\) est un multiple de \\(7\\) (\\(7 \\times 3 = 21\\)), donc \\(\\frac{4}{7} = \\frac{12}{21}\\), puis \\(\\frac{12}{21} - \\frac{2}{21} = \\frac{10}{21}\\)."
+
+  - id: c4-maths-fractions-comparaison-addition-et-soustraction-c0020
+    concept_id: "addition-soustraction-fractions-denominateurs-egaux-ou-multiples"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Calculez \\(\\frac{5}{6} + \\frac{7}{18}\\) et simplifiez le résultat."
+    back: "\\(\\frac{5}{6} = \\frac{15}{18}\\), donc \\(\\frac{15}{18} + \\frac{7}{18} = \\frac{22}{18} = \\frac{11}{9}\\) (en divisant par \\(2\\))."
+
+  # ===========================================================================
+  # Concept 6 : addition-soustraction-fractions-denominateurs-quelconques-et-problemes — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-fractions-comparaison-addition-et-soustraction-c0021
+    concept_id: "addition-soustraction-fractions-denominateurs-quelconques-et-problemes"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Comment calculer \\(\\frac{2}{3} + \\frac{1}{4}\\) lorsque les dénominateurs ne sont pas multiples l'un de l'autre ?"
+    back: "On choisit un multiple commun (ici \\(3 \\times 4 = 12\\)) : \\(\\frac{2}{3} + \\frac{1}{4} = \\frac{8}{12} + \\frac{3}{12} = \\frac{11}{12}\\)."
+
+  - id: c4-maths-fractions-comparaison-addition-et-soustraction-c0022
+    concept_id: "addition-soustraction-fractions-denominateurs-quelconques-et-problemes"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Calculez la soustraction \\(\\frac{5}{6} - \\frac{3}{4}\\) en utilisant le plus petit multiple commun de \\(6\\) et \\(4\\)."
+    back: "Le plus petit multiple commun est \\(12\\) : \\(\\frac{5}{6} = \\frac{10}{12}\\) et \\(\\frac{3}{4} = \\frac{9}{12}\\), donc \\(\\frac{10}{12} - \\frac{9}{12} = \\frac{1}{12}\\)."
+
+  - id: c4-maths-fractions-comparaison-addition-et-soustraction-c0023
+    concept_id: "addition-soustraction-fractions-denominateurs-quelconques-et-problemes"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Dans un problème de partage, la totalité du budget ou du trajet représente la fraction égale à {{c1::1::nombre}} : après avoir dépensé \\(\\frac{7}{12}\\), la soustraction \\(1 - \\frac{7}{12}\\) donne le reste {{c2::\\(\\frac{5}{12}\\)}}."
+    back: ""
+
+  - id: c4-maths-fractions-comparaison-addition-et-soustraction-c0024
+    concept_id: "addition-soustraction-fractions-denominateurs-quelconques-et-problemes"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Camille consacre \\(\\frac{1}{3}\\) de son argent de poche à un livre et \\(\\frac{2}{5}\\) à un jeu. Quelle fraction de son argent lui reste-t-il ?"
+    back: "Dépensé : \\(\\frac{1}{3} + \\frac{2}{5} = \\frac{5}{15} + \\frac{6}{15} = \\frac{11}{15}\\). Reste : \\(1 - \\frac{11}{15} = \\frac{15}{15} - \\frac{11}{15} = \\frac{4}{15}\\)."

@@ -1,0 +1,276 @@
+schema_version: 1
+questions:
+  # ===========================================================================
+  # Concept 1 : somme-des-angles-et-triangles-particuliers — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-triangles-angles-droites-remarquables-et-aire-q0001
+    concept_id: "somme-des-angles-et-triangles-particuliers"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Dans un triangle \\(ABC\\), \\(\\widehat{A} = 52^\\circ\\) et \\(\\widehat{B} = 73^\\circ\\). Quelle est la mesure de \\(\\widehat{C}\\) ?"
+    choices:
+      - "\\(45^\\circ\\)"
+      - "\\(55^\\circ\\)"
+      - "\\(65^\\circ\\)"
+      - "\\(125^\\circ\\)"
+    answer_index: 1
+    explanation: "\\(\\widehat{C} = 180^\\circ - (52^\\circ + 73^\\circ) = 180^\\circ - 125^\\circ = 55^\\circ\\)."
+
+  - id: c4-maths-triangles-angles-droites-remarquables-et-aire-q0002
+    concept_id: "somme-des-angles-et-triangles-particuliers"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Un triangle \\(RST\\) est isocèle en \\(R\\) et son angle à la base \\(\\widehat{S}\\) mesure \\(58^\\circ\\). Combien mesure l'angle au sommet principal \\(\\widehat{R}\\) ?"
+    choices:
+      - "\\(58^\\circ\\)"
+      - "\\(64^\\circ\\)"
+      - "\\(61^\\circ\\)"
+      - "\\(122^\\circ\\)"
+    answer_index: 1
+    explanation: "Les deux angles à la base sont égaux : \\(\\widehat{S} = \\widehat{T} = 58^\\circ\\). Donc \\(\\widehat{R} = 180^\\circ - 2 \\times 58^\\circ = 180^\\circ - 116^\\circ = 64^\\circ\\)."
+
+  - id: c4-maths-triangles-angles-droites-remarquables-et-aire-q0003
+    concept_id: "somme-des-angles-et-triangles-particuliers"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Dans un triangle \\(IJK\\) rectangle en \\(I\\), on sait que \\(\\widehat{J} = 34^\\circ\\). Quelle est la mesure de \\(\\widehat{K}\\) ?"
+    choices:
+      - "\\(56^\\circ\\)"
+      - "\\(66^\\circ\\)"
+      - "\\(146^\\circ\\)"
+      - "\\(34^\\circ\\)"
+    answer_index: 0
+    explanation: "Les deux angles aigus d'un triangle rectangle sont complémentaires : \\(\\widehat{K} = 90^\\circ - 34^\\circ = 56^\\circ\\)."
+
+  - id: c4-maths-triangles-angles-droites-remarquables-et-aire-q0004
+    concept_id: "somme-des-angles-et-triangles-particuliers"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Un triangle \\(EFG\\) vérifie \\(\\widehat{E} = 60^\\circ\\) et \\(EF = EG\\) (isocèle en \\(E\\)). Quelle est sa nature exacte ?"
+    choices:
+      - "Un triangle rectangle en \\(E\\)."
+      - "Un triangle équilatéral, car ses trois angles mesurent \\(60^\\circ\\)."
+      - "Un triangle obtusangle."
+      - "Un triangle isocèle non équilatéral."
+    answer_index: 1
+    explanation: "Les angles à la base valent \\((180^\\circ - 60^\\circ) \\div 2 = 60^\\circ\\) chacun : ayant trois angles de \\(60^\\circ\\), le triangle est équilatéral."
+
+  # ===========================================================================
+  # Concept 2 : inegalite-triangulaire-et-constructions — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-triangles-angles-droites-remarquables-et-aire-q0005
+    concept_id: "inegalite-triangulaire-et-constructions"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Parmi ces triplets de longueurs (en \\(\\text{cm}\\)), lequel permet de construire un **vrai triangle** ?"
+    choices:
+      - "\\(3\\), \\(4\\) et \\(8\\)"
+      - "\\(5\\), \\(6\\) et \\(11\\)"
+      - "\\(5\\), \\(7\\) et \\(10\\)"
+      - "\\(2\\), \\(5\\) et \\(9\\)"
+    answer_index: 2
+    explanation: "Seul le triplet \\((5, 7, 10)\\) vérifie strictement l'inégalité triangulaire : \\(10 < 5 + 7 = 12\\) (tandis que \\(8 > 7\\), \\(11 = 11\\) aplati, et \\(9 > 7\\))."
+
+  - id: c4-maths-triangles-angles-droites-remarquables-et-aire-q0006
+    concept_id: "inegalite-triangulaire-et-constructions"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Trois points \\(A, B, C\\) vérifient \\(AB = 3{,}5\\,\\text{cm}\\), \\(BC = 4{,}5\\,\\text{cm}\\) et \\(AC = 8\\,\\text{cm}\\). Quelle est leur disposition ?"
+    choices:
+      - "Ils forment un triangle rectangle en \\(B\\)."
+      - "Ils sont alignés dans l'ordre \\(A, B, C\\) (le point \\(B\\) appartient au segment \\([AC]\\))."
+      - "Cette configuration est géométriquement impossible."
+      - "Ils forment un triangle isocèle."
+    answer_index: 1
+    explanation: "Comme \\(AB + BC = 3{,}5 + 4{,}5 = 8 = AC\\), on est dans le cas d'égalité : le point \\(B\\) appartient au segment \\([AC]\\)."
+
+  - id: c4-maths-triangles-angles-droites-remarquables-et-aire-q0007
+    concept_id: "inegalite-triangulaire-et-constructions"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Un triangle \\(ABC\\) a deux côtés mesurant \\(5\\,\\text{cm}\\) et \\(9\\,\\text{cm}\\). Parmi les valeurs suivantes, laquelle peut être la longueur du troisième côté \\(AC\\) ?"
+    choices:
+      - "\\(3\\,\\text{cm}\\)"
+      - "\\(4\\,\\text{cm}\\)"
+      - "\\(11\\,\\text{cm}\\)"
+      - "\\(14\\,\\text{cm}\\)"
+    answer_index: 2
+    explanation: "Il faut \\(9 - 5 < AC < 9 + 5\\), soit \\(4 < AC < 14\\). Seule la valeur \\(11\\,\\text{cm}\\) convient."
+
+  - id: c4-maths-triangles-angles-droites-remarquables-et-aire-q0008
+    concept_id: "inegalite-triangulaire-et-constructions"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "On donne \\(AB = 7\\,\\text{cm}\\), \\(\\widehat{BAC} = 50^\\circ\\) et \\(\\widehat{ABC} = 135^\\circ\\). Peut-on construire le triangle \\(ABC\\) ?"
+    choices:
+      - "Oui, car on connaît un côté et deux angles adjacents."
+      - "Non, car \\(50^\\circ + 135^\\circ = 185^\\circ > 180^\\circ\\) (les deux demi-droites ne se coupent pas du bon côté)."
+      - "Oui, mais le triangle sera obtusangle."
+      - "Oui, avec \\(\\widehat{C} = 5^\\circ\\)."
+    answer_index: 1
+    explanation: "La somme de deux angles d'un triangle doit être strictement inférieure à \\(180^\\circ\\) ; ici \\(50^\\circ + 135^\\circ = 185^\\circ > 180^\\circ\\), donc la construction est impossible."
+
+  # ===========================================================================
+  # Concept 3 : mediatrices-et-cercle-circonscrit — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-triangles-angles-droites-remarquables-et-aire-q0009
+    concept_id: "mediatrices-et-cercle-circonscrit"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Comment obtient-on le centre du **cercle circonscrit** à un triangle \\(ABC\\) ?"
+    choices:
+      - "C'est le point d'intersection des trois hauteurs."
+      - "C'est le point d'intersection des trois médiatrices des côtés."
+      - "C'est le point d'intersection des trois médianes."
+      - "C'est toujours le milieu du plus petit côté."
+    answer_index: 1
+    explanation: "Les trois médiatrices des côtés d'un triangle sont concourantes en un point équidistant des trois sommets : le centre du cercle circonscrit."
+
+  - id: c4-maths-triangles-angles-droites-remarquables-et-aire-q0010
+    concept_id: "mediatrices-et-cercle-circonscrit"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Le point \\(O\\) est le centre du cercle circonscrit au triangle \\(ABC\\) et \\(OA = 4{,}2\\,\\text{cm}\\). Que vaut \\(OC\\) ?"
+    choices:
+      - "\\(2{,}1\\,\\text{cm}\\)"
+      - "\\(4{,}2\\,\\text{cm}\\)"
+      - "\\(8{,}4\\,\\text{cm}\\)"
+      - "On ne peut pas savoir sans connaître les angles."
+    answer_index: 1
+    explanation: "Les trois sommets \\(A, B, C\\) appartiennent au cercle circonscrit de centre \\(O\\), donc \\(OA = OB = OC = 4{,}2\\,\\text{cm}\\)."
+
+  - id: c4-maths-triangles-angles-droites-remarquables-et-aire-q0011
+    concept_id: "mediatrices-et-cercle-circonscrit"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Dans un triangle \\(ABC\\) **obtusangle** (possédant un angle supérieur à \\(90^\\circ\\)), où se situe le centre du cercle circonscrit ?"
+    choices:
+      - "Toujours à l'intérieur du triangle."
+      - "À l'extérieur du triangle."
+      - "Sur l'un des sommets du triangle."
+      - "Le cercle circonscrit n'existe pas pour un triangle obtusangle."
+    answer_index: 1
+    explanation: "Pour un triangle acutangle le centre est à l'intérieur, pour un triangle rectangle sur le milieu de l'hypoténuse, et pour un triangle obtusangle à l'extérieur."
+
+  - id: c4-maths-triangles-angles-droites-remarquables-et-aire-q0012
+    concept_id: "mediatrices-et-cercle-circonscrit"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Trois villages \\(A, B, C\\) non alignés veulent construire une antenne relais située exactement à la **même distance** des trois villages. Où doivent-ils la placer ?"
+    choices:
+      - "Au point d'intersection des trois hauteurs du triangle \\(ABC\\)."
+      - "Au centre du cercle circonscrit du triangle \\(ABC\\) (intersection des médiatrices)."
+      - "Au milieu du côté le plus long."
+      - "Au point d'intersection des trois médianes."
+    answer_index: 1
+    explanation: "L'unique point vérifiant \\(OA = OB = OC\\) est le point de concours des médiatrices des côtés, c'est-à-dire le centre du cercle circonscrit."
+
+  # ===========================================================================
+  # Concept 4 : hauteurs-et-medianes-d-un-triangle — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-triangles-angles-droites-remarquables-et-aire-q0013
+    concept_id: "hauteurs-et-medianes-d-un-triangle"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Dans un triangle \\(ABC\\), la droite remarquable qui passe par \\(A\\) et qui est **perpendiculaire à \\((BC)\\)** s'appelle :"
+    choices:
+      - "La médiatrice du côté \\([BC]\\)."
+      - "La médiane issue de \\(A\\)."
+      - "La hauteur issue de \\(A\\)."
+      - "La bissectrice de l'angle \\(\\widehat{A}\\)."
+    answer_index: 2
+    explanation: "Une hauteur passe par un sommet et coupe perpendiculairement le côté opposé (ou son prolongement)."
+
+  - id: c4-maths-triangles-angles-droites-remarquables-et-aire-q0014
+    concept_id: "hauteurs-et-medianes-d-un-triangle"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Dans un triangle \\(ABC\\), \\(M\\) est le milieu de \\([BC]\\). Comment s'appelle la droite remarquable \\((AM)\\) ?"
+    choices:
+      - "La hauteur issue de \\(A\\)."
+      - "La médiatrice de \\([BC]\\)."
+      - "La médiane issue de \\(A\\)."
+      - "La parallèle à \\((BC)\\)."
+    answer_index: 2
+    explanation: "La droite qui joint un sommet au milieu du côté opposé est la **médiane** issue de ce sommet."
+
+  - id: c4-maths-triangles-angles-droites-remarquables-et-aire-q0015
+    concept_id: "hauteurs-et-medianes-d-un-triangle"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Dans un triangle \\(ABC\\) rectangle en \\(A\\), où se coupent les trois hauteurs du triangle ?"
+    choices:
+      - "Au milieu du segment \\([BC]\\)."
+      - "Au sommet \\(A\\) de l'angle droit."
+      - "À l'extérieur du triangle."
+      - "Elles sont parallèles entre elles."
+    answer_index: 1
+    explanation: "Les côtés \\((AB)\\) et \\((AC)\\) sont déjà deux hauteurs (perpendiculaires aux côtés opposés) et se coupent en \\(A\\), par où passe aussi la \\(3^{\\text{e}}\\) hauteur."
+
+  - id: c4-maths-triangles-angles-droites-remarquables-et-aire-q0016
+    concept_id: "hauteurs-et-medianes-d-un-triangle"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Dans quel type de triangle la médiatrice de la base \\([BC]\\), la médiane issue de \\(A\\) et la hauteur issue de \\(A\\) sont-elles **une seule et même droite** ?"
+    choices:
+      - "Dans tout triangle rectangle en \\(B\\)."
+      - "Dans tout triangle isocèle en \\(A\\) (et en particulier tout triangle équilatéral)."
+      - "Dans tout triangle obtusangle en \\(C\\)."
+      - "Dans n'importe quel triangle."
+    answer_index: 1
+    explanation: "Dans un triangle isocèle en \\(A\\), l'axe de symétrie passe par \\(A\\) et coupe la base \\([BC]\\) perpendiculairement en son milieu : il est à la fois hauteur, médiane et médiatrice."
+
+  # ===========================================================================
+  # Concept 5 : aire-d-un-triangle-et-partage-par-une-mediane — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-triangles-angles-droites-remarquables-et-aire-q0017
+    concept_id: "aire-d-un-triangle-et-partage-par-une-mediane"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Quelle est l'aire d'un triangle dont une base mesure \\(8\\,\\text{cm}\\) et la hauteur associée mesure \\(5\\,\\text{cm}\\) ?"
+    choices:
+      - "\\(40\\,\\text{cm}^2\\)"
+      - "\\(20\\,\\text{cm}^2\\)"
+      - "\\(13\\,\\text{cm}^2\\)"
+      - "\\(26\\,\\text{cm}^2\\)"
+    answer_index: 1
+    explanation: "\\(\\mathcal{A} = \\frac{8 \\times 5}{2} = \\frac{40}{2} = 20\\,\\text{cm}^2\\)."
+
+  - id: c4-maths-triangles-angles-droites-remarquables-et-aire-q0018
+    concept_id: "aire-d-un-triangle-et-partage-par-une-mediane"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Dans un triangle \\(ABC\\) d'aire \\(36\\,\\text{cm}^2\\), on trace la médiane \\([AM]\\) (où \\(M\\) est le milieu de \\([BC]\\)). Quelle est l'aire du triangle \\(ABM\\) ?"
+    choices:
+      - "\\(12\\,\\text{cm}^2\\)"
+      - "\\(18\\,\\text{cm}^2\\)"
+      - "\\(24\\,\\text{cm}^2\\)"
+      - "Impossible à calculer sans connaître la longueur \\(AM\\)."
+    answer_index: 1
+    explanation: "Une médiane partage tout triangle en deux triangles de même aire, soit ici \\(36 \\div 2 = 18\\,\\text{cm}^2\\) chacun."
+
+  - id: c4-maths-triangles-angles-droites-remarquables-et-aire-q0019
+    concept_id: "aire-d-un-triangle-et-partage-par-une-mediane"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Dans un triangle obtusangle \\(ABC\\), \\(BC = 7\\,\\text{cm}\\), la hauteur extérieure issue de \\(A\\) coupe le prolongement de \\((BC)\\) en \\(H\\) avec \\(CH = 3\\,\\text{cm}\\) et \\(AH = 4\\,\\text{cm}\\). Quelle est l'aire de \\(ABC\\) ?"
+    choices:
+      - "\\(14\\,\\text{cm}^2\\)"
+      - "\\(20\\,\\text{cm}^2\\)"
+      - "\\(28\\,\\text{cm}^2\\)"
+      - "\\(6\\,\\text{cm}^2\\)"
+    answer_index: 0
+    explanation: "La base du triangle est uniquement \\(BC = 7\\,\\text{cm}\\) (jamais \\(BH = 10\\,\\text{cm}\\)) et sa hauteur associée est \\(AH = 4\\,\\text{cm}\\), donc \\(\\mathcal{A} = \\frac{7 \\times 4}{2} = 14\\,\\text{cm}^2\\)."
+
+  - id: c4-maths-triangles-angles-droites-remarquables-et-aire-q0020
+    concept_id: "aire-d-un-triangle-et-partage-par-une-mediane"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Un triangle a une base de \\(1{,}5\\,\\text{dm}\\) et une hauteur associée de \\(8\\,\\text{cm}\\). Quelle est son aire ?"
+    choices:
+      - "\\(6\\,\\text{cm}^2\\)"
+      - "\\(60\\,\\text{cm}^2\\)"
+      - "\\(120\\,\\text{cm}^2\\)"
+      - "\\(6\\,\\text{dm}^2\\)"
+    answer_index: 1
+    explanation: "On convertit d'abord dans la même unité : \\(1{,}5\\,\\text{dm} = 15\\,\\text{cm}\\). Puis \\(\\mathcal{A} = \\frac{15 \\times 8}{2} = 60\\,\\text{cm}^2\\) (soit \\(0{,}6\\,\\text{dm}^2\\))."

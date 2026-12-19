@@ -1,0 +1,32 @@
+schema_version: 1
+resources:
+  - title: "MathALÉA — Exercices interactifs de mathématiques au collège (CoopMaths)"
+    url: "https://coopmaths.fr/alea/"
+    source_domain: "coopmaths.fr"
+    type: "exercice"
+    last_verified_at: 2026-12-19
+  - title: "Manuels et cahiers interactifs de Mathématiques — Sésamath"
+    url: "https://manuel.sesamath.net/"
+    source_domain: "sesamath.net"
+    type: "cours"
+    last_verified_at: 2026-12-19
+  - title: "Puissance (mathématiques) — Encyclopédie Vikidia (8-13 ans)"
+    url: "https://fr.vikidia.org/wiki/Puissance_(math%C3%A9matiques)"
+    source_domain: "fr.vikidia.org"
+    type: "article"
+    last_verified_at: 2026-12-19
+  - title: "Volume — Encyclopédie Vikidia (8-13 ans)"
+    url: "https://fr.vikidia.org/wiki/Volume"
+    source_domain: "fr.vikidia.org"
+    type: "article"
+    last_verified_at: 2026-12-19
+  - title: "Cube (algèbre) — Encyclopédie Wikipédia"
+    url: "https://fr.wikipedia.org/wiki/Cube_(alg%C3%A8bre)"
+    source_domain: "fr.wikipedia.org"
+    type: "article"
+    last_verified_at: 2026-12-19
+  - title: "Carré (algèbre) — Encyclopédie Wikipédia"
+    url: "https://fr.wikipedia.org/wiki/Carr%C3%A9_(alg%C3%A8bre)"
+    source_domain: "fr.wikipedia.org"
+    type: "article"
+    last_verified_at: 2026-12-19

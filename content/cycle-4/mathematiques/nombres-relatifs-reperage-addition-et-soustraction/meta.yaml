@@ -1,0 +1,52 @@
+schema_version: 2
+cycle: "cycle-4"
+subject: "mathematiques"
+subject_code: "maths"
+theme_slug: "nombres-relatifs-reperage-addition-et-soustraction"
+title: "Nombres relatifs : repérage, comparaison, addition et soustraction"
+reperes_levels:
+  - "5eme"
+scope_exclusions:
+  - "Multiplication et division de nombres relatifs ainsi que la règle des signes d'un produit ou d'un quotient (réservées à la classe de 4ème)."
+  - "Interprétation algébrique générale de la valeur absolue d'une différence |b − a| comme distance entre deux réels et résolution d'équations ou d'inéquations en valeur absolue (programme de Seconde ; le calcul concret d'un écart x_max − x_min sur une droite graduée reste autorisé en 5ème)."
+curriculum_sha256: "a5c5fa11fda1863c9b38438b76cc3316bc0c34cb471f1832deeaa438118b9aae"
+qa_status: "hitl_verified"
+key_concepts:
+  - concept_id: "definition-relatifs-oppose-distance-a-zero"
+    label: "Définition des nombres relatifs, opposé, valeur absolue (distance à zéro), statut de 0, positif/négatif et contextes concrets"
+    reperes_level: "5eme"
+    attendus_indices: [1]
+  - concept_id: "reperage-droite-graduee-et-distance"
+    label: "Lire et placer une abscisse relative sur une droite graduée (1D) et calculer un écart ou une distance x_max − x_min"
+    reperes_level: "5eme"
+    attendus_indices: [2]
+  - concept_id: "comparaison-et-rangement-relatifs"
+    label: "Comparer et ranger des nombres décimaux relatifs dans l'ordre croissant ou décroissant"
+    reperes_level: "5eme"
+    attendus_indices: [2]
+  - concept_id: "addition-de-nombres-relatifs"
+    label: "Additionner deux ou plusieurs nombres décimaux relatifs (même signe, signes contraires, nombres opposés)"
+    reperes_level: "5eme"
+    attendus_indices: [3]
+  - concept_id: "soustraction-et-sommes-algebriques"
+    label: "Soustraire un nombre relatif en ajoutant son opposé, parenthèses indispensables et simplification de sommes algébriques"
+    reperes_level: "5eme"
+    attendus_indices: [3]
+sources_used:
+  - title: Nombre entier relatif — Vikidia
+    url: https://fr.vikidia.org/wiki/Nombre_entier_relatif
+    source_domain: fr.vikidia.org
+    authors_or_history_url: https://fr.vikidia.org/wiki/Special:History/Nombre_entier_relatif
+    license_spdx: CC-BY-SA-3.0
+    license_url: https://creativecommons.org/licenses/by-sa/3.0/
+    revision_or_date: '2168970'
+  - title: Nombre négatif — Wikipédia
+    url: https://fr.wikipedia.org/wiki/Nombre_n%C3%A9gatif
+    source_domain: fr.wikipedia.org
+    authors_or_history_url: https://fr.wikipedia.org/wiki/Special:History/Nombre_n%C3%A9gatif
+    license_spdx: CC-BY-SA-4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0/deed.fr
+    revision_or_date: '240811739'
+last_card_seq: 20
+last_quiz_seq: 20
+retired_ids: []

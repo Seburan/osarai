@@ -420,20 +420,149 @@ def _enhance_summary_tables(summary_html: str) -> str:
     )
 
 
-def _extract_summary_description(summary_md: str, fallback_title: str) -> str:
-    lines: list[str] = []
-    for raw_line in summary_md.splitlines():
-        stripped = raw_line.strip()
-        if not stripped or stripped.startswith(("#", "![", "\\[", "|", "-")):
-            continue
-        cleaned = re.sub(r"\*\*|\*|`|\\\(|\\\)", "", stripped)
-        lines.append(cleaned)
-        if len(" ".join(lines)) >= 150:
+_SUPERSCRIPT_MAP = str.maketrans("0123456789+-n", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿ")
+_SUBSCRIPT_MAP = str.maketrans("0123456789+-", "₀₁₂₃₄₅₆₇₈₉₊₋")
+
+_LATEX_SYMBOL_REPLACEMENTS: tuple[tuple[str, str], ...] = (
+    (r"\Longleftrightarrow", "⇔"),
+    (r"\Longrightarrow", "⇒"),
+    (r"\longrightarrow", "→"),
+    (r"\rightarrow", "→"),
+    (r"\leqslant", "≤"),
+    (r"\geqslant", "≥"),
+    (r"\approx", "≈"),
+    (r"\equiv", "≡"),
+    (r"\times", "×"),
+    (r"\cdot", "·"),
+    (r"\qquad", " "),
+    (r"\quad", " "),
+    (r"\left", ""),
+    (r"\right", ""),
+    (r"\notin", "∉"),
+    (r"\parallel", "∥"),
+    (r"\perp", "⊥"),
+    (r"\infty", "∞"),
+    (r"\ldots", "…"),
+    (r"\dots", "…"),
+    (r"\alpha", "α"),
+    (r"\beta", "β"),
+    (r"\gamma", "γ"),
+    (r"\Delta", "Δ"),
+    (r"\Omega", "Ω"),
+    (r"\degree", "°"),
+    (r"\iff", "⇔"),
+    (r"\div", "÷"),
+    (r"\neq", "≠"),
+    (r"\ne", "≠"),
+    (r"\le", "≤"),
+    (r"\ge", "≥"),
+    (r"\pm", "±"),
+    (r"\to", "→"),
+    (r"\in", "∈"),
+    (r"\pi", "π"),
+    (r"\mu", "μ"),
+)
+
+
+def _replace_frac(expr: str) -> str:
+    """Convertit les commandes `\\frac{num}{den}` (y compris imbriquées) en `num/den`."""
+    while r"\frac{" in expr:
+        idx = expr.find(r"\frac{")
+        pos = idx + len(r"\frac")
+        args: list[str] = []
+        valid = True
+        for _ in range(2):
+            if pos >= len(expr) or expr[pos] != "{":
+                valid = False
+                break
+            depth = 0
+            start = pos + 1
+            while pos < len(expr):
+                ch = expr[pos]
+                if ch == "{":
+                    depth += 1
+                elif ch == "}":
+                    depth -= 1
+                    if depth == 0:
+                        args.append(expr[start:pos])
+                        pos += 1
+                        break
+                pos += 1
+            else:
+                valid = False
+                break
+        if not valid or len(args) != 2:
             break
-    joined = " ".join(lines).strip()
+        expr = f"{expr[:idx]}{args[0]}/{args[1]}{expr[pos:]}"
+    return expr
+
+
+def _latex_to_plain_text(expr: str) -> str:
+    """Convertit une formule LaTeX en texte Unicode lisible pour les aperçus et métadonnées."""
+    out = expr
+    out = out.replace("{,}", ",")
+    out = _replace_frac(out)
+    # Déplier les wrappers textuels et d'accentuation (`\text{...}`, `\widehat{...}`, `\mathcal{...}`)
+    wrapper_re = re.compile(
+        r"\\(?:text|mathrm|mathbf|mathit|mathcal|operatorname|widehat|hat|overline|vec)\{([^{}]*)\}"
+    )
+    for _ in range(4):
+        updated = wrapper_re.sub(r"\1", out)
+        if updated == out:
+            break
+        out = updated
+    out = re.sub(r"\\sqrt\{([^{}]*)\}", r"√(\1)", out)
+    # Degrés (`^\circ` / `^{\circ}`) et espaces fines / échappements
+    out = re.sub(r"\^\{\\circ\}|\^\\circ\b", "°", out)
+    out = out.replace(r"\%", "%").replace(r"\_", "_")
+    out = re.sub(r"\\[,;:! ]", " ", out)
+    for token, replacement in _LATEX_SYMBOL_REPLACEMENTS:
+        out = re.sub(rf"{re.escape(token)}(?![A-Za-z])", replacement, out)
+    # Exposants et indices simples en Unicode (`a^2` -> `a²`, `CO_2` -> `CO₂`)
+    out = re.sub(
+        r"\^(?:\{([0-9+\-n]+)\}|([0-9n]))",
+        lambda m: (m.group(1) or m.group(2)).translate(_SUPERSCRIPT_MAP),
+        out,
+    )
+    out = re.sub(
+        r"_(?:\{([0-9+\-]+)\}|([0-9]))",
+        lambda m: (m.group(1) or m.group(2)).translate(_SUBSCRIPT_MAP),
+        out,
+    )
+    # Retirer toute commande LaTeX résiduelle ou accolade de regroupement
+    out = re.sub(r"\\[A-Za-z]+", "", out)
+    out = out.replace("{", "").replace("}", "")
+    return WHITESPACE_RE.sub(" ", out).strip()
+
+
+def _extract_summary_description(summary_md: str, fallback_title: str) -> str:
+    # Retirer les blocs mathématiques d'affichage multi-lignes `\[ ... \]` avant extraction
+    without_display_math = re.sub(r"\\\[[\s\S]*?\\\]", "", summary_md)
+    lines: list[str] = []
+    for raw_line in without_display_math.splitlines():
+        stripped = raw_line.strip()
+        if not stripped or stripped.startswith(("#", "![", "|", "-", "---", ">")):
+            continue
+        # Convertir les formules en ligne `\(...\)` en texte Unicode lisible
+        cleaned = re.sub(
+            r"\\\(([\s\S]*?)\\\)",
+            lambda m: _latex_to_plain_text(m.group(1)),
+            stripped,
+        )
+        cleaned = re.sub(r"\*\*|\*|`|\\\(|\\\)|\\\[|\\\]", "", cleaned)
+        cleaned = WHITESPACE_RE.sub(" ", cleaned).strip()
+        if not cleaned:
+            continue
+        lines.append(cleaned)
+        if len(" ".join(lines)) >= 175:
+            break
+    joined = WHITESPACE_RE.sub(" ", " ".join(lines)).strip()
     if not joined:
         return f"Fiche de synthèse, cartes mémoire et QCM corrigés : {fallback_title}."
-    return joined[:180].rstrip() + ("…" if len(joined) > 180 else "")
+    if len(joined) <= 180:
+        return joined
+    cut = joined[:180].rsplit(" ", 1)[0].rstrip(" ,;:")
+    return f"{cut}…"
 
 
 def _extract_curriculum_preview(curr_theme: CurriculumTheme) -> str:

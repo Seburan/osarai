@@ -1,0 +1,276 @@
+schema_version: 1
+questions:
+  # ===========================================================================
+  # Concept 1 : procedures-proportionnalite — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-proportionnalite-pourcentages-et-echelles-q0001
+    concept_id: "procedures-proportionnalite"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Pour préparer un gâteau pour \\(4\\) personnes, il faut \\(180\\,\\text{g}\\) de chocolat. Quelle masse de chocolat faut-il pour \\(10\\) personnes (en proportionnalité) ?"
+    choices:
+      - "\\(360\\,\\text{g}\\)"
+      - "\\(450\\,\\text{g}\\)"
+      - "\\(540\\,\\text{g}\\)"
+      - "\\(400\\,\\text{g}\\)"
+    answer_index: 1
+    explanation: "Pour \\(1\\) personne : \\(180 \\div 4 = 45\\,\\text{g}\\). Pour \\(10\\) personnes : \\(45 \\times 10 = 450\\,\\text{g}\\) (ou \\(2 \\times 180 + 90 = 450\\,\\text{g}\\))."
+
+  - id: c4-maths-proportionnalite-pourcentages-et-echelles-q0002
+    concept_id: "procedures-proportionnalite"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Au marché, \\(1\\,\\text{kg}\\) de tomates coûte \\(3{,}20\\,\\text{€}\\). Combien coûtent \\(2{,}5\\,\\text{kg}\\) de tomates ?"
+    choices:
+      - "\\(8{,}00\\,\\text{€}\\)"
+      - "\\(7{,}40\\,\\text{€}\\)"
+      - "\\(6{,}70\\,\\text{€}\\)"
+      - "\\(8{,}50\\,\\text{€}\\)"
+    answer_index: 0
+    explanation: "\\(3{,}20 \\times 2{,}5 = 3{,}20 \\times 2 + 3{,}20 \\times 0{,}5 = 6{,}40 + 1{,}60 = 8{,}00\\,\\text{€}\\)."
+
+  - id: c4-maths-proportionnalite-pourcentages-et-echelles-q0003
+    concept_id: "procedures-proportionnalite"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Dans un tableau de proportionnalité, \\(5\\) stylos coûtent \\(8\\,\\text{€}\\). Quel est le **coefficient de proportionnalité** qui permet de passer du nombre de stylos au prix en euros ?"
+    choices:
+      - "\\(0{,}625\\)"
+      - "\\(3\\)"
+      - "\\(1{,}6\\)"
+      - "\\(40\\)"
+    answer_index: 2
+    explanation: "On divise la ligne d'arrivée (prix) par la ligne de départ (nombre de stylos) : \\(\\frac{8}{5} = 1{,}6\\,\\text{€}\\) par stylo."
+
+  - id: c4-maths-proportionnalite-pourcentages-et-echelles-q0004
+    concept_id: "procedures-proportionnalite"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Une piscine propose un abonnement annuel à \\(15\\,\\text{€}\\) plus \\(3\\,\\text{€}\\) par entrée. Le prix total payé dans l'année est-il proportionnel au nombre d'entrées ?"
+    choices:
+      - "Oui, le coefficient de proportionnalité est \\(3\\)."
+      - "Oui, le coefficient de proportionnalité est \\(18\\)."
+      - "Oui, car le prix augmente régulièrement de \\(3\\,\\text{€}\\) à chaque entrée."
+      - "Non : \\(1\\) entrée coûte \\(18\\,\\text{€}\\) mais \\(2\\) entrées coûtent \\(21\\,\\text{€}\\) (et non \\(36\\,\\text{€}\\))."
+    answer_index: 3
+    explanation: "À cause des \\(15\\,\\text{€}\\) fixes d'abonnement, le quotient \\(\\frac{\\text{prix}}{\\text{entrées}}\\) n'est pas constant (\\(18 \\ne 10{,}5\\))."
+
+  # ===========================================================================
+  # Concept 2 : echelles-reduction-et-agrandissement — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-proportionnalite-pourcentages-et-echelles-q0005
+    concept_id: "echelles-reduction-et-agrandissement"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Sur le plan d'une maison à l'échelle \\(\\frac{1}{100}\\), une pièce mesure \\(5{,}5\\,\\text{cm}\\) de long. Quelle est sa longueur **réelle** ?"
+    choices:
+      - "\\(55\\,\\text{m}\\)"
+      - "\\(5{,}5\\,\\text{m}\\)"
+      - "\\(0{,}55\\,\\text{m}\\)"
+      - "\\(550\\,\\text{m}\\)"
+    answer_index: 1
+    explanation: "\\(5{,}5\\,\\text{cm} \\times 100 = 550\\,\\text{cm} = 5{,}5\\,\\text{m}\\)."
+
+  - id: c4-maths-proportionnalite-pourcentages-et-echelles-q0006
+    concept_id: "echelles-reduction-et-agrandissement"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Deux villes sont distantes de \\(6\\,\\text{km}\\) en réalité. Sur une carte routière, elles sont séparées par \\(3\\,\\text{cm}\\). Quelle est l'**échelle** de cette carte ?"
+    choices:
+      - "\\(\\frac{1}{200\\,000}\\)"
+      - "\\(\\frac{1}{2\\,000}\\)"
+      - "\\(\\frac{1}{20\\,000}\\)"
+      - "\\(\\frac{1}{2}\\)"
+    answer_index: 0
+    explanation: "On convertit d'abord dans la même unité : \\(6\\,\\text{km} = 600\\,000\\,\\text{cm}\\). L'échelle vaut \\(\\frac{3}{600\\,000} = \\frac{1}{200\\,000}\\)."
+
+  - id: c4-maths-proportionnalite-pourcentages-et-echelles-q0007
+    concept_id: "echelles-reduction-et-agrandissement"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Un circuit imprimé est dessiné à l'échelle **\\(\\frac{5}{1}\\)**. Que signifie cette échelle ?"
+    choices:
+      - "C'est une réduction : le dessin est \\(5\\) fois plus petit que l'objet réel."
+      - "C'est une représentation en vraie grandeur."
+      - "C'est un agrandissement : \\(5\\,\\text{cm}\\) sur le dessin représentent \\(1\\,\\text{cm}\\) en réalité."
+      - "C'est un agrandissement : \\(1\\,\\text{cm}\\) sur le dessin représente \\(5\\,\\text{m}\\) en réalité."
+    answer_index: 2
+    explanation: "L'échelle \\(\\frac{5}{1} = 5 > 1\\) est un agrandissement : toutes les longueurs sont multipliées par \\(5\\) sur le dessin."
+
+  - id: c4-maths-proportionnalite-pourcentages-et-echelles-q0008
+    concept_id: "echelles-reduction-et-agrandissement"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Un pont mesure \\(240\\,\\text{m}\\) de long. Quelle sera sa longueur sur une maquette à l'échelle \\(\\frac{1}{400}\\) ?"
+    choices:
+      - "\\(6\\,\\text{cm}\\)"
+      - "\\(96\\,\\text{cm}\\)"
+      - "\\(16{,}7\\,\\text{cm}\\)"
+      - "\\(60\\,\\text{cm}\\)"
+    answer_index: 3
+    explanation: "\\(240\\,\\text{m} = 24\\,000\\,\\text{cm}\\). Sur la maquette : \\(\\frac{24\\,000}{400} = 60\\,\\text{cm}\\)."
+
+  # ===========================================================================
+  # Concept 3 : vitesse-moyenne-et-conversions-durees — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-proportionnalite-pourcentages-et-echelles-q0009
+    concept_id: "vitesse-moyenne-et-conversions-durees"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Quelle est l'écriture en **heures décimales** de la durée \\(2\\,\\text{h}\\,45\\,\\text{min}\\) ?"
+    choices:
+      - "\\(2{,}45\\,\\text{h}\\)"
+      - "\\(2{,}75\\,\\text{h}\\)"
+      - "\\(2{,}5\\,\\text{h}\\)"
+      - "\\(2{,}34\\,\\text{h}\\)"
+    answer_index: 1
+    explanation: "\\(45\\,\\text{min} = \\frac{45}{60}\\,\\text{h} = 0{,}75\\,\\text{h}\\), donc \\(2\\,\\text{h}\\,45\\,\\text{min} = 2{,}75\\,\\text{h}\\)."
+
+  - id: c4-maths-proportionnalite-pourcentages-et-echelles-q0010
+    concept_id: "vitesse-moyenne-et-conversions-durees"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Une voiture roule à la vitesse moyenne de \\(80\\,\\text{km/h}\\). Quelle distance parcourt-elle en \\(1\\,\\text{h}\\,15\\,\\text{min}\\) ?"
+    choices:
+      - "\\(100\\,\\text{km}\\)"
+      - "\\(92\\,\\text{km}\\)"
+      - "\\(95\\,\\text{km}\\)"
+      - "\\(120\\,\\text{km}\\)"
+    answer_index: 0
+    explanation: "\\(1\\,\\text{h}\\,15\\,\\text{min} = 1{,}25\\,\\text{h}\\), donc \\(d = 80 \\times 1{,}25 = 100\\,\\text{km}\\)."
+
+  - id: c4-maths-proportionnalite-pourcentages-et-echelles-q0011
+    concept_id: "vitesse-moyenne-et-conversions-durees"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "À quoi correspond en heures et minutes une durée décimale de **\\(1{,}4\\,\\text{h}\\)** ?"
+    choices:
+      - "\\(1\\,\\text{h}\\,40\\,\\text{min}\\)"
+      - "\\(1\\,\\text{h}\\,04\\,\\text{min}\\)"
+      - "\\(1\\,\\text{h}\\,24\\,\\text{min}\\)"
+      - "\\(1\\,\\text{h}\\,15\\,\\text{min}\\)"
+    answer_index: 2
+    explanation: "\\(0{,}4\\,\\text{h} = 0{,}4 \\times 60\\,\\text{min} = 24\\,\\text{min}\\), donc \\(1{,}4\\,\\text{h} = 1\\,\\text{h}\\,24\\,\\text{min}\\)."
+
+  - id: c4-maths-proportionnalite-pourcentages-et-echelles-q0012
+    concept_id: "vitesse-moyenne-et-conversions-durees"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Un coureur parcourt \\(18\\,\\text{km}\\) en \\(1\\,\\text{h}\\,30\\,\\text{min}\\). Quelle est sa **vitesse moyenne** ?"
+    choices:
+      - "\\(13{,}8\\,\\text{km/h}\\)"
+      - "\\(27\\,\\text{km/h}\\)"
+      - "\\(9\\,\\text{km/h}\\)"
+      - "\\(12\\,\\text{km/h}\\)"
+    answer_index: 3
+    explanation: "\\(1\\,\\text{h}\\,30\\,\\text{min} = 1{,}5\\,\\text{h}\\), donc \\(v = \\frac{18}{1{,}5} = 12\\,\\text{km/h}\\)."
+
+  # ===========================================================================
+  # Concept 4 : proportions-et-pourcentages — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-proportionnalite-pourcentages-et-echelles-q0013
+    concept_id: "proportions-et-pourcentages"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Combien valent **\\(15\\,\\%\\) de \\(200\\,\\text{g}\\)** ?"
+    choices:
+      - "\\(15\\,\\text{g}\\)"
+      - "\\(30\\,\\text{g}\\)"
+      - "\\(3\\,\\text{g}\\)"
+      - "\\(185\\,\\text{g}\\)"
+    answer_index: 1
+    explanation: "\\(\\frac{15}{100} \\times 200 = 15 \\times 2 = 30\\,\\text{g}\\)."
+
+  - id: c4-maths-proportionnalite-pourcentages-et-echelles-q0014
+    concept_id: "proportions-et-pourcentages"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Dans une boîte de \\(25\\) macarons, \\(11\\) sont au chocolat. Quel est le **pourcentage** de macarons au chocolat ?"
+    choices:
+      - "\\(44\\,\\%\\)"
+      - "\\(11\\,\\%\\)"
+      - "\\(22\\,\\%\\)"
+      - "\\(56\\,\\%\\)"
+    answer_index: 0
+    explanation: "\\(\\frac{11}{25} = \\frac{44}{100} = 44\\,\\%\\)."
+
+  - id: c4-maths-proportionnalite-pourcentages-et-echelles-q0015
+    concept_id: "proportions-et-pourcentages"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Une paire de baskets coûte \\(60\\,\\text{€}\\). Pendant les soldes, elle bénéficie d'une réduction de **\\(20\\,\\%\\)**. Quel est son prix soldé ?"
+    choices:
+      - "\\(40\\,\\text{€}\\)"
+      - "\\(12\\,\\text{€}\\)"
+      - "\\(48\\,\\text{€}\\)"
+      - "\\(52\\,\\text{€}\\)"
+    answer_index: 2
+    explanation: "La réduction vaut \\(\\frac{20}{100} \\times 60 = 12\\,\\text{€}\\). Le prix soldé est donc \\(60 - 12 = 48\\,\\text{€}\\)."
+
+  - id: c4-maths-proportionnalite-pourcentages-et-echelles-q0016
+    concept_id: "proportions-et-pourcentages"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Dans un pot de yaourt de \\(125\\,\\text{g}\\), il y a \\(20\\,\\%\\) de fruits. Quelle est la **masse de fruits** contenue dans ce pot ?"
+    choices:
+      - "\\(20\\,\\text{g}\\)"
+      - "\\(50\\,\\text{g}\\)"
+      - "\\(12{,}5\\,\\text{g}\\)"
+      - "\\(25\\,\\text{g}\\)"
+    answer_index: 3
+    explanation: "\\(20\\,\\% = \\frac{20}{100} = \\frac{1}{5}\\), donc \\(\\frac{1}{5} \\times 125 = 25\\,\\text{g}\\) de fruits."
+
+  # ===========================================================================
+  # Concept 5 : reconnaitre-tableau-et-graphique — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-proportionnalite-pourcentages-et-echelles-q0017
+    concept_id: "reconnaitre-tableau-et-graphique"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "On donne le tableau suivant : `(x : 2 ; 5 ; 8)` et `(y : 7 ; 17,5 ; 28)`. Ce tableau est-il un tableau de proportionnalité ?"
+    choices:
+      - "Oui, car les trois quotients \\(\\frac{7}{2}\\), \\(\\frac{17{,}5}{5}\\) et \\(\\frac{28}{8}\\) sont tous égaux à \\(3{,}5\\)."
+      - "Non, car \\(3{,}5\\) n'est pas un nombre entier."
+      - "Non, car les valeurs de \\(x\\) ne sont pas consécutives."
+      - "On ne peut pas savoir sans tracer un graphique."
+    answer_index: 0
+    explanation: "\\(\\frac{7}{2} = 3{,}5\\), \\(\\frac{17{,}5}{5} = 3{,}5\\) et \\(\\frac{28}{8} = 3{,}5\\) : tous les quotients sont égaux, donc le tableau est proportionnel."
+
+  - id: c4-maths-proportionnalite-pourcentages-et-echelles-q0018
+    concept_id: "reconnaitre-tableau-et-graphique"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "On donne le tableau : `(x : 3 ; 6 ; 9)` et `(y : 12 ; 24 ; 35)`. Ce tableau traduit-il une situation de proportionnalité ?"
+    choices:
+      - "Oui, car les deux premières colonnes ont le même quotient \\(4\\)."
+      - "Non, car \\(\\frac{12}{3} = 4\\) mais \\(\\frac{35}{9} \\ne 4\\) : un seul contre-exemple suffit."
+      - "Oui, car \\(35\\) est très proche de \\(36\\)."
+      - "Non, uniquement parce que \\(9\\) est impair."
+    answer_index: 1
+    explanation: "Dans la \\(3\\)e colonne, \\(9 \\times 4 = 36 \\ne 35\\) : ce seul contre-exemple suffit pour démontrer que le tableau n'est pas proportionnel."
+
+  - id: c4-maths-proportionnalite-pourcentages-et-echelles-q0019
+    concept_id: "reconnaitre-tableau-et-graphique"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Parmi ces quatre graphiques, lequel représente **à coup sûr** une situation de **proportionnalité** ?"
+    choices:
+      - "Une courbe qui passe par l'origine \\(O(0\\,;\\,0)\\)."
+      - "Une droite qui passe par \\((0\\,;\\,4)\\) et \\((2\\,;\\,8)\\)."
+      - "Une demi-droite (ou nuage de points alignés) passant par l'origine \\(O(0\\,;\\,0)\\)."
+      - "Une ligne brisée qui monte toujours."
+    answer_index: 2
+    explanation: "La caractérisation graphique de la proportionnalité réunit **deux conditions indissociables** : points alignés **et** passant par l'origine \\(O(0\\,;\\,0)\\)."
+
+  - id: c4-maths-proportionnalite-pourcentages-et-echelles-q0020
+    concept_id: "reconnaitre-tableau-et-graphique"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Un nuage de points discrets représente le prix total payé pour \\(1, 2, 3, 4\\) places de cinéma à \\(7\\,\\text{€}\\) l'unité. Quelle est son allure dans un repère ?"
+    choices:
+      - "Des points qui forment une courbe arrondie."
+      - "Des points alignés sur une droite horizontale."
+      - "Des points alignés sur une droite qui coupe l'axe vertical en \\(7\\)."
+      - "Des points alignés sur une droite passant par l'origine \\(O(0\\,;\\,0)\\)."
+    answer_index: 3
+    explanation: "Le prix \\(7 \\times n\\) est proportionnel au nombre de places \\(n\\) : les points \\((1\\,;\\,7)\\), \\((2\\,;\\,14)\\), \\((3\\,;\\,21)\\) et \\((4\\,;\\,28)\\) sont alignés avec l'origine \\(O(0\\,;\\,0)\\)."

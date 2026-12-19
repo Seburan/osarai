@@ -1,0 +1,331 @@
+schema_version: 1
+questions:
+  # ===========================================================================
+  # Concept 1 : sens-fraction-quotient-et-operateur — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-fractions-comparaison-addition-et-soustraction-q0001
+    concept_id: "sens-fraction-quotient-et-operateur"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Quel nombre complète exactement l'égalité \\(4 \\times \\dots = 9\\) ?"
+    choices:
+      - "\\(\\frac{4}{9}\\)"
+      - "\\(\\frac{9}{4}\\)"
+      - "\\(5\\)"
+      - "\\(36\\)"
+    answer_index: 1
+    explanation: "Par définition du nombre quotient, \\(4 \\times \\frac{9}{4} = 9\\) (et \\(\\frac{9}{4} = 2{,}25\\))."
+
+  - id: c4-maths-fractions-comparaison-addition-et-soustraction-q0002
+    concept_id: "sens-fraction-quotient-et-operateur"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Combien valent les \\(\\frac{3}{4}\\) d'un gâteau pesant \\(320\\,\\text{g}\\) ?"
+    choices:
+      - "\\(80\\,\\text{g}\\)"
+      - "\\(160\\,\\text{g}\\)"
+      - "\\(240\\,\\text{g}\\)"
+      - "\\(280\\,\\text{g}\\)"
+    answer_index: 2
+    explanation: "Un quart vaut \\(320 \\div 4 = 80\\,\\text{g}\\), donc trois quarts valent \\(3 \\times 80 = 240\\,\\text{g}\\)."
+
+  - id: c4-maths-fractions-comparaison-addition-et-soustraction-q0003
+    concept_id: "sens-fraction-quotient-et-operateur"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Quel est le montant correspondant à \\(10\\,\\%\\) de \\(45\\,\\text{€}\\) ?"
+    choices:
+      - "\\(0{,}45\\,\\text{€}\\)"
+      - "\\(4{,}50\\,\\text{€}\\)"
+      - "\\(9\\,\\text{€}\\)"
+      - "\\(35\\,\\text{€}\\)"
+    answer_index: 1
+    explanation: "\\(10\\,\\% = \\frac{1}{10}\\), donc prendre \\(10\\,\\%\\) revient à diviser par \\(10\\) : \\(45 \\div 10 = 4{,}50\\,\\text{€}\\)."
+
+  - id: c4-maths-fractions-comparaison-addition-et-soustraction-q0004
+    concept_id: "sens-fraction-quotient-et-operateur"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Parmi ces propositions, laquelle donne \\(1\\,\\%\\) de \\(250\\,\\text{km}\\) ?"
+    choices:
+      - "\\(25\\,\\text{km}\\)"
+      - "\\(2{,}5\\,\\text{km}\\)"
+      - "\\(0{,}25\\,\\text{km}\\)"
+      - "\\(125\\,\\text{km}\\)"
+    answer_index: 1
+    explanation: "\\(1\\,\\% = \\frac{1}{100}\\), donc on divise par \\(100\\) : \\(250 \\div 100 = 2{,}5\\,\\text{km}\\)."
+
+  # ===========================================================================
+  # Concept 2 : egalite-simplification-et-ecritures-multiples — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-fractions-comparaison-addition-et-soustraction-q0005
+    concept_id: "egalite-simplification-et-ecritures-multiples"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Quelle fraction est **égale** à \\(\\frac{2}{3}\\) ?"
+    choices:
+      - "\\(\\frac{4}{5}\\)"
+      - "\\(\\frac{10}{15}\\)"
+      - "\\(\\frac{12}{13}\\)"
+      - "\\(\\frac{5}{6}\\)"
+    answer_index: 1
+    explanation: "En multipliant numérateur et dénominateur par \\(5\\), on obtient \\(\\frac{2 \\times 5}{3 \\times 5} = \\frac{10}{15}\\). On n'additionne jamais un même nombre en haut et en bas."
+
+  - id: c4-maths-fractions-comparaison-addition-et-soustraction-q0006
+    concept_id: "egalite-simplification-et-ecritures-multiples"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Quelle est la forme simplifiée de \\(\\frac{24}{36}\\) ?"
+    choices:
+      - "\\(\\frac{2}{3}\\)"
+      - "\\(\\frac{4}{9}\\)"
+      - "\\(\\frac{3}{4}\\)"
+      - "\\(\\frac{1}{2}\\)"
+    answer_index: 0
+    explanation: "On divise numérateur et dénominateur par \\(12\\) : \\(\\frac{24 \\div 12}{36 \\div 12} = \\frac{2}{3}\\)."
+
+  - id: c4-maths-fractions-comparaison-addition-et-soustraction-q0007
+    concept_id: "egalite-simplification-et-ecritures-multiples"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Comment écrire \\(\\frac{19}{4}\\) sous la forme de la somme d'un entier et d'une fraction inférieure à \\(1\\) ?"
+    choices:
+      - "\\(3 + \\frac{7}{4}\\)"
+      - "\\(4 + \\frac{3}{4}\\)"
+      - "\\(5 + \\frac{1}{4}\\)"
+      - "\\(19 + \\frac{1}{4}\\)"
+    answer_index: 1
+    explanation: "\\(19 = 4 \\times 4 + 3\\) (reste \\(3 < 4\\)), donc \\(\\frac{19}{4} = 4 + \\frac{3}{4}\\)."
+
+  - id: c4-maths-fractions-comparaison-addition-et-soustraction-q0008
+    concept_id: "egalite-simplification-et-ecritures-multiples"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Parmi ces quatre écritures, **une seule n'est pas égale** aux trois autres. Laquelle ?"
+    choices:
+      - "\\(\\frac{3}{4}\\)"
+      - "\\(0{,}75\\)"
+      - "\\(75\\,\\%\\)"
+      - "\\(\\frac{3 + 2}{4 + 2}\\)"
+    answer_index: 3
+    explanation: "\\(\\frac{3}{4} = 0{,}75 = 75\\,\\%\\), tandis que \\(\\frac{5}{6} \\approx 0{,}833\\) : ajouter \\(2\\) au numérateur et au dénominateur modifie la valeur de la fraction."
+
+  # ===========================================================================
+  # Concept 3 : reperage-fraction-droite-graduee — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-fractions-comparaison-addition-et-soustraction-q0009
+    concept_id: "reperage-fraction-droite-graduee"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Sur une droite graduée, l'intervalle entre \\(0\\) et \\(1\\) est découpé en \\(5\\) parts égales. Quelle est l'abscisse du point placé à \\(8\\) graduations à droite de \\(0\\) ?"
+    choices:
+      - "\\(\\frac{5}{8}\\)"
+      - "\\(\\frac{8}{5}\\)"
+      - "\\(1 + \\frac{2}{5}\\)"
+      - "\\(8{,}5\\)"
+    answer_index: 1
+    explanation: "Chaque graduation vaut \\(\\frac{1}{5}\\) ; à \\(8\\) graduations de \\(0\\), l'abscisse est \\(\\frac{8}{5} = 1 + \\frac{3}{5}\\)."
+
+  - id: c4-maths-fractions-comparaison-addition-et-soustraction-q0010
+    concept_id: "reperage-fraction-droite-graduee"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Sur une droite graduée en quarts, quel point correspond à l'abscisse \\(\\frac{3}{2}\\) ?"
+    choices:
+      - "La \\(3^{\\text{e}}\\) graduation après \\(0\\)."
+      - "La \\(5^{\\text{e}}\\) graduation après \\(0\\)."
+      - "La \\(6^{\\text{e}}\\) graduation après \\(0\\)."
+      - "La \\(8^{\\text{e}}\\) graduation après \\(0\\)."
+    answer_index: 2
+    explanation: "On exprime \\(\\frac{3}{2}\\) en quarts : \\(\\frac{3}{2} = \\frac{6}{4}\\), soit la \\(6^{\\text{e}}\\) graduation."
+
+  - id: c4-maths-fractions-comparaison-addition-et-soustraction-q0011
+    concept_id: "reperage-fraction-droite-graduee"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Entre quels deux entiers consécutifs se place le point d'abscisse \\(\\frac{17}{3}\\) ?"
+    choices:
+      - "Entre \\(4\\) et \\(5\\)."
+      - "Entre \\(5\\) et \\(6\\)."
+      - "Entre \\(6\\) et \\(7\\)."
+      - "Entre \\(16\\) et \\(18\\)."
+    answer_index: 1
+    explanation: "\\(17 = 3 \\times 5 + 2\\), donc \\(\\frac{17}{3} = 5 + \\frac{2}{3}\\), qui se situe bien entre \\(5\\) et \\(6\\)."
+
+  - id: c4-maths-fractions-comparaison-addition-et-soustraction-q0012
+    concept_id: "reperage-fraction-droite-graduee"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Sur une droite graduée en douzièmes, deux points ont pour abscisses \\(\\frac{2}{3}\\) et \\(\\frac{3}{4}\\). Combien de graduations les séparent ?"
+    choices:
+      - "\\(1\\) graduation"
+      - "\\(2\\) graduations"
+      - "\\(3\\) graduations"
+      - "\\(5\\) graduations"
+    answer_index: 0
+    explanation: "\\(\\frac{2}{3} = \\frac{8}{12}\\) et \\(\\frac{3}{4} = \\frac{9}{12}\\) : ils sont donc séparés par \\(9 - 8 = 1\\) douzième (une seule graduation)."
+
+  # ===========================================================================
+  # Concept 4 : comparaison-de-fractions — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-fractions-comparaison-addition-et-soustraction-q0013
+    concept_id: "comparaison-de-fractions"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Quelle inégalité est **exacte** ?"
+    choices:
+      - "\\(\\frac{8}{12} < \\frac{8}{21}\\)"
+      - "\\(\\frac{8}{12} > \\frac{8}{21}\\)"
+      - "\\(\\frac{8}{12} = \\frac{8}{21}\\)"
+      - "On ne peut pas comparer deux fractions qui ont le même numérateur."
+    answer_index: 1
+    explanation: "À numérateur égal (\\(8\\)), la plus grande fraction est celle qui a le plus petit dénominateur : \\(12 < 21\\) donc \\(\\frac{8}{12} > \\frac{8}{21}\\)."
+
+  - id: c4-maths-fractions-comparaison-addition-et-soustraction-q0014
+    concept_id: "comparaison-de-fractions"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "En comparant à \\(1\\), quel signe faut-il placer entre \\(\\frac{11}{13}\\) et \\(\\frac{9}{8}\\) ?"
+    choices:
+      - "\\(\\frac{11}{13} > \\frac{9}{8}\\)"
+      - "\\(\\frac{11}{13} < \\frac{9}{8}\\)"
+      - "\\(\\frac{11}{13} = \\frac{9}{8}\\)"
+      - "Impossible sans calculatrice."
+    answer_index: 1
+    explanation: "\\(\\frac{11}{13} < 1\\) (car \\(11 < 13\\)) et \\(\\frac{9}{8} > 1\\) (car \\(9 > 8\\)), donc \\(\\frac{11}{13} < \\frac{9}{8}\\)."
+
+  - id: c4-maths-fractions-comparaison-addition-et-soustraction-q0015
+    concept_id: "comparaison-de-fractions"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Laquelle de ces deux fractions est la plus grande : \\(\\frac{3}{4}\\) ou \\(\\frac{7}{9}\\) ?"
+    choices:
+      - "\\(\\frac{3}{4}\\), car \\(\\frac{27}{36} > \\frac{28}{36}\\)."
+      - "\\(\\frac{7}{9}\\), car \\(\\frac{28}{36} > \\frac{27}{36}\\)."
+      - "Elles sont égales."
+      - "\\(\\frac{3}{4}\\), car son dénominateur est plus petit."
+    answer_index: 1
+    explanation: "Sur \\(36\\) : \\(\\frac{3}{4} = \\frac{27}{36}\\) et \\(\\frac{7}{9} = \\frac{28}{36}\\), donc \\(\\frac{7}{9} > \\frac{3}{4}\\)."
+
+  - id: c4-maths-fractions-comparaison-addition-et-soustraction-q0016
+    concept_id: "comparaison-de-fractions"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Quelle liste est rangée dans l'ordre **croissant** ?"
+    choices:
+      - "\\(\\frac{5}{6} < \\frac{3}{4} < \\frac{7}{12}\\)"
+      - "\\(\\frac{7}{12} < \\frac{3}{4} < \\frac{5}{6}\\)"
+      - "\\(\\frac{3}{4} < \\frac{7}{12} < \\frac{5}{6}\\)"
+      - "\\(\\frac{7}{12} < \\frac{5}{6} < \\frac{3}{4}\\)"
+    answer_index: 1
+    explanation: "En réduisant sur \\(12\\) : \\(\\frac{7}{12}\\), \\(\\frac{3}{4} = \\frac{9}{12}\\) et \\(\\frac{5}{6} = \\frac{10}{12}\\). Comme \\(7 < 9 < 10\\), l'ordre croissant est \\(\\frac{7}{12} < \\frac{3}{4} < \\frac{5}{6}\\)."
+
+  # ===========================================================================
+  # Concept 5 : addition-soustraction-fractions-denominateurs-egaux-ou-multiples — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-fractions-comparaison-addition-et-soustraction-q0017
+    concept_id: "addition-soustraction-fractions-denominateurs-egaux-ou-multiples"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Combien vaut \\(\\frac{3}{5} + \\frac{4}{5}\\) ?"
+    choices:
+      - "\\(\\frac{7}{10}\\)"
+      - "\\(\\frac{7}{5}\\)"
+      - "\\(\\frac{12}{5}\\)"
+      - "\\(\\frac{12}{25}\\)"
+    answer_index: 1
+    explanation: "On garde le dénominateur commun \\(5\\) et on additionne les numérateurs : \\(\\frac{3 + 4}{5} = \\frac{7}{5}\\)."
+
+  - id: c4-maths-fractions-comparaison-addition-et-soustraction-q0018
+    concept_id: "addition-soustraction-fractions-denominateurs-egaux-ou-multiples"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Combien vaut la soustraction \\(1 - \\frac{2}{3}\\) ?"
+    choices:
+      - "\\(\\frac{1}{3}\\)"
+      - "\\(\\frac{1}{2}\\)"
+      - "\\(\\frac{2}{3}\\)"
+      - "\\(0\\)"
+    answer_index: 0
+    explanation: "\\(1 = \\frac{3}{3}\\), donc \\(1 - \\frac{2}{3} = \\frac{3}{3} - \\frac{2}{3} = \\frac{1}{3}\\)."
+
+  - id: c4-maths-fractions-comparaison-addition-et-soustraction-q0019
+    concept_id: "addition-soustraction-fractions-denominateurs-egaux-ou-multiples"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Combien vaut \\(\\frac{3}{5} + \\frac{7}{20}\\) ?"
+    choices:
+      - "\\(\\frac{10}{25}\\)"
+      - "\\(\\frac{10}{20}\\)"
+      - "\\(\\frac{19}{20}\\)"
+      - "\\(\\frac{13}{20}\\)"
+    answer_index: 2
+    explanation: "\\(\\frac{3}{5} = \\frac{3 \\times 4}{5 \\times 4} = \\frac{12}{20}\\), puis \\(\\frac{12}{20} + \\frac{7}{20} = \\frac{19}{20}\\)."
+
+  - id: c4-maths-fractions-comparaison-addition-et-soustraction-q0020
+    concept_id: "addition-soustraction-fractions-denominateurs-egaux-ou-multiples"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Calculez \\(2 + \\frac{1}{4} - \\frac{5}{8}\\)."
+    choices:
+      - "\\(\\frac{13}{8}\\)"
+      - "\\(\\frac{11}{8}\\)"
+      - "\\(\\frac{15}{8}\\)"
+      - "\\(\\frac{9}{8}\\)"
+    answer_index: 0
+    explanation: "On réduit tout sur \\(8\\) : \\(\\frac{16}{8} + \\frac{2}{8} - \\frac{5}{8} = \\frac{18 - 5}{8} = \\frac{13}{8}\\)."
+
+  # ===========================================================================
+  # Concept 6 : addition-soustraction-fractions-denominateurs-quelconques-et-problemes — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-fractions-comparaison-addition-et-soustraction-q0021
+    concept_id: "addition-soustraction-fractions-denominateurs-quelconques-et-problemes"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Combien vaut \\(\\frac{1}{2} + \\frac{1}{3}\\) ?"
+    choices:
+      - "\\(\\frac{2}{5}\\)"
+      - "\\(\\frac{5}{6}\\)"
+      - "\\(\\frac{2}{6}\\)"
+      - "\\(\\frac{1}{6}\\)"
+    answer_index: 1
+    explanation: "Dénominateur commun \\(6\\) : \\(\\frac{1}{2} + \\frac{1}{3} = \\frac{3}{6} + \\frac{2}{6} = \\frac{5}{6}\\)."
+
+  - id: c4-maths-fractions-comparaison-addition-et-soustraction-q0022
+    concept_id: "addition-soustraction-fractions-denominateurs-quelconques-et-problemes"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Combien vaut la soustraction \\(\\frac{3}{4} - \\frac{2}{5}\\) ?"
+    choices:
+      - "\\(\\frac{1}{1}\\)"
+      - "\\(\\frac{1}{20}\\)"
+      - "\\(\\frac{7}{20}\\)"
+      - "\\(\\frac{23}{20}\\)"
+    answer_index: 2
+    explanation: "Sur \\(20\\) : \\(\\frac{3}{4} = \\frac{15}{20}\\) et \\(\\frac{2}{5} = \\frac{8}{20}\\), donc \\(\\frac{15}{20} - \\frac{8}{20} = \\frac{7}{20}\\)."
+
+  - id: c4-maths-fractions-comparaison-addition-et-soustraction-q0023
+    concept_id: "addition-soustraction-fractions-denominateurs-quelconques-et-problemes"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Un réservoir est rempli aux \\(\\frac{2}{5}\\). On ajoute \\(\\frac{1}{3}\\) de sa capacité totale. Quelle fraction du réservoir est alors pleine ?"
+    choices:
+      - "\\(\\frac{3}{8}\\)"
+      - "\\(\\frac{11}{15}\\)"
+      - "\\(\\frac{7}{15}\\)"
+      - "\\(\\frac{1}{15}\\)"
+    answer_index: 1
+    explanation: "\\(\\frac{2}{5} + \\frac{1}{3} = \\frac{6}{15} + \\frac{5}{15} = \\frac{11}{15}\\)."
+
+  - id: c4-maths-fractions-comparaison-addition-et-soustraction-q0024
+    concept_id: "addition-soustraction-fractions-denominateurs-quelconques-et-problemes"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Dans un collège, \\(\\frac{1}{4}\\) des élèves font du football et \\(\\frac{2}{7}\\) font du basket (aucun élève ne pratique les deux). Quelle fraction des élèves ne fait **ni football ni basket** ?"
+    choices:
+      - "\\(\\frac{15}{28}\\)"
+      - "\\(\\frac{13}{28}\\)"
+      - "\\(\\frac{3}{11}\\)"
+      - "\\(\\frac{8}{11}\\)"
+    answer_index: 1
+    explanation: "Football + basket : \\(\\frac{1}{4} + \\frac{2}{7} = \\frac{7}{28} + \\frac{8}{28} = \\frac{15}{28}\\). Reste : \\(1 - \\frac{15}{28} = \\frac{28 - 15}{28} = \\frac{13}{28}\\)."

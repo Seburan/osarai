@@ -1,0 +1,16 @@
+schema_version: 1
+assets:
+  - asset_id: diagramme-circulaire-3d-trompeur
+    filename: c4-maths-statistiques-effectifs-frequences-et-moyenne--diagramme-circulaire-3d-trompeur.webp
+    width: 1280
+    height: 463
+    sha256: cda0755a4d2c40a8b409bee71e7027e1e4fce080e068833bb02eaf0463366d6c
+    commons_title: File:Misleading 3D pie chart.svg
+    source_url: https://commons.wikimedia.org/wiki/File:Misleading_3D_pie_chart.svg
+    license_spdx: CC-BY-SA-4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0
+    author: Eleniccc
+    title: Misleading 3D pie chart
+    modifications_note: Rendu Wikimedia Commons (SVG langfr 1280 px) converti en WebP (qualité 85) sans modification éditoriale.
+    has_labels: true
+    hitl_verified: true

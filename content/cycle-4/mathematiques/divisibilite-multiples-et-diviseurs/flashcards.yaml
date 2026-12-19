@@ -1,0 +1,180 @@
+schema_version: 1
+cards:
+  # ===========================================================================
+  # Concept 1 : egalite-division-euclidienne-et-condition-reste — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-divisibilite-multiples-et-diviseurs-c0001
+    concept_id: "egalite-division-euclidienne-et-condition-reste"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Dans la division euclidienne de l'entier \\(a\\) par l'entier non nul \\(b\\), le quotient \\(q\\) et le reste \\(r\\) vérifient \\(a =\\) {{c1::\\(b \\times q + r\\)::formule}} avec la condition indispensable {{c2::\\(0 \\le r < b\\)::formule}}."
+    back: ""
+
+  - id: c4-maths-divisibilite-multiples-et-diviseurs-c0002
+    concept_id: "egalite-division-euclidienne-et-condition-reste"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Dans la division euclidienne \\(17 = 5 \\times 3 + 2\\), nommez chacun des quatre nombres \\(17\\), \\(5\\), \\(3\\) et \\(2\\)."
+    back: "\\(17\\) est le **dividende**, \\(5\\) est le **diviseur**, \\(3\\) est le **quotient entier** et \\(2\\) est le **reste** (avec bien \\(2 < 5\\))."
+    asset_id: "partage-euclidien"
+    asset_role: "back_reference"
+
+  - id: c4-maths-divisibilite-multiples-et-diviseurs-c0003
+    concept_id: "egalite-division-euclidienne-et-condition-reste"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "L'égalité \\(37 = 6 \\times 5 + 7\\) traduit-elle la division euclidienne de \\(37\\) par \\(6\\) ? Justifiez."
+    back: "**Non**, car le reste proposé (\\(7\\)) est supérieur au diviseur (\\(6\\)). La division euclidienne de \\(37\\) par \\(6\\) est \\(37 = 6 \\times 6 + 1\\) (quotient \\(6\\), reste \\(1 < 6\\))."
+
+  - id: c4-maths-divisibilite-multiples-et-diviseurs-c0004
+    concept_id: "egalite-division-euclidienne-et-condition-reste"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Comment utiliser les tables de multiplication pour factoriser \\(21\\), \\(56\\) et \\(63\\) en produit de deux entiers différents de \\(1\\) ?"
+    back: "\\(21 = 3 \\times 7\\), \\(56 = 7 \\times 8\\) et \\(63 = 7 \\times 9\\)."
+
+  # ===========================================================================
+  # Concept 2 : problemes-de-partage-et-groupement — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-divisibilite-multiples-et-diviseurs-c0005
+    concept_id: "problemes-de-partage-et-groupement"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "On répartit \\(148\\) élèves dans des cars de \\(35\\) places (\\(148 = 35 \\times 4 + 8\\)). Combien de cars faut-il réserver au minimum ?"
+    back: "**\\(5\\) cars** (\\(q + 1\\)) : \\(4\\) cars complets ne transportent que \\(140\\) élèves, il faut un \\(5^{\\text{e}}\\) car pour les \\(8\\) élèves restants."
+
+  - id: c4-maths-divisibilite-multiples-et-diviseurs-c0006
+    concept_id: "problemes-de-partage-et-groupement"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Dans la division euclidienne \\(a = b \\times q + r\\) (avec \\(r \\neq 0\\)), on peut remplir au maximum {{c1::\\(q\\)::formule}} boîtes complètes de \\(b\\) objets, mais il faut {{c2::\\(q + 1\\)::formule}} boîtes au total pour tout ranger, et il manque {{c3::\\(b - r\\)::formule}} objets pour remplir la dernière."
+    back: ""
+
+  - id: c4-maths-divisibilite-multiples-et-diviseurs-c0007
+    concept_id: "problemes-de-partage-et-groupement"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Un fleuriste dispose de \\(50\\) roses et confectionne des bouquets de \\(6\\) roses. Combien de bouquets complets vend-il et combien de roses lui manque-t-il pour un bouquet supplémentaire ?"
+    back: "\\(50 = 6 \\times 8 + 2\\) : il vend **\\(8\\) bouquets complets**, il lui reste \\(2\\) roses et il lui en manque **\\(6 - 2 = 4\\)** pour former un \\(9^{\\text{e}}\\) bouquet."
+
+  - id: c4-maths-divisibilite-multiples-et-diviseurs-c0008
+    concept_id: "problemes-de-partage-et-groupement"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "D'après le schéma de partage de \\(17\\) jetons par paquets de \\(5\\) (\\(17 = 5 \\times 3 + 2\\)), combien de jetons manque-t-il pour obtenir une \\(4^{\\text{e}}\\) colonne complète ?"
+    back: "La \\(4^{\\text{e}}\\) colonne contient \\(2\\) jetons sur \\(5\\), il en manque donc **\\(5 - 2 = 3\\)**."
+    asset_id: "partage-euclidien"
+    asset_role: "back_reference"
+
+  # ===========================================================================
+  # Concept 3 : multiples-diviseurs-et-liste-par-paires — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-divisibilite-multiples-et-diviseurs-c0009
+    concept_id: "multiples-diviseurs-et-liste-par-paires"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Puisque \\(42 = 6 \\times 7\\) (reste nul), on dit que \\(42\\) est un {{c1::multiple}} de \\(6\\) (ou est {{c2::divisible}} par \\(6\\)), et que \\(6\\) est un {{c3::diviseur}} de \\(42\\)."
+    back: ""
+
+  - id: c4-maths-divisibilite-multiples-et-diviseurs-c0010
+    concept_id: "multiples-diviseurs-et-liste-par-paires"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Quelle méthode garantit de ne rien oublier lorsqu'on dresse la **liste complète des diviseurs** de \\(36\\) ?"
+    back: "La **méthode par paires** à partir de \\(1\\) : \\(1 \\times 36\\), \\(2 \\times 18\\), \\(3 \\times 12\\), \\(4 \\times 9\\), \\(6 \\times 6\\). Les \\(9\\) diviseurs de \\(36\\) sont \\(1, 2, 3, 4, 6, 9, 12, 18, 36\\)."
+
+  - id: c4-maths-divisibilite-multiples-et-diviseurs-c0011
+    concept_id: "multiples-diviseurs-et-liste-par-paires"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Quel est le rôle particulier des entiers \\(1\\) et \\(0\\) vis-à-vis de la divisibilité ?"
+    back: "**\\(1\\)** est diviseur de tout entier. **\\(0\\)** est multiple de tout entier non nul (\\(0 = b \\times 0\\)), mais **\\(0\\) ne divise aucun nombre** car la division par \\(0\\) est impossible."
+
+  - id: c4-maths-divisibilite-multiples-et-diviseurs-c0012
+    concept_id: "multiples-diviseurs-et-liste-par-paires"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Dressez la liste complète des diviseurs de \\(28\\) par paires."
+    back: "\\(28 = 1 \\times 28 = 2 \\times 14 = 4 \\times 7\\) (\\(3\\), \\(5\\), \\(6\\) ne divisent pas \\(28\\)). Les \\(6\\) diviseurs sont **\\(1, 2, 4, 7, 14\\) et \\(28\\)**."
+
+  # ===========================================================================
+  # Concept 4 : criteres-de-divisibilite — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-divisibilite-multiples-et-diviseurs-c0013
+    concept_id: "criteres-de-divisibilite"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "D'après les critères de divisibilité par \\(2\\), \\(5\\) et \\(10\\), un entier est divisible par \\(2\\) si son chiffre des unités est {{c1::pair}}, par \\(5\\) s'il se termine par {{c2::0 ou 5}}, et par \\(10\\) s'il se termine par {{c3::0::nombre}}."
+    back: ""
+
+  - id: c4-maths-divisibilite-multiples-et-diviseurs-c0014
+    concept_id: "criteres-de-divisibilite"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Quels sont les **critères de divisibilité par \\(3\\) et par \\(9\\)** ? Appliquez-les à \\(738\\)."
+    back: "Un entier est divisible par \\(3\\) (resp. \\(9\\)) si la **somme de ses chiffres** est un multiple de \\(3\\) (resp. \\(9\\)). Pour \\(738\\) : \\(7 + 3 + 8 = 18\\), multiple de \\(9\\) et de \\(3\\), donc \\(738\\) est divisible par \\(3\\) et par \\(9\\)."
+
+  - id: c4-maths-divisibilite-multiples-et-diviseurs-c0015
+    concept_id: "criteres-de-divisibilite"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "En utilisant les critères de divisibilité par \\(3\\) et \\(9\\), un nombre divisible par \\(3\\) est-il toujours divisible par \\(9\\) ? Et inversement ?"
+    back: "**Non** : \\(15\\) est divisible par \\(3\\) mais pas par \\(9\\). En revanche, **tout nombre divisible par \\(9\\) est toujours divisible par \\(3\\)** (car \\(9 = 3 \\times 3\\))."
+
+  - id: c4-maths-divisibilite-multiples-et-diviseurs-c0016
+    concept_id: "criteres-de-divisibilite"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "À l'aide des critères de divisibilité par \\(5\\) et par \\(9\\), quel chiffre \\(c\\) choisir pour que le nombre à trois chiffres \\(4c5\\) soit divisible par \\(5\\) et par \\(9\\) ?"
+    back: "Il finit déjà par \\(5\\) (donc divisible par \\(5\\)). La somme des chiffres vaut \\(4 + c + 5 = 9 + c\\) : elle est multiple de \\(9\\) pour **\\(c = 0\\)** (\\(405\\)) ou **\\(c = 9\\)** (\\(495\\))."
+
+  # ===========================================================================
+  # Concept 5 : algorithme-et-tableur-division-euclidienne — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-divisibilite-multiples-et-diviseurs-c0017
+    concept_id: "algorithme-et-tableur-division-euclidienne"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Dans un tableur où le dividende \\(a\\) est en `A2`, le diviseur \\(b\\) en `B2` et le quotient entier \\(q\\) en `C2`, la formule {{c1::`=A2-B2*C2`::formule}} calcule le {{c2::reste}} de la division euclidienne."
+    back: ""
+
+  - id: c4-maths-divisibilite-multiples-et-diviseurs-c0018
+    concept_id: "algorithme-et-tableur-division-euclidienne"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Dans un algorithme simple vérifiant la divisibilité de \\(a\\) par \\(b\\), quelle valeur de sortie du reste prouve que \\(a\\) est un multiple de \\(b\\) ?"
+    back: "Un reste strictement égal à **\\(0\\)** (calculé par \\(a - b \\times q\\) ou par la fonction `MOD(a;b)` / le bloc `a modulo b`)."
+
+  - id: c4-maths-divisibilite-multiples-et-diviseurs-c0019
+    concept_id: "algorithme-et-tableur-division-euclidienne"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "On exécute la séquence d'instructions : « Lire \\(a = 53\\) et \\(b = 7\\) ; calculer \\(q = \\text{partie entière}(a \\div b)\\) ; calculer \\(r = a - b \\times q\\) ; afficher \\(q\\) et \\(r\\) ». Qu'affiche l'algorithme ?"
+    back: "\\(53 \\div 7 \\approx 7{,}57\\) donne \\(q = 7\\), puis \\(r = 53 - 7 \\times 7 = 53 - 49 = 4\\). L'algorithme affiche **\\(q = 7\\) et \\(r = 4\\)**."
+
+  - id: c4-maths-divisibilite-multiples-et-diviseurs-c0020
+    concept_id: "algorithme-et-tableur-division-euclidienne"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Au tableur, que renvoie `=MOD(72;8)` et qu'en déduit-on sur les entiers \\(72\\) et \\(8\\) ?"
+    back: "La fonction `MOD` calcule le reste de la division euclidienne : `=MOD(72;8)` renvoie **\\(0\\)**, ce qui prouve que **\\(72\\) est divisible par \\(8\\)** (et \\(8\\) est un diviseur de \\(72\\))."

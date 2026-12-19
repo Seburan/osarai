@@ -1,0 +1,211 @@
+schema_version: 1
+cards:
+  # ===========================================================================
+  # Concept 1 : calcul-mental-decimaux-et-ordres-de-grandeur — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-enchainements-d-operations-et-priorites-c0001
+    concept_id: "calcul-mental-decimaux-et-ordres-de-grandeur"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Comment calcule-t-on mentalement un produit décimal lié aux tables, comme \\(0{,}6 \\times 7\\) ou \\(40 \\times 0{,}03\\) ?"
+    back: "On utilise le produit des entiers des tables puis on place la virgule (ou les zéros) : \\(6 \\times 7 = 42\\) donc \\(0{,}6 \\times 7 = 4{,}2\\) ; \\(40 \\times 3 = 120\\) centièmes donc \\(40 \\times 0{,}03 = 1{,}2\\)."
+
+  - id: c4-maths-enchainements-d-operations-et-priorites-c0002
+    concept_id: "calcul-mental-decimaux-et-ordres-de-grandeur"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Pour multiplier un nombre décimal par \\(100\\), chaque chiffre prend une valeur \\(100\\) fois plus grande (la virgule se décale de {{c1::2::nombre}} rangs vers la {{c2::droite::gauche ou droite ?}}) ; ainsi \\(3{,}45 \\times 100 =\\) {{c3::345::nombre}}."
+    back: ""
+
+  - id: c4-maths-enchainements-d-operations-et-priorites-c0003
+    concept_id: "calcul-mental-decimaux-et-ordres-de-grandeur"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "À quoi sert un **ordre de grandeur** et comment l'obtient-on pour contrôler \\(49{,}2 \\times 19{,}8\\) ?"
+    back: "Il permet de vérifier la vraisemblance d'un calcul en remplaçant les nombres par des valeurs arrondies simples : \\(49{,}2 \\times 19{,}8 \\approx 50 \\times 20 = 1\\,000\\)."
+
+  - id: c4-maths-enchainements-d-operations-et-priorites-c0004
+    concept_id: "calcul-mental-decimaux-et-ordres-de-grandeur"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Combien vaut \\(7{,}8 \\div 1\\,000\\) ? Expliquez le déplacement de la virgule."
+    back: "Diviser par \\(1\\,000\\) décale la virgule de **3 rangs vers la gauche** (en ajoutant les zéros nécessaires) : \\(7{,}8 \\div 1\\,000 = 0{,}0078\\)."
+
+  # ===========================================================================
+  # Concept 2 : division-par-un-nombre-decimal — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-enchainements-d-operations-et-priorites-c0005
+    concept_id: "division-par-un-nombre-decimal"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Pour diviser par un nombre décimal, on multiplie le {{c1::dividende}} et le {{c2::diviseur}} par \\(10\\), \\(100\\) ou \\(1\\,000\\) afin de rendre ce dernier {{c3::entier}} sans changer le quotient."
+    back: ""
+
+  - id: c4-maths-enchainements-d-operations-et-priorites-c0006
+    concept_id: "division-par-un-nombre-decimal"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Transformez puis calculez \\(12{,}6 \\div 0{,}4\\)."
+    back: "On multiplie les deux nombres par \\(10\\) pour rendre \\(0{,}4\\) entier : \\(12{,}6 \\div 0{,}4 = 126 \\div 4 = 31{,}5\\)."
+
+  - id: c4-maths-enchainements-d-operations-et-priorites-c0007
+    concept_id: "division-par-un-nombre-decimal"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Par quel nombre faut-il multiplier le dividende et le diviseur pour calculer \\(7{,}2 \\div 0{,}15\\), et quel quotient obtient-on ?"
+    back: "Le diviseur \\(0{,}15\\) a **2 chiffres après la virgule**, donc on multiplie les deux nombres par **\\(100\\)** : \\(720 \\div 15 = 48\\)."
+
+  - id: c4-maths-enchainements-d-operations-et-priorites-c0008
+    concept_id: "division-par-un-nombre-decimal"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Pourquoi le résultat de \\(12 \\div 0{,}5\\) est-il plus grand que \\(12\\) ?"
+    back: "Parce qu'on cherche combien de fois \\(0{,}5\\) (une moitié) tient dans \\(12\\) : \\(12 \\div 0{,}5 = 120 \\div 5 = 24\\). Diviser par \\(0{,}5\\) revient à multiplier par \\(2\\)."
+
+  # ===========================================================================
+  # Concept 3 : priorites-operatoires-sans-et-avec-parentheses — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-enchainements-d-operations-et-priorites-c0009
+    concept_id: "priorites-operatoires-sans-et-avec-parentheses"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Dans une expression sans parenthèses, les {{c1::multiplications}} et les {{c2::divisions}} sont prioritaires sur les additions et les soustractions."
+    back: ""
+
+  - id: c4-maths-enchainements-d-operations-et-priorites-c0010
+    concept_id: "priorites-operatoires-sans-et-avec-parentheses"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Dans quel ordre calcule-t-on \\(15 - 4 + 3\\) et quel est le résultat ?"
+    back: "L'expression ne comporte que des additions et soustractions : on calcule **de gauche à droite**. \\(15 - 4 + 3 = 11 + 3 = 14\\) (et non \\(15 - 7 = 8\\))."
+
+  - id: c4-maths-enchainements-d-operations-et-priorites-c0011
+    concept_id: "priorites-operatoires-sans-et-avec-parentheses"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Dans quel ordre effectue-t-on les calculs dans \\(30 - [2 \\times (9 - 4) + 5]\\) ?"
+    back: "Des parenthèses les plus intérieures vers l'extérieur : \\((9 - 4) = 5\\), puis \\(2 \\times 5 = 10\\), puis \\(10 + 5 = 15\\), et enfin \\(30 - 15 = 15\\)."
+
+  - id: c4-maths-enchainements-d-operations-et-priorites-c0012
+    concept_id: "priorites-operatoires-sans-et-avec-parentheses"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Calculez \\(36 \\div 6 \\times 2\\) en justifiant la règle utilisée."
+    back: "Comme il n'y a que des divisions et multiplications (même niveau de priorité), on calcule **de gauche à droite** : \\(36 \\div 6 = 6\\), puis \\(6 \\times 2 = 12\\) (et non \\(36 \\div 12 = 3\\))."
+
+  # ===========================================================================
+  # Concept 4 : trait-de-fraction-et-traduction-en-expression — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-enchainements-d-operations-et-priorites-c0013
+    concept_id: "trait-de-fraction-et-traduction-en-expression"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Dans un calcul écrit avec un trait de fraction comme \\(\\frac{18 + 6}{10 - 4}\\), le trait de fraction joue le rôle de {{c1::parenthèses}} implicites autour du numérateur et du dénominateur ; l'expression s'écrit en ligne {{c2::\\((18 + 6) \\div (10 - 4)\\)}}."
+    back: ""
+
+  - id: c4-maths-enchainements-d-operations-et-priorites-c0014
+    concept_id: "trait-de-fraction-et-traduction-en-expression"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Calculez \\(\\frac{20 + 4 \\times 3}{10 - 2}\\) en détaillant le numérateur et le dénominateur."
+    back: "Numérateur : \\(20 + 4 \\times 3 = 20 + 12 = 32\\). Dénominateur : \\(10 - 2 = 8\\). Résultat : \\(\\frac{32}{8} = 4\\)."
+
+  - id: c4-maths-enchainements-d-operations-et-priorites-c0015
+    concept_id: "trait-de-fraction-et-traduction-en-expression"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Traduisez par une **seule expression** : « Léa achète \\(3\\) cahiers à \\(2{,}50\\,\\text{€}\\) et une trousse à \\(7\\,\\text{€}\\). Elle paie avec un billet de \\(20\\,\\text{€}\\). Combien lui rend-on ? »"
+    back: "\\(20 - (3 \\times 2{,}50 + 7)\\) (ou \\(20 - 3 \\times 2{,}50 - 7\\)), ce qui donne \\(20 - 14{,}50 = 5{,}50\\,\\text{€}\\)."
+
+  - id: c4-maths-enchainements-d-operations-et-priorites-c0016
+    concept_id: "trait-de-fraction-et-traduction-en-expression"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Traduisez en une seule expression le programme de calcul : « Choisir \\(9\\), soustraire \\(3\\), multiplier le résultat par \\(5\\), puis ajouter \\(2\\) »."
+    back: "\\((9 - 3) \\times 5 + 2 = 6 \\times 5 + 2 = 32\\). Les parenthèses autour de \\(9 - 3\\) sont obligatoires pour que la soustraction se fasse avant la multiplication."
+
+  # ===========================================================================
+  # Concept 5 : vocabulaire-somme-difference-produit-quotient — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-enchainements-d-operations-et-priorites-c0017
+    concept_id: "vocabulaire-somme-difference-produit-quotient"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Pour nommer une expression numérique (somme, différence, produit ou quotient), on repère toujours la {{c1::dernière::première ou dernière ?}} opération effectuée en respectant les priorités."
+    back: ""
+
+  - id: c4-maths-enchainements-d-operations-et-priorites-c0018
+    concept_id: "vocabulaire-somme-difference-produit-quotient"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Quelle est la différence de vocabulaire entre des **termes** et des **facteurs** ?"
+    back: "Les **termes** sont les nombres reliés par une addition ou une soustraction (dans une somme ou une différence) ; les **facteurs** sont les nombres reliés par une multiplication (dans un produit)."
+
+  - id: c4-maths-enchainements-d-operations-et-priorites-c0019
+    concept_id: "vocabulaire-somme-difference-produit-quotient"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "L'expression \\(7 + 4 \\times 5\\) est-elle une somme ou un produit ? Formulez-la par une phrase."
+    back: "C'est une **somme** (la dernière opération effectuée est l'addition) : c'est « la somme de \\(7\\) et du produit de \\(4\\) par \\(5\\) »."
+
+  - id: c4-maths-enchainements-d-operations-et-priorites-c0020
+    concept_id: "vocabulaire-somme-difference-produit-quotient"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Traduisez en écriture mathématique : « le quotient de la différence de \\(25\\) et \\(7\\) par la somme de \\(4\\) et \\(2\\) »."
+    back: "\\((25 - 7) \\div (4 + 2)\\) ou \\(\\frac{25 - 7}{4 + 2}\\), qui vaut \\(\\frac{18}{6} = 3\\)."
+
+  # ===========================================================================
+  # Concept 6 : distributivite-simple-numerique — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-enchainements-d-operations-et-priorites-c0021
+    concept_id: "distributivite-simple-numerique"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "La propriété de distributivité simple s'écrit \\(k \\times (a + b) =\\) {{c1::\\(k \\times a + k \\times b\\)::formule}} et \\(k \\times (a - b) =\\) {{c2::\\(k \\times a - k \\times b\\)::formule}}."
+    back: ""
+
+  - id: c4-maths-enchainements-d-operations-et-priorites-c0022
+    concept_id: "distributivite-simple-numerique"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Calculez mentalement \\(17 \\times 102\\) et \\(17 \\times 99\\) grâce à la distributivité (développement)."
+    back: "\\(17 \\times (100 + 2) = 1\\,700 + 34 = 1\\,734\\) et \\(17 \\times (100 - 1) = 1\\,700 - 17 = 1\\,683\\)."
+
+  - id: c4-maths-enchainements-d-operations-et-priorites-c0023
+    concept_id: "distributivite-simple-numerique"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Calculez astucieusement \\(13 \\times 7 + 13 \\times 3\\) en nommant la transformation utilisée."
+    back: "On **factorise** par le facteur commun \\(13\\) : \\(13 \\times 7 + 13 \\times 3 = 13 \\times (7 + 3) = 13 \\times 10 = 130\\)."
+
+  - id: c4-maths-enchainements-d-operations-et-priorites-c0024
+    concept_id: "distributivite-simple-numerique"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Comment factoriser \\(24 \\times 11 - 24\\) pour le calculer de tête ?"
+    back: "On écrit \\(24 = 24 \\times 1\\) pour faire apparaître le facteur commun \\(24\\) : \\(24 \\times (11 - 1) = 24 \\times 10 = 240\\)."

@@ -1,0 +1,178 @@
+schema_version: 1
+cards:
+  # ===========================================================================
+  # Concept 1 : repere-orthogonal-et-axes — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-reperage-et-dependance-entre-grandeurs-c0001
+    concept_id: "repere-orthogonal-et-axes"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Dans un **repère orthogonal**, l'axe horizontal est l'axe des {{c1::abscisses}} (\\(1\\)re coordonnée) et l'axe vertical est l'axe des {{c2::ordonnées}} (\\(2\\)e coordonnée) ; ils se coupent à l'{{c3::origine}} \\(O(0\\,;\\,0)\\)."
+    back: ""
+
+  - id: c4-maths-reperage-et-dependance-entre-grandeurs-c0002
+    concept_id: "repere-orthogonal-et-axes"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Quelle est l'astuce pour ne jamais inverser l'**abscisse** et l'**ordonnée** dans les coordonnées \\((x\\,;\\,y)\\) d'un point ?"
+    back: "L'ordre alphabétique : **A**bscisse (horizontal) avant **O**rdonnée (vertical), comme **A** avant **O**."
+
+  - id: c4-maths-reperage-et-dependance-entre-grandeurs-c0003
+    concept_id: "repere-orthogonal-et-axes"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Dans un repère **orthogonal**, les deux axes ont-ils obligatoirement la **même unité de graduation** ?"
+    back: "**Non !** « Orthogonal » signifie uniquement que les deux axes sont **perpendiculaires**. Sur un graphique (ex. prix en fonction du temps), l'axe horizontal peut être gradué de \\(1\\) en \\(1\\) et l'axe vertical de \\(10\\) en \\(10\\)."
+
+  - id: c4-maths-reperage-et-dependance-entre-grandeurs-c0004
+    concept_id: "repere-orthogonal-et-axes"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Sur un axe gradué, l'intervalle entre \\(0\\) et \\(1\\) mesure \\(4\\) petits carreaux. Quelle valeur représente **un seul** petit carreau ?"
+    back: "\\(1 \\div 4 = 0{,}25\\). Il faut toujours calculer le pas d'une graduation avant de lire les coordonnées d'un point."
+
+  # ===========================================================================
+  # Concept 2 : lire-et-placer-coordonnees-relatives — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-reperage-et-dependance-entre-grandeurs-c0005
+    concept_id: "lire-et-placer-coordonnees-relatives"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Tout point situé sur l'axe des **abscisses** a une ordonnée égale à {{c1::0::nombre}} ; tout point situé sur l'axe des **ordonnées** a une abscisse égale à {{c2::0::nombre}}."
+    back: ""
+
+  - id: c4-maths-reperage-et-dependance-entre-grandeurs-c0006
+    concept_id: "lire-et-placer-coordonnees-relatives"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    asset_id: "repere-orthogonal-plan"
+    asset_role: "back_reference"
+    front: "Quels sont les signes de l'abscisse \\(x\\) et de l'ordonnée \\(y\\) d'un point situé dans le quadrant **en bas à gauche** d'un repère orthogonal ?"
+    back: "Les deux coordonnées sont **strictement négatives** : \\(x < 0\\) (à gauche de l'origine) et \\(y < 0\\) (en dessous de l'origine), comme le point \\((-1{,}5\\,;\\,-2{,}5)\\)."
+
+  - id: c4-maths-reperage-et-dependance-entre-grandeurs-c0007
+    concept_id: "lire-et-placer-coordonnees-relatives"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Comment placer le point \\(M(2\\,;\\,-4)\\) à partir de l'origine \\(O(0\\,;\\,0)\\) ?"
+    back: "On se déplace de \\(2\\) unités **vers la droite** sur l'axe horizontal (abscisse \\(+2\\)), puis de \\(4\\) unités **vers le bas** (ordonnée \\(-4\\))."
+
+  - id: c4-maths-reperage-et-dependance-entre-grandeurs-c0008
+    concept_id: "lire-et-placer-coordonnees-relatives"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Où se situe le point \\(P(0\\,;\\,-3)\\) et où se situe le point \\(Q(-3\\,;\\,0)\\) ?"
+    back: "\\(P(0\\,;\\,-3)\\) est sur l'**axe vertical des ordonnées** (\\(3\\) unités sous \\(O\\)) ; \\(Q(-3\\,;\\,0)\\) est sur l'**axe horizontal des abscisses** (\\(3\\) unités à gauche de \\(O\\))."
+
+  # ===========================================================================
+  # Concept 3 : dependance-en-fonction-de-et-tableaux — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-reperage-et-dependance-entre-grandeurs-c0009
+    concept_id: "dependance-en-fonction-de-et-tableaux"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Lorsque l'on représente graphiquement « la hauteur d'eau **en fonction du** temps », le temps se place sur l'axe {{c1::horizontal::horizontal ou vertical ?}} (abscisses) et la hauteur d'eau sur l'axe {{c2::vertical::horizontal ou vertical ?}} (ordonnées)."
+    back: ""
+
+  - id: c4-maths-reperage-et-dependance-entre-grandeurs-c0010
+    concept_id: "dependance-en-fonction-de-et-tableaux"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Dans un tableau de valeurs donnant la température \\(T\\) en fonction de l'heure \\(h\\), la colonne `(h = 8 ; T = 11)` correspond à quel point du repère orthogonal ?"
+    back: "Au point de coordonnées **\\((8\\,;\\,11)\\)** : l'heure \\(8\\) en abscisse (axe horizontal) et la température \\(11\\) en ordonnée (axe vertical)."
+
+  - id: c4-maths-reperage-et-dependance-entre-grandeurs-c0011
+    concept_id: "dependance-en-fonction-de-et-tableaux"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Un tableau de valeurs donne le prix \\(P\\) (en euros) en fonction de la masse \\(m\\) (en kg) de fraises : `(m : 1 ; 2 ; 3 ; 5)` et `(P : 6 ; 12 ; 18 ; 30)`. Que lit-on dans les deux sens pour la colonne `m = 3` ?"
+    back: "1) Pour \\(3\\,\\text{kg}\\) de fraises, on paie **\\(18\\,\\text{€}\\)**. 2) Avec **\\(18\\,\\text{€}\\)**, on peut acheter **\\(3\\,\\text{kg}\\)** de fraises."
+
+  - id: c4-maths-reperage-et-dependance-entre-grandeurs-c0012
+    concept_id: "dependance-en-fonction-de-et-tableaux"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Pourquoi sépare-t-on les deux coordonnées d'un point par un **point-virgule** (`;`) en français, comme dans \\(A(1{,}5\\,;\\,3{,}2)\\) ?"
+    back: "Pour éviter toute confusion avec la **virgule décimale** : si l'on écrivait `(1,5,3,2)`, on ne saurait plus où s'arrête l'abscisse et où commence l'ordonnée !"
+
+  # ===========================================================================
+  # Concept 4 : lecture-graphique-dans-les-deux-sens — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-reperage-et-dependance-entre-grandeurs-c0013
+    concept_id: "lecture-graphique-dans-les-deux-sens"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Sur un graphique cartésien, pour trouver la valeur de la grandeur verticale correspondant à une abscisse donnée, on part de l'axe {{c1::horizontal::horizontal ou vertical ?}}, on rejoint la courbe puis on lit sur l'axe {{c2::vertical::horizontal ou vertical ?}}."
+    back: ""
+
+  - id: c4-maths-reperage-et-dependance-entre-grandeurs-c0014
+    concept_id: "lecture-graphique-dans-les-deux-sens"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Comment lit-on sur une courbe la ou les **abscisses** correspondant à une **ordonnée** donnée (ex. à quelle heure la température atteint \\(18\\,\\text{°C}\\)) ?"
+    back: "On repère \\(18\\) sur l'**axe vertical**, on suit l'horizontale jusqu'à rencontrer la courbe (parfois en **plusieurs points**), puis on rejoint verticalement l'**axe horizontal** pour lire la ou les valeurs."
+
+  - id: c4-maths-reperage-et-dependance-entre-grandeurs-c0015
+    concept_id: "lecture-graphique-dans-les-deux-sens"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Sur le graphique de l'altitude d'un randonneur en fonction du temps, que signifie un **segment horizontal** (palier plat) ?"
+    back: "L'altitude reste **constante** pendant cet intervalle de temps : le randonneur marche sur un terrain plat ou fait une pause."
+
+  - id: c4-maths-reperage-et-dependance-entre-grandeurs-c0016
+    concept_id: "lecture-graphique-dans-les-deux-sens"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Quand représente-t-on un tableau de valeurs par un **nuage de points** non reliés plutôt que par une **courbe continue** ?"
+    back: "Lorsque la grandeur en abscisse ne prend que des **valeurs entières isolées** (données discrètes : nombre de places de cinéma, nombre de livres achetés), car les valeurs intermédiaires comme \\(2{,}4\\) places n'ont pas de sens."
+
+  # ===========================================================================
+  # Concept 5 : formules-et-caracterisation-proportionnalite — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-reperage-et-dependance-entre-grandeurs-c0017
+    concept_id: "formules-et-caracterisation-proportionnalite"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Une formule exprime le périmètre \\(P\\) d'un carré **en fonction de** son côté \\(c\\) : \\(P = \\) {{c1::\\(4c\\)}} ; sa représentation graphique est formée de points alignés avec l'{{c2::origine}} \\(O(0\\,;\\,0)\\)."
+    back: ""
+
+  - id: c4-maths-reperage-et-dependance-entre-grandeurs-c0018
+    concept_id: "formules-et-caracterisation-proportionnalite"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Un rectangle a une largeur fixe de \\(4\\,\\text{cm}\\) et une longueur variable \\(L\\) (en \\(\\text{cm}\\)). Exprimez son **aire \\(\\mathcal{A}\\)** puis son **périmètre \\(P\\)** en fonction de \\(L\\)."
+    back: "Aire : **\\(\\mathcal{A} = 4 \\times L = 4L\\)** (situation proportionnelle à \\(L\\)). Périmètre : **\\(P = 2 \\times L + 2 \\times 4 = 2L + 8\\)** (non proportionnel à \\(L\\))."
+
+  - id: c4-maths-reperage-et-dependance-entre-grandeurs-c0019
+    concept_id: "formules-et-caracterisation-proportionnalite"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "On donne la formule \\(y = 3x + 2\\). Calculez les ordonnées correspondant aux abscisses \\(x = 0\\), \\(x = 2\\) et \\(x = 5\\), et dites si cette formule traduit une proportionnalité."
+    back: "Pour \\(x = 0 : y = 2\\) ; pour \\(x = 2 : y = 8\\) ; pour \\(x = 5 : y = 17\\). Comme pour \\(x = 0\\) on obtient \\(y = 2 \\ne 0\\), les points alignés ne passent pas par l'origine : ce n'est **pas** une proportionnalité."
+
+  - id: c4-maths-reperage-et-dependance-entre-grandeurs-c0020
+    concept_id: "formules-et-caracterisation-proportionnalite"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "On trace dans un repère les points de coordonnées \\((c\\,;\\,c^2)\\) donnant l'aire d'un carré en fonction de son côté \\(c\\) pour \\(c = 0, 1, 2, 3\\). Passe-t-on par \\(O(0\\,;\\,0)\\) ? Est-ce une situation de proportionnalité ?"
+    back: "La courbe passe bien par \\(O(0\\,;\\,0)\\), mais les points \\((0\\,;\\,0)\\), \\((1\\,;\\,1)\\), \\((2\\,;\\,4)\\) et \\((3\\,;\\,9)\\) **ne sont pas alignés** : ce n'est donc **pas** une situation de proportionnalité."

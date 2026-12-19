@@ -1,0 +1,27 @@
+schema_version: 1
+resources:
+  - title: "MathALÉA 5e (5R12) — Repérer et placer un point dans un repère orthogonal (CoopMaths)"
+    url: "https://coopmaths.fr/alea/?id=5R12"
+    source_domain: "coopmaths.fr"
+    type: "exercice"
+    last_verified_at: 2026-12-19
+  - title: "MathALÉA 5e (5P10) — Reconnaître graphiquement une situation de proportionnalité (CoopMaths)"
+    url: "https://coopmaths.fr/alea/?id=5P10"
+    source_domain: "coopmaths.fr"
+    type: "exercice"
+    last_verified_at: 2026-12-19
+  - title: "Manuels et cahiers numériques libres 5e — Sésamath"
+    url: "https://manuel.sesamath.net/"
+    source_domain: "manuel.sesamath.net"
+    type: "cours"
+    last_verified_at: 2026-12-19
+  - title: "Coordonnées cartésiennes — Encyclopédie Wikipédia"
+    url: "https://fr.wikipedia.org/wiki/Coordonn%C3%A9es_cart%C3%A9siennes"
+    source_domain: "fr.wikipedia.org"
+    type: "article"
+    last_verified_at: 2026-12-19
+  - title: "Repère affine — Encyclopédie Wikipédia"
+    url: "https://fr.wikipedia.org/wiki/Rep%C3%A8re_affine"
+    source_domain: "fr.wikipedia.org"
+    type: "article"
+    last_verified_at: 2026-12-19

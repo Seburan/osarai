@@ -1,0 +1,289 @@
+schema_version: 1
+questions:
+  # ===========================================================================
+  # Concept 1 : instructions-simples-et-sequencement — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-algorithmique-sequences-et-boucles-inconditionnelles-q0021
+    concept_id: "instructions-simples-et-sequencement"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Dans un script Scratch de tracé géométrique, quel bloc faut-il absolument ajouter avant les déplacements pour que le lutin dessine un trait visible ?"
+    choices:
+      - "`relever le stylo`"
+      - "`stylo en position d'écriture`"
+      - "`cacher`"
+      - "`dire bonjour`"
+    answer_index: 1
+    explanation: "Le bloc `stylo en position d'écriture` pose le stylo virtuel ; sans lui (ou avec `relever le stylo`), le lutin avance sans laisser de trace."
+
+  - id: c4-maths-algorithmique-sequences-et-boucles-inconditionnelles-q0022
+    concept_id: "instructions-simples-et-sequencement"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Dans Scratch, où faut-il placer le bloc `effacer tout` dans un programme qui utilise une boucle `répéter 4 fois` pour tracer un carré ?"
+    choices:
+      - "Avant la boucle `répéter 4 fois` (dans la phase d'initialisation)."
+      - "À l'intérieur de la boucle, juste avant `avancer`."
+      - "À l'intérieur de la boucle, juste après `tourner`."
+      - "Tout à la fin du programme, après la boucle."
+    answer_index: 0
+    explanation: "`effacer tout` doit nettoyer la scène une seule fois au démarrage, avant de tracer ; placé dans la boucle ou à la fin, il effacerait la figure !"
+
+  - id: c4-maths-algorithmique-sequences-et-boucles-inconditionnelles-q0023
+    concept_id: "instructions-simples-et-sequencement"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Un lutin exécute `s'orienter à 90` puis `tourner à droite de 90 degrés`. Dans quelle direction regarde-t-il désormais ?"
+    choices:
+      - "Vers le haut (`0`)."
+      - "Vers la gauche (`-90`)."
+      - "Vers le bas (`180`)."
+      - "Vers la droite (`90`)."
+    answer_index: 2
+    explanation: "Orienté vers la droite (`90`), un quart de tour vers la droite (sens horaire) le fait regarder vers le bas (`180`)."
+
+  - id: c4-maths-algorithmique-sequences-et-boucles-inconditionnelles-q0024
+    concept_id: "instructions-simples-et-sequencement"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "On échange l'ordre de deux blocs : Script A fait `avancer de 50` puis `tourner à gauche de 90°` ; Script B fait `tourner à gauche de 90°` puis `avancer de 50` (départ en \\((0\\,;\\,0)\\) vers la droite). Les deux scripts aboutissent-ils au même point ?"
+    choices:
+      - "Oui, les deux arrivent en \\((50\\,;\\,0)\\)."
+      - "Oui, les deux arrivent en \\((0\\,;\\,50)\\)."
+      - "Oui, car l'ordre des instructions n'influence jamais le résultat."
+      - "Non : le Script A arrive en \\((50\\,;\\,0)\\) tandis que le Script B arrive en \\((0\\,;\\,50)\\)."
+    answer_index: 3
+    explanation: "Dans une séquence d'instructions, l'ordre est déterminant : avancer puis tourner ne mène pas au même point que tourner puis avancer."
+
+  # ===========================================================================
+  # Concept 2 : entrees-sorties-et-blocs-operateurs — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-algorithmique-sequences-et-boucles-inconditionnelles-q0025
+    concept_id: "entrees-sorties-et-blocs-operateurs"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Quelle formule mathématique (en notant \\(x\\) la `réponse` saisie) correspond aux blocs opérateurs imbriqués `( (réponse + 3) * 5 )` ?"
+    choices:
+      - "\\(x + 3 \\times 5\\)"
+      - "\\((x + 3) \\times 5\\)"
+      - "\\(5x + 3\\)"
+      - "\\(x + 15\\)"
+    answer_index: 1
+    explanation: "Le bloc `réponse + 3` est emboîté à l'intérieur du bloc `* 5` : on effectue d'abord l'addition, puis on multiplie la somme par \\(5\\), soit \\((x + 3) \\times 5\\)."
+
+  - id: c4-maths-algorithmique-sequences-et-boucles-inconditionnelles-q0026
+    concept_id: "entrees-sorties-et-blocs-operateurs"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Dans le programme `demander \"Nombre ?\" et attendre` puis `dire (réponse * 2)`, quels sont respectivement l'**entrée** et la **sortie** ?"
+    choices:
+      - "Entrée : la valeur saisie dans `réponse` ; Sortie : le double affiché par `dire`."
+      - "Entrée : le bloc `dire` ; Sortie : la valeur saisie dans `réponse`."
+      - "Entrée : le drapeau vert ; Sortie : la question `\"Nombre ?\"`."
+      - "Il n'y a ni entrée ni sortie dans ce programme."
+    answer_index: 0
+    explanation: "L'utilisateur fournit le nombre en entrée (`réponse`), et le programme renvoie le résultat calculé en sortie via `dire`."
+
+  - id: c4-maths-algorithmique-sequences-et-boucles-inconditionnelles-q0027
+    concept_id: "entrees-sorties-et-blocs-operateurs"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Comment traduire correctement l'expression mathématique **\\(4x - 9\\)** en blocs opérateurs imbriqués (avec `réponse` pour \\(x\\)) ?"
+    choices:
+      - "`( (réponse - 9) * 4 )`"
+      - "`( 4 * (réponse - 9) )`"
+      - "`( (4 * réponse) - 9 )`"
+      - "`( 9 - (4 * réponse) )`"
+    answer_index: 2
+    explanation: "Par priorité de la multiplication, on calcule d'abord `4 * réponse` (bloc intérieur), puis on soustrait `9` (bloc extérieur)."
+
+  - id: c4-maths-algorithmique-sequences-et-boucles-inconditionnelles-q0028
+    concept_id: "entrees-sorties-et-blocs-operateurs"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "On souhaite calculer le carré du nombre saisi plus \\(1\\), soit \\(x^2 + 1\\), uniquement avec les blocs `+` et `*`. Quel emboîtement est exact ?"
+    choices:
+      - "`( (réponse + 1) * (réponse + 1) )`"
+      - "`( (réponse * 2) + 1 )`"
+      - "`( réponse * (réponse + 1) )`"
+      - "`( (réponse * réponse) + 1 )`"
+    answer_index: 3
+    explanation: "Le carré de \\(x\\) est `réponse * réponse` (bloc intérieur), auquel on ajoute ensuite `1` (bloc extérieur)."
+
+  # ===========================================================================
+  # Concept 3 : analyse-prevision-et-modification-programme — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-algorithmique-sequences-et-boucles-inconditionnelles-q0029
+    concept_id: "analyse-prevision-et-modification-programme"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Un programme exécute `dire ( ( (réponse * 3) - 4 ) * 2 )`. Que va-t-il afficher si l'utilisateur saisit **\\(5\\)** ?"
+    choices:
+      - "\\(22\\)"
+      - "\\(7\\)"
+      - "\\(6\\)"
+      - "\\(26\\)"
+    answer_index: 0
+    explanation: "De l'intérieur vers l'extérieur : \\(5 \\times 3 = 15\\), puis \\(15 - 4 = 11\\), puis \\(11 \\times 2 = 22\\)."
+
+  - id: c4-maths-algorithmique-sequences-et-boucles-inconditionnelles-q0030
+    concept_id: "analyse-prevision-et-modification-programme"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Un lutin part de \\((0\\,;\\,0)\\) orienté vers la droite (`90°`). Il exécute : `avancer de 60`, `tourner à droite de 90°`, `avancer de 20`, `tourner à droite de 90°`, `avancer de 60`. Où se trouve-t-il à la fin ?"
+    choices:
+      - "En \\((60\\,;\\,-20)\\)"
+      - "En \\((0\\,;\\,-20)\\)"
+      - "En \\((0\\,;\\,20)\\)"
+      - "En \\((120\\,;\\,-20)\\)"
+    answer_index: 1
+    explanation: "\\((0\\,;\\,0) \\to (60\\,;\\,0)\\) (droite) \\(\\to (60\\,;\\,-20)\\) (bas) \\(\\to (0\\,;\\,-20)\\) (gauche)."
+
+  - id: c4-maths-algorithmique-sequences-et-boucles-inconditionnelles-q0031
+    concept_id: "analyse-prevision-et-modification-programme"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Un programme calcule le périmètre d'un carré de côté `réponse` via `dire (réponse * 4)`. Comment modifier cet unique bloc pour qu'il calcule désormais le **périmètre d'un triangle équilatéral** de côté `réponse` ?"
+    choices:
+      - "Remplacer `4` par `120`."
+      - "Remplacer `*` par `+`."
+      - "Remplacer `4` par `3` : `dire (réponse * 3)`."
+      - "Remplacer `4` par `60`."
+    answer_index: 2
+    explanation: "Un triangle équilatéral possède \\(3\\) côtés de même longueur, donc son périmètre vaut `réponse * 3`."
+
+  - id: c4-maths-algorithmique-sequences-et-boucles-inconditionnelles-q0032
+    concept_id: "analyse-prevision-et-modification-programme"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Un script trace un escalier avec `répéter 4 fois [avancer de 30 ; tourner à gauche de 90° ; avancer de 30 ; tourner à droite de 90°]`. Si le lutin part de \\((0\\,;\\,0)\\) vers la droite, quelles sont ses coordonnées finales ?"
+    choices:
+      - "\\((30\\,;\\,30)\\)"
+      - "\\((120\\,;\\,0)\\)"
+      - "\\((60\\,;\\,60)\\)"
+      - "\\((120\\,;\\,120)\\)"
+    answer_index: 3
+    explanation: "Chaque marche fait avancer de \\(+30\\) horizontalement et de \\(+30\\) verticalement, tout en remettant le lutin orienté vers la droite. Après \\(4\\) marches : \\((4 \\times 30\\,;\\,4 \\times 30) = (120\\,;\\,120)\\)."
+
+  # ===========================================================================
+  # Concept 4 : boucle-inconditionnelle-repeter-n-fois — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-algorithmique-sequences-et-boucles-inconditionnelles-q0033
+    concept_id: "boucle-inconditionnelle-repeter-n-fois"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Combien de fois le bloc `avancer de 25 pas` est-il exécuté dans le script `répéter 6 fois [avancer de 25 pas ; tourner à gauche de 60°]` ?"
+    choices:
+      - "\\(6\\) fois (pour une distance totale tracée de \\(150\\) pas)."
+      - "\\(1\\) seule fois."
+      - "\\(25\\) fois."
+      - "\\(60\\) fois."
+    answer_index: 0
+    explanation: "La boucle `répéter 6 fois` exécute exactement \\(6\\) fois la séquence interne, soit \\(6 \\times 25 = 150\\) pas au total."
+
+  - id: c4-maths-algorithmique-sequences-et-boucles-inconditionnelles-q0034
+    concept_id: "boucle-inconditionnelle-repeter-n-fois"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Lequel de ces scripts trace un **rectangle** de longueur \\(90\\) pas et de largeur \\(40\\) pas (et s'arrête après exactement un tour) ?"
+    choices:
+      - "`répéter 4 fois [avancer de 90 ; tourner à gauche de 90° ; avancer de 40 ; tourner à gauche de 90°]`"
+      - "`répéter 2 fois [avancer de 90 ; tourner à gauche de 90° ; avancer de 40 ; tourner à gauche de 90°]`"
+      - "`répéter 4 fois [avancer de 90 ; tourner à gauche de 40°]`"
+      - "`répéter 2 fois [avancer de 90 ; avancer de 40 ; tourner à gauche de 90°]`"
+    answer_index: 1
+    explanation: "Un passage dans la boucle trace déjà une longueur et une largeur (\\(2\\) côtés et \\(180^\\circ\\) de rotation) ; il faut donc répéter **\\(2\\) fois** (\\(4\\) fois ferait deux tours sur le rectangle !)."
+
+  - id: c4-maths-algorithmique-sequences-et-boucles-inconditionnelles-q0035
+    concept_id: "boucle-inconditionnelle-repeter-n-fois"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Un script comporte : `répéter 3 fois [avancer de 50 pas]` suivi (en dehors de la boucle) de `avancer de 20 pas`. Quelle longueur totale est tracée en ligne droite ?"
+    choices:
+      - "\\(210\\) pas."
+      - "\\(70\\) pas."
+      - "\\(170\\) pas."
+      - "\\(110\\) pas."
+    answer_index: 2
+    explanation: "La boucle trace \\(3 \\times 50 = 150\\) pas, puis l'instruction située **après** la boucle s'exécute une seule fois : \\(150 + 20 = 170\\) pas."
+
+  - id: c4-maths-algorithmique-sequences-et-boucles-inconditionnelles-q0036
+    concept_id: "boucle-inconditionnelle-repeter-n-fois"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Pourquoi qualifie-t-on le bloc Scratch `répéter 10 fois` de boucle **inconditionnelle** ?"
+    choices:
+      - "Parce qu'elle ne s'arrête jamais."
+      - "Parce qu'elle ne peut contenir qu'une seule instruction."
+      - "Parce qu'elle dépend d'une condition vraie ou fausse testée à chaque tour."
+      - "Parce que le nombre exact de répétitions (\\(10\\)) est fixé à l'avance sans condition à tester."
+    answer_index: 3
+    explanation: "Une boucle inconditionnelle répète la séquence un nombre prédéterminé de fois (ici \\(10\\)), indépendamment de toute condition."
+
+  - id: c4-maths-algorithmique-sequences-et-boucles-inconditionnelles-q0041
+    concept_id: "boucle-inconditionnelle-repeter-n-fois"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Un script utilise deux boucles imbriquées pour tracer une rosace de carrés : `répéter 6 fois [répéter 4 fois [avancer de 50 ; tourner à gauche de 90°] ; tourner à gauche de 60°]`. Combien de segments de \\(50\\) pas le lutin trace-t-il au total ?"
+    choices:
+      - "\\(10\\) segments (\\(6 + 4\\))."
+      - "\\(24\\) segments (\\(6 \\times 4\\))."
+      - "\\(6\\) segments."
+      - "\\(4\\) segments."
+    answer_index: 1
+    explanation: "La boucle extérieure exécute \\(6\\) fois la boucle intérieure qui trace elle-même \\(4\\) côtés : le lutin trace donc \\(6 \\times 4 = 24\\) segments au total."
+
+  # ===========================================================================
+  # Concept 5 : polygones-reguliers-et-angle-exterieur — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-algorithmique-sequences-et-boucles-inconditionnelles-q0037
+    concept_id: "polygones-reguliers-et-angle-exterieur"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "On veut tracer un **triangle équilatéral** de côté \\(100\\) pas avec `répéter 3 fois [avancer de 100 pas ; tourner à gauche de ... degrés]`. Quelle valeur faut-il mettre pour l'angle ?"
+    choices:
+      - "\\(60^\\circ\\)"
+      - "\\(120^\\circ\\)"
+      - "\\(90^\\circ\\)"
+      - "\\(180^\\circ\\)"
+    answer_index: 1
+    explanation: "Le lutin tourne de l'angle **extérieur** : \\(180^\\circ - 60^\\circ = 120^\\circ\\) (ce qui vérifie bien \\(3 \\times 120^\\circ = 360^\\circ\\))."
+
+  - id: c4-maths-algorithmique-sequences-et-boucles-inconditionnelles-q0038
+    concept_id: "polygones-reguliers-et-angle-exterieur"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Que trace le script `répéter 6 fois [avancer de 50 pas ; tourner à gauche de 60 degrés]` ?"
+    choices:
+      - "Un hexagone régulier (\\(6\\) côtés de \\(50\\) pas)."
+      - "Un triangle équilatéral tracé deux fois."
+      - "Un carré de côté \\(60\\) pas."
+      - "Un pentagone régulier."
+    answer_index: 0
+    explanation: "\\(6\\) côtés égaux et \\(6 \\times 60^\\circ = 360^\\circ\\) : le lutin trace un **hexagone régulier** (dont chaque angle intérieur vaut \\(180^\\circ - 60^\\circ = 120^\\circ\\))."
+
+  - id: c4-maths-algorithmique-sequences-et-boucles-inconditionnelles-q0039
+    concept_id: "polygones-reguliers-et-angle-exterieur"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Pour tracer un **pentagone régulier** (\\(5\\) côtés égaux), de quel angle extérieur le lutin doit-il tourner à chaque sommet ?"
+    choices:
+      - "\\(108^\\circ\\)"
+      - "\\(60^\\circ\\)"
+      - "\\(72^\\circ\\)"
+      - "\\(50^\\circ\\)"
+    answer_index: 2
+    explanation: "Un tour complet vaut \\(360^\\circ\\) réparti sur \\(5\\) sommets : \\(\\frac{360^\\circ}{5} = 72^\\circ\\) (et l'angle intérieur vaut \\(180^\\circ - 72^\\circ = 108^\\circ\\))."
+
+  - id: c4-maths-algorithmique-sequences-et-boucles-inconditionnelles-q0040
+    concept_id: "polygones-reguliers-et-angle-exterieur"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Un élève écrit `répéter 3 fois [avancer de 80 pas ; tourner à gauche de 60 degrés]` en espérant tracer un triangle équilatéral. Que se passe-t-il réellement à l'écran ?"
+    choices:
+      - "Le lutin trace bien un triangle équilatéral."
+      - "Le lutin trace un carré."
+      - "Le lutin tourne en rond sans avancer."
+      - "Le lutin trace une ligne brisée ouverte de \\(3\\) segments formant des angles intérieurs de \\(120^\\circ\\) (la moitié d'un hexagone régulier)."
+    answer_index: 3
+    explanation: "En tournant de \\(60^\\circ\\), l'angle intérieur mesure \\(180^\\circ - 60^\\circ = 120^\\circ\\) ; après \\(3\\) côtés, le lutin n'a tourné que de \\(180^\\circ\\) (la moitié d'un hexagone) et la figure ne se ferme pas."

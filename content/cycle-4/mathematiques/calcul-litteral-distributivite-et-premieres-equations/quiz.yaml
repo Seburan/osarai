@@ -1,0 +1,331 @@
+schema_version: 1
+questions:
+  # ===========================================================================
+  # Concept 1 : motifs-formules-et-conventions-ecriture — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-calcul-litteral-distributivite-et-premieres-equations-q0001
+    concept_id: "motifs-formules-et-conventions-ecriture"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Comment s'écrit de manière simplifiée l'expression \\(x \\times 7 + 1 \\times y\\) ?"
+    choices:
+      - "\\(x7 + 1y\\)"
+      - "\\(7x + y\\)"
+      - "\\(7xy\\)"
+      - "\\(8xy\\)"
+    answer_index: 1
+    explanation: "On place le nombre devant la lettre (\\(x \\times 7 = 7x\\)) et le facteur \\(1\\) disparaît (\\(1 \\times y = y\\)), soit \\(7x + y\\)."
+
+  - id: c4-maths-calcul-litteral-distributivite-et-premieres-equations-q0002
+    concept_id: "motifs-formules-et-conventions-ecriture"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Laquelle de ces écritures simplifiées est **interdite** ?"
+    choices:
+      - "\\(5 \\times x = 5x\\)"
+      - "\\(4 \\times (x + 1) = 4(x + 1)\\)"
+      - "\\(6 \\times 7 = 67\\)"
+      - "\\(a \\times b = ab\\)"
+    answer_index: 2
+    explanation: "On ne peut jamais supprimer le signe \\(\\times\\) entre deux chiffres : \\(6 \\times 7 = 42\\), pas \\(67\\)."
+
+  - id: c4-maths-calcul-litteral-distributivite-et-premieres-equations-q0003
+    concept_id: "motifs-formules-et-conventions-ecriture"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Une suite de figures est composée de \\(5\\) carreaux à l'étape \\(1\\), \\(9\\) à l'étape \\(2\\) et \\(13\\) à l'étape \\(3\\) (on ajoute \\(4\\) carreaux à chaque étape). Quelle formule donne le nombre de carreaux à l'étape \\(n\\) ?"
+    choices:
+      - "\\(5n\\)"
+      - "\\(4n + 1\\)"
+      - "\\(n + 4\\)"
+      - "\\(4n + 5\\)"
+    answer_index: 1
+    explanation: "Pour \\(n = 1\\) : \\(4 \\times 1 + 1 = 5\\) ; pour \\(n = 2\\) : \\(4 \\times 2 + 1 = 9\\) ; pour \\(n = 3\\) : \\(4 \\times 3 + 1 = 13\\)."
+
+  - id: c4-maths-calcul-litteral-distributivite-et-premieres-equations-q0004
+    concept_id: "motifs-formules-et-conventions-ecriture"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Simplifiez l'écriture de \\(a \\times a + 0 \\times b + 1 \\times a\\)."
+    choices:
+      - "\\(2a + b\\)"
+      - "\\(a^2 + a\\)"
+      - "\\(a^2 + b + a\\)"
+      - "\\(a^3\\)"
+    answer_index: 1
+    explanation: "\\(a \\times a = a^2\\), \\(0 \\times b = 0\\) et \\(1 \\times a = a\\), donc l'expression s'écrit \\(a^2 + a\\)."
+
+  # ===========================================================================
+  # Concept 2 : substitution-et-calcul-valeur-numerique — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-calcul-litteral-distributivite-et-premieres-equations-q0005
+    concept_id: "substitution-et-calcul-valeur-numerique"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Quelle est la valeur de \\(3x\\) lorsque \\(x = 5\\) ?"
+    choices:
+      - "\\(35\\)"
+      - "\\(8\\)"
+      - "\\(15\\)"
+      - "\\(125\\)"
+    answer_index: 2
+    explanation: "\\(3x\\) signifie \\(3 \\times x\\) : pour \\(x = 5\\), on calcule \\(3 \\times 5 = 15\\)."
+
+  - id: c4-maths-calcul-litteral-distributivite-et-premieres-equations-q0006
+    concept_id: "substitution-et-calcul-valeur-numerique"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Quelle est la valeur de \\(4x - 7\\) pour \\(x = 6\\) ?"
+    choices:
+      - "\\(39\\)"
+      - "\\(17\\)"
+      - "\\(3\\)"
+      - "\\(24\\)"
+    answer_index: 1
+    explanation: "\\(4 \\times 6 - 7 = 24 - 7 = 17\\)."
+
+  - id: c4-maths-calcul-litteral-distributivite-et-premieres-equations-q0007
+    concept_id: "substitution-et-calcul-valeur-numerique"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Calculez \\(5(t - 2) + 3\\) pour \\(t = 8\\)."
+    choices:
+      - "\\(33\\)"
+      - "\\(41\\)"
+      - "\\(45\\)"
+      - "\\(28\\)"
+    answer_index: 0
+    explanation: "\\(5 \\times (8 - 2) + 3 = 5 \\times 6 + 3 = 30 + 3 = 33\\)."
+
+  - id: c4-maths-calcul-litteral-distributivite-et-premieres-equations-q0008
+    concept_id: "substitution-et-calcul-valeur-numerique"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Quelle est la valeur de \\(2a + 3b\\) lorsque \\(a = 2{,}5\\) et \\(b = 4\\) ?"
+    choices:
+      - "\\(17\\)"
+      - "\\(19{,}5\\)"
+      - "\\(32{,}5\\)"
+      - "\\(14\\)"
+    answer_index: 0
+    explanation: "\\(2 \\times 2{,}5 + 3 \\times 4 = 5 + 12 = 17\\)."
+
+  # ===========================================================================
+  # Concept 3 : tester-une-egalite — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-calcul-litteral-distributivite-et-premieres-equations-q0009
+    concept_id: "tester-une-egalite"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Pour quelle valeur de \\(x\\) l'égalité \\(2x + 3 = 11\\) est-elle **vraie** ?"
+    choices:
+      - "\\(x = 3\\)"
+      - "\\(x = 4\\)"
+      - "\\(x = 5\\)"
+      - "\\(x = 7\\)"
+    answer_index: 1
+    explanation: "Pour \\(x = 4\\) : membre de gauche \\(= 2 \\times 4 + 3 = 11\\), égal au membre de droite \\(11\\)."
+
+  - id: c4-maths-calcul-litteral-distributivite-et-premieres-equations-q0010
+    concept_id: "tester-une-egalite"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "On teste l'égalité \\(5x - 2 = 3x + 6\\) pour \\(x = 3\\). Quelle conclusion est exacte ?"
+    choices:
+      - "Elle est vraie car les deux membres valent \\(15\\)."
+      - "Elle est fausse car le membre de gauche vaut \\(13\\) et le membre de droite vaut \\(15\\)."
+      - "Elle est vraie car les deux membres valent \\(13\\)."
+      - "Elle est fausse car le membre de gauche vaut \\(15\\) et le membre de droite vaut \\(13\\)."
+    answer_index: 1
+    explanation: "À gauche : \\(5 \\times 3 - 2 = 13\\). À droite : \\(3 \\times 3 + 6 = 15\\). Comme \\(13 \\neq 15\\), l'égalité est fausse pour \\(x = 3\\)."
+
+  - id: c4-maths-calcul-litteral-distributivite-et-premieres-equations-q0011
+    concept_id: "tester-une-egalite"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "L'égalité \\(x^2 + 2 = 3x + 2\\) est-elle vraie pour \\(x = 3\\) ?"
+    choices:
+      - "Oui, car les deux membres valent \\(11\\)."
+      - "Non, car \\(x^2\\) ne peut jamais être égal à \\(3x\\)."
+      - "Non, car à gauche on trouve \\(8\\) et à droite \\(11\\)."
+      - "Oui, car les deux membres valent \\(9\\)."
+    answer_index: 0
+    explanation: "À gauche : \\(3^2 + 2 = 9 + 2 = 11\\). À droite : \\(3 \\times 3 + 2 = 9 + 2 = 11\\). L'égalité est vraie pour \\(x = 3\\)."
+
+  - id: c4-maths-calcul-litteral-distributivite-et-premieres-equations-q0012
+    concept_id: "tester-une-egalite"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Pour \\(x = 2\\) et \\(y = 5\\), l'égalité \\(3x + y = 2y + 1\\) est-elle vraie ?"
+    choices:
+      - "Oui, les deux membres valent \\(11\\)."
+      - "Non, le membre de gauche vaut \\(11\\) et celui de droite vaut \\(10\\)."
+      - "Non, le membre de gauche vaut \\(10\\) et celui de droite vaut \\(11\\)."
+      - "Oui, les deux membres valent \\(15\\)."
+    answer_index: 0
+    explanation: "Membre de gauche : \\(3 \\times 2 + 5 = 6 + 5 = 11\\). Membre de droite : \\(2 \\times 5 + 1 = 10 + 1 = 11\\). L'égalité est vraie."
+
+  # ===========================================================================
+  # Concept 4 : distributivite-simple-et-reduction-ax-plus-b — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-calcul-litteral-distributivite-et-premieres-equations-q0013
+    concept_id: "distributivite-simple-et-reduction-ax-plus-b"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Quelle est la forme développée de \\(5(x + 4)\\) ?"
+    choices:
+      - "\\(5x + 4\\)"
+      - "\\(5x + 20\\)"
+      - "\\(9x\\)"
+      - "\\(20x\\)"
+    answer_index: 1
+    explanation: "On distribue \\(5\\) aux deux termes de la parenthèse : \\(5 \\times x + 5 \\times 4 = 5x + 20\\)."
+
+  - id: c4-maths-calcul-litteral-distributivite-et-premieres-equations-q0014
+    concept_id: "distributivite-simple-et-reduction-ax-plus-b"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Quelle est la forme réduite de \\(3x + 2 + 4x + 5\\) ?"
+    choices:
+      - "\\(14x\\)"
+      - "\\(7x + 7\\)"
+      - "\\(12x + 7\\)"
+      - "\\(7x^2 + 7\\)"
+    answer_index: 1
+    explanation: "On regroupe les termes en \\(x\\) (\\(3x + 4x = 7x\\)) et les nombres (\\(2 + 5 = 7\\)) : \\(7x + 7\\) (qui ne se réduit pas en \\(14x\\))."
+
+  - id: c4-maths-calcul-litteral-distributivite-et-premieres-equations-q0015
+    concept_id: "distributivite-simple-et-reduction-ax-plus-b"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Quelle est la forme factorisée de \\(8x - 12\\) par le facteur commun \\(4\\) ?"
+    choices:
+      - "\\(4(2x - 12)\\)"
+      - "\\(4(2x - 3)\\)"
+      - "\\(4(4x - 8)\\)"
+      - "\\(4 \\times 2x - 3\\)"
+    answer_index: 1
+    explanation: "\\(8x - 12 = 4 \\times 2x - 4 \\times 3 = 4(2x - 3)\\)."
+
+  - id: c4-maths-calcul-litteral-distributivite-et-premieres-equations-q0016
+    concept_id: "distributivite-simple-et-reduction-ax-plus-b"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Développez puis réduisez \\(3(2x + 5) + 4x\\)."
+    choices:
+      - "\\(10x + 5\\)"
+      - "\\(10x + 15\\)"
+      - "\\(6x + 19\\)"
+      - "\\(25x\\)"
+    answer_index: 1
+    explanation: "\\(3(2x + 5) + 4x = 6x + 15 + 4x = 10x + 15\\)."
+
+  # ===========================================================================
+  # Concept 5 : demonstration-litterale-contre-exemple-et-tableur — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-calcul-litteral-distributivite-et-premieres-equations-q0017
+    concept_id: "demonstration-litterale-contre-exemple-et-tableur"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Un élève affirme : « Pour tout nombre \\(x\\), \\(3x + 4 = 7x\\) ». Quelle méthode suffit pour prouver que cette affirmation est **fausse** ?"
+    choices:
+      - "Donner un seul contre-exemple, comme \\(x = 2\\) (\\(3 \\times 2 + 4 = 10 \\neq 7 \\times 2 = 14\\))."
+      - "Tester uniquement \\(x = 1\\) (où \\(3 \\times 1 + 4 = 7 = 7 \\times 1\\))."
+      - "Affirmer que c'est faux sans faire aucun calcul."
+      - "Tester \\(100\\) valeurs différentes qui donnent toutes vrai."
+    answer_index: 0
+    explanation: "Un seul contre-exemple suffit à réfuter une affirmation générale (alors que l'exemple particulier \\(x = 1\\) où elle fonctionne ne prouve rien)."
+
+  - id: c4-maths-calcul-litteral-distributivite-et-premieres-equations-q0018
+    concept_id: "demonstration-litterale-contre-exemple-et-tableur"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "On considère le programme : « Choisir un nombre \\(x\\), ajouter \\(3\\), multiplier par \\(2\\), puis soustraire \\(6\\) ». Quelle expression littérale prouve que le résultat vaut toujours le **double** du nombre choisi ?"
+    choices:
+      - "\\(2(x + 3) - 6 = 2x + 6 - 6 = 2x\\)"
+      - "\\(2x + 3 - 6 = 2x - 3\\)"
+      - "\\((x + 3) \\times 2 - 6 = x + 6 - 6 = x\\)"
+      - "Il suffit de vérifier avec \\(x = 4\\) : \\((4 + 3) \\times 2 - 6 = 8\\)."
+    answer_index: 0
+    explanation: "Le développement littéral \\(2(x + 3) - 6 = 2x + 6 - 6 = 2x\\) démontre la propriété pour **tous** les nombres \\(x\\)."
+
+  - id: c4-maths-calcul-litteral-distributivite-et-premieres-equations-q0019
+    concept_id: "demonstration-litterale-contre-exemple-et-tableur"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Au tableur, la colonne `A` contient des valeurs de \\(x\\) (à partir de `A2`). Quelle formule saisie en `B2` calcule \\(4(x + 2)\\) ?"
+    choices:
+      - "`=4(A2+2)`"
+      - "`=4*(A2+2)`"
+      - "`4*(A2+2)`"
+      - "`=4*A2+2`"
+    answer_index: 1
+    explanation: "Au tableur, une formule commence impérativement par `=` et le signe `*` ne peut jamais être omis : `=4*(A2+2)`."
+
+  - id: c4-maths-calcul-litteral-distributivite-et-premieres-equations-q0020
+    concept_id: "demonstration-litterale-contre-exemple-et-tableur"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Un élève constate au tableur que pour tous les entiers de \\(1\\) à \\(20\\), l'expression \\(4(x + 1) - x\\) donne le même résultat que \\(3x + 4\\). Quel est le statut exact de cette observation avant toute preuve littérale ?"
+    choices:
+      - "C'est déjà une démonstration définitive car \\(20\\) essais suffisent."
+      - "C'est un contre-exemple."
+      - "C'est une **conjecture**, qu'il faut ensuite démontrer par le calcul littéral : \\(4x + 4 - x = 3x + 4\\)."
+      - "C'est une équation sans solution."
+    answer_index: 2
+    explanation: "Une série d'essais numériques, même nombreuse, ne constitue qu'une conjecture ; seul le calcul littéral la transforme en propriété démontrée."
+
+  # ===========================================================================
+  # Concept 6 : modelisation-et-premieres-equations — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-calcul-litteral-distributivite-et-premieres-equations-q0021
+    concept_id: "modelisation-et-premieres-equations"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Quelle est la solution de l'équation \\(x + 9 = 23\\) ?"
+    choices:
+      - "\\(x = 32\\)"
+      - "\\(x = 14\\)"
+      - "\\(x = 15\\)"
+      - "\\(x = \\frac{23}{9}\\)"
+    answer_index: 1
+    explanation: "Par opération inverse (soustraction) : \\(x = 23 - 9 = 14\\) (vérification : \\(14 + 9 = 23\\))."
+
+  - id: c4-maths-calcul-litteral-distributivite-et-premieres-equations-q0022
+    concept_id: "modelisation-et-premieres-equations"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Quelle est la solution de l'équation \\(5x = 35\\) ?"
+    choices:
+      - "\\(x = 30\\)"
+      - "\\(x = 7\\)"
+      - "\\(x = 40\\)"
+      - "\\(x = 175\\)"
+    answer_index: 1
+    explanation: "Par opération inverse (division par \\(5\\)) : \\(x = \\frac{35}{5} = 7\\)."
+
+  - id: c4-maths-calcul-litteral-distributivite-et-premieres-equations-q0023
+    concept_id: "modelisation-et-premieres-equations"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Quelle est la solution **exacte** de l'équation \\(6x = 11\\) ?"
+    choices:
+      - "\\(x = 5\\)"
+      - "\\(x = \\frac{6}{11}\\)"
+      - "\\(x = \\frac{11}{6}\\)"
+      - "\\(x = 1{,}83\\)"
+    answer_index: 2
+    explanation: "On divise \\(11\\) par \\(6\\) : la valeur exacte est la fraction \\(x = \\frac{11}{6}\\) (\\(1{,}83\\) n'est qu'une valeur approchée)."
+
+  - id: c4-maths-calcul-litteral-distributivite-et-premieres-equations-q0024
+    concept_id: "modelisation-et-premieres-equations"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Quatre cahiers identiques coûtent au total \\(15\\,\\text{€}\\). Si \\(p\\) désigne le prix d'un cahier (en euros), quelle équation modélise la situation et quelle est sa solution ?"
+    choices:
+      - "\\(p + 4 = 15\\), donc \\(p = 11\\,\\text{€}\\)."
+      - "\\(4p = 15\\), donc \\(p = \\frac{15}{4} = 3{,}75\\,\\text{€}\\)."
+      - "\\(15p = 4\\), donc \\(p = \\frac{4}{15}\\,\\text{€}\\)."
+      - "\\(4p = 15\\), donc \\(p = 60\\,\\text{€}\\)."
+    answer_index: 1
+    explanation: "Le prix de \\(4\\) cahiers à \\(p\\) euros vaut \\(4p = 15\\), d'où \\(p = \\frac{15}{4} = 3{,}75\\,\\text{€}\\)."

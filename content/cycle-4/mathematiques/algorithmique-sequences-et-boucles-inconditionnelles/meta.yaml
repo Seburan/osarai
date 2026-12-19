@@ -1,0 +1,61 @@
+schema_version: 2
+cycle: "cycle-4"
+subject: "mathematiques"
+subject_code: "maths"
+theme_slug: "algorithmique-sequences-et-boucles-inconditionnelles"
+title: "Pensée informatique : séquences d'instructions et boucles inconditionnelles"
+reperes_levels:
+  - "5eme"
+scope_exclusions:
+  - "Création, affectation et mise à jour dynamique d'une variable informatique ainsi que les instructions conditionnelles (réservées à la classe de 4ème)."
+  - "Conditions booléennes composées et boucles conditionnelles non bornées (réservées à la classe de 3ème)."
+  - "Programmation textuelle en langage Python (programme de Seconde)."
+curriculum_sha256: "1f3465fee359720ac81d0e63859747e8f8bb4783114e7282789c3d3317e197ab"
+qa_status: "hitl_verified"
+key_concepts:
+  - concept_id: "instructions-simples-et-sequencement"
+    label: "Manipulation et séquencement d'instructions simples par blocs (Scratch) et initialisation d'un programme"
+    reperes_level: "5eme"
+    attendus_indices: [1]
+  - concept_id: "entrees-sorties-et-blocs-operateurs"
+    label: "Identification des entrées/sorties (lecture seule d'une saisie) et traduction de formules mathématiques en blocs opérateurs imbriqués"
+    reperes_level: "5eme"
+    attendus_indices: [1]
+  - concept_id: "analyse-prevision-et-modification-programme"
+    label: "Analyse d'un programme simple donné, prévision du résultat avant exécution et modification de ses paramètres"
+    reperes_level: "5eme"
+    attendus_indices: [2]
+  - concept_id: "boucle-inconditionnelle-repeter-n-fois"
+    label: "Mise en œuvre d'une boucle inconditionnelle (« répéter n fois ») pour factoriser une séquence linéaire d'instructions"
+    reperes_level: "5eme"
+    attendus_indices: [3]
+  - concept_id: "polygones-reguliers-et-angle-exterieur"
+    label: "Tracé de polygones réguliers par boucle inconditionnelle et calcul de l'angle de rotation extérieur (180° − angle intérieur)"
+    reperes_level: "5eme"
+    attendus_indices: [3]
+sources_used:
+  - title: Algorithme — Vikidia
+    url: https://fr.vikidia.org/wiki/Algorithme
+    source_domain: fr.vikidia.org
+    authors_or_history_url: https://fr.vikidia.org/wiki/Special:History/Algorithme
+    license_spdx: CC-BY-SA-3.0
+    license_url: https://creativecommons.org/licenses/by-sa/3.0/
+    revision_or_date: '2331665'
+  - title: Scratch (logiciel) — Vikidia
+    url: https://fr.vikidia.org/wiki/Scratch_(logiciel)
+    source_domain: fr.vikidia.org
+    authors_or_history_url: https://fr.vikidia.org/wiki/Special:History/Scratch_(logiciel)
+    license_spdx: CC-BY-SA-3.0
+    license_url: https://creativecommons.org/licenses/by-sa/3.0/
+    revision_or_date: '2559997'
+  - title: Scratch (langage) — Wikipédia
+    url: https://fr.wikipedia.org/wiki/Scratch_(langage)
+    source_domain: fr.wikipedia.org
+    authors_or_history_url: https://fr.wikipedia.org/wiki/Special:History/Scratch_(langage)
+    license_spdx: CC-BY-SA-4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0/deed.fr
+    revision_or_date: '242388298'
+last_card_seq: 41
+last_quiz_seq: 42
+retired_ids:
+  - c4-maths-algorithmique-sequences-et-boucles-inconditionnelles-q0042

@@ -1,0 +1,32 @@
+schema_version: 1
+resources:
+  - title: "MathALÉA 5e (5N13) — Reconnaître et produire des fractions égales (CoopMaths)"
+    url: "https://coopmaths.fr/alea/?id=5N13"
+    source_domain: "coopmaths.fr"
+    type: "exercice"
+    last_verified_at: 2026-12-19
+  - title: "MathALÉA 5e (5N14) — Comparer, ranger et encadrer des fractions (CoopMaths)"
+    url: "https://coopmaths.fr/alea/?id=5N14"
+    source_domain: "coopmaths.fr"
+    type: "exercice"
+    last_verified_at: 2026-12-19
+  - title: "MathALÉA 5e (5N20) — Additionner et soustraire des fractions (CoopMaths)"
+    url: "https://coopmaths.fr/alea/?id=5N20"
+    source_domain: "coopmaths.fr"
+    type: "exercice"
+    last_verified_at: 2026-12-19
+  - title: "Fraction — Encyclopédie Vikidia (8-13 ans)"
+    url: "https://fr.vikidia.org/wiki/Fraction"
+    source_domain: "fr.vikidia.org"
+    type: "article"
+    last_verified_at: 2026-12-19
+  - title: "Nombre rationnel — Encyclopédie Vikidia (8-13 ans)"
+    url: "https://fr.vikidia.org/wiki/Nombre_rationnel"
+    source_domain: "fr.vikidia.org"
+    type: "article"
+    last_verified_at: 2026-12-19
+  - title: "Fraction (mathématiques) — Encyclopédie Wikipédia"
+    url: "https://fr.wikipedia.org/wiki/Fraction_(math%C3%A9matiques)"
+    source_domain: "fr.wikipedia.org"
+    type: "article"
+    last_verified_at: 2026-12-19

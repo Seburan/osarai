@@ -1,0 +1,276 @@
+schema_version: 1
+questions:
+  # ===========================================================================
+  # Concept 1 : definition-relatifs-oppose-distance-a-zero — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-nombres-relatifs-reperage-addition-et-soustraction-q0001
+    concept_id: "definition-relatifs-oppose-distance-a-zero"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Quelle est la **distance à zéro** (valeur absolue) du nombre \\(-8{,}3\\) ?"
+    choices:
+      - "\\(-8{,}3\\)"
+      - "\\(8{,}3\\)"
+      - "\\(0\\)"
+      - "\\(16{,}6\\)"
+    answer_index: 1
+    explanation: "La distance à zéro (valeur absolue) est toujours positive ou nulle : pour \\(-8{,}3\\), elle vaut \\(8{,}3\\)."
+
+  - id: c4-maths-nombres-relatifs-reperage-addition-et-soustraction-q0002
+    concept_id: "definition-relatifs-oppose-distance-a-zero"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Quel est l'**opposé** du nombre \\(-12{,}5\\) ?"
+    choices:
+      - "\\(-12{,}5\\)"
+      - "\\(+12{,}5\\)"
+      - "\\(-5{,}12\\)"
+      - "\\(0\\)"
+    answer_index: 1
+    explanation: "L'opposé d'un nombre a la même distance à zéro et le signe contraire : l'opposé de \\(-12{,}5\\) est \\(+12{,}5\\)."
+
+  - id: c4-maths-nombres-relatifs-reperage-addition-et-soustraction-q0003
+    concept_id: "definition-relatifs-oppose-distance-a-zero"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Quelle affirmation concernant le nombre \\(0\\) est **exacte** ?"
+    choices:
+      - "\\(0\\) est strictement positif."
+      - "\\(0\\) n'est ni positif ni négatif."
+      - "\\(0\\) est à la fois positif et négatif, et c'est son propre opposé."
+      - "\\(0\\) n'a pas d'opposé."
+    answer_index: 2
+    explanation: "Par définition, un nombre positif vérifie \\(x \\ge 0\\) et un nombre négatif \\(x \\le 0\\) : \\(0\\) est donc à la fois positif et négatif (mais ni strictement positif ni strictement négatif)."
+
+  - id: c4-maths-nombres-relatifs-reperage-addition-et-soustraction-q0004
+    concept_id: "definition-relatifs-oppose-distance-a-zero"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Un thermomètre indique une température strictement négative dont la distance à zéro est \\(4{,}7\\). Quelle est cette température ?"
+    choices:
+      - "\\(+4{,}7\\,\\text{°C}\\)"
+      - "\\(-4{,}7\\,\\text{°C}\\)"
+      - "\\(0\\,\\text{°C}\\)"
+      - "\\(-7{,}4\\,\\text{°C}\\)"
+    answer_index: 1
+    explanation: "Strictement négatif impose le signe \\(-\\), et une distance à zéro de \\(4{,}7\\) donne \\(-4{,}7\\,\\text{°C}\\)."
+
+  # ===========================================================================
+  # Concept 2 : reperage-droite-graduee-et-distance — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-nombres-relatifs-reperage-addition-et-soustraction-q0005
+    concept_id: "reperage-droite-graduee-et-distance"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Sur une droite graduée, les points \\(A(-5)\\) et \\(B(+2)\\) sont séparés par quelle distance \\(AB\\) ?"
+    choices:
+      - "\\(3\\)"
+      - "\\(7\\)"
+      - "\\(-7\\)"
+      - "\\(-3\\)"
+    answer_index: 1
+    explanation: "On calcule \\(x_{\\max} - x_{\\min} = (+2) - (-5) = 2 + 5 = 7\\) (une distance est toujours positive)."
+
+  - id: c4-maths-nombres-relatifs-reperage-addition-et-soustraction-q0006
+    concept_id: "reperage-droite-graduee-et-distance"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Sur une droite graduée, l'intervalle entre \\(0\\) et \\(1\\) est partagé en \\(4\\) segments égaux. Quelle est l'abscisse du point situé \\(6\\) graduations à gauche de \\(0\\) ?"
+    choices:
+      - "\\(-6\\)"
+      - "\\(-1{,}5\\)"
+      - "\\(-2{,}5\\)"
+      - "\\(-0{,}6\\)"
+    answer_index: 1
+    explanation: "Chaque petite graduation vaut \\(1 \\div 4 = 0{,}25\\). Six graduations représentent une distance à zéro de \\(6 \\times 0{,}25 = 1{,}5\\) ; le point étant à gauche de \\(0\\), son abscisse est \\(-1{,}5\\)."
+
+  - id: c4-maths-nombres-relatifs-reperage-addition-et-soustraction-q0007
+    concept_id: "reperage-droite-graduee-et-distance"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "L'empereur Auguste est né en \\(-63\\) et mort en \\(+14\\). Quel est l'écart entre ces deux dates (sans correction d'année zéro) ?"
+    choices:
+      - "\\(49\\)"
+      - "\\(77\\)"
+      - "\\(-77\\)"
+      - "\\(51\\)"
+    answer_index: 1
+    explanation: "On calcule \\(x_{\\max} - x_{\\min} = (+14) - (-63) = 14 + 63 = 77\\)."
+
+  - id: c4-maths-nombres-relatifs-reperage-addition-et-soustraction-q0008
+    concept_id: "reperage-droite-graduee-et-distance"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Deux sous-marins sont situés aux altitudes \\(-120\\,\\text{m}\\) et \\(-45\\,\\text{m}\\). Quelle distance verticale les sépare ?"
+    choices:
+      - "\\(165\\,\\text{m}\\)"
+      - "\\(75\\,\\text{m}\\)"
+      - "\\(-75\\,\\text{m}\\)"
+      - "\\(85\\,\\text{m}\\)"
+    answer_index: 1
+    explanation: "Comme \\(-45 > -120\\), la distance vaut \\((-45) - (-120) = -45 + 120 = 75\\,\\text{m}\\)."
+
+  # ===========================================================================
+  # Concept 3 : comparaison-et-rangement-relatifs — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-nombres-relatifs-reperage-addition-et-soustraction-q0009
+    concept_id: "comparaison-et-rangement-relatifs"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Quelle inégalité est **exacte** ?"
+    choices:
+      - "\\(-9 > -4\\)"
+      - "\\(-9 < -4\\)"
+      - "\\(-2 > +1\\)"
+      - "\\(0 < -0{,}5\\)"
+    answer_index: 1
+    explanation: "Entre deux nombres négatifs, le plus grand est le plus proche de \\(0\\) : \\(-4\\) est à droite de \\(-9\\), donc \\(-9 < -4\\)."
+
+  - id: c4-maths-nombres-relatifs-reperage-addition-et-soustraction-q0010
+    concept_id: "comparaison-et-rangement-relatifs"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Parmi les deux nombres \\(-3{,}6\\) et \\(-3{,}25\\), lequel est le plus grand ?"
+    choices:
+      - "\\(-3{,}6\\), car \\(3{,}6 > 3{,}25\\)."
+      - "\\(-3{,}25\\), car sa distance à zéro (\\(3{,}25\\)) est plus petite que celle de \\(-3{,}60\\)."
+      - "Ils sont égaux."
+      - "\\(-3{,}6\\), car il a moins de chiffres après la virgule."
+    answer_index: 1
+    explanation: "\\(3{,}25 < 3{,}60\\), donc \\(-3{,}25\\) est plus proche de \\(0\\) que \\(-3{,}60\\) : \\(-3{,}25 > -3{,}6\\)."
+
+  - id: c4-maths-nombres-relatifs-reperage-addition-et-soustraction-q0011
+    concept_id: "comparaison-et-rangement-relatifs"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Quelle liste est rangée dans l'ordre **décroissant** (du plus grand au plus petit) ?"
+    choices:
+      - "\\(-8 > -3{,}5 > -3{,}1 > 0 > +2\\)"
+      - "\\(+2 > 0 > -3{,}1 > -3{,}5 > -8\\)"
+      - "\\(+2 > 0 > -3{,}5 > -3{,}1 > -8\\)"
+      - "\\(-8 > +2 > -3{,}5 > -3{,}1 > 0\\)"
+    answer_index: 1
+    explanation: "De la droite vers la gauche sur la droite graduée : \\(+2 > 0 > -3{,}1 > -3{,}5 > -8\\)."
+
+  - id: c4-maths-nombres-relatifs-reperage-addition-et-soustraction-q0012
+    concept_id: "comparaison-et-rangement-relatifs"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Quel entier relatif vérifie l'encadrement \\(-5{,}8 < n < -4{,}2\\) ?"
+    choices:
+      - "\\(-6\\)"
+      - "\\(-5\\)"
+      - "\\(-4\\)"
+      - "Aucun entier relatif."
+    answer_index: 1
+    explanation: "Sur la droite graduée, \\(-5\\) se situe bien entre \\(-5{,}8\\) (à sa gauche) et \\(-4{,}2\\) (à sa droite)."
+
+  # ===========================================================================
+  # Concept 4 : addition-de-nombres-relatifs — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-nombres-relatifs-reperage-addition-et-soustraction-q0013
+    concept_id: "addition-de-nombres-relatifs"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Combien vaut \\((-6) + (-9)\\) ?"
+    choices:
+      - "\\(+15\\)"
+      - "\\(-15\\)"
+      - "\\(-3\\)"
+      - "\\(+3\\)"
+    answer_index: 1
+    explanation: "Deux nombres négatifs : on garde le signe \\(-\\) et on additionne les distances à zéro (\\(6 + 9 = 15\\)), soit \\(-15\\)."
+
+  - id: c4-maths-nombres-relatifs-reperage-addition-et-soustraction-q0014
+    concept_id: "addition-de-nombres-relatifs"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Combien vaut \\((-11) + (+4)\\) ?"
+    choices:
+      - "\\(-15\\)"
+      - "\\(+7\\)"
+      - "\\(-7\\)"
+      - "\\(+15\\)"
+    answer_index: 2
+    explanation: "Signes contraires : \\(11 > 4\\), donc le signe est \\(-\\), et \\(11 - 4 = 7\\), ce qui donne \\(-7\\)."
+
+  - id: c4-maths-nombres-relatifs-reperage-addition-et-soustraction-q0015
+    concept_id: "addition-de-nombres-relatifs"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Combien vaut \\((-4{,}7) + (+8{,}2)\\) ?"
+    choices:
+      - "\\(-3{,}5\\)"
+      - "\\(+3{,}5\\)"
+      - "\\(+12{,}9\\)"
+      - "\\(-12{,}9\\)"
+    answer_index: 1
+    explanation: "Signes contraires : \\(8{,}2 > 4{,}7\\) donc résultat positif, et \\(8{,}2 - 4{,}7 = 3{,}5\\), soit \\(+3{,}5\\)."
+
+  - id: c4-maths-nombres-relatifs-reperage-addition-et-soustraction-q0016
+    concept_id: "addition-de-nombres-relatifs"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Calculez \\((-5{,}4) + (+9) + (-3{,}6) + (+5{,}4) + (-12)\\)."
+    choices:
+      - "\\(-6{,}6\\)"
+      - "\\(+6{,}6\\)"
+      - "\\(-1{,}2\\)"
+      - "\\(-17{,}4\\)"
+    answer_index: 0
+    explanation: "Les opposés \\((-5{,}4)\\) et \\((+5{,}4)\\) s'annulent ; il reste \\(9 + (-15{,}6) = -6{,}6\\)."
+
+  # ===========================================================================
+  # Concept 5 : soustraction-et-sommes-algebriques — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-nombres-relatifs-reperage-addition-et-soustraction-q0017
+    concept_id: "soustraction-et-sommes-algebriques"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Quelle addition est égale à la soustraction \\((-3) - (-8)\\) ?"
+    choices:
+      - "\\((-3) + (-8)\\)"
+      - "\\((-3) + (+8)\\)"
+      - "\\((+3) + (-8)\\)"
+      - "\\((+3) + (+8)\\)"
+    answer_index: 1
+    explanation: "Soustraire \\((-8)\\) revient à ajouter son opposé \\((+8)\\) : \\((-3) - (-8) = (-3) + (+8) = +5\\)."
+
+  - id: c4-maths-nombres-relatifs-reperage-addition-et-soustraction-q0018
+    concept_id: "soustraction-et-sommes-algebriques"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Combien vaut la soustraction \\((-7) - (+5)\\) ?"
+    choices:
+      - "\\(-2\\)"
+      - "\\(+2\\)"
+      - "\\(-12\\)"
+      - "\\(+12\\)"
+    answer_index: 2
+    explanation: "Soustraire \\((+5)\\) revient à ajouter \\((-5)\\) : \\((-7) + (-5) = -12\\)."
+
+  - id: c4-maths-nombres-relatifs-reperage-addition-et-soustraction-q0019
+    concept_id: "soustraction-et-sommes-algebriques"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Après transformation des soustractions, quelle écriture simplifiée sans parenthèses correspond à \\(A = (+4) - (-6) + (-9) - (+3)\\) ?"
+    choices:
+      - "\\(4 - 6 - 9 - 3\\)"
+      - "\\(4 + 6 - 9 - 3\\)"
+      - "\\(4 + 6 + 9 - 3\\)"
+      - "\\(4 - 6 + 9 + 3\\)"
+    answer_index: 1
+    explanation: "\\((+4) + (+6) + (-9) + (-3)\\) se simplifie en \\(4 + 6 - 9 - 3 = 10 - 12 = -2\\)."
+
+  - id: c4-maths-nombres-relatifs-reperage-addition-et-soustraction-q0020
+    concept_id: "soustraction-et-sommes-algebriques"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Combien vaut la somme algébrique \\(B = -8 + 15 - 7 - (-4) - 10\\) ?"
+    choices:
+      - "\\(-14\\)"
+      - "\\(-6\\)"
+      - "\\(+6\\)"
+      - "\\(-2\\)"
+    answer_index: 1
+    explanation: "\\(-(-4) = +4\\), donc \\(B = -8 + 15 - 7 + 4 - 10\\). Positifs : \\(15 + 4 = 19\\). Négatifs : \\(-8 - 7 - 10 = -25\\). Total : \\(19 - 25 = -6\\)."
