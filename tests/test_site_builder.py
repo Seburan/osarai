@@ -508,11 +508,15 @@ def test_build_site_renders_related_themes_bar_and_default_checked_toggles(
 def test_extract_summary_description_converts_latex_and_skips_display_blocks() -> None:
     assert _latex_to_plain_text(r"\frac{a}{b} = 0{,}5 \times 1\,000") == "a/b = 0,5 × 1 000"
     assert _latex_to_plain_text(r"0^\circ \le \widehat{ABC} \le 180^\circ") == "0° ≤ ABC ≤ 180°"
-    assert _latex_to_plain_text(r"a^2 + b^3 \text{ et } \text{CO}_2 \approx \pi") == "a² + b³ et CO₂ ≈ π"
+    assert (
+        _latex_to_plain_text(r"a^2 + b^3 \text{ et } \text{CO}_2 \approx \pi")
+        == "a² + b³ et CO₂ ≈ π"
+    )
 
     summary_md = (
         "## L'essentiel à retenir\n\n"
-        "Le **carré** \\(a^2\\) et la fraction \\(\\frac{a}{b}\\) valent \\(1\\,000\\) ou \\(0^\\circ\\).\n\n"
+        "Le **carré** \\(a^2\\) et la fraction \\(\\frac{a}{b}\\) "
+        "valent \\(1\\,000\\) ou \\(0^\\circ\\).\n\n"
         "\\[\n"
         "a^2 = a \\times a \\qquad \\text{(ex. } 5^2 = 25\\text{)}\n"
         "\\]\n\n"

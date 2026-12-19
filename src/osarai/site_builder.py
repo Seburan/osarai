@@ -502,7 +502,7 @@ def _latex_to_plain_text(expr: str) -> str:
     out = expr
     out = out.replace("{,}", ",")
     out = _replace_frac(out)
-    # Déplier les wrappers textuels et d'accentuation (`\text{...}`, `\widehat{...}`, `\mathcal{...}`)
+    # Déplier les wrappers textuels et d'accentuation (`\text`, `\widehat`, `\mathcal`...)
     wrapper_re = re.compile(
         r"\\(?:text|mathrm|mathbf|mathit|mathcal|operatorname|widehat|hat|overline|vec)\{([^{}]*)\}"
     )
