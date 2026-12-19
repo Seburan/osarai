@@ -1,0 +1,61 @@
+schema_version: 2
+cycle: "cycle-4"
+subject: "mathematiques"
+subject_code: "maths"
+theme_slug: "prismes-droits-cylindres-et-volumes"
+title: "Prismes droits, cylindres de révolution, empilements et volumes"
+reperes_levels:
+  - "5eme"
+scope_exclusions:
+  - "Apprentissage initial isolé du périmètre du cercle et de la reconnaissance du cube ou du pavé droit (prérequis du Cycle 3, pleinement réinvestis pour les dimensions du patron du cylindre et la distinction périmètre 2πR / aire πR²)."
+  - "Étude, patrons et calcul du volume des pyramides et des cônes de révolution (réservés à la classe de 4ème)."
+  - "Sphère, boule, volume de la boule et sections planes de solides (réservés à la classe de 3ème)."
+  - "Repérage spatial à trois coordonnées dans un pavé droit et repérage par latitude et longitude sur la sphère (absents du programme du BO 2026)."
+curriculum_sha256: "5c00b29c2698b18f3f37ac437b3fbe54672c1520409237a087a33d579eb34000"
+qa_status: "hitl_verified"
+key_concepts:
+  - concept_id: "empilements-de-cubes-et-vues"
+    label: "Reconnaissance des vues (dessus, dessous, face) d'empilements de cubes et dénombrement de cubes"
+    reperes_level: "5eme"
+    attendus_indices: [1]
+  - concept_id: "prismes-droits-bases-perspectives-et-patrons"
+    label: "Bases et faces latérales d'un prisme droit (même posé sur une face latérale), perspectives cavalières et patrons"
+    reperes_level: "5eme"
+    attendus_indices: [1]
+  - concept_id: "cylindre-de-revolution-patron-et-aire-disque"
+    label: "Cylindre de révolution, dimensions de son patron (longueur 2πR) et aire du disque (πR² vs périmètre 2πR)"
+    reperes_level: "5eme"
+    attendus_indices: [1, 2]
+  - concept_id: "volume-cube-pave-prisme-et-cylindre"
+    label: "Calcul du volume du cube, du pavé droit, du prisme droit et du cylindre (V = Aire de la base × hauteur, valeur exacte et approchée)"
+    reperes_level: "5eme"
+    attendus_indices: [2]
+  - concept_id: "conversions-volumes-et-capacites"
+    label: "Conversions d'unités de volume (facteur 1 000 par rang) et correspondances avec les capacités (1 dm³ = 1 L, 1 cm³ = 1 mL, 1 m³ = 1 000 L)"
+    reperes_level: "5eme"
+    attendus_indices: [3]
+sources_used:
+  - title: Cylindre — Vikidia
+    url: https://fr.vikidia.org/wiki/Cylindre
+    source_domain: fr.vikidia.org
+    authors_or_history_url: https://fr.vikidia.org/wiki/Special:History/Cylindre
+    license_spdx: CC-BY-SA-3.0
+    license_url: https://creativecommons.org/licenses/by-sa/3.0/
+    revision_or_date: '2066141'
+  - title: Solide (géométrie) — Vikidia
+    url: https://fr.vikidia.org/wiki/Solide_(g%C3%A9om%C3%A9trie)
+    source_domain: fr.vikidia.org
+    authors_or_history_url: https://fr.vikidia.org/wiki/Special:History/Solide_(g%C3%A9om%C3%A9trie)
+    license_spdx: CC-BY-SA-3.0
+    license_url: https://creativecommons.org/licenses/by-sa/3.0/
+    revision_or_date: '2050265'
+  - title: Prisme (solide) — Wikipédia
+    url: https://fr.wikipedia.org/wiki/Prisme_(solide)
+    source_domain: fr.wikipedia.org
+    authors_or_history_url: https://fr.wikipedia.org/wiki/Special:History/Prisme_(solide)
+    license_spdx: CC-BY-SA-4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0/deed.fr
+    revision_or_date: '237306230'
+last_card_seq: 20
+last_quiz_seq: 20
+retired_ids: []

@@ -1,0 +1,184 @@
+schema_version: 1
+cards:
+  # ===========================================================================
+  # Concept 1 : instructions-simples-et-sequencement — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-algorithmique-sequences-et-boucles-inconditionnelles-c0021
+    concept_id: "instructions-simples-et-sequencement"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Dans un programme par blocs (comme Scratch), les instructions d'une **séquence linéaire** s'exécutent dans l'ordre, du {{c1::haut::haut ou bas ?}} vers le {{c2::bas::haut ou bas ?}}."
+    back: ""
+
+  - id: c4-maths-algorithmique-sequences-et-boucles-inconditionnelles-c0022
+    concept_id: "instructions-simples-et-sequencement"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Quelles **quatre instructions d'initialisation** place-t-on généralement au début d'un programme Scratch de tracé géométrique ?"
+    back: "1) `relever le stylo` puis `aller à x: 0 y: 0` (position de départ sans trait parasite) ; 2) `effacer tout` ; 3) `s'orienter à 90` (direction vers la droite) ; 4) `stylo en position d'écriture`."
+
+  - id: c4-maths-algorithmique-sequences-et-boucles-inconditionnelles-c0023
+    concept_id: "instructions-simples-et-sequencement"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Dans Scratch, vers quelle direction pointe le lutin après l'instruction `s'orienter à 90` ? Et après `s'orienter à 0` ?"
+    back: "`s'orienter à 90` oriente le lutin vers la **droite** ; `s'orienter à 0` l'oriente vers le **haut**."
+
+  - id: c4-maths-algorithmique-sequences-et-boucles-inconditionnelles-c0024
+    concept_id: "instructions-simples-et-sequencement"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Quelle est la différence entre un **algorithme** et un **programme** ?"
+    back: "Un **algorithme** est la suite ordonnée d'étapes écrite en langage humain pour résoudre un problème ; un **programme** est sa traduction dans un langage compréhensible et exécutable par une machine (par exemple Scratch)."
+
+  # ===========================================================================
+  # Concept 2 : entrees-sorties-et-blocs-operateurs — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-algorithmique-sequences-et-boucles-inconditionnelles-c0025
+    concept_id: "entrees-sorties-et-blocs-operateurs"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Dans un programme Scratch, la valeur saisie par l'utilisateur après `demander ... et attendre` est une {{c1::entrée::entrée ou sortie ?}} lue dans le bloc `réponse`, et le résultat affiché par `dire ...` est une {{c2::sortie::entrée ou sortie ?}}."
+    back: ""
+
+  - id: c4-maths-algorithmique-sequences-et-boucles-inconditionnelles-c0026
+    concept_id: "entrees-sorties-et-blocs-operateurs"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Dans des **blocs opérateurs imbriqués**, quel calcul est effectué en premier ?"
+    back: "Le bloc le **plus profondément emboîté** (à l'intérieur) est toujours calculé en premier : l'emboîtement joue exactement le rôle des **parenthèses** en mathématiques."
+
+  - id: c4-maths-algorithmique-sequences-et-boucles-inconditionnelles-c0027
+    concept_id: "entrees-sorties-et-blocs-operateurs"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Traduisez en formule mathématique (avec \\(x\\) pour `réponse`) les deux expressions Scratch : 1) `( (réponse * 4) - 7 )` ; 2) `( (réponse - 7) * 4 )`."
+    back: "1) \\(4x - 7\\) (on multiplie par \\(4\\) d'abord, puis on soustrait \\(7\\)). 2) \\((x - 7) \\times 4 = 4(x - 7)\\) (on soustrait \\(7\\) d'abord, puis on multiplie le résultat par \\(4\\))."
+
+  - id: c4-maths-algorithmique-sequences-et-boucles-inconditionnelles-c0028
+    concept_id: "entrees-sorties-et-blocs-operateurs"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Comment traduire la formule mathématique \\(\\frac{x + 6}{3}\\) en blocs opérateurs imbriqués Scratch (avec `réponse` pour \\(x\\)) ?"
+    back: "`( (réponse + 6) / 3 )` : on place le bloc addition `réponse + 6` **à l'intérieur** de la première case du bloc division `( ... / 3 )`."
+
+  # ===========================================================================
+  # Concept 3 : analyse-prevision-et-modification-programme — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-algorithmique-sequences-et-boucles-inconditionnelles-c0029
+    concept_id: "analyse-prevision-et-modification-programme"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Avant d'exécuter un programme, on peut {{c1::prévoir}} son résultat à la main en suivant chaque instruction ligne par ligne, et adapter le comportement du script en modifiant ses {{c2::paramètres}}."
+    back: ""
+
+  - id: c4-maths-algorithmique-sequences-et-boucles-inconditionnelles-c0030
+    concept_id: "analyse-prevision-et-modification-programme"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Un script demande un nombre et exécute `dire ( (réponse * 5) + 2 )`. Quel résultat affiche-t-il si l'utilisateur saisit `6` ?"
+    back: "Bloc intérieur : \\(6 \\times 5 = 30\\). Bloc extérieur : \\(30 + 2 = 32\\). Le programme affiche **`32`**."
+
+  - id: c4-maths-algorithmique-sequences-et-boucles-inconditionnelles-c0031
+    concept_id: "analyse-prevision-et-modification-programme"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Un lutin part de \\((0\\,;\\,0)\\) orienté vers la droite (`90°`). Il exécute : `avancer de 40 pas`, `tourner à gauche de 90°`, `avancer de 30 pas`. Quelles sont ses **coordonnées finales** ?"
+    back: "Il avance de \\(40\\) vers la droite (\\(x = 40\\)), tourne à gauche (il regarde désormais vers le haut), puis avance de \\(30\\) vers le haut (\\(y = 30\\)) : sa position finale est **\\((40\\,;\\,30)\\)**."
+
+  - id: c4-maths-algorithmique-sequences-et-boucles-inconditionnelles-c0032
+    concept_id: "analyse-prevision-et-modification-programme"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Un script trace un carré de côté \\(50\\) pas avec `répéter 4 fois [avancer de 50 ; tourner à gauche de 90°]`. Quel unique paramètre modifier pour doubler le **périmètre** de ce carré ?"
+    back: "Il suffit de remplacer `avancer de 50` par **`avancer de 100`** (le périmètre passe de \\(200\\) pas à \\(400\\) pas, tandis que le nombre de côtés `4` et l'angle `90°` restent inchangés)."
+
+  # ===========================================================================
+  # Concept 4 : boucle-inconditionnelle-repeter-n-fois — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-algorithmique-sequences-et-boucles-inconditionnelles-c0033
+    concept_id: "boucle-inconditionnelle-repeter-n-fois"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Une boucle `répéter n fois` est appelée **boucle {{c1::inconditionnelle}}** car le nombre exact de répétitions est fixé à l'avance (avant d'entrer dans la boucle)."
+    back: ""
+
+  - id: c4-maths-algorithmique-sequences-et-boucles-inconditionnelles-c0034
+    concept_id: "boucle-inconditionnelle-repeter-n-fois"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Pourquoi utilise-t-on une boucle `répéter n fois` plutôt que de recopier plusieurs fois la même suite de blocs ?"
+    back: "Le programme devient plus **court**, plus **lisible**, moins sujet aux erreurs de recopie, et il suffit de modifier une seule valeur pour changer tout le motif."
+
+  - id: c4-maths-algorithmique-sequences-et-boucles-inconditionnelles-c0035
+    concept_id: "boucle-inconditionnelle-repeter-n-fois"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Un lutin exécute `répéter 5 fois [stylo en position d'écriture ; avancer de 20 pas ; relever le stylo ; avancer de 10 pas]`. Quelle distance totale a-t-il parcourue, et quelle longueur totale est tracée en pointillés ?"
+    back: "À chaque répétition, il avance de \\(20 + 10 = 30\\) pas (dont \\(20\\) tracés). Sur \\(5\\) répétitions : distance totale **\\(150\\) pas** et longueur tracée **\\(100\\) pas** (\\(5\\) tirets de \\(20\\) pas)."
+
+  - id: c4-maths-algorithmique-sequences-et-boucles-inconditionnelles-c0036
+    concept_id: "boucle-inconditionnelle-repeter-n-fois"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Comment utiliser une boucle `répéter ... fois` pour tracer un **rectangle** de longueur \\(100\\) pas et de largeur \\(60\\) pas ?"
+    back: "`répéter 2 fois` [`avancer de 100 pas` ; `tourner à gauche de 90°` ; `avancer de 60 pas` ; `tourner à gauche de 90°`] (les deux rotations doivent être dans le **même sens**)."
+
+  - id: c4-maths-algorithmique-sequences-et-boucles-inconditionnelles-c0041
+    concept_id: "boucle-inconditionnelle-repeter-n-fois"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Dans des **boucles inconditionnelles imbriquées** (`répéter 6 fois [répéter 4 fois [avancer de 50 ; tourner à gauche de 90°] ; tourner à gauche de 60°]`), quelle figure obtient-on et combien de fois le bloc `avancer de 50` est-il exécuté ?"
+    back: "On obtient une **rosace de \\(6\\) carrés** (\\(6 \\times 60^\\circ = 360^\\circ\\)), et le bloc `avancer de 50` est exécuté **\\(6 \\times 4 = 24\\) fois** (on multiplie les nombres de répétitions, jamais \\(6 + 4\\))."
+
+  # ===========================================================================
+  # Concept 5 : polygones-reguliers-et-angle-exterieur — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-algorithmique-sequences-et-boucles-inconditionnelles-c0037
+    concept_id: "polygones-reguliers-et-angle-exterieur"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Pour tracer un polygone régulier à \\(n\\) côtés dans Scratch, le lutin doit tourner à chaque sommet de l'**angle extérieur** égal à \\(180^\\circ - \\text{angle intérieur}\\), soit {{c1::360::nombre}}° divisé par \\(n\\)."
+    back: ""
+
+  - id: c4-maths-algorithmique-sequences-et-boucles-inconditionnelles-c0038
+    concept_id: "polygones-reguliers-et-angle-exterieur"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "De quel angle doit tourner le lutin à chaque sommet pour tracer un **triangle équilatéral**, et pourquoi ne faut-il surtout pas écrire `tourner de 60 degrés` ?"
+    back: "Il doit tourner de **\\(120^\\circ\\)** (\\(180^\\circ - 60^\\circ = 120^\\circ = \\frac{360^\\circ}{3}\\)). S'il tourne de \\(60^\\circ\\), l'angle intérieur formé mesure \\(180^\\circ - 60^\\circ = 120^\\circ\\) et la figure ne se ferme pas en triangle !"
+
+  - id: c4-maths-algorithmique-sequences-et-boucles-inconditionnelles-c0039
+    concept_id: "polygones-reguliers-et-angle-exterieur"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Quels paramètres mettre dans `répéter ... fois [avancer de 70 pas ; tourner de ... degrés]` pour tracer un **pentagone régulier** (\\(5\\) côtés) puis un **hexagone régulier** (\\(6\\) côtés) ?"
+    back: "Pentagone régulier : `répéter 5 fois` avec un angle de **\\(\\frac{360^\\circ}{5} = 72^\\circ\\)**. Hexagone régulier : `répéter 6 fois` avec un angle de **\\(\\frac{360^\\circ}{6} = 60^\\circ\\)**."
+
+  - id: c4-maths-algorithmique-sequences-et-boucles-inconditionnelles-c0040
+    concept_id: "polygones-reguliers-et-angle-exterieur"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Un script exécute `répéter 8 fois [avancer de 45 pas ; tourner à gauche de 45 degrés]`. Quelle figure obtient-on et combien mesure chacun de ses **angles intérieurs** ?"
+    back: "Comme \\(8 \\times 45^\\circ = 360^\\circ\\), le lutin trace un **octogone régulier** (\\(8\\) côtés de \\(45\\) pas). Chaque angle intérieur mesure \\(180^\\circ - 45^\\circ = 135^\\circ\\)."

@@ -1,0 +1,176 @@
+schema_version: 1
+cards:
+  # ===========================================================================
+  # Concept 1 : procedures-proportionnalite — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-proportionnalite-pourcentages-et-echelles-c0001
+    concept_id: "procedures-proportionnalite"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Deux grandeurs sont **proportionnelles** lorsqu'on passe de l'une à l'autre en multipliant toujours par un même nombre non nul appelé le {{c1::coefficient de proportionnalité}}."
+    back: ""
+
+  - id: c4-maths-proportionnalite-pourcentages-et-echelles-c0002
+    concept_id: "procedures-proportionnalite"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Une recette pour \\(4\\) personnes demande \\(240\\,\\text{g}\\) de farine. Comment trouver mentalement la masse de farine pour \\(6\\) personnes par **linéarité** ?"
+    back: "Pour \\(2\\) personnes (moitié de \\(4\\)) : \\(240 \\div 2 = 120\\,\\text{g}\\). Par linéarité additive, pour \\(6 = 4 + 2\\) personnes : \\(240 + 120 = 360\\,\\text{g}\\)."
+
+  - id: c4-maths-proportionnalite-pourcentages-et-echelles-c0003
+    concept_id: "procedures-proportionnalite"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Expliquez la méthode du **retour à l'unité** sur l'exemple : \\(3\\,\\text{kg}\\) de pommes coûtent \\(7{,}50\\,\\text{€}\\) ; combien coûtent \\(5\\,\\text{kg}\\) ?"
+    back: "On calcule d'abord le prix de \\(1\\,\\text{kg}\\) : \\(7{,}50 \\div 3 = 2{,}50\\,\\text{€}\\). Puis on multiplie par \\(5\\) : \\(2{,}50 \\times 5 = 12{,}50\\,\\text{€}\\)."
+
+  - id: c4-maths-proportionnalite-pourcentages-et-echelles-c0004
+    concept_id: "procedures-proportionnalite"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "La taille d'un enfant est-elle proportionnelle à son âge ? Justifiez par un contre-exemple concret."
+    back: "**Non** : un enfant qui mesure \\(1{,}10\\,\\text{m}\\) à \\(5\\) ans ne mesure pas \\(2{,}20\\,\\text{m}\\) à \\(10\\) ans ni \\(4{,}40\\,\\text{m}\\) à \\(20\\) ans !"
+
+  # ===========================================================================
+  # Concept 2 : echelles-reduction-et-agrandissement — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-proportionnalite-pourcentages-et-echelles-c0005
+    concept_id: "echelles-reduction-et-agrandissement"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "L'**échelle** d'un plan est le quotient de la longueur sur le plan par la longueur {{c1::réelle}}, exprimées impérativement dans la {{c2::même unité}}."
+    back: ""
+
+  - id: c4-maths-proportionnalite-pourcentages-et-echelles-c0006
+    concept_id: "echelles-reduction-et-agrandissement"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Comment reconnaître si une échelle correspond à une **réduction** ou à un **agrandissement** ?"
+    back: "Si l'échelle est **inférieure à \\(1\\)** (ex. \\(\\frac{1}{25\\,000}\\)), c'est une **réduction**. Si l'échelle est **supérieure à \\(1\\)** (ex. \\(\\frac{20}{1} = 20\\)), c'est un **agrandissement**."
+
+  - id: c4-maths-proportionnalite-pourcentages-et-echelles-c0007
+    concept_id: "echelles-reduction-et-agrandissement"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Sur une carte à l'échelle \\(\\frac{1}{25\\,000}\\), quelle distance réelle (en mètres) est représentée par un segment de \\(4\\,\\text{cm}\\) ?"
+    back: "\\(4 \\times 25\\,000 = 100\\,000\\,\\text{cm} = 1\\,000\\,\\text{m} = 1\\,\\text{km}\\)."
+
+  - id: c4-maths-proportionnalite-pourcentages-et-echelles-c0008
+    concept_id: "echelles-reduction-et-agrandissement"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Une fourmi réelle mesure \\(5\\,\\text{mm}\\). Sur un dessin scientifique, elle mesure \\(4\\,\\text{cm}\\). Quelle est l'**échelle** de ce dessin ?"
+    back: "On convertit dans la même unité : \\(4\\,\\text{cm} = 40\\,\\text{mm}\\). L'échelle vaut \\(\\frac{40\\,\\text{mm}}{5\\,\\text{mm}} = 8\\) (ou \\(\\frac{8}{1}\\)) : c'est un **agrandissement** de rapport \\(8\\)."
+
+  # ===========================================================================
+  # Concept 3 : vitesse-moyenne-et-conversions-durees — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-proportionnalite-pourcentages-et-echelles-c0009
+    concept_id: "vitesse-moyenne-et-conversions-durees"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "En heures décimales, \\(1\\,\\text{h}\\,30\\,\\text{min}\\) vaut {{c1::1,5::nombre}} h et \\(1\\,\\text{h}\\,15\\,\\text{min}\\) vaut {{c2::1,25::nombre}} h (car \\(1\\,\\text{h} = 60\\,\\text{min}\\))."
+    back: ""
+
+  - id: c4-maths-proportionnalite-pourcentages-et-echelles-c0010
+    concept_id: "vitesse-moyenne-et-conversions-durees"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Comment convertit-on une durée donnée en **minutes** en **heure décimale**, et inversement ?"
+    back: "Pour passer des minutes aux heures décimales, on **divise par \\(60\\)** (ex. \\(45 \\div 60 = 0{,}75\\,\\text{h}\\)). Pour passer d'une partie décimale d'heure aux minutes, on **multiplie par \\(60\\)** (ex. \\(0{,}3 \\times 60 = 18\\,\\text{min}\\))."
+
+  - id: c4-maths-proportionnalite-pourcentages-et-echelles-c0011
+    concept_id: "vitesse-moyenne-et-conversions-durees"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Un train parcourt \\(270\\,\\text{km}\\) en \\(1\\,\\text{h}\\,30\\,\\text{min}\\). Quelle est sa **vitesse moyenne** en \\(\\text{km/h}\\) ?"
+    back: "\\(1\\,\\text{h}\\,30\\,\\text{min} = 1{,}5\\,\\text{h}\\), donc \\(v = \\frac{d}{t} = \\frac{270}{1{,}5} = 180\\,\\text{km/h}\\)."
+
+  - id: c4-maths-proportionnalite-pourcentages-et-echelles-c0012
+    concept_id: "vitesse-moyenne-et-conversions-durees"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Pourquoi écrire « \\(2\\,\\text{h}\\,45\\,\\text{min} = 2{,}45\\,\\text{h}\\) » est-il faux ? Quelle est la valeur exacte ?"
+    back: "Parce que les minutes sont en base \\(60\\) et non en base \\(100\\) : \\(45\\,\\text{min} = \\frac{45}{60}\\,\\text{h} = \\frac{3}{4}\\,\\text{h} = 0{,}75\\,\\text{h}\\), donc \\(2\\,\\text{h}\\,45\\,\\text{min} = 2{,}75\\,\\text{h}\\)."
+
+  # ===========================================================================
+  # Concept 4 : proportions-et-pourcentages — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-proportionnalite-pourcentages-et-echelles-c0013
+    concept_id: "proportions-et-pourcentages"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Pour appliquer un pourcentage de \\(t\\,\\%\\) à une quantité \\(Q\\), on calcule \\(\\frac{t}{100} \\times Q\\) : par exemple, \\(20\\,\\%\\) de \\(150\\) vaut {{c1::30::nombre}}."
+    back: ""
+
+  - id: c4-maths-proportionnalite-pourcentages-et-echelles-c0014
+    concept_id: "proportions-et-pourcentages"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Dans un collège de \\(400\\) élèves, \\(140\\) élèves sont inscrits à l'association sportive. Quel **pourcentage** des élèves du collège cela représente-t-il ?"
+    back: "\\(\\frac{140}{400} = \\frac{35}{100} = 0{,}35 = 35\\,\\%\\)."
+
+  - id: c4-maths-proportionnalite-pourcentages-et-echelles-c0015
+    concept_id: "proportions-et-pourcentages"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Un manteau affiché à \\(80\\,\\text{€}\\) bénéficie d'une réduction de \\(25\\,\\%\\). Calculez le montant de la réduction puis le nouveau prix."
+    back: "Montant de la réduction : \\(\\frac{25}{100} \\times 80 = \\frac{1}{4} \\times 80 = 20\\,\\text{€}\\). Nouveau prix : \\(80 - 20 = 60\\,\\text{€}\\)."
+
+  - id: c4-maths-proportionnalite-pourcentages-et-echelles-c0016
+    concept_id: "proportions-et-pourcentages"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Comment calculer mentalement et rapidement **\\(10\\,\\%\\)**, **\\(25\\,\\%\\)**, **\\(50\\,\\%\\)** et **\\(1\\,\\%\\)** d'une quantité ?"
+    back: "\\(50\\,\\%\\) : diviser par \\(2\\) ; \\(25\\,\\%\\) : diviser par \\(4\\) ; \\(10\\,\\%\\) : diviser par \\(10\\) ; \\(1\\,\\%\\) : diviser par \\(100\\)."
+
+  # ===========================================================================
+  # Concept 5 : reconnaitre-tableau-et-graphique — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-proportionnalite-pourcentages-et-echelles-c0017
+    concept_id: "reconnaitre-tableau-et-graphique"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Sur un graphique, une situation est une situation de **proportionnalité** si et seulement si tous les points sont {{c1::alignés}} avec l'{{c2::origine}} du repère \\(O(0\\,;\\,0)\\)."
+    back: ""
+
+  - id: c4-maths-proportionnalite-pourcentages-et-echelles-c0018
+    concept_id: "reconnaitre-tableau-et-graphique"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Comment **démontrer rigoureusement** qu'un tableau à \\(4\\) colonnes est un tableau de proportionnalité, et comment prouver qu'il ne l'est **pas** ?"
+    back: "Pour prouver qu'il **est** proportionnel, il faut calculer le quotient dans **toutes les \\(4\\) colonnes** et constater qu'ils sont tous égaux. Pour prouver qu'il **ne l'est pas**, **un seul contre-exemple** (deux quotients différents) suffit."
+
+  - id: c4-maths-proportionnalite-pourcentages-et-echelles-c0019
+    concept_id: "reconnaitre-tableau-et-graphique"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Les points d'un graphique sont parfaitement alignés sur une droite passant par \\((0\\,;\\,10)\\) et \\((2\\,;\\,16)\\). Cette situation est-elle proportionnelle ? Justifiez."
+    back: "**Non** : bien que les points soient alignés sur une droite, cette droite **ne passe pas par l'origine \\(O(0\\,;\\,0)\\)**."
+
+  - id: c4-maths-proportionnalite-pourcentages-et-echelles-c0020
+    concept_id: "reconnaitre-tableau-et-graphique"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Le périmètre d'un carré est-il proportionnel à la longueur \\(c\\) de son côté ? Et son **aire** ?"
+    back: "Le **périmètre** \\(P = 4 \\times c\\) est proportionnel au côté (coefficient \\(4\\)). L'**aire** \\(\\mathcal{A} = c^2\\) ne l'est **pas** (si \\(c\\) double, l'aire est multipliée par \\(4\\), et non par \\(2\\) : ex. \\(c = 1 \\to 1\\), \\(c = 2 \\to 4\\))."

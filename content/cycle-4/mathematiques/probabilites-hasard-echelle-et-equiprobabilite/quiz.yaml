@@ -1,0 +1,276 @@
+schema_version: 1
+questions:
+  # ===========================================================================
+  # Concept 1 : vocabulaire-hasard-et-modele — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-probabilites-hasard-echelle-et-equiprobabilite-q0001
+    concept_id: "vocabulaire-hasard-et-modele"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Parmi les expériences suivantes, laquelle est une **expérience aléatoire** ?"
+    choices:
+      - "Lâcher une pierre en plein air et observer si elle tombe vers le sol."
+      - "Tirer une carte au hasard dans un jeu de \\(32\\) cartes bien mélangé et regarder sa couleur."
+      - "Additionner \\(7\\) et \\(5\\) à la calculatrice et lire le résultat."
+      - "Mesurer la somme des angles d'un triangle équilatéral."
+    answer_index: 1
+    explanation: "Lors du tirage d'une carte au hasard, on connaît les issues possibles mais on ne peut pas prévoir la carte tirée avant l'essai : c'est une expérience aléatoire."
+
+  - id: c4-maths-probabilites-hasard-echelle-et-equiprobabilite-q0002
+    concept_id: "vocabulaire-hasard-et-modele"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "On fait tourner une roue partagée en \\(8\\) secteurs numérotés de \\(1\\) à \\(8\\). Comment appelle-t-on le résultat élémentaire « obtenir \\(5\\) » ?"
+    choices:
+      - "Une issue de l'expérience aléatoire."
+      - "Une fréquence observée."
+      - "Un modèle probabiliste."
+      - "Un effectif total."
+    answer_index: 0
+    explanation: "Chacun des résultats élémentaires possibles (\\(1, 2, 3, 4, 5, 6, 7\\) ou \\(8\\)) est appelé une issue."
+
+  - id: c4-maths-probabilites-hasard-echelle-et-equiprobabilite-q0003
+    concept_id: "vocabulaire-hasard-et-modele"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "On lance un dé à \\(6\\) faces. Par quelles issues est réalisé l'**évènement** « obtenir un multiple de \\(3\\) » ?"
+    choices:
+      - "Uniquement par l'issue \\(3\\)."
+      - "Par les issues \\(1\\), \\(3\\) et \\(6\\)."
+      - "Par les issues \\(3\\) et \\(6\\)."
+      - "Par les issues \\(2\\), \\(4\\) et \\(6\\)."
+    answer_index: 2
+    explanation: "Parmi les entiers de \\(1\\) à \\(6\\), seuls \\(3 = 3 \\times 1\\) et \\(6 = 3 \\times 2\\) sont des multiples de \\(3\\)."
+
+  - id: c4-maths-probabilites-hasard-echelle-et-equiprobabilite-q0004
+    concept_id: "vocabulaire-hasard-et-modele"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Quelle affirmation distingue correctement **situation réelle** et **modèle probabiliste** ?"
+    choices:
+      - "Une situation réelle donne toujours exactement la probabilité théorique au bout de \\(6\\) lancers."
+      - "Un modèle probabiliste est une représentation mathématique idéale choisie pour décrire une situation réelle."
+      - "Le modèle probabiliste ne peut jamais être comparé à des lancers réels."
+      - "Situation réelle et modèle probabiliste sont deux synonymes exacts."
+    answer_index: 1
+    explanation: "Le modèle probabiliste (ex. dé parfaitement équilibré) est un outil mathématique qui modélise la situation matérielle réelle."
+
+  # ===========================================================================
+  # Concept 2 : ecritures-probabilite-et-formulations — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-probabilites-hasard-echelle-et-equiprobabilite-q0005
+    concept_id: "ecritures-probabilite-et-formulations"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Dire qu'un joueur a « **une chance sur cinq** » de gagner un lot correspond à quelle probabilité ?"
+    choices:
+      - "\\(\\frac{1}{5} = 0{,}5 = 50\\,\\%\\)"
+      - "\\(\\frac{1}{5} = 0{,}2 = 2\\,\\%\\)"
+      - "\\(\\frac{1}{5} = 0{,}25 = 25\\,\\%\\)"
+      - "\\(\\frac{1}{5} = 0{,}2 = 20\\,\\%\\)"
+    answer_index: 3
+    explanation: "\\(1 \\div 5 = 0{,}2 = \\frac{20}{100} = 20\\,\\%\\)."
+
+  - id: c4-maths-probabilites-hasard-echelle-et-equiprobabilite-q0006
+    concept_id: "ecritures-probabilite-et-formulations"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Quelle formulation usuelle correspond exactement à une probabilité de **\\(0{,}5\\)** ?"
+    choices:
+      - "Une chance sur deux."
+      - "Une chance sur cinq."
+      - "Cinq chances sur dix-huit."
+      - "Cinq chances sur cent."
+    answer_index: 0
+    explanation: "\\(0{,}5 = \\frac{5}{10} = \\frac{1}{2} = 50\\,\\%\\), soit une chance sur deux."
+
+  - id: c4-maths-probabilites-hasard-echelle-et-equiprobabilite-q0007
+    concept_id: "ecritures-probabilite-et-formulations"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Dans un jeu, la probabilité de gagner est de **\\(40\\,\\%\\)**. Quelle écriture fractionnaire irréductible correspond à cette probabilité ?"
+    choices:
+      - "\\(\\frac{1}{4}\\)"
+      - "\\(\\frac{2}{5}\\)"
+      - "\\(\\frac{4}{100}\\)"
+      - "\\(\\frac{5}{2}\\)"
+    answer_index: 1
+    explanation: "\\(40\\,\\% = \\frac{40}{100} = \\frac{4}{10} = \\frac{2}{5}\\)."
+
+  - id: c4-maths-probabilites-hasard-echelle-et-equiprobabilite-q0008
+    concept_id: "ecritures-probabilite-et-formulations"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "On tire au hasard une bille parmi \\(8\\) billes indiscernables dont \\(2\\) sont dorées. Quelles sont les trois écritures exactes de la probabilité de tirer une bille dorée ?"
+    choices:
+      - "\\(\\frac{2}{8}\\) ; \\(0{,}4\\) ; \\(40\\,\\%\\)"
+      - "\\(\\frac{1}{4}\\) ; \\(0{,}25\\) ; \\(0{,}25\\,\\%\\)"
+      - "\\(\\frac{1}{4}\\) ; \\(0{,}25\\) ; \\(25\\,\\%\\)"
+      - "\\(\\frac{2}{6}\\) ; \\(0{,}33\\) ; \\(33\\,\\%\\)"
+    answer_index: 2
+    explanation: "\\(\\frac{2}{8} = \\frac{1}{4} = 0{,}25 = 25\\,\\%\\)."
+
+  # ===========================================================================
+  # Concept 3 : echelle-probabilite-et-proprietes — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-probabilites-hasard-echelle-et-equiprobabilite-q0009
+    concept_id: "echelle-probabilite-et-proprietes"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Parmi les nombres suivants, lequel **ne peut pas** être la probabilité d'un évènement ?"
+    choices:
+      - "\\(0\\)"
+      - "\\(\\frac{5}{4}\\)"
+      - "\\(0{,}01\\)"
+      - "\\(100\\,\\%\\)"
+    answer_index: 1
+    explanation: "Une probabilité vérifie toujours \\(0 \\le P(E) \\le 1\\). Or \\(\\frac{5}{4} = 1{,}25 > 1\\) : c'est impossible."
+
+  - id: c4-maths-probabilites-hasard-echelle-et-equiprobabilite-q0010
+    concept_id: "echelle-probabilite-et-proprietes"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Comment qualifie-t-on l'évènement « obtenir un nombre inférieur à \\(10\\) en lançant un dé classique à \\(6\\) faces » et quelle est sa probabilité ?"
+    choices:
+      - "Évènement impossible, de probabilité \\(0\\)."
+      - "Évènement très probable, de probabilité \\(0{,}9\\)."
+      - "Évènement certain, de probabilité \\(1\\)."
+      - "Évènement peu probable, de probabilité \\(\\frac{6}{10}\\)."
+    answer_index: 2
+    explanation: "Toutes les issues possibles (\\(1, 2, 3, 4, 5, 6\\)) sont inférieures à \\(10\\) : l'évènement se réalise à coup sûr, il est certain (\\(P = 1\\))."
+
+  - id: c4-maths-probabilites-hasard-echelle-et-equiprobabilite-q0011
+    concept_id: "echelle-probabilite-et-proprietes"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Sur l'échelle de probabilité de \\(0\\) à \\(1\\), où placer l'évènement « ne pas obtenir la bonne combinaison en jouant une grille au loto » ?"
+    choices:
+      - "Exactement en \\(1\\) (certain)."
+      - "Exactement en \\(0{,}5\\) (une chance sur deux)."
+      - "Très près de \\(0\\) (quasi impossible)."
+      - "Très près de \\(1\\) (très probable, sans être égal à \\(1\\))."
+    answer_index: 3
+    explanation: "Il existe une infime chance de gagner au loto, donc ne pas gagner n'est pas mathématiquement certain (\\(< 1\\)), mais est extrêmement probable (très proche de \\(1\\))."
+
+  - id: c4-maths-probabilites-hasard-echelle-et-equiprobabilite-q0012
+    concept_id: "echelle-probabilite-et-proprietes"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Une expérience aléatoire possède exactement \\(4\\) issues élémentaires \\(A, B, C, D\\) avec \\(P(A) = 0{,}2\\), \\(P(B) = 0{,}45\\) et \\(P(C) = 0{,}1\\). Quelle est la probabilité \\(P(D)\\) ?"
+    choices:
+      - "\\(0{,}25\\)"
+      - "\\(0{,}35\\)"
+      - "\\(0{,}75\\)"
+      - "\\(0{,}15\\)"
+    answer_index: 0
+    explanation: "La somme des probabilités de toutes les issues élémentaires vaut \\(1\\) : \\(P(D) = 1 - (0{,}2 + 0{,}45 + 0{,}1) = 1 - 0{,}75 = 0{,}25\\)."
+
+  # ===========================================================================
+  # Concept 4 : calcul-equiprobabilite-et-symetrie — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-probabilites-hasard-echelle-et-equiprobabilite-q0013
+    concept_id: "calcul-equiprobabilite-et-symetrie"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "On tire au hasard une boule dans une urne opaque contenant \\(4\\) boules vertes, \\(6\\) boules bleues et \\(10\\) boules jaunes (situation d'**équiprobabilité** entre les boules). Quelle est la probabilité de tirer une boule **bleue** ?"
+    choices:
+      - "\\(\\frac{1}{3}\\)"
+      - "\\(\\frac{6}{14}\\)"
+      - "\\(\\frac{3}{10}\\) (soit \\(30\\,\\%\\))"
+      - "\\(\\frac{6}{10}\\) (soit \\(60\\,\\%\\))"
+    answer_index: 2
+    explanation: "Il y a \\(4 + 6 + 10 = 20\\) boules équiprobables au total, dont \\(6\\) bleues : \\(P(\\text{bleue}) = \\frac{6}{20} = \\frac{3}{10} = 0{,}3 = 30\\,\\%\\)."
+
+  - id: c4-maths-probabilites-hasard-echelle-et-equiprobabilite-q0014
+    concept_id: "calcul-equiprobabilite-et-symetrie"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "On lance un dé équilibré à \\(6\\) faces (modèle d'**équiprobabilité**). Quelle est la probabilité d'obtenir un nombre **supérieur ou égal à \\(4\\)** ?"
+    choices:
+      - "\\(\\frac{1}{3}\\)"
+      - "\\(\\frac{1}{2}\\)"
+      - "\\(\\frac{2}{3}\\)"
+      - "\\(\\frac{1}{6}\\)"
+    answer_index: 1
+    explanation: "« Supérieur ou égal à \\(4\\) » inclut \\(4\\) : les issues favorables sont \\(4, 5\\) et \\(6\\), soit \\(\\frac{3}{6} = \\frac{1}{2}\\)."
+
+  - id: c4-maths-probabilites-hasard-echelle-et-equiprobabilite-q0015
+    concept_id: "calcul-equiprobabilite-et-symetrie"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "On tire au hasard une lettre parmi les lettres du mot **MATHS** (cartons identiques : **équiprobabilité**). Quelle est la probabilité de tirer une **voyelle** ?"
+    choices:
+      - "\\(\\frac{1}{5}\\)"
+      - "\\(\\frac{2}{5}\\)"
+      - "\\(\\frac{1}{4}\\)"
+      - "\\(\\frac{4}{5}\\)"
+    answer_index: 0
+    explanation: "Le mot MATHS comporte \\(5\\) lettres équiprobables dont une seule voyelle (A) : \\(P(\\text{voyelle}) = \\frac{1}{5} = 0{,}2\\)."
+
+  - id: c4-maths-probabilites-hasard-echelle-et-equiprobabilite-q0016
+    concept_id: "calcul-equiprobabilite-et-symetrie"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Une roue de loterie comporte \\(3\\) secteurs de **tailles différentes** : un demi-disque rouge (\\(180^\\circ\\)), un quart de disque vert (\\(90^\\circ\\)) et un quart de disque bleu (\\(90^\\circ\\)). Quelle est la probabilité de tomber sur **rouge** ?"
+    choices:
+      - "\\(\\frac{1}{3}\\) car il y a \\(3\\) couleurs."
+      - "\\(\\frac{1}{4}\\) car il y a \\(2\\) autres couleurs."
+      - "\\(\\frac{2}{3}\\) car le secteur rouge est le plus grand."
+      - "\\(\\frac{1}{2}\\) car le secteur rouge occupe la moitié du disque (\\(180^\\circ / 360^\\circ\\))."
+    answer_index: 3
+    explanation: "Il n'y a pas **équiprobabilité** entre les \\(3\\) couleurs ! La probabilité est proportionnelle à l'angle du secteur : \\(\\frac{180^\\circ}{360^\\circ} = \\frac{1}{2}\\)."
+
+  # ===========================================================================
+  # Concept 5 : repetitions-effectifs-et-frequences — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-probabilites-hasard-echelle-et-equiprobabilite-q0017
+    concept_id: "repetitions-effectifs-et-frequences"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Lina lance une pièce \\(25\\) fois et obtient \\(14\\) fois « Face ». Quelle est la **fréquence observée** de « Face » ?"
+    choices:
+      - "\\(\\frac{14}{25} = 0{,}56 = 56\\,\\%\\)"
+      - "\\(\\frac{11}{25} = 0{,}44 = 44\\,\\%\\)"
+      - "\\(\\frac{14}{11} \\approx 1{,}27\\)"
+      - "\\(0{,}50 = 50\\,\\%\\)"
+    answer_index: 0
+    explanation: "La fréquence observée est le quotient de l'effectif observé (\\(14\\)) par le nombre total de lancers (\\(25\\)) : \\(\\frac{14}{25} = \\frac{56}{100} = 0{,}56 = 56\\,\\%\\)."
+
+  - id: c4-maths-probabilites-hasard-echelle-et-equiprobabilite-q0018
+    concept_id: "repetitions-effectifs-et-frequences"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "En lançant \\(20\\) fois un dé équilibré, Tom obtient \\(5\\) fois la face \\(2\\). Quelle conclusion est **juste** ?"
+    choices:
+      - "Le dé est forcément truqué car \\(\\frac{5}{20} = 0{,}25 \\ne \\frac{1}{6}\\)."
+      - "La probabilité d'obtenir \\(2\\) sur ce dé est désormais égale à \\(0{,}25\\)."
+      - "La fréquence observée vaut \\(0{,}25\\), mais il est normal qu'elle s'écarte de la probabilité théorique \\(\\frac{1}{6}\\) sur \\(20\\) lancers."
+      - "La face \\(2\\) a moins de chances de sortir au \\(21\\)e lancer."
+    answer_index: 2
+    explanation: "Sur un petit nombre de lancers, le hasard entraîne naturellement des écarts entre fréquence observée et probabilité théorique."
+
+  - id: c4-maths-probabilites-hasard-echelle-et-equiprobabilite-q0019
+    concept_id: "repetitions-effectifs-et-frequences"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Une classe répète \\(60\\) fois un tirage avec remise dans une urne et note les fréquences des \\(3\\) couleurs : rouge \\(0{,}45\\), bleu \\(0{,}30\\) et vert. Quel est l'effectif observé de la couleur **verte** ?"
+    choices:
+      - "\\(10\\) tirages."
+      - "\\(15\\) tirages."
+      - "\\(25\\) tirages."
+      - "\\(45\\) tirages."
+    answer_index: 1
+    explanation: "La somme des fréquences vaut \\(1\\), donc \\(f_{\\text{vert}} = 1 - (0{,}45 + 0{,}30) = 0{,}25\\), soit un effectif de \\(0{,}25 \\times 60 = 15\\) tirages."
+
+  - id: c4-maths-probabilites-hasard-echelle-et-equiprobabilite-q0020
+    concept_id: "repetitions-effectifs-et-frequences"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "On lance une pièce équilibrée \\(6\\) fois et on obtient \\(6\\) fois « Face ». Quelle est la probabilité d'obtenir « Pile » au \\(7\\)e lancer ?"
+    choices:
+      - "Plus grande que \\(0{,}5\\), pour rattraper le retard."
+      - "Plus petite que \\(0{,}5\\), car la pièce est lancée sur une série de « Face »."
+      - "Égale à \\(1\\), car « Pile » doit forcément sortir."
+      - "Toujours égale à \\(0{,}5\\), car le \\(7\\)e lancer ne dépend pas des précédents."
+    answer_index: 3
+    explanation: "La pièce équilibrée n'a pas de mémoire : à chaque nouveau lancer, la probabilité d'obtenir « Pile » reste exactement \\(\\frac{1}{2} = 0{,}5\\)."

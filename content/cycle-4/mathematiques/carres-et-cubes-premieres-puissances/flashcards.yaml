@@ -1,0 +1,200 @@
+schema_version: 1
+cards:
+  # ===========================================================================
+  # Concept 1 : notation-puissance-carre-et-cube — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-carres-et-cubes-premieres-puissances-c0001
+    concept_id: "notation-puissance-carre-et-cube"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Le carré d'un nombre \\(a\\), noté \\(a^2\\), vaut {{c1::\\(a \\times a\\)::formule}} ; le cube de \\(a\\), noté \\(a^3\\), vaut {{c2::\\(a \\times a \\times a\\)::formule}}."
+    back: ""
+
+  - id: c4-maths-carres-et-cubes-premieres-puissances-c0002
+    concept_id: "notation-puissance-carre-et-cube"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Dans la notation \\(7^3\\), comment appelle-t-on le nombre \\(7\\) et le chiffre \\(3\\) ? Comment lit-on \\(7^3\\) ?"
+    back: "\\(7\\) est la **base** et \\(3\\) est l'**exposant**. On lit « sept **au cube** » ou « sept **exposant trois** » (ou « sept puissance trois »)."
+
+  - id: c4-maths-carres-et-cubes-premieres-puissances-c0003
+    concept_id: "notation-puissance-carre-et-cube"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Pourquoi l'affirmation « \\(5^2 = 10\\) et \\(2^3 = 6\\) » est-elle fausse ? Quelles sont les vraies valeurs ?"
+    back: "L'exposant indique le nombre de **facteurs égaux** dans un produit, pas une multiplication par \\(2\\) ou \\(3\\) : \\(5^2 = 5 \\times 5 = 25\\) et \\(2^3 = 2 \\times 2 \\times 2 = 8\\)."
+
+  - id: c4-maths-carres-et-cubes-premieres-puissances-c0004
+    concept_id: "notation-puissance-carre-et-cube"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Calculez \\(0{,}5^2\\) et \\(0{,}2^3\\) en détaillant les produits."
+    back: "\\(0{,}5^2 = 0{,}5 \\times 0{,}5 = 0{,}25\\) et \\(0{,}2^3 = 0{,}2 \\times 0{,}2 \\times 0{,}2 = 0{,}04 \\times 0{,}2 = 0{,}008\\)."
+
+  # ===========================================================================
+  # Concept 2 : lien-unites-aire-et-volume — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-carres-et-cubes-premieres-puissances-c0005
+    concept_id: "lien-unites-aire-et-volume"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Si \\(c\\) est exprimé en \\(\\text{cm}\\), l'aire d'un carré de côté \\(c\\) vaut {{c1::\\(c^2\\)::formule}} (exprimée en {{c2::\\(\\text{cm}^2\\)::unité}}) et le volume d'un cube d'arête \\(c\\) vaut {{c3::\\(c^3\\)::formule}} (exprimé en {{c4::\\(\\text{cm}^3\\)::unité}})."
+    back: ""
+
+  - id: c4-maths-carres-et-cubes-premieres-puissances-c0006
+    concept_id: "lien-unites-aire-et-volume"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Un jardin carré mesure \\(9\\,\\text{m}\\) de côté. Quelle est son aire (avec son unité) ?"
+    back: "\\(\\mathcal{A} = 9^2 = 9 \\times 9 = 81\\,\\text{m}^2\\)."
+
+  - id: c4-maths-carres-et-cubes-premieres-puissances-c0007
+    concept_id: "lien-unites-aire-et-volume"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Ce cube a un volume égal à \\(1\\,000\\,\\text{cm}^3\\) (soit \\(1\\,\\text{dm}^3 = 1\\,\\text{L}\\)). Quelle est la longueur d'une arête masquée par le repère **?** ?"
+    back: "**\\(10\\,\\text{cm}\\)**, car le volume d'un cube d'arête \\(c\\) vaut \\(c^3\\) et \\(10^3 = 10 \\times 10 \\times 10 = 1\\,000\\,\\text{cm}^3\\)."
+    asset_id: "cube-10-cm"
+    asset_role: "front_occluded"
+    occlusions:
+      - id: "arete-droite"
+        x: 82.0
+        y: 33.0
+        w: 16.5
+        h: 10.0
+        role: "target"
+        badge: "?"
+      - id: "arete-bas-gauche"
+        x: 7.5
+        y: 86.0
+        w: 16.5
+        h: 9.0
+        role: "mask"
+      - id: "arete-bas-droite"
+        x: 55.5
+        y: 85.0
+        w: 16.5
+        h: 9.0
+        role: "mask"
+
+  - id: c4-maths-carres-et-cubes-premieres-puissances-c0008
+    concept_id: "lien-unites-aire-et-volume"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Que devient l'aire d'un carré si l'on double la longueur de son côté (par exemple de \\(3\\,\\text{cm}\\) à \\(6\\,\\text{cm}\\)) ?"
+    back: "Son aire est **multipliée par \\(4\\)** (et non par \\(2\\)) : elle passe de \\(3^2 = 9\\,\\text{cm}^2\\) à \\(6^2 = 36\\,\\text{cm}^2\\) (\\(36 = 4 \\times 9\\))."
+    asset_id: "carre-geometrique"
+    asset_role: "back_reference"
+
+  # ===========================================================================
+  # Concept 3 : carres-parfaits-et-cubes-usuels — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-carres-et-cubes-premieres-puissances-c0009
+    concept_id: "carres-parfaits-et-cubes-usuels"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Donnez par cœur les carrés parfaits des entiers de \\(7\\) à \\(12\\)."
+    back: "\\(7^2 = 49\\), \\(8^2 = 64\\), \\(9^2 = 81\\), \\(10^2 = 100\\), \\(11^2 = 121\\) et \\(12^2 = 144\\)."
+
+  - id: c4-maths-carres-et-cubes-premieres-puissances-c0010
+    concept_id: "carres-parfaits-et-cubes-usuels"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Les petits cubes usuels à connaître sont \\(2^3 =\\) {{c1::8::nombre}}, \\(3^3 =\\) {{c2::27::nombre}}, \\(4^3 =\\) {{c3::64::nombre}}, \\(5^3 =\\) {{c4::125::nombre}} et \\(10^3 =\\) {{c5::1 000::nombre}}."
+    back: ""
+
+  - id: c4-maths-carres-et-cubes-premieres-puissances-c0011
+    concept_id: "carres-parfaits-et-cubes-usuels"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Combien valent \\(0^2\\), \\(0^3\\), \\(1^2\\) et \\(1^3\\) ?"
+    back: "\\(0^2 = 0\\), \\(0^3 = 0\\), \\(1^2 = 1\\) et \\(1^3 = 1\\) (attention : \\(1^2 \\neq 2\\) et \\(1^3 \\neq 3\\) !)."
+
+  - id: c4-maths-carres-et-cubes-premieres-puissances-c0012
+    concept_id: "carres-parfaits-et-cubes-usuels"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Quel entier compris entre \\(10\\) et \\(100\\) est **à la fois un carré parfait et un cube parfait** ? Écrivez-le sous ses deux formes."
+    back: "**\\(64\\)**, car \\(64 = 8^2\\) (\\(8 \\times 8\\)) et \\(64 = 4^3\\) (\\(4 \\times 4 \\times 4\\))."
+
+  # ===========================================================================
+  # Concept 4 : priorite-des-puissances-expressions-numeriques — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-carres-et-cubes-premieres-puissances-c0013
+    concept_id: "priorite-des-puissances-expressions-numeriques"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Dans un enchaînement d'opérations sans parenthèses, la {{c1::puissance}} (carré ou cube) est prioritaire sur les multiplications, les divisions, les additions et les soustractions."
+    back: ""
+
+  - id: c4-maths-carres-et-cubes-premieres-puissances-c0014
+    concept_id: "priorite-des-puissances-expressions-numeriques"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Comparez les résultats de \\(3 \\times 2^2\\) et de \\((3 \\times 2)^2\\)."
+    back: "\\(3 \\times 2^2 = 3 \\times 4 = 12\\) (le carré porte uniquement sur \\(2\\)), tandis que \\((3 \\times 2)^2 = 6^2 = 36\\) (on calcule d'abord la parenthèse)."
+
+  - id: c4-maths-carres-et-cubes-premieres-puissances-c0015
+    concept_id: "priorite-des-puissances-expressions-numeriques"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Calculez \\(2 + 3^2\\) et \\((2 + 3)^2\\). Que remarque-t-on ?"
+    back: "\\(2 + 3^2 = 2 + 9 = 11\\), alors que \\((2 + 3)^2 = 5^2 = 25\\). Les résultats sont différents : les parenthèses changent complètement l'ordre de calcul."
+
+  - id: c4-maths-carres-et-cubes-premieres-puissances-c0016
+    concept_id: "priorite-des-puissances-expressions-numeriques"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Calculez en détaillant : \\(100 - 2 \\times 3^3 + 4^2\\)."
+    back: "Puissances : \\(3^3 = 27\\) et \\(4^2 = 16\\). Multiplication : \\(2 \\times 27 = 54\\). Gauche à droite : \\(100 - 54 + 16 = 46 + 16 = 62\\)."
+
+  # ===========================================================================
+  # Concept 5 : substitution-expressions-litterales-avec-puissances — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-carres-et-cubes-premieres-puissances-c0017
+    concept_id: "substitution-expressions-litterales-avec-puissances"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Calculez la valeur de \\(A = 2x^2 + 3\\) pour \\(x = 5\\)."
+    back: "On rétablit le signe \\(\\times\\) : \\(A = 2 \\times 5^2 + 3 = 2 \\times 25 + 3 = 50 + 3 = 53\\) (et non \\(10^2 + 3 = 103\\))."
+
+  - id: c4-maths-carres-et-cubes-premieres-puissances-c0018
+    concept_id: "substitution-expressions-litterales-avec-puissances"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Pour calculer \\(4a^2\\) lorsque \\(a = 3\\), on calcule d'abord le {{c1::carré}} de \\(3\\) (soit \\(9\\)), puis on multiplie par \\(4\\), ce qui donne {{c2::36::nombre}}."
+    back: ""
+
+  - id: c4-maths-carres-et-cubes-premieres-puissances-c0019
+    concept_id: "substitution-expressions-litterales-avec-puissances"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Calculez la valeur de \\(B = n^3 - n^2\\) pour \\(n = 3\\)."
+    back: "\\(B = 3^3 - 3^2 = 27 - 9 = 18\\)."
+
+  - id: c4-maths-carres-et-cubes-premieres-puissances-c0020
+    concept_id: "substitution-expressions-litterales-avec-puissances"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Calculez la valeur de \\(C = (t + 2)^2 - 10\\) pour \\(t = 5\\)."
+    back: "On remplace \\(t\\) par \\(5\\) dans la parenthèse : \\(C = (5 + 2)^2 - 10 = 7^2 - 10 = 49 - 10 = 39\\)."

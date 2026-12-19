@@ -1,0 +1,178 @@
+schema_version: 1
+cards:
+  # ===========================================================================
+  # Concept 1 : polygones-ordre-des-sommets-et-codage — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-parallelogrammes-quadrilateres-particuliers-et-aires-c0021
+    concept_id: "polygones-ordre-des-sommets-et-codage"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Un polygone ayant \\(4\\) côtés est un {{c1::quadrilatère}}, un polygone à \\(5\\) côtés est un {{c2::pentagone}}, et un polygone à \\(6\\) côtés est un {{c3::hexagone}}."
+    back: ""
+
+  - id: c4-maths-parallelogrammes-quadrilateres-particuliers-et-aires-c0022
+    concept_id: "polygones-ordre-des-sommets-et-codage"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Dans le quadrilatère non croisé \\(ABCD\\), quels sont les **côtés opposés** et quelles sont les **diagonales** ? Pourquoi \\(ABCD \\neq ABDC\\) ?"
+    back: "Côtés opposés : \\([AB]\\) et \\([CD]\\) ; \\([BC]\\) et \\([AD]\\). Diagonales : \\([AC]\\) et \\([BD]\\). L'ordre des sommets suit le contour du polygone : échanger \\(C\\) et \\(D\\) change les côtés et croise la figure."
+
+  - id: c4-maths-parallelogrammes-quadrilateres-particuliers-et-aires-c0023
+    concept_id: "polygones-ordre-des-sommets-et-codage"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Qu'est-ce qu'un **trapèze** ? Tout parallélogramme est-il un trapèze ?"
+    back: "Un **trapèze** est un quadrilatère qui possède **au moins deux côtés opposés parallèles**. Oui, un parallélogramme ayant deux paires de côtés parallèles est un trapèze particulier."
+
+  - id: c4-maths-parallelogrammes-quadrilateres-particuliers-et-aires-c0024
+    concept_id: "polygones-ordre-des-sommets-et-codage"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Sur une figure à main levée, un quadrilatère « ressemble » à un carré mais seuls deux côtés opposés portent le même codage. Peut-on affirmer que c'est un carré ?"
+    back: "**Non !** En géométrie, on s'appuie uniquement sur les **codages** (angles droits, égalités de longueurs) et les données de l'énoncé, jamais sur l'apparence visuelle du dessin."
+
+  # ===========================================================================
+  # Concept 2 : definition-et-proprietes-du-parallelogramme — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-parallelogrammes-quadrilateres-particuliers-et-aires-c0025
+    concept_id: "definition-et-proprietes-du-parallelogramme"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Par définition, un **parallélogramme** est un quadrilatère dont les côtés opposés sont {{c1::parallèles}} deux à deux ; ses diagonales se coupent en leur {{c2::milieu}}, qui est son centre de {{c3::symétrie}}."
+    back: ""
+
+  - id: c4-maths-parallelogrammes-quadrilateres-particuliers-et-aires-c0026
+    concept_id: "definition-et-proprietes-du-parallelogramme"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Citez les **deux propriétés des angles** d'un parallélogramme \\(ABCD\\)."
+    back: "1) Les **angles opposés** ont la même mesure (\\(\\widehat{A} = \\widehat{C}\\) et \\(\\widehat{B} = \\widehat{D}\\)). 2) Deux **angles consécutifs** sont **supplémentaires** (\\(\\widehat{A} + \\widehat{B} = 180^\\circ\\))."
+
+  - id: c4-maths-parallelogrammes-quadrilateres-particuliers-et-aires-c0027
+    concept_id: "definition-et-proprietes-du-parallelogramme"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Dans un parallélogramme \\(ABCD\\), on sait que \\(AB = 7\\,\\text{cm}\\) et \\(\\widehat{ABC} = 65^\\circ\\). Donnez \\(CD\\), \\(\\widehat{ADC}\\) et \\(\\widehat{BCD}\\)."
+    back: "Côtés opposés égaux : \\(CD = 7\\,\\text{cm}\\). Angles opposés égaux : \\(\\widehat{ADC} = 65^\\circ\\). Angles consécutifs supplémentaires : \\(\\widehat{BCD} = 180^\\circ - 65^\\circ = 115^\\circ\\)."
+
+  - id: c4-maths-parallelogrammes-quadrilateres-particuliers-et-aires-c0028
+    concept_id: "definition-et-proprietes-du-parallelogramme"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Pourquoi le point d'intersection \\(O\\) des diagonales d'un parallélogramme \\(ABCD\\) est-il son centre de symétrie ?"
+    back: "Parce que \\(O\\) est le milieu de \\([AC]\\) et de \\([BD]\\) : par demi-tour autour de \\(O\\), \\(A\\) a pour image \\(C\\) et \\(B\\) a pour image \\(D\\), donc le parallélogramme se superpose à lui-même."
+
+  # ===========================================================================
+  # Concept 3 : proprietes-caracteristiques-du-parallelogramme — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-parallelogrammes-quadrilateres-particuliers-et-aires-c0029
+    concept_id: "proprietes-caracteristiques-du-parallelogramme"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Citez **trois propriétés caractéristiques** permettant de démontrer qu'un quadrilatère non croisé \\(ABCD\\) est un parallélogramme."
+    back: "1) Ses diagonales ont le **même milieu** ; 2) ses côtés opposés sont **de même longueur deux à deux** ; 3) **deux côtés opposés** sont à la fois **parallèles et de même longueur** (ou définition : côtés opposés parallèles deux à deux)."
+
+  - id: c4-maths-parallelogrammes-quadrilateres-particuliers-et-aires-c0030
+    concept_id: "proprietes-caracteristiques-du-parallelogramme"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Si un quadrilatère non croisé possède deux côtés opposés à la fois {{c1::parallèles}} et de {{c2::même longueur}}, alors c'est un parallélogramme."
+    back: ""
+
+  - id: c4-maths-parallelogrammes-quadrilateres-particuliers-et-aires-c0031
+    concept_id: "proprietes-caracteristiques-du-parallelogramme"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Quelle différence y a-t-il entre une **définition**, une **propriété directe** et une **propriété caractéristique** ?"
+    back: "La **définition** définit l'objet ; une **propriété directe** s'en déduit (« Si parallélogramme alors… ») ; une **propriété caractéristique** fonctionne dans les deux sens et permet de **reconnaître/démontrer** la nature du quadrilatère."
+
+  - id: c4-maths-parallelogrammes-quadrilateres-particuliers-et-aires-c0032
+    concept_id: "proprietes-caracteristiques-du-parallelogramme"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Comment construire au compas le 4e sommet \\(D\\) d'un parallélogramme \\(ABCD\\) connaissant \\(A, B\\) et \\(C\\) ?"
+    back: "On utilise l'égalité des côtés opposés (\\(AD = BC\\) et \\(CD = AB\\)) : on trace un arc de centre \\(A\\) et de rayon \\(BC\\), puis un arc de centre \\(C\\) et de rayon \\(AB\\) ; leur intersection (du bon côté) est \\(D\\)."
+
+  # ===========================================================================
+  # Concept 4 : parallelogrammes-particuliers-et-hierarchie — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-parallelogrammes-quadrilateres-particuliers-et-aires-c0033
+    concept_id: "parallelogrammes-particuliers-et-hierarchie"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Un parallélogramme qui a ses diagonales de {{c1::même longueur}} (ou un angle droit) est un {{c2::rectangle}} ; un parallélogramme qui a ses diagonales {{c3::perpendiculaires}} (ou deux côtés consécutifs égaux) est un {{c4::losange}}."
+    back: ""
+
+  - id: c4-maths-parallelogrammes-quadrilateres-particuliers-et-aires-c0034
+    concept_id: "parallelogrammes-particuliers-et-hierarchie"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Quelle est la **hiérarchie d'inclusion** entre parallélogramme, rectangle, losange et carré ?"
+    back: "Tout **carré** est à la fois un **rectangle** et un **losange** ; tout rectangle et tout losange est un **parallélogramme** (et tout parallélogramme est un quadrilatère)."
+
+  - id: c4-maths-parallelogrammes-quadrilateres-particuliers-et-aires-c0035
+    concept_id: "parallelogrammes-particuliers-et-hierarchie"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Un quadrilatère quelconque possède des diagonales perpendiculaires. Est-ce forcément un losange ?"
+    back: "**Non !** Il faut **d'abord** que ses diagonales **se coupent en leur milieu** (donc que ce soit un parallélogramme). Par exemple, un cerf-volant a des diagonales perpendiculaires sans être un losange."
+
+  - id: c4-maths-parallelogrammes-quadrilateres-particuliers-et-aires-c0036
+    concept_id: "parallelogrammes-particuliers-et-hierarchie"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Quelles **trois propriétés** réunissent les diagonales d'un **carré** ?"
+    back: "Elles **se coupent en leur milieu** (parallélogramme), ont la **même longueur** (rectangle) et sont **perpendiculaires** (losange)."
+
+  # ===========================================================================
+  # Concept 5 : aire-parallelogramme-figures-complexes-et-conversions — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-parallelogrammes-quadrilateres-particuliers-et-aires-c0037
+    concept_id: "aire-parallelogramme-figures-complexes-et-conversions"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "L'aire d'un parallélogramme est égale au produit d'un côté (base) par la {{c1::hauteur}} perpendiculaire associée : \\(\\mathcal{A} =\\) {{c2::\\(b \\times h\\)::formule}} (et jamais par le côté oblique)."
+    back: ""
+
+  - id: c4-maths-parallelogrammes-quadrilateres-particuliers-et-aires-c0038
+    concept_id: "aire-parallelogramme-figures-complexes-et-conversions"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Un parallélogramme a pour côtés \\(9\\,\\text{cm}\\) et \\(6\\,\\text{cm}\\), et la hauteur relative au côté de \\(9\\,\\text{cm}\\) mesure \\(4\\,\\text{cm}\\). Quelle est son aire ?"
+    back: "\\(\\mathcal{A} = 9 \\times 4 = 36\\,\\text{cm}^2\\) (on n'utilise pas le côté oblique de \\(6\\,\\text{cm}\\))."
+    asset_id: "aire-parallelogramme"
+    asset_role: "back_reference"
+
+  - id: c4-maths-parallelogrammes-quadrilateres-particuliers-et-aires-c0039
+    concept_id: "aire-parallelogramme-figures-complexes-et-conversions"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Dans le tableau des unités d'aire, chaque rang correspond à un facteur {{c1::100::nombre}} (\\(2\\) colonnes par unité) : ainsi \\(1\\,\\text{m}^2 =\\) {{c2::10 000::nombre}} \\(\\text{cm}^2\\)."
+    back: ""
+
+  - id: c4-maths-parallelogrammes-quadrilateres-particuliers-et-aires-c0040
+    concept_id: "aire-parallelogramme-figures-complexes-et-conversions"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Comment calcule-t-on l'aire d'une **figure plane complexe** (comme un terrain en forme de L ou une maison composée d'un rectangle et d'un triangle) ?"
+    back: "Par **décomposition** : on découpe la figure en figures usuelles sans chevauchement (rectangles, carrés, triangles, parallélogrammes) et on **additionne** leurs aires — ou on **soustrait** l'aire d'un trou à un grand rectangle englobant."

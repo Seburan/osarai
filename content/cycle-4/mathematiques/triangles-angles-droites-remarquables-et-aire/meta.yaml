@@ -1,0 +1,60 @@
+schema_version: 2
+cycle: "cycle-4"
+subject: "mathematiques"
+subject_code: "maths"
+theme_slug: "triangles-angles-droites-remarquables-et-aire"
+title: "Triangles : somme des angles, droites remarquables et aire"
+reperes_levels:
+  - "5eme"
+scope_exclusions:
+  - "Caractérisation complète du triangle rectangle par son inscription dans un demi-cercle de diamètre l'hypoténuse, les trois théorèmes de la droite des milieux et le théorème de Pythagore (réservés à la classe de 4ème)."
+  - "Vocabulaire non exigible d'orthocentre, propriété des deux tiers du centre de gravité, cercle inscrit et cas d'égalité des triangles (absents du programme du BO 2026)."
+  - "Théorème de Thalès et lignes trigonométriques dans le triangle rectangle (réservés à la classe de 3ème)."
+curriculum_sha256: "47b60e09c6fd474684dd6034cdadb25245a30cafe2803707fef3aa59dd2ccaa1"
+qa_status: "hitl_verified"
+key_concepts:
+  - concept_id: "somme-des-angles-et-triangles-particuliers"
+    label: "Somme des angles d'un triangle égale à 180° (démonstration par alternes-internes) et angles des triangles particuliers"
+    reperes_level: "5eme"
+    attendus_indices: [1]
+  - concept_id: "inegalite-triangulaire-et-constructions"
+    label: "Inégalité triangulaire (plus grand côté < somme des deux autres) et construction d'un triangle à partir de 3 données"
+    reperes_level: "5eme"
+    attendus_indices: [1]
+  - concept_id: "mediatrices-et-cercle-circonscrit"
+    label: "Médiatrices d'un triangle et cercle circonscrit (y compris dans les triangles particuliers)"
+    reperes_level: "5eme"
+    attendus_indices: [2]
+  - concept_id: "hauteurs-et-medianes-d-un-triangle"
+    label: "Hauteurs concourantes (dont hauteur extérieure dans un triangle obtusangle et triangle rectangle) et médianes d'un triangle"
+    reperes_level: "5eme"
+    attendus_indices: [2]
+  - concept_id: "aire-d-un-triangle-et-partage-par-une-mediane"
+    label: "Aire d'un triangle (base × hauteur / 2), partage en deux aires égales par une médiane et conversions d'unités d'aire"
+    reperes_level: "5eme"
+    attendus_indices: [3]
+sources_used:
+  - title: Triangle — Vikidia
+    url: https://fr.vikidia.org/wiki/Triangle
+    source_domain: fr.vikidia.org
+    authors_or_history_url: https://fr.vikidia.org/wiki/Special:History/Triangle
+    license_spdx: CC-BY-SA-3.0
+    license_url: https://creativecommons.org/licenses/by-sa/3.0/
+    revision_or_date: '2189349'
+  - title: Médiatrice — Vikidia
+    url: https://fr.vikidia.org/wiki/M%C3%A9diatrice
+    source_domain: fr.vikidia.org
+    authors_or_history_url: https://fr.vikidia.org/wiki/Special:History/M%C3%A9diatrice
+    license_spdx: CC-BY-SA-3.0
+    license_url: https://creativecommons.org/licenses/by-sa/3.0/
+    revision_or_date: '2422037'
+  - title: Inégalité triangulaire — Wikipédia
+    url: https://fr.wikipedia.org/wiki/In%C3%A9galit%C3%A9_triangulaire
+    source_domain: fr.wikipedia.org
+    authors_or_history_url: https://fr.wikipedia.org/wiki/Special:History/In%C3%A9galit%C3%A9_triangulaire
+    license_spdx: CC-BY-SA-4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0/deed.fr
+    revision_or_date: '238193992'
+last_card_seq: 20
+last_quiz_seq: 20
+retired_ids: []

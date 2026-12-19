@@ -80,6 +80,7 @@ outbound_only_sources:
 allowed_youtube_channel_urls:
   - "https://www.youtube.com/@Lumni"
   - "https://www.youtube.com/@YvanMonka"
+  - "https://www.youtube.com/@YMONKA"
   - "https://www.youtube.com/@LesBonsProfs"
   - "https://www.youtube.com/@Cestpassorcierofficiel"
   - "https://www.youtube.com/@ARTE"

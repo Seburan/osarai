@@ -1,0 +1,178 @@
+schema_version: 1
+cards:
+  # ===========================================================================
+  # Concept 1 : empilements-de-cubes-et-vues — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-prismes-droits-cylindres-et-volumes-c0001
+    concept_id: "empilements-de-cubes-et-vues"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Comment dénombrer sans erreur les cubes d'un **empilement de cubes** posé sur une table ?"
+    back: "On peut compter **par couches horizontales** (étage par étage) ou **par colonnes verticales** (en notant sur la vue de dessus la hauteur de chaque pile), sans oublier les cubes **cachés** qui soutiennent les étages supérieurs."
+
+  - id: c4-maths-prismes-droits-cylindres-et-volumes-c0002
+    concept_id: "empilements-de-cubes-et-vues"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Sur la représentation en **perspective cavalière** d'un solide ou d'un empilement, les arêtes visibles sont tracées en traits pleins et les arêtes {{c1::cachées}} sont tracées en {{c2::pointillés}}."
+    back: ""
+
+  - id: c4-maths-prismes-droits-cylindres-et-volumes-c0003
+    concept_id: "empilements-de-cubes-et-vues"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Un empilement a pour vue de dessus une barre de \\(3\\) cases (disposée face à vous) contenant respectivement \\(3\\), \\(2\\) et \\(1\\) cubes empilés. Combien de carrés voit-on en **vue de face**, en **vue de dessus** et combien y a-t-il de cubes ?"
+    back: "En vue de dessus : \\(3\\) carrés. En vue de face (escalier \\(3-2-1\\)) : \\(6\\) carrés. Nombre total de cubes : \\(3 + 2 + 1 = 6\\) cubes."
+
+  - id: c4-maths-prismes-droits-cylindres-et-volumes-c0004
+    concept_id: "empilements-de-cubes-et-vues"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Quelle différence y a-t-il entre la **vue de dessus** et la **vue de dessous** d'un empilement de cubes posé sur une table plane ?"
+    back: "Pour un empilement sans porte-à-faux posé sur une table, la vue de dessous montre les faces en contact avec la table et correspond à l'image miroir (symétrique) de la vue de dessus."
+
+  # ===========================================================================
+  # Concept 2 : prismes-droits-bases-perspectives-et-patrons — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-prismes-droits-cylindres-et-volumes-c0005
+    concept_id: "prismes-droits-bases-perspectives-et-patrons"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Un **prisme droit** possède deux {{c1::bases}} qui sont des polygones parallèles et superposables, reliées par des faces latérales qui sont toutes des {{c2::rectangles}}."
+    back: ""
+
+  - id: c4-maths-prismes-droits-cylindres-et-volumes-c0006
+    concept_id: "prismes-droits-bases-perspectives-et-patrons"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Un prisme droit à bases triangulaires est **posé sur une de ses faces rectangulaires**. Quelles sont ses bases et qu'est-ce que sa hauteur ?"
+    back: "Ses **bases** restent les **deux triangles** parallèles et superposables (jamais la face rectangulaire du bas) ; sa **hauteur** est la longueur des arêtes latérales reliant les deux triangles."
+
+  - id: c4-maths-prismes-droits-cylindres-et-volumes-c0007
+    concept_id: "prismes-droits-bases-perspectives-et-patrons"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Combien de **faces**, d'**arêtes** et de **sommets** possède un prisme droit dont la base est un **pentagone** (\\(5\\) côtés) ?"
+    back: "**\\(7\\) faces** (\\(2\\) pentagones + \\(5\\) rectangles), **\\(15\\) arêtes** (\\(5 \\times 3\\)) et **\\(10\\) sommets** (\\(5 \\times 2\\))."
+
+  - id: c4-maths-prismes-droits-cylindres-et-volumes-c0008
+    concept_id: "prismes-droits-bases-perspectives-et-patrons"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Comment vérifie-t-on qu'un **patron** de prisme droit à base triangulaire est valide ?"
+    back: "Il doit comporter **\\(3\\) rectangles** (de même hauteur \\(h\\)) et **\\(2\\) triangles** superposables placés de part et d'autre de la bande rectangulaire, et les longueurs des côtés des triangles qui se collent aux rectangles doivent être égales."
+
+  # ===========================================================================
+  # Concept 3 : cylindre-de-revolution-patron-et-aire-disque — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-prismes-droits-cylindres-et-volumes-c0009
+    concept_id: "cylindre-de-revolution-patron-et-aire-disque"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Sur le patron d'un **cylindre de révolution** de rayon \\(R\\) et de hauteur \\(h\\), la face latérale est un rectangle de largeur \\(h\\) et de longueur égale au périmètre de la base : {{c1::\\(2\\pi R\\)::formule}}."
+    back: ""
+
+  - id: c4-maths-prismes-droits-cylindres-et-volumes-c0010
+    concept_id: "cylindre-de-revolution-patron-et-aire-disque"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "L'aire d'un **disque** de rayon \\(R\\) vaut \\(\\mathcal{A} =\\) {{c1::\\(\\pi R^2\\)::formule}} (à ne jamais confondre avec le périmètre du cercle qui vaut {{c2::\\(2\\pi R\\)::formule}})."
+    back: ""
+
+  - id: c4-maths-prismes-droits-cylindres-et-volumes-c0011
+    concept_id: "cylindre-de-revolution-patron-et-aire-disque"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Calculez l'aire exacte puis approchée (\\(\\pi \\approx 3{,}14\\)) d'un disque de **diamètre** \\(D = 8\\,\\text{cm}\\)."
+    back: "On passe d'abord au **rayon** : \\(R = 8 \\div 2 = 4\\,\\text{cm}\\). Aire : \\(\\mathcal{A} = \\pi \\times 4^2 = 16\\pi\\,\\text{cm}^2 \\approx 16 \\times 3{,}14 = 50{,}24\\,\\text{cm}^2\\)."
+
+  - id: c4-maths-prismes-droits-cylindres-et-volumes-c0012
+    concept_id: "cylindre-de-revolution-patron-et-aire-disque"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Quelles sont les dimensions du rectangle latéral sur le patron d'un cylindre de rayon \\(R = 3\\,\\text{cm}\\) et de hauteur \\(h = 7\\,\\text{cm}\\) ?"
+    back: "Hauteur \\(7\\,\\text{cm}\\) et longueur \\(2 \\times \\pi \\times 3 = 6\\pi\\,\\text{cm} \\approx 18{,}8\\,\\text{cm}\\)."
+
+  # ===========================================================================
+  # Concept 4 : volume-cube-pave-prisme-et-cylindre — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-prismes-droits-cylindres-et-volumes-c0013
+    concept_id: "volume-cube-pave-prisme-et-cylindre"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Le volume de tout solide droit (cube, pavé droit, prisme droit ou cylindre) est donné par la formule unique \\(\\mathcal{V} =\\) {{c1::\\(\\mathcal{A}_{\\text{base}} \\times h\\)::formule}} ; pour un cylindre de rayon \\(R\\) et hauteur \\(h\\), cela donne {{c2::\\(\\pi R^2 h\\)::formule}}."
+    back: ""
+
+  - id: c4-maths-prismes-droits-cylindres-et-volumes-c0014
+    concept_id: "volume-cube-pave-prisme-et-cylindre"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Calculez le volume d'un prisme droit de hauteur \\(10\\,\\text{cm}\\) dont la base est un triangle de base \\(6\\,\\text{cm}\\) et de hauteur \\(4\\,\\text{cm}\\)."
+    back: "Aire de la base : \\(\\frac{6 \\times 4}{2} = 12\\,\\text{cm}^2\\). Volume : \\(\\mathcal{V} = 12 \\times 10 = 120\\,\\text{cm}^3\\)."
+
+  - id: c4-maths-prismes-droits-cylindres-et-volumes-c0015
+    concept_id: "volume-cube-pave-prisme-et-cylindre"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Calculez le volume **exact** (en fonction de \\(\\pi\\)) puis **approché** (\\(\\pi \\approx 3{,}14\\)) d'un cylindre de rayon \\(R = 3\\,\\text{cm}\\) et de hauteur \\(h = 10\\,\\text{cm}\\)."
+    back: "Volume exact : \\(\\mathcal{V} = \\pi \\times 3^2 \\times 10 = 90\\pi\\,\\text{cm}^3\\). Valeur approchée : \\(90 \\times 3{,}14 = 282{,}6\\,\\text{cm}^3\\)."
+
+  - id: c4-maths-prismes-droits-cylindres-et-volumes-c0016
+    concept_id: "volume-cube-pave-prisme-et-cylindre"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Un pavé droit a pour dimensions \\(5\\,\\text{cm}\\), \\(4\\,\\text{cm}\\) et \\(3\\,\\text{cm}\\), et un cube a pour arête \\(4\\,\\text{cm}\\). Lequel a le plus grand volume ?"
+    back: "Pavé droit : \\(5 \\times 4 \\times 3 = 60\\,\\text{cm}^3\\). Cube : \\(4^3 = 64\\,\\text{cm}^3\\). Le **cube** a le plus grand volume (\\(64 > 60\\))."
+
+  # ===========================================================================
+  # Concept 5 : conversions-volumes-et-capacites — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-prismes-droits-cylindres-et-volumes-c0017
+    concept_id: "conversions-volumes-et-capacites"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Les trois correspondances entre volumes et capacités sont \\(1\\,\\text{dm}^3 =\\) {{c1::1::nombre}} \\(\\text{L}\\), \\(1\\,\\text{cm}^3 =\\) {{c2::1::nombre}} \\(\\text{mL}\\) et \\(1\\,\\text{m}^3 =\\) {{c3::1 000::nombre}} \\(\\text{L}\\)."
+    back: ""
+
+  - id: c4-maths-prismes-droits-cylindres-et-volumes-c0018
+    concept_id: "conversions-volumes-et-capacites"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Par quel facteur multiplie-t-on ou divise-t-on à chaque rang dans le tableau des **unités de volume** ? Convertissez \\(1\\,\\text{dm}^3\\) en \\(\\text{cm}^3\\)."
+    back: "Facteur **\\(1\\,000\\)** par rang (\\(3\\) colonnes par unité) : \\(1\\,\\text{dm}^3 = 10^3\\,\\text{cm}^3 = 1\\,000\\,\\text{cm}^3 = 1\\,\\text{L}\\)."
+    asset_id: "cube-un-litre"
+    asset_role: "back_reference"
+
+  - id: c4-maths-prismes-droits-cylindres-et-volumes-c0019
+    concept_id: "conversions-volumes-et-capacites"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Convertissez \\(3{,}2\\,\\text{dm}^3\\) en \\(\\text{cm}^3\\), et \\(750\\,\\text{cm}^3\\) en litres (\\(\\text{L}\\))."
+    back: "\\(3{,}2\\,\\text{dm}^3 = 3\\,200\\,\\text{cm}^3\\) (\\(\\times 1\\,000\\)) ; \\(750\\,\\text{cm}^3 = 750\\,\\text{mL} = 0{,}75\\,\\text{L}\\) (\\(\\div 1\\,000\\))."
+
+  - id: c4-maths-prismes-droits-cylindres-et-volumes-c0020
+    concept_id: "conversions-volumes-et-capacites"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Un aquarium pavé droit mesure \\(50\\,\\text{cm}\\) de long, \\(30\\,\\text{cm}\\) de large et \\(40\\,\\text{cm}\\) de haut. Combien de **litres** d'eau peut-il contenir ?"
+    back: "Volume : \\(50 \\times 30 \\times 40 = 60\\,000\\,\\text{cm}^3\\). En divisant par \\(1\\,000\\) : \\(60\\,\\text{dm}^3 =\\) **\\(60\\,\\text{L}\\)**."

@@ -1,0 +1,298 @@
+schema_version: 1
+questions:
+  # ===========================================================================
+  # Concept 1 : notation-puissance-carre-et-cube — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-carres-et-cubes-premieres-puissances-q0001
+    concept_id: "notation-puissance-carre-et-cube"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Que signifie la notation \\(6^2\\) ?"
+    choices:
+      - "\\(6 + 6 = 12\\)"
+      - "\\(6 \\times 2 = 12\\)"
+      - "\\(6 \\times 6 = 36\\)"
+      - "\\(2 \\times 2 \\times 2 \\times 2 \\times 2 \\times 2 = 64\\)"
+    answer_index: 2
+    explanation: "L'exposant \\(2\\) indique que l'on multiplie la base \\(6\\) par elle-même : \\(6^2 = 6 \\times 6 = 36\\)."
+
+  - id: c4-maths-carres-et-cubes-premieres-puissances-q0002
+    concept_id: "notation-puissance-carre-et-cube"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Quelle est la valeur exacte de \\(2^3\\) ?"
+    choices:
+      - "\\(5\\)"
+      - "\\(6\\)"
+      - "\\(8\\)"
+      - "\\(9\\)"
+    answer_index: 2
+    explanation: "\\(2^3 = 2 \\times 2 \\times 2 = 8\\) (à ne pas confondre avec \\(2 \\times 3 = 6\\) ni \\(3^2 = 9\\))."
+
+  - id: c4-maths-carres-et-cubes-premieres-puissances-q0003
+    concept_id: "notation-puissance-carre-et-cube"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Dans l'écriture \\(9^3\\), quelle affirmation est correcte ?"
+    choices:
+      - "\\(3\\) est la base et \\(9\\) est l'exposant."
+      - "\\(9\\) est la base et \\(3\\) est l'exposant ; cela représente \\(9 \\times 9 \\times 9\\)."
+      - "\\(9^3\\) est égal à \\(9 + 9 + 9 = 27\\)."
+      - "\\(9^3\\) est égal à \\(9 \\times 3 = 27\\)."
+    answer_index: 1
+    explanation: "La base est \\(9\\) (le facteur répété) et l'exposant est \\(3\\) (le nombre de facteurs) : \\(9^3 = 9 \\times 9 \\times 9 = 729\\)."
+
+  - id: c4-maths-carres-et-cubes-premieres-puissances-q0004
+    concept_id: "notation-puissance-carre-et-cube"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Combien vaut \\(0{,}3^2\\) ?"
+    choices:
+      - "\\(0{,}6\\)"
+      - "\\(0{,}9\\)"
+      - "\\(0{,}09\\)"
+      - "\\(9\\)"
+    answer_index: 2
+    explanation: "\\(0{,}3^2 = 0{,}3 \\times 0{,}3 = 0{,}09\\) (deux chiffres après la virgule au total)."
+
+  # ===========================================================================
+  # Concept 2 : lien-unites-aire-et-volume — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-carres-et-cubes-premieres-puissances-q0005
+    concept_id: "lien-unites-aire-et-volume"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Quelle est l'aire d'une pièce carrée de côté \\(7\\,\\text{m}\\) ?"
+    choices:
+      - "\\(14\\,\\text{m}^2\\)"
+      - "\\(28\\,\\text{m}^2\\)"
+      - "\\(49\\,\\text{m}^2\\)"
+      - "\\(49\\,\\text{m}^3\\)"
+    answer_index: 2
+    explanation: "L'aire d'un carré de côté \\(7\\,\\text{m}\\) vaut \\(7^2 = 49\\,\\text{m}^2\\) (\\(28\\,\\text{m}\\) serait le périmètre)."
+
+  - id: c4-maths-carres-et-cubes-premieres-puissances-q0006
+    concept_id: "lien-unites-aire-et-volume"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Quel est le volume d'un cube d'arête \\(5\\,\\text{cm}\\) ?"
+    choices:
+      - "\\(15\\,\\text{cm}^3\\)"
+      - "\\(25\\,\\text{cm}^3\\)"
+      - "\\(125\\,\\text{cm}^3\\)"
+      - "\\(150\\,\\text{cm}^3\\)"
+    answer_index: 2
+    explanation: "Le volume d'un cube d'arête \\(c\\) vaut \\(c^3\\), donc \\(5^3 = 5 \\times 5 \\times 5 = 125\\,\\text{cm}^3\\)."
+
+  - id: c4-maths-carres-et-cubes-premieres-puissances-q0007
+    concept_id: "lien-unites-aire-et-volume"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Sur ce schéma d'un cube dont le volume vaut \\(1\\,000\\,\\text{cm}^3\\) (soit \\(1\\,\\text{L}\\)), quelle mesure est masquée par le repère **?** ?"
+    choices:
+      - "\\(10\\,\\text{cm}\\)"
+      - "\\(100\\,\\text{cm}\\)"
+      - "\\(333\\,\\text{cm}\\)"
+      - "\\(1\\,\\text{cm}\\)"
+    answer_index: 0
+    explanation: "Un cube de volume \\(1\\,000\\,\\text{cm}^3\\) a une arête de \\(10\\,\\text{cm}\\) car \\(10^3 = 10 \\times 10 \\times 10 = 1\\,000\\)."
+    asset_id: "cube-10-cm"
+    asset_role: "front_occluded"
+    occlusions:
+      - id: "arete-droite"
+        x: 82.0
+        y: 33.0
+        w: 16.5
+        h: 10.0
+        role: "target"
+        badge: "?"
+      - id: "arete-bas-gauche"
+        x: 7.5
+        y: 86.0
+        w: 16.5
+        h: 9.0
+        role: "mask"
+      - id: "arete-bas-droite"
+        x: 55.5
+        y: 85.0
+        w: 16.5
+        h: 9.0
+        role: "mask"
+
+  - id: c4-maths-carres-et-cubes-premieres-puissances-q0008
+    concept_id: "lien-unites-aire-et-volume"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Un cube A a une arête de \\(2\\,\\text{cm}\\) et un cube B a une arête double de \\(4\\,\\text{cm}\\). Par combien le volume a-t-il été multiplié ?"
+    choices:
+      - "Par \\(2\\) (de \\(8\\) à \\(16\\,\\text{cm}^3\\))."
+      - "Par \\(4\\) (de \\(8\\) à \\(32\\,\\text{cm}^3\\))."
+      - "Par \\(6\\) (de \\(8\\) à \\(48\\,\\text{cm}^3\\))."
+      - "Par \\(8\\) (de \\(8\\) à \\(64\\,\\text{cm}^3\\))."
+    answer_index: 3
+    explanation: "\\(2^3 = 8\\,\\text{cm}^3\\) et \\(4^3 = 64\\,\\text{cm}^3\\) : comme \\(64 = 8 \\times 8\\) (et \\(2^3 = 8\\)), doubler l'arête multiplie le volume par \\(8\\)."
+
+  # ===========================================================================
+  # Concept 3 : carres-parfaits-et-cubes-usuels — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-carres-et-cubes-premieres-puissances-q0009
+    concept_id: "carres-parfaits-et-cubes-usuels"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Combien vaut \\(11^2\\) ?"
+    choices:
+      - "\\(22\\)"
+      - "\\(111\\)"
+      - "\\(121\\)"
+      - "\\(144\\)"
+    answer_index: 2
+    explanation: "\\(11^2 = 11 \\times 11 = 121\\) (tandis que \\(12^2 = 144\\))."
+
+  - id: c4-maths-carres-et-cubes-premieres-puissances-q0010
+    concept_id: "carres-parfaits-et-cubes-usuels"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Quelle égalité parmi les suivantes est **fausse** ?"
+    choices:
+      - "\\(1^3 = 1\\)"
+      - "\\(0^2 = 0\\)"
+      - "\\(3^3 = 9\\)"
+      - "\\(10^3 = 1\\,000\\)"
+    answer_index: 2
+    explanation: "\\(3^3 = 3 \\times 3 \\times 3 = 27\\) (c'est \\(3^2\\) qui vaut \\(9\\))."
+
+  - id: c4-maths-carres-et-cubes-premieres-puissances-q0011
+    concept_id: "carres-parfaits-et-cubes-usuels"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Comment écrire \\(144\\) sous la forme d'une puissance d'exposant \\(2\\) ?"
+    choices:
+      - "\\(11^2\\)"
+      - "\\(12^2\\)"
+      - "\\(14^2\\)"
+      - "\\(72^2\\)"
+    answer_index: 1
+    explanation: "\\(12 \\times 12 = 144\\), donc \\(144 = 12^2\\)."
+
+  - id: c4-maths-carres-et-cubes-premieres-puissances-q0012
+    concept_id: "carres-parfaits-et-cubes-usuels"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Parmi ces quatre entiers, lequel peut s'écrire **à la fois** comme un carré parfait et comme un cube parfait ?"
+    choices:
+      - "\\(27\\)"
+      - "\\(36\\)"
+      - "\\(64\\)"
+      - "\\(125\\)"
+    answer_index: 2
+    explanation: "\\(64 = 8^2 = 4^3\\). En revanche, \\(27 = 3^3\\) et \\(125 = 5^3\\) ne sont pas des carrés parfaits, et \\(36 = 6^2\\) n'est pas un cube parfait."
+
+  # ===========================================================================
+  # Concept 4 : priorite-des-puissances-expressions-numeriques — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-carres-et-cubes-premieres-puissances-q0013
+    concept_id: "priorite-des-puissances-expressions-numeriques"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Combien vaut \\(3 \\times 2^2\\) ?"
+    choices:
+      - "\\(12\\)"
+      - "\\(36\\)"
+      - "\\(10\\)"
+      - "\\(18\\)"
+    answer_index: 0
+    explanation: "La puissance est prioritaire sur la multiplication : \\(2^2 = 4\\), puis \\(3 \\times 4 = 12\\)."
+
+  - id: c4-maths-carres-et-cubes-premieres-puissances-q0014
+    concept_id: "priorite-des-puissances-expressions-numeriques"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Combien vaut \\(2 + 3^2\\) ?"
+    choices:
+      - "\\(8\\)"
+      - "\\(11\\)"
+      - "\\(25\\)"
+      - "\\(13\\)"
+    answer_index: 1
+    explanation: "On calcule d'abord \\(3^2 = 9\\), puis \\(2 + 9 = 11\\) (c'est \\((2 + 3)^2\\) qui vaut \\(25\\))."
+
+  - id: c4-maths-carres-et-cubes-premieres-puissances-q0015
+    concept_id: "priorite-des-puissances-expressions-numeriques"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Quel est le résultat exact de \\((4 + 1)^2 - 2^3\\) ?"
+    choices:
+      - "\\(9\\)"
+      - "\\(17\\)"
+      - "\\(19\\)"
+      - "\\(11\\)"
+    answer_index: 1
+    explanation: "Parenthèse : \\(4 + 1 = 5\\), donc \\(5^2 = 25\\). Puis \\(2^3 = 8\\), et \\(25 - 8 = 17\\)."
+
+  - id: c4-maths-carres-et-cubes-premieres-puissances-q0016
+    concept_id: "priorite-des-puissances-expressions-numeriques"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Calculez \\(50 - 3 \\times 2^3 + (7 - 5)^2\\)."
+    choices:
+      - "\\(30\\)"
+      - "\\(22\\)"
+      - "\\(38\\)"
+      - "\\(26\\)"
+    answer_index: 0
+    explanation: "Parenthèse et puissances : \\(2^3 = 8\\) et \\((7 - 5)^2 = 2^2 = 4\\). Multiplication : \\(3 \\times 8 = 24\\). De gauche à droite : \\(50 - 24 + 4 = 26 + 4 = 30\\)."
+
+  # ===========================================================================
+  # Concept 5 : substitution-expressions-litterales-avec-puissances — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-carres-et-cubes-premieres-puissances-q0017
+    concept_id: "substitution-expressions-litterales-avec-puissances"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Quelle est la valeur de \\(x^2 + 6\\) lorsque \\(x = 4\\) ?"
+    choices:
+      - "\\(14\\)"
+      - "\\(22\\)"
+      - "\\(100\\)"
+      - "\\(46\\)"
+    answer_index: 1
+    explanation: "Pour \\(x = 4\\) : \\(4^2 + 6 = 16 + 6 = 22\\)."
+
+  - id: c4-maths-carres-et-cubes-premieres-puissances-q0018
+    concept_id: "substitution-expressions-litterales-avec-puissances"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Quelle est la valeur de \\(3a^2\\) pour \\(a = 5\\) ?"
+    choices:
+      - "\\(30\\)"
+      - "\\(75\\)"
+      - "\\(225\\)"
+      - "\\(325\\)"
+    answer_index: 1
+    explanation: "Le carré ne porte que sur \\(a\\) : \\(3 \\times 5^2 = 3 \\times 25 = 75\\) (et non \\((3 \\times 5)^2 = 225\\))."
+
+  - id: c4-maths-carres-et-cubes-premieres-puissances-q0019
+    concept_id: "substitution-expressions-litterales-avec-puissances"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Quelle est la valeur de \\(b^3 - 2b\\) lorsque \\(b = 4\\) ?"
+    choices:
+      - "\\(4\\)"
+      - "\\(8\\)"
+      - "\\(56\\)"
+      - "\\(62\\)"
+    answer_index: 2
+    explanation: "\\(4^3 - 2 \\times 4 = 64 - 8 = 56\\)."
+
+  - id: c4-maths-carres-et-cubes-premieres-puissances-q0020
+    concept_id: "substitution-expressions-litterales-avec-puissances"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Pour \\(x = 3\\), comparez les valeurs de \\(2x^2 + 1\\) et de \\((2x)^2 + 1\\)."
+    choices:
+      - "Les deux valent \\(19\\)."
+      - "La première vaut \\(19\\) et la seconde vaut \\(37\\)."
+      - "La première vaut \\(37\\) et la seconde vaut \\(19\\)."
+      - "La première vaut \\(13\\) et la seconde vaut \\(37\\)."
+    answer_index: 1
+    explanation: "\\(2 \\times 3^2 + 1 = 2 \\times 9 + 1 = 19\\), alors que \\((2 \\times 3)^2 + 1 = 6^2 + 1 = 36 + 1 = 37\\)."

@@ -1,0 +1,211 @@
+schema_version: 1
+cards:
+  # ===========================================================================
+  # Concept 1 : motifs-formules-et-conventions-ecriture — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-calcul-litteral-distributivite-et-premieres-equations-c0001
+    concept_id: "motifs-formules-et-conventions-ecriture"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "En calcul littéral, on peut supprimer le signe \\(\\times\\) devant une {{c1::lettre}} ou devant une {{c2::parenthèse}}, mais jamais entre deux {{c3::chiffres}}."
+    back: ""
+
+  - id: c4-maths-calcul-litteral-distributivite-et-premieres-equations-c0002
+    concept_id: "motifs-formules-et-conventions-ecriture"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Simplifiez l'écriture de \\(x \\times 4\\), \\(1 \\times x\\), \\(x \\times x\\) et \\(3 \\times (x + 2)\\)."
+    back: "\\(x \\times 4 = 4x\\), \\(1 \\times x = x\\), \\(x \\times x = x^2\\) et \\(3 \\times (x + 2) = 3(x + 2)\\)."
+
+  - id: c4-maths-calcul-litteral-distributivite-et-premieres-equations-c0003
+    concept_id: "motifs-formules-et-conventions-ecriture"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Exprimez en fonction d'un entier \\(n\\) : son **double**, son **triple**, son **carré**, son **successeur** et son **prédécesseur**."
+    back: "Double : \\(2n\\) ; triple : \\(3n\\) ; carré : \\(n^2\\) ; successeur : \\(n + 1\\) ; prédécesseur : \\(n - 1\\)."
+
+  - id: c4-maths-calcul-litteral-distributivite-et-premieres-equations-c0004
+    concept_id: "motifs-formules-et-conventions-ecriture"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Une suite de motifs compte \\(4\\) allumettes à l'étape \\(1\\), \\(7\\) à l'étape \\(2\\) et \\(10\\) à l'étape \\(3\\) (on ajoute \\(3\\) à chaque étape). Quelle formule donne le nombre d'allumettes à l'étape \\(n\\) ?"
+    back: "**\\(3n + 1\\)** (vérification : \\(3 \\times 1 + 1 = 4\\), \\(3 \\times 2 + 1 = 7\\), \\(3 \\times 3 + 1 = 10\\))."
+
+  # ===========================================================================
+  # Concept 2 : substitution-et-calcul-valeur-numerique — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-calcul-litteral-distributivite-et-premieres-equations-c0005
+    concept_id: "substitution-et-calcul-valeur-numerique"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Calculez \\(3x + 4\\) pour \\(x = 5\\) en évitant le piège classique sur \\(3x\\)."
+    back: "On rétablit le signe \\(\\times\\) : \\(3 \\times 5 + 4 = 15 + 4 = 19\\) (attention : \\(3x\\) pour \\(x = 5\\) vaut \\(15\\), jamais \\(35\\) !)."
+
+  - id: c4-maths-calcul-litteral-distributivite-et-premieres-equations-c0006
+    concept_id: "substitution-et-calcul-valeur-numerique"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Pour calculer la valeur d'une expression littérale par {{c1::substitution}}, on rétablit les signes \\(\\times\\) sous-entendus puis on remplace chaque {{c2::lettre}} par sa valeur numérique."
+    back: ""
+
+  - id: c4-maths-calcul-litteral-distributivite-et-premieres-equations-c0007
+    concept_id: "substitution-et-calcul-valeur-numerique"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Calculez \\(2(a + 3) - 5\\) pour \\(a = 4\\)."
+    back: "\\(2 \\times (4 + 3) - 5 = 2 \\times 7 - 5 = 14 - 5 = 9\\)."
+
+  - id: c4-maths-calcul-litteral-distributivite-et-premieres-equations-c0008
+    concept_id: "substitution-et-calcul-valeur-numerique"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Calculez \\(x^2 + 3x\\) pour \\(x = 6\\)."
+    back: "\\(6^2 + 3 \\times 6 = 36 + 18 = 54\\)."
+
+  # ===========================================================================
+  # Concept 3 : tester-une-egalite — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-calcul-litteral-distributivite-et-premieres-equations-c0009
+    concept_id: "tester-une-egalite"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Pour tester si une égalité est vraie ou fausse pour une valeur donnée, on calcule {{c1::séparément}} le membre de gauche et le membre de droite, puis on {{c2::compare}} les deux résultats."
+    back: ""
+
+  - id: c4-maths-calcul-litteral-distributivite-et-premieres-equations-c0010
+    concept_id: "tester-une-egalite"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "L'égalité \\(4x + 1 = 2x + 9\\) est-elle vraie pour \\(x = 4\\) ? Rédigez la méthode attendue."
+    back: "Membre de gauche : \\(4 \\times 4 + 1 = 17\\). Membre de droite : \\(2 \\times 4 + 9 = 17\\). Comme \\(17 = 17\\), l'égalité est **vraie** pour \\(x = 4\\)."
+
+  - id: c4-maths-calcul-litteral-distributivite-et-premieres-equations-c0011
+    concept_id: "tester-une-egalite"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "L'égalité \\(3x + 5 = 20\\) est-elle vraie pour \\(x = 4\\) ?"
+    back: "Membre de gauche : \\(3 \\times 4 + 5 = 17\\). Membre de droite : \\(20\\). Comme \\(17 \\neq 20\\), l'égalité est **fausse** pour \\(x = 4\\)."
+
+  - id: c4-maths-calcul-litteral-distributivite-et-premieres-equations-c0012
+    concept_id: "tester-une-egalite"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Pourquoi ne doit-on **jamais** écrire le signe « \\(=\\) » entre les deux membres dès le début d'un test d'égalité ?"
+    back: "Parce qu'on ne sait pas encore si les deux membres sont égaux : écrire \\(3 \\times 4 + 5 = 20\\) revient à écrire une égalité fausse (\\(17 = 20\\))."
+
+  # ===========================================================================
+  # Concept 4 : distributivite-simple-et-reduction-ax-plus-b — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-calcul-litteral-distributivite-et-premieres-equations-c0013
+    concept_id: "distributivite-simple-et-reduction-ax-plus-b"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Par distributivité simple, **développer** transforme \\(k(a + b)\\) en {{c1::\\(ka + kb\\)::formule}} ; à l'inverse, **factoriser** transforme une somme ou une différence en un {{c2::produit}}."
+    back: ""
+
+  - id: c4-maths-calcul-litteral-distributivite-et-premieres-equations-c0014
+    concept_id: "distributivite-simple-et-reduction-ax-plus-b"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Développez \\(4(x + 3)\\) et factorisez \\(6x + 18\\)."
+    back: "Développement : \\(4(x + 3) = 4x + 12\\). Factorisation par le facteur commun \\(6\\) : \\(6x + 18 = 6 \\times x + 6 \\times 3 = 6(x + 3)\\)."
+
+  - id: c4-maths-calcul-litteral-distributivite-et-premieres-equations-c0015
+    concept_id: "distributivite-simple-et-reduction-ax-plus-b"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Peut-on réduire \\(3x + 2\\) en \\(5x\\) ? Et que donne la réduction de \\(5x + 4 + 2x - 1\\) ?"
+    back: "**Non** : \\(3x + 2\\) ne se réduit pas (on ne mélange pas les \\(x\\) et les nombres seuls). En revanche, \\(5x + 4 + 2x - 1 = 7x + 3\\)."
+
+  - id: c4-maths-calcul-litteral-distributivite-et-premieres-equations-c0016
+    concept_id: "distributivite-simple-et-reduction-ax-plus-b"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Quelle est la différence entre \\(x + x\\) et \\(x \\times x\\) ? Vérifiez pour \\(x = 5\\)."
+    back: "\\(x + x = 2x\\) (pour \\(x = 5\\), vaut \\(10\\)) alors que \\(x \\times x = x^2\\) (pour \\(x = 5\\), vaut \\(25\\))."
+
+  # ===========================================================================
+  # Concept 5 : demonstration-litterale-contre-exemple-et-tableur — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-calcul-litteral-distributivite-et-premieres-equations-c0017
+    concept_id: "demonstration-litterale-contre-exemple-et-tableur"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Pour prouver qu'une affirmation générale est **fausse**, il suffit d'un seul {{c1::contre-exemple}} ; pour prouver qu'elle est vraie pour **tous** les nombres, il faut une {{c2::démonstration}} littérale."
+    back: ""
+
+  - id: c4-maths-calcul-litteral-distributivite-et-premieres-equations-c0018
+    concept_id: "demonstration-litterale-contre-exemple-et-tableur"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Un élève teste \\(2(x + 3) + x = 3x + 6\\) au tableur pour \\(x = 1, 2, 3, 4, 5\\) et trouve les mêmes résultats. Cela démontre-t-il l'égalité pour tout \\(x\\) ?"
+    back: "**Non** : des essais numériques au tableur ne forment qu'une **conjecture**. La démonstration s'obtient par le calcul littéral : \\(2(x + 3) + x = 2x + 6 + x = 3x + 6\\)."
+
+  - id: c4-maths-calcul-litteral-distributivite-et-premieres-equations-c0019
+    concept_id: "demonstration-litterale-contre-exemple-et-tableur"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Réfutez par un contre-exemple l'affirmation : « Pour tout nombre \\(x\\), \\(x^2 = 2x\\) »."
+    back: "Pour \\(x = 3\\), \\(3^2 = 9\\) mais \\(2 \\times 3 = 6\\). Comme \\(9 \\neq 6\\), l'affirmation est **fausse** (même si elle est vraie pour \\(0\\) et \\(2\\))."
+
+  - id: c4-maths-calcul-litteral-distributivite-et-premieres-equations-c0020
+    concept_id: "demonstration-litterale-contre-exemple-et-tableur"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Dans un tableur, la valeur de \\(x\\) est saisie en `A2`. Quelle formule saisir en `B2` pour calculer \\(3x + 5\\) ?"
+    back: "`=3*A2+5` (au tableur, une formule commence toujours par `=` et le signe `*` de multiplication est obligatoire)."
+
+  # ===========================================================================
+  # Concept 6 : modelisation-et-premieres-equations — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-calcul-litteral-distributivite-et-premieres-equations-c0021
+    concept_id: "modelisation-et-premieres-equations"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Par opération inverse, la solution de l'équation \\(x + b = c\\) est \\(x =\\) {{c1::\\(c - b\\)::formule}}, et la solution de \\(ax = c\\) (avec \\(a \\neq 0\\)) est \\(x =\\) {{c2::\\(\\frac{c}{a}\\)::formule}}."
+    back: ""
+
+  - id: c4-maths-calcul-litteral-distributivite-et-premieres-equations-c0022
+    concept_id: "modelisation-et-premieres-equations"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Résolvez les deux équations \\(x + 17 = 42\\) et \\(8x = 56\\)."
+    back: "\\(x + 17 = 42 \\implies x = 42 - 17 = 25\\) ; \\(8x = 56 \\implies x = \\frac{56}{8} = 7\\)."
+
+  - id: c4-maths-calcul-litteral-distributivite-et-premieres-equations-c0023
+    concept_id: "modelisation-et-premieres-equations"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Quelle est la solution **exacte** de l'équation \\(3x = 10\\) ? Pourquoi ne faut-il pas écrire \\(3{,}33\\) ?"
+    back: "La solution exacte est **\\(x = \\frac{10}{3}\\)**. En effet, \\(3{,}33\\) n'est qu'une valeur approchée car \\(3 \\times 3{,}33 = 9{,}99 \\neq 10\\)."
+
+  - id: c4-maths-calcul-litteral-distributivite-et-premieres-equations-c0024
+    concept_id: "modelisation-et-premieres-equations"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Un périmètre de carré mesure \\(26\\,\\text{cm}\\). Modélisez par une équation d'inconnue \\(c\\) et trouvez la longueur du côté."
+    back: "Équation : \\(4c = 26\\), d'où \\(c = \\frac{26}{4} = 6{,}5\\,\\text{cm}\\) (vérification : \\(4 \\times 6{,}5 = 26\\))."

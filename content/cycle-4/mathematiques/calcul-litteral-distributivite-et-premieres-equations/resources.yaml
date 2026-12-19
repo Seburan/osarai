@@ -1,0 +1,27 @@
+schema_version: 1
+resources:
+  - title: "MathALÉA 5e (5L10) — Produire une expression littérale (CoopMaths)"
+    url: "https://coopmaths.fr/alea/?id=5L10"
+    source_domain: "coopmaths.fr"
+    type: "exercice"
+    last_verified_at: 2026-12-19
+  - title: "MathALÉA 5e (5L14) — Calculer la valeur d'une expression littérale (CoopMaths)"
+    url: "https://coopmaths.fr/alea/?id=5L14"
+    source_domain: "coopmaths.fr"
+    type: "exercice"
+    last_verified_at: 2026-12-19
+  - title: "MathALÉA 5e (5L15) — Tester si une égalité est vraie ou fausse (CoopMaths)"
+    url: "https://coopmaths.fr/alea/?id=5L15"
+    source_domain: "coopmaths.fr"
+    type: "exercice"
+    last_verified_at: 2026-12-19
+  - title: "Calcul littéral — Encyclopédie Vikidia (8-13 ans)"
+    url: "https://fr.vikidia.org/wiki/Calcul_litt%C3%A9ral"
+    source_domain: "fr.vikidia.org"
+    type: "article"
+    last_verified_at: 2026-12-19
+  - title: "Calcul algébrique — Encyclopédie Wikipédia"
+    url: "https://fr.wikipedia.org/wiki/Calcul_alg%C3%A9brique"
+    source_domain: "fr.wikipedia.org"
+    type: "article"
+    last_verified_at: 2026-12-19

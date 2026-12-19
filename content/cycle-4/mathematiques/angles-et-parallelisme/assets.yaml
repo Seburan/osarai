@@ -1,0 +1,16 @@
+schema_version: 1
+assets:
+  - asset_id: angles-correspondants
+    filename: c4-maths-angles-et-parallelisme--angles-correspondants.webp
+    width: 1280
+    height: 1293
+    sha256: 118fa9e1616c52114cd128b0249f5444779758d5e0da462daa3e951d5743b64f
+    commons_title: File:Angles correspondants.svg
+    source_url: https://commons.wikimedia.org/wiki/File:Angles_correspondants.svg
+    license_spdx: CC-BY-SA-4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0
+    author: HB
+    title: Angles correspondants
+    modifications_note: Rendu Wikimedia Commons (SVG langfr 1280 px) converti en WebP (qualité 85) sans modification éditoriale.
+    has_labels: true
+    hitl_verified: true

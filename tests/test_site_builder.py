@@ -9,9 +9,15 @@ import shutil
 from pathlib import Path
 
 from osarai import __version__
-from osarai.schemas import normalize_search_text
-from osarai.site_builder import build_site, create_markdown_renderer, normalize_base_url
-from osarai.yaml_io import dump_yaml_roundtrip
+from osarai.schemas import SourcesPolicy, normalize_search_text
+from osarai.site_builder import (
+    _extract_summary_description,
+    _latex_to_plain_text,
+    build_site,
+    create_markdown_renderer,
+    normalize_base_url,
+)
+from osarai.yaml_io import dump_yaml_roundtrip, load_yaml
 
 EXPECTED_CSP = (
     "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
@@ -497,3 +503,39 @@ def test_build_site_renders_related_themes_bar_and_default_checked_toggles(
     )
     assert "Chapitre lié :" in html.unescape(circ_html)
     assert 'class="related-theme-link" href="/osarai/cycle-4/svt/la-respiration/"' in circ_html
+
+
+def test_extract_summary_description_converts_latex_and_skips_display_blocks() -> None:
+    assert _latex_to_plain_text(r"\frac{a}{b} = 0{,}5 \times 1\,000") == "a/b = 0,5 × 1 000"
+    assert _latex_to_plain_text(r"0^\circ \le \widehat{ABC} \le 180^\circ") == "0° ≤ ABC ≤ 180°"
+    assert (
+        _latex_to_plain_text(r"a^2 + b^3 \text{ et } \text{CO}_2 \approx \pi")
+        == "a² + b³ et CO₂ ≈ π"
+    )
+
+    summary_md = (
+        "## L'essentiel à retenir\n\n"
+        "Le **carré** \\(a^2\\) et la fraction \\(\\frac{a}{b}\\) "
+        "valent \\(1\\,000\\) ou \\(0^\\circ\\).\n\n"
+        "\\[\n"
+        "a^2 = a \\times a \\qquad \\text{(ex. } 5^2 = 25\\text{)}\n"
+        "\\]\n\n"
+        "Deuxième paragraphe avec \\(\\text{CO}_2\\) et \\(0 \\le P(E) \\le 1\\).\n"
+    )
+    excerpt = _extract_summary_description(summary_md, "Fallback")
+    assert "\\" not in excerpt
+    assert "{" not in excerpt and "}" not in excerpt
+    assert "a²" in excerpt
+    assert "a/b" in excerpt
+    assert "1 000" in excerpt
+    assert "0°" in excerpt
+    assert "CO₂" in excerpt
+    assert "0 ≤ P(E) ≤ 1" in excerpt
+    assert "5^2" not in excerpt
+
+
+def test_sources_yaml_allows_yvan_monka_ymonka_handle() -> None:
+    repo_root = Path(__file__).resolve().parents[1]
+    policy = SourcesPolicy.model_validate(load_yaml(repo_root / "sources.yaml"))
+    assert policy.is_allowed_youtube_channel("https://www.youtube.com/@YMONKA")
+    assert policy.is_allowed_youtube_channel("https://www.youtube.com/@YvanMonka")

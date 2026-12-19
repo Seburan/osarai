@@ -1,0 +1,180 @@
+schema_version: 1
+cards:
+  # ===========================================================================
+  # Concept 1 : symetrie-axiale-construction-et-axes — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-symetrie-centrale-et-symetrie-axiale-c0001
+    concept_id: "symetrie-axiale-construction-et-axes"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "En **symétrie axiale**, deux points \\(A\\) et \\(A'\\) sont symétriques par rapport à une droite \\((d)\\) lorsque \\((d)\\) est la {{c1::médiatrice}} du segment \\([AA']\\), c'est-à-dire qu'elle lui est {{c2::perpendiculaire}} et passe par son {{c3::milieu}}."
+    back: ""
+
+  - id: c4-maths-symetrie-centrale-et-symetrie-axiale-c0002
+    concept_id: "symetrie-axiale-construction-et-axes"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "En **symétrie axiale**, comment construit-on sur papier uni le symétrique \\(A'\\) d'un point \\(A\\) par rapport à une droite \\((d)\\) ?"
+    back: "À l'équerre, on trace la perpendiculaire à \\((d)\\) passant par \\(A\\) (elle coupe \\((d)\\) en \\(H\\)), puis au compas on reporte la longueur \\(AH\\) de l'autre côté de \\((d)\\) pour placer \\(A'\\) (\\(HA' = HA\\))."
+    asset_id: "symetrie-axiale-segments"
+    asset_role: "back_reference"
+
+  - id: c4-maths-symetrie-centrale-et-symetrie-axiale-c0003
+    concept_id: "symetrie-axiale-construction-et-axes"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Par **symétrie axiale**, combien d'axes de symétrie possèdent respectivement un **rectangle** (non carré), un **losange** (non carré) et un **carré** ?"
+    back: "Rectangle : **\\(2\\)** (les médiatrices des côtés, pas les diagonales) ; losange : **\\(2\\)** (ses diagonales) ; carré : **\\(4\\)** (médiatrices des côtés + diagonales)."
+
+  - id: c4-maths-symetrie-centrale-et-symetrie-axiale-c0004
+    concept_id: "symetrie-axiale-construction-et-axes"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Que devient un point \\(M\\) situé **sur** l'axe de symétrie \\((d)\\) par symétrie axiale d'axe \\((d)\\) ?"
+    back: "Il est son **propre symétrique** : \\(M' = M\\) (on dit que \\(M\\) est invariant)."
+
+  # ===========================================================================
+  # Concept 2 : centre-de-symetrie-et-distinction-axe-centre — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-symetrie-centrale-et-symetrie-axiale-c0005
+    concept_id: "centre-de-symetrie-et-distinction-axe-centre"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Une figure possède un **centre de symétrie** \\(O\\) lorsqu'elle se superpose à elle-même après un {{c1::demi-tour}} autour de \\(O\\)."
+    back: ""
+
+  - id: c4-maths-symetrie-centrale-et-symetrie-axiale-c0006
+    concept_id: "centre-de-symetrie-et-distinction-axe-centre"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Un **parallélogramme quelconque** possède-t-il des axes de symétrie ? Possède-t-il un centre de symétrie ?"
+    back: "Il possède **\\(0\\) axe de symétrie**, mais il possède **\\(1\\) centre de symétrie** : le point d'intersection de ses diagonales."
+
+  - id: c4-maths-symetrie-centrale-et-symetrie-axiale-c0007
+    concept_id: "centre-de-symetrie-et-distinction-axe-centre"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Un **triangle équilatéral** possède-t-il des axes de symétrie ? Possède-t-il un centre de symétrie ?"
+    back: "Il possède **\\(3\\) axes de symétrie** (ses médiatrices), mais **aucun centre de symétrie** (après un demi-tour, la pointe du triangle se retrouve à l'opposé)."
+
+  - id: c4-maths-symetrie-centrale-et-symetrie-axiale-c0008
+    concept_id: "centre-de-symetrie-et-distinction-axe-centre"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Combien d'axes de symétrie et de centres de symétrie possède un **cercle** ?"
+    back: "Un cercle possède **une infinité d'axes de symétrie** (toutes les droites passant par son centre) et **un unique centre de symétrie** (le centre du cercle)."
+
+  # ===========================================================================
+  # Concept 3 : definition-symetrie-centrale-et-image-point-segment — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-symetrie-centrale-et-symetrie-axiale-c0009
+    concept_id: "definition-symetrie-centrale-et-image-point-segment"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Dire que \\(A'\\) est le symétrique de \\(A\\) par rapport au point \\(O\\) signifie que \\(O\\) est le {{c1::milieu}} du segment \\([AA']\\)."
+    back: ""
+
+  - id: c4-maths-symetrie-centrale-et-symetrie-axiale-c0010
+    concept_id: "definition-symetrie-centrale-et-image-point-segment"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Comment construit-on sur papier uni le symétrique \\(A'\\) d'un point \\(A\\) par rapport à un centre \\(O\\) ?"
+    back: "À la règle, on trace la demi-droite \\([AO)\\), puis au compas on reporte la longueur \\(OA\\) à partir de \\(O\\) de l'autre côté pour obtenir \\(A'\\) tel que \\(OA' = OA\\) et \\(A, O, A'\\) alignés."
+    asset_id: "symetrie-centrale"
+    asset_role: "back_reference"
+
+  - id: c4-maths-symetrie-centrale-et-symetrie-axiale-c0011
+    concept_id: "definition-symetrie-centrale-et-image-point-segment"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Quelles sont les deux propriétés du segment \\([A'B']\\), symétrique d'un segment \\([AB]\\) par rapport à un point \\(O\\) ?"
+    back: "Le segment \\([A'B']\\) est **parallèle** au segment \\([AB]\\) et a la **même longueur** (\\(A'B' = AB\\))."
+
+  - id: c4-maths-symetrie-centrale-et-symetrie-axiale-c0012
+    concept_id: "definition-symetrie-centrale-et-image-point-segment"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Sur quadrillage, pour aller de \\(A\\) au centre \\(O\\), on se déplace de \\(3\\) carreaux vers la droite et \\(2\\) vers le haut. Comment placer le symétrique \\(A'\\) à partir de \\(O\\) ?"
+    back: "On répète exactement le **même déplacement** depuis \\(O\\) : \\(3\\) carreaux vers la droite et \\(2\\) carreaux vers le haut."
+
+  # ===========================================================================
+  # Concept 4 : image-droite-cercle-et-figure-symetrie-centrale — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-symetrie-centrale-et-symetrie-axiale-c0013
+    concept_id: "image-droite-cercle-et-figure-symetrie-centrale"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Par une symétrie centrale de centre \\(O\\), l'image d'une droite \\((d)\\) est une droite \\((d')\\) {{c1::parallèle}} à \\((d)\\)."
+    back: ""
+
+  - id: c4-maths-symetrie-centrale-et-symetrie-axiale-c0014
+    concept_id: "image-droite-cercle-et-figure-symetrie-centrale"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Quelle est l'image d'un cercle de centre \\(I\\) et de rayon \\(r = 4\\,\\text{cm}\\) par la symétrie centrale de centre \\(O\\) ?"
+    back: "C'est le **cercle de centre \\(I'\\)** (symétrique de \\(I\\) par rapport à \\(O\\)) et de **même rayon \\(r = 4\\,\\text{cm}\\)**."
+
+  - id: c4-maths-symetrie-centrale-et-symetrie-axiale-c0015
+    concept_id: "image-droite-cercle-et-figure-symetrie-centrale"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Que devient une droite \\((d)\\) passant par le centre \\(O\\) lors de la symétrie centrale de centre \\(O\\) ?"
+    back: "Elle est sa **propre symétrique** (\\((d') = (d)\\)), bien que chaque point de \\((d)\\) autre que \\(O\\) soit envoyé de l'autre côté de \\(O\\)."
+
+  - id: c4-maths-symetrie-centrale-et-symetrie-axiale-c0016
+    concept_id: "image-droite-cercle-et-figure-symetrie-centrale"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Pour construire rapidement la symétrique d'une droite \\((d)\\) ne passant pas par \\(O\\), combien de points de \\((d)\\) suffit-il de symétriser ?"
+    back: "Il suffit de choisir **\\(2\\) points distincts** sur \\((d)\\) (ou \\(1\\) seul point \\(A\\) puis tracer la parallèle à \\((d)\\) passant par son symétrique \\(A'\\))."
+
+  # ===========================================================================
+  # Concept 5 : proprietes-de-conservation-et-demonstration — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-symetrie-centrale-et-symetrie-axiale-c0017
+    concept_id: "proprietes-de-conservation-et-demonstration"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Citez les **cinq propriétés géométriques** conservées par toute symétrie centrale."
+    back: "La symétrie centrale conserve : l'**alignement**, les **longueurs**, le **parallélisme**, les **mesures d'angles** et les **aires** (ainsi que les périmètres et les milieux)."
+
+  - id: c4-maths-symetrie-centrale-et-symetrie-axiale-c0018
+    concept_id: "proprietes-de-conservation-et-demonstration"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Si \\(A'B'C'\\) est le symétrique du triangle \\(ABC\\) par rapport à \\(O\\), alors \\(A'B'C'\\) a exactement la même {{c1::aire}} et le même {{c2::périmètre}} que \\(ABC\\), et \\(\\widehat{A'B'C'} =\\) {{c3::\\(\\widehat{ABC}\\)}}."
+    back: ""
+
+  - id: c4-maths-symetrie-centrale-et-symetrie-axiale-c0019
+    concept_id: "proprietes-de-conservation-et-demonstration"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Les points \\(A, B, C\\) sont alignés. Que peut-on dire de leurs symétriques \\(A', B', C'\\) par rapport à \\(O\\) ? Justifiez."
+    back: "Les points **\\(A', B', C'\\) sont alignés**, car la symétrie centrale **conserve l'alignement**."
+
+  - id: c4-maths-symetrie-centrale-et-symetrie-axiale-c0020
+    concept_id: "proprietes-de-conservation-et-demonstration"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Un triangle \\(ABC\\) est rectangle en \\(A\\) avec \\(AB = 3\\,\\text{cm}\\) et \\(AC = 4\\,\\text{cm}\\). Que vaut l'aire de son symétrique \\(A'B'C'\\) par rapport à \\(O\\) ?"
+    back: "L'aire de \\(ABC\\) vaut \\(\\frac{3 \\times 4}{2} = 6\\,\\text{cm}^2\\). Comme la symétrie centrale conserve les aires, l'aire de \\(A'B'C'\\) vaut aussi **\\(6\\,\\text{cm}^2\\)** (et \\(A'B'C'\\) est rectangle en \\(A'\\))."

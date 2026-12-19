@@ -1,0 +1,16 @@
+schema_version: 1
+assets:
+  - asset_id: repere-orthogonal-plan
+    filename: c4-maths-reperage-et-dependance-entre-grandeurs--repere-orthogonal-plan.webp
+    width: 1280
+    height: 1266
+    sha256: 66351f7325fb821feb0d133aa53f34d53bccc2a0a85354681a8922f5b853d318
+    commons_title: File:Cartesian-coordinate-system.svg
+    source_url: https://commons.wikimedia.org/wiki/File:Cartesian-coordinate-system.svg
+    license_spdx: CC-PDM-1.0
+    license_url: https://creativecommons.org/publicdomain/mark/1.0/
+    author: K. Bolino
+    title: Cartesian-coordinate-system
+    modifications_note: Rendu Wikimedia Commons (SVG langfr 1280 px) converti en WebP (qualité 85) sans modification éditoriale.
+    has_labels: true
+    hitl_verified: true

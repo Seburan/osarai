@@ -1,0 +1,16 @@
+schema_version: 1
+assets:
+  - asset_id: hauteurs-triangles
+    filename: c4-maths-triangles-angles-droites-remarquables-et-aire--hauteurs-triangles.webp
+    width: 1280
+    height: 581
+    sha256: fec162b75b19641aabb261c6152df9b9b26fdeaa4526d15c41e6a3de979c8193
+    commons_title: File:Hauteur triangles.svg
+    source_url: https://commons.wikimedia.org/wiki/File:Hauteur_triangles.svg
+    license_spdx: CC-BY-SA-4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0
+    author: HB
+    title: Hauteur triangles
+    modifications_note: Rendu Wikimedia Commons (SVG langfr 1280 px) converti en WebP (qualité 85) sans modification éditoriale.
+    has_labels: true
+    hitl_verified: true

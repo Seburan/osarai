@@ -1,0 +1,276 @@
+schema_version: 1
+questions:
+  # ===========================================================================
+  # Concept 1 : classification-angles-equerre-et-bissectrice — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-angles-et-parallelisme-q0001
+    concept_id: "classification-angles-equerre-et-bissectrice"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Comment qualifie-t-on un angle qui mesure \\(134^\\circ\\) ?"
+    choices:
+      - "Un angle aigu."
+      - "Un angle obtus."
+      - "Un angle plat."
+      - "Un angle droit."
+    answer_index: 1
+    explanation: "Un angle compris strictement entre \\(90^\\circ\\) et \\(180^\\circ\\) est un angle **obtus**."
+
+  - id: c4-maths-angles-et-parallelisme-q0002
+    concept_id: "classification-angles-equerre-et-bissectrice"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Quelles sont les mesures des trois angles de l'équerre standard (non isocèle) ?"
+    choices:
+      - "\\(20^\\circ, 70^\\circ, 90^\\circ\\)"
+      - "\\(30^\\circ, 60^\\circ, 90^\\circ\\)"
+      - "\\(40^\\circ, 50^\\circ, 90^\\circ\\)"
+      - "\\(45^\\circ, 45^\\circ, 90^\\circ\\)"
+    answer_index: 1
+    explanation: "Les deux modèles d'équerre du commerce ont pour angles \\(30^\\circ, 60^\\circ, 90^\\circ\\) (standard) et \\(45^\\circ, 45^\\circ, 90^\\circ\\) (isocèle)."
+
+  - id: c4-maths-angles-et-parallelisme-q0003
+    concept_id: "classification-angles-equerre-et-bissectrice"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "La demi-droite \\([OM)\\) est la **bissectrice** de l'angle \\(\\widehat{AOB} = 116^\\circ\\). Quelle est la mesure de \\(\\widehat{AOM}\\) ?"
+    choices:
+      - "\\(58^\\circ\\)"
+      - "\\(64^\\circ\\)"
+      - "\\(232^\\circ\\)"
+      - "\\(29^\\circ\\)"
+    answer_index: 0
+    explanation: "La bissectrice partage l'angle en deux angles adjacents de même mesure : \\(116^\\circ \\div 2 = 58^\\circ\\)."
+
+  - id: c4-maths-angles-et-parallelisme-q0004
+    concept_id: "classification-angles-equerre-et-bissectrice"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "On accole sans chevauchement l'angle de \\(60^\\circ\\) d'une équerre standard et l'angle de \\(45^\\circ\\) d'une équerre isocèle, puis on trace la bissectrice de l'angle total obtenu. Quelle est la mesure de chaque angle partagé ?"
+    choices:
+      - "\\(45^\\circ\\)"
+      - "\\(52{,}5^\\circ\\)"
+      - "\\(60^\\circ\\)"
+      - "\\(105^\\circ\\)"
+    answer_index: 1
+    explanation: "L'angle total vaut \\(60^\\circ + 45^\\circ = 105^\\circ\\), et sa bissectrice le divise en deux angles de \\(105^\\circ \\div 2 = 52{,}5^\\circ\\)."
+
+  # ===========================================================================
+  # Concept 2 : angles-adjacents-supplementaires-et-opposes — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-angles-et-parallelisme-q0005
+    concept_id: "angles-adjacents-supplementaires-et-opposes"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Deux angles sont **supplémentaires** et l'un d'eux mesure \\(72^\\circ\\). Quelle est la mesure de l'autre ?"
+    choices:
+      - "\\(18^\\circ\\)"
+      - "\\(72^\\circ\\)"
+      - "\\(108^\\circ\\)"
+      - "\\(288^\\circ\\)"
+    answer_index: 2
+    explanation: "La somme de deux angles supplémentaires vaut \\(180^\\circ\\) : \\(180^\\circ - 72^\\circ = 108^\\circ\\)."
+
+  - id: c4-maths-angles-et-parallelisme-q0006
+    concept_id: "angles-adjacents-supplementaires-et-opposes"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Deux droites sécantes en \\(O\\) forment un angle aigu de \\(41^\\circ\\). Quelle est la mesure de son angle **opposé par le sommet** ?"
+    choices:
+      - "\\(41^\\circ\\)"
+      - "\\(49^\\circ\\)"
+      - "\\(139^\\circ\\)"
+      - "\\(82^\\circ\\)"
+    answer_index: 0
+    explanation: "Deux angles opposés par le sommet ont toujours la même mesure : \\(41^\\circ\\)."
+
+  - id: c4-maths-angles-et-parallelisme-q0007
+    concept_id: "angles-adjacents-supplementaires-et-opposes"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Les points \\(R, O, S\\) sont alignés dans cet ordre. On place deux demi-droites \\([OT)\\) et \\([OU)\\) du même côté de \\((RS)\\) telles que \\(\\widehat{ROT} = 45^\\circ\\) et \\(\\widehat{UOS} = 62^\\circ\\). Combien mesure \\(\\widehat{TOU}\\) ?"
+    choices:
+      - "\\(73^\\circ\\)"
+      - "\\(107^\\circ\\)"
+      - "\\(17^\\circ\\)"
+      - "\\(83^\\circ\\)"
+    answer_index: 0
+    explanation: "Les trois angles forment l'angle plat \\(\\widehat{ROS} = 180^\\circ\\) : \\(\\widehat{TOU} = 180^\\circ - (45^\\circ + 62^\\circ) = 180^\\circ - 107^\\circ = 73^\\circ\\)."
+
+  - id: c4-maths-angles-et-parallelisme-q0008
+    concept_id: "angles-adjacents-supplementaires-et-opposes"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Les angles \\(\\widehat{AOB}\\) et \\(\\widehat{BOC}\\) sont adjacents et supplémentaires. On trace la bissectrice \\([OM)\\) de \\(\\widehat{AOB}\\) et la bissectrice \\([ON)\\) de \\(\\widehat{BOC}\\). Que vaut toujours \\(\\widehat{MON}\\) ?"
+    choices:
+      - "\\(45^\\circ\\)"
+      - "\\(90^\\circ\\)"
+      - "\\(180^\\circ\\)"
+      - "Cela dépend de la mesure de \\(\\widehat{AOB}\\)."
+    answer_index: 1
+    explanation: "\\(\\widehat{MON} = \\frac{1}{2}\\widehat{AOB} + \\frac{1}{2}\\widehat{BOC} = \\frac{1}{2}(\\widehat{AOB} + \\widehat{BOC}) = \\frac{180^\\circ}{2} = 90^\\circ\\)."
+
+  # ===========================================================================
+  # Concept 3 : angles-alternes-internes-et-correspondants — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-angles-et-parallelisme-q0009
+    concept_id: "angles-alternes-internes-et-correspondants"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Deux droites \\((d_1)\\) et \\((d_2)\\) sont coupées par une sécante \\((s)\\). Comment appelle-t-on deux angles de sommets différents (non adjacents) situés du **même côté** de \\((s)\\), l'un à l'intérieur de la bande et l'autre à l'extérieur ?"
+    choices:
+      - "Des angles opposés par le sommet."
+      - "Des angles alternes-internes."
+      - "Des angles correspondants."
+      - "Des angles adjacents."
+    answer_index: 2
+    explanation: "Deux angles du même côté de la sécante, l'un interne et l'autre externe (même orientation relative), sont des angles **correspondants**."
+
+  - id: c4-maths-angles-et-parallelisme-q0010
+    concept_id: "angles-alternes-internes-et-correspondants"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Où sont situés deux angles **alternes-internes** formés par deux droites coupées par une sécante ?"
+    choices:
+      - "Du même côté de la sécante et tous deux à l'extérieur des deux droites."
+      - "De part et d'autre de la sécante et tous deux à l'intérieur de la bande entre les deux droites (sans être adjacents)."
+      - "Au même sommet, face à face."
+      - "Côte à côte le long de la même droite."
+    answer_index: 1
+    explanation: "« Alternes » signifie de part et d'autre de la sécante ; « internes » signifie à l'intérieur de la bande entre les deux droites."
+
+  - id: c4-maths-angles-et-parallelisme-q0011
+    concept_id: "angles-alternes-internes-et-correspondants"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Sur une figure où deux droites **non parallèles** sont coupées par une sécante, deux angles correspondants sont :"
+    choices:
+      - "Toujours égaux."
+      - "Toujours de mesures différentes."
+      - "Toujours supplémentaires."
+      - "Toujours droits."
+    answer_index: 1
+    explanation: "Des angles correspondants ont la même mesure si et seulement si les deux droites sont parallèles ; si elles ne sont pas parallèles, leurs mesures sont différentes."
+
+  - id: c4-maths-angles-et-parallelisme-q0012
+    concept_id: "angles-alternes-internes-et-correspondants"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Soit un angle interne \\(\\alpha\\) au sommet \\(A\\) et son angle alterne-interne \\(\\beta\\) au sommet \\(B\\). Quel est le lien entre \\(\\alpha\\) et l'angle opposé par le sommet à \\(\\beta\\) ?"
+    choices:
+      - "Ils sont correspondants."
+      - "Ils sont adjacents."
+      - "Ils sont opposés par le sommet."
+      - "Ils sont toujours complémentaires."
+    answer_index: 0
+    explanation: "En prenant l'opposé par le sommet de \\(\\beta\\), on passe du même côté de la sécante que \\(\\alpha\\) et à l'extérieur de la bande : on obtient exactement l'angle **correspondant** de \\(\\alpha\\)."
+
+  # ===========================================================================
+  # Concept 4 : propriete-directe-et-reciproque-parallelisme — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-angles-et-parallelisme-q0013
+    concept_id: "propriete-directe-et-reciproque-parallelisme"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "On sait que les droites \\((d_1)\\) et \\((d_2)\\) sont **parallèles**. Une sécante forme avec \\((d_1)\\) un angle de \\(63^\\circ\\). Quelle est la mesure de son angle alterne-interne sur \\((d_2)\\) ?"
+    choices:
+      - "\\(27^\\circ\\)"
+      - "\\(63^\\circ\\)"
+      - "\\(117^\\circ\\)"
+      - "On ne peut pas savoir."
+    answer_index: 1
+    explanation: "D'après la **propriété directe du parallélisme**, deux droites parallèles coupées par une sécante forment des angles alternes-internes de même mesure : \\(63^\\circ\\)."
+
+  - id: c4-maths-angles-et-parallelisme-q0014
+    concept_id: "propriete-directe-et-reciproque-parallelisme"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Pour **démontrer le parallélisme** de deux droites \\((d_1)\\) et \\((d_2)\\) sachant que deux angles correspondants mesurent tous deux \\(105^\\circ\\), quel énoncé applique-t-on ?"
+    choices:
+      - "La propriété directe du parallélisme."
+      - "La propriété réciproque des angles correspondants."
+      - "La définition de la bissectrice."
+      - "La contraposée."
+    answer_index: 1
+    explanation: "On part de l'égalité des angles pour conclure au parallélisme : c'est la **propriété réciproque**."
+
+  - id: c4-maths-angles-et-parallelisme-q0015
+    concept_id: "propriete-directe-et-reciproque-parallelisme"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "On sait que \\((AB) \\parallel (CD)\\), coupées par la sécante \\((BC)\\). L'angle \\(\\widehat{ABC}\\) mesure \\(38^\\circ\\). Quel angle alterne-interne avec \\(\\widehat{ABC}\\) mesure aussi \\(38^\\circ\\) ?"
+    choices:
+      - "\\(\\widehat{BCD}\\) (si \\(A\\) et \\(D\\) sont de part et d'autre de \\((BC)\\))"
+      - "\\(\\widehat{BAC}\\)"
+      - "\\(\\widehat{ADC}\\)"
+      - "\\(\\widehat{CBD}\\)"
+    answer_index: 0
+    explanation: "Avec la sécante \\((BC)\\) et les parallèles \\((AB)\\) et \\((CD)\\), les angles \\(\\widehat{ABC}\\) et \\(\\widehat{BCD}\\) forment le « Z » des angles alternes-internes."
+
+  - id: c4-maths-angles-et-parallelisme-q0016
+    concept_id: "propriete-directe-et-reciproque-parallelisme"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Une sécante coupe deux droites \\((d_1)\\) et \\((d_2)\\). Deux angles situés **du même côté de la sécante et tous deux à l'intérieur de la bande** mesurent \\(115^\\circ\\) et \\(65^\\circ\\). Les droites \\((d_1)\\) et \\((d_2)\\) sont-elles parallèles ?"
+    choices:
+      - "Non, car \\(115^\\circ \\neq 65^\\circ\\)."
+      - "Oui, car le supplémentaire de \\(115^\\circ\\) vaut \\(180^\\circ - 115^\\circ = 65^\\circ\\), égal à son angle alterne-interne \\(65^\\circ\\)."
+      - "Non, car \\(115^\\circ + 65^\\circ = 180^\\circ\\) prouve qu'elles sont perpendiculaires."
+      - "Impossible à déterminer."
+    answer_index: 1
+    explanation: "L'angle adjacent supplémentaire à \\(115^\\circ\\) mesure \\(65^\\circ\\), qui est alterne-interne (et égal) à l'autre angle de \\(65^\\circ\\) : par réciproque, les droites sont parallèles."
+
+  # ===========================================================================
+  # Concept 5 : contraposee-vocabulaire-logique-et-calculs-d-angles — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-angles-et-parallelisme-q0017
+    concept_id: "contraposee-vocabulaire-logique-et-calculs-d-angles"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Deux droites \\((d_1)\\) et \\((d_2)\\) coupées par une sécante forment deux angles alternes-internes mesurant \\(52^\\circ\\) et \\(54^\\circ\\). Que peut-on conclure ?"
+    choices:
+      - "\\((d_1) \\parallel (d_2)\\) à peu près."
+      - "\\((d_1)\\) et \\((d_2)\\) ne sont pas parallèles (par contraposée)."
+      - "\\((d_1)\\) et \\((d_2)\\) sont perpendiculaires."
+      - "On ne peut rien conclure."
+    answer_index: 1
+    explanation: "Si elles étaient parallèles, les angles alternes-internes seraient strictement égaux. Comme \\(52^\\circ \\neq 54^\\circ\\), elles ne sont pas parallèles (contraposée)."
+
+  - id: c4-maths-angles-et-parallelisme-q0018
+    concept_id: "contraposee-vocabulaire-logique-et-calculs-d-angles"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Laquelle de ces affirmations sur le vocabulaire logique est **exacte** ?"
+    choices:
+      - "Si une propriété est vraie, alors sa réciproque est toujours vraie."
+      - "Si une propriété est vraie, alors sa contraposée est toujours vraie."
+      - "Une définition et une réciproque sont identiques."
+      - "La contraposée sert uniquement à prouver que deux droites sont parallèles."
+    answer_index: 1
+    explanation: "En logique, si « Si \\(P\\) alors \\(Q\\) » est vraie, alors sa contraposée « Si non-\\(Q\\) alors non-\\(P\\) » est toujours vraie, tandis que sa réciproque « Si \\(Q\\) alors \\(P\\) » peut être fausse (ex. « carré \\(\\implies\\) rectangle »)."
+
+  - id: c4-maths-angles-et-parallelisme-q0019
+    concept_id: "contraposee-vocabulaire-logique-et-calculs-d-angles"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Deux droites \\((d_1)\\) et \\((d_2)\\) sont parallèles et coupées par une sécante. Un angle aigu sur \\((d_1)\\) mesure \\(47^\\circ\\). Quelle est la mesure d'un angle **obtus** formé sur \\((d_2)\\) ?"
+    choices:
+      - "\\(47^\\circ\\)"
+      - "\\(43^\\circ\\)"
+      - "\\(133^\\circ\\)"
+      - "\\(94^\\circ\\)"
+    answer_index: 2
+    explanation: "L'angle correspondant sur \\((d_2)\\) mesure \\(47^\\circ\\), donc l'angle obtus supplémentaire mesure \\(180^\\circ - 47^\\circ = 133^\\circ\\)."
+
+  - id: c4-maths-angles-et-parallelisme-q0020
+    concept_id: "contraposee-vocabulaire-logique-et-calculs-d-angles"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Sur une figure, une sécante coupe \\((d_1)\\) en formant un angle de \\(70^\\circ\\) et coupe \\((d_2)\\) en formant un angle correspondant de \\(68^\\circ\\). Quel raisonnement prouve que \\((d_1)\\) et \\((d_2)\\) sont sécantes ?"
+    choices:
+      - "Par contraposée de la propriété des angles correspondants, comme \\(70^\\circ \\neq 68^\\circ\\), les droites \\((d_1)\\) et \\((d_2)\\) ne sont pas parallèles ; dans le plan, elles sont donc sécantes."
+      - "Par la propriété directe du parallélisme."
+      - "Parce que \\(70^\\circ + 68^\\circ < 180^\\circ\\)."
+      - "Parce que la différence vaut \\(2^\\circ\\), donc elles sont perpendiculaires."
+    answer_index: 0
+    explanation: "Deux droites du plan qui ne sont pas parallèles (prouvé ici par contraposée car \\(70^\\circ \\neq 68^\\circ\\)) sont nécessairement sécantes."

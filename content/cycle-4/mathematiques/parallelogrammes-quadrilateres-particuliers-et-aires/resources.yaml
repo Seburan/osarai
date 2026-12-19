@@ -1,0 +1,32 @@
+schema_version: 1
+resources:
+  - title: "MathALÉA 5e (5G40-1) — Connaître et construire un parallélogramme (CoopMaths)"
+    url: "https://coopmaths.fr/alea/?id=5G40-1"
+    source_domain: "coopmaths.fr"
+    type: "exercice"
+    last_verified_at: 2026-12-19
+  - title: "MathALÉA 5e (5G42-1) — Reconnaître et utiliser les propriétés des parallélogrammes (CoopMaths)"
+    url: "https://coopmaths.fr/alea/?id=5G42-1"
+    source_domain: "coopmaths.fr"
+    type: "exercice"
+    last_verified_at: 2026-12-19
+  - title: "MathALÉA 5e (5M10) — Calculer le périmètre et l'aire d'un parallélogramme et des figures usuelles (CoopMaths)"
+    url: "https://coopmaths.fr/alea/?id=5M10"
+    source_domain: "coopmaths.fr"
+    type: "exercice"
+    last_verified_at: 2026-12-19
+  - title: "Parallélogramme — Encyclopédie Vikidia (8-13 ans)"
+    url: "https://fr.vikidia.org/wiki/Parall%C3%A9logramme"
+    source_domain: "fr.vikidia.org"
+    type: "article"
+    last_verified_at: 2026-12-19
+  - title: "Losange — Encyclopédie Vikidia (8-13 ans)"
+    url: "https://fr.vikidia.org/wiki/Losange"
+    source_domain: "fr.vikidia.org"
+    type: "article"
+    last_verified_at: 2026-12-19
+  - title: "Aire — Encyclopédie Vikidia (8-13 ans)"
+    url: "https://fr.vikidia.org/wiki/Aire"
+    source_domain: "fr.vikidia.org"
+    type: "article"
+    last_verified_at: 2026-12-19

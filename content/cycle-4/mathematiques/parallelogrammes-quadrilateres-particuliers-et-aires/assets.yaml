@@ -1,0 +1,16 @@
+schema_version: 1
+assets:
+  - asset_id: aire-parallelogramme
+    filename: c4-maths-parallelogrammes-quadrilateres-particuliers-et-aires--aire-parallelogramme.webp
+    width: 1280
+    height: 914
+    sha256: dd9ad40da18f5f90f3a60f47a41b24c400932645e4a503712afa204436e5fb9e
+    commons_title: File:Parallelogram-triangle-area.svg
+    source_url: https://commons.wikimedia.org/wiki/File:Parallelogram-triangle-area.svg
+    license_spdx: CC0-1.0
+    license_url: https://creativecommons.org/publicdomain/zero/1.0/
+    author: MartinThoma
+    title: Parallelogram-triangle-area
+    modifications_note: Rendu Wikimedia Commons (SVG langfr 1280 px) converti en WebP (qualité 85) sans modification éditoriale.
+    has_labels: true
+    hitl_verified: true

@@ -1,0 +1,276 @@
+schema_version: 1
+questions:
+  # ===========================================================================
+  # Concept 1 : empilements-de-cubes-et-vues — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-prismes-droits-cylindres-et-volumes-q0001
+    concept_id: "empilements-de-cubes-et-vues"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Un empilement de cubes posé sur une table a pour vue de dessus un carré \\(2 \\times 2\\) dont les hauteurs de colonnes sont \\(2, 2, 1, 1\\). Combien de cubes composent cet empilement ?"
+    choices:
+      - "\\(4\\) cubes"
+      - "\\(6\\) cubes"
+      - "\\(8\\) cubes"
+      - "\\(5\\) cubes"
+    answer_index: 1
+    explanation: "On additionne la hauteur de chaque colonne : \\(2 + 2 + 1 + 1 = 6\\) cubes."
+
+  - id: c4-maths-prismes-droits-cylindres-et-volumes-q0002
+    concept_id: "empilements-de-cubes-et-vues"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "En perspective cavalière, comment trace-t-on les arêtes cachées d'un solide ?"
+    choices:
+      - "On ne les trace jamais."
+      - "En pointillés."
+      - "En trait gras continu."
+      - "En rouge obligatoirement."
+    answer_index: 1
+    explanation: "Par convention de perspective cavalière, les arêtes cachées sont tracées en pointillés."
+
+  - id: c4-maths-prismes-droits-cylindres-et-volumes-q0003
+    concept_id: "empilements-de-cubes-et-vues"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Un escalier de cubes a \\(3\\) marches pleines de largeur \\(2\\) cubes : la \\(1^{\\text{re}}\\) rangée a hauteur \\(1\\), la \\(2^{\\text{e}}\\) a hauteur \\(2\\) et la \\(3^{\\text{e}}\\) a hauteur \\(3\\). Combien de cubes contient-il au total ?"
+    choices:
+      - "\\(6\\) cubes"
+      - "\\(9\\) cubes"
+      - "\\(12\\) cubes"
+      - "\\(18\\) cubes"
+    answer_index: 2
+    explanation: "Chaque tranche de profil compte \\(1 + 2 + 3 = 6\\) cubes ; sur une largeur de \\(2\\) cubes, cela fait \\(6 \\times 2 = 12\\) cubes."
+
+  - id: c4-maths-prismes-droits-cylindres-et-volumes-q0004
+    concept_id: "empilements-de-cubes-et-vues"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "On construit un grand cube de \\(3 \\times 3 \\times 3\\) petits cubes, puis on enlève le seul petit cube situé exactement au centre de la face supérieure. Combien reste-t-il de petits cubes ?"
+    choices:
+      - "\\(8\\) cubes"
+      - "\\(24\\) cubes"
+      - "\\(26\\) cubes"
+      - "\\(27\\) cubes"
+    answer_index: 2
+    explanation: "Le cube complet comporte \\(3^3 = 27\\) petits cubes ; en retirant \\(1\\) cube, il en reste \\(27 - 1 = 26\\)."
+
+  # ===========================================================================
+  # Concept 2 : prismes-droits-bases-perspectives-et-patrons — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-prismes-droits-cylindres-et-volumes-q0005
+    concept_id: "prismes-droits-bases-perspectives-et-patrons"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Quelle est toujours la nature géométrique des **faces latérales** d'un prisme droit ?"
+    choices:
+      - "Des triangles."
+      - "Des rectangles."
+      - "Des disques."
+      - "Des trapèzes quelconques."
+    answer_index: 1
+    explanation: "Toutes les faces latérales d'un prisme droit sont des rectangles perpendiculaires aux deux bases."
+
+  - id: c4-maths-prismes-droits-cylindres-et-volumes-q0006
+    concept_id: "prismes-droits-bases-perspectives-et-patrons"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Un prisme droit a pour bases deux **hexagones** (\\(6\\) côtés). Combien possède-t-il de faces au total et d'arêtes au total ?"
+    choices:
+      - "\\(6\\) faces et \\(12\\) arêtes."
+      - "\\(8\\) faces et \\(18\\) arêtes."
+      - "\\(8\\) faces et \\(12\\) arêtes."
+      - "\\(7\\) faces et \\(18\\) arêtes."
+    answer_index: 1
+    explanation: "\\(2\\) bases hexagonales + \\(6\\) faces latérales rectangulaires \\(= 8\\) faces ; \\(6\\) arêtes par base + \\(6\\) arêtes latérales \\(= 18\\) arêtes."
+
+  - id: c4-maths-prismes-droits-cylindres-et-volumes-q0007
+    concept_id: "prismes-droits-bases-perspectives-et-patrons"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Une tente en forme de prisme droit à bases triangulaires repose au sol sur un rectangle de \\(4\\,\\text{m} \\times 2\\,\\text{m}\\). Quelles sont les **bases** de ce prisme droit ?"
+    choices:
+      - "Uniquement le rectangle posé au sol."
+      - "Les deux triangles parallèles et superposables situés à l'avant et à l'arrière."
+      - "Les deux pans inclinés du toit."
+      - "Un prisme droit posé sur un rectangle n'a plus de bases."
+    answer_index: 1
+    explanation: "Les bases d'un prisme droit sont toujours les deux polygones parallèles et superposables (ici les deux triangles), quelle que soit son orientation."
+
+  - id: c4-maths-prismes-droits-cylindres-et-volumes-q0008
+    concept_id: "prismes-droits-bases-perspectives-et-patrons"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Un prisme droit de hauteur \\(6\\,\\text{cm}\\) a pour base un triangle dont les côtés mesurent \\(3\\,\\text{cm}\\), \\(4\\,\\text{cm}\\) et \\(5\\,\\text{cm}\\). Quelle est l'aire totale de ses **trois faces latérales** réunies ?"
+    choices:
+      - "\\(36\\,\\text{cm}^2\\)"
+      - "\\(72\\,\\text{cm}^2\\)"
+      - "\\(60\\,\\text{cm}^2\\)"
+      - "\\(18\\,\\text{cm}^2\\)"
+    answer_index: 1
+    explanation: "Sur le patron, les \\(3\\) rectangles latéraux mis bout à bout forment un grand rectangle de longueur le périmètre de la base (\\(3 + 4 + 5 = 12\\,\\text{cm}\\)) et de hauteur \\(6\\,\\text{cm}\\) : \\(12 \\times 6 = 72\\,\\text{cm}^2\\)."
+
+  # ===========================================================================
+  # Concept 3 : cylindre-de-revolution-patron-et-aire-disque — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-prismes-droits-cylindres-et-volumes-q0009
+    concept_id: "cylindre-de-revolution-patron-et-aire-disque"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Quelle est la formule de l'**aire d'un disque** de rayon \\(R\\) ?"
+    choices:
+      - "\\(2 \\times \\pi \\times R\\)"
+      - "\\(\\pi \\times R^2\\)"
+      - "\\(\\pi \\times D^2\\)"
+      - "\\(2 \\times R^2\\)"
+    answer_index: 1
+    explanation: "L'aire d'un disque de rayon \\(R\\) vaut \\(\\pi \\times R^2\\) (tandis que \\(2 \\times \\pi \\times R\\) est le périmètre du cercle)."
+
+  - id: c4-maths-prismes-droits-cylindres-et-volumes-q0010
+    concept_id: "cylindre-de-revolution-patron-et-aire-disque"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "On veut tracer le **patron** d'un cylindre de révolution de rayon \\(R = 4\\,\\text{cm}\\) et de hauteur \\(h = 9\\,\\text{cm}\\). Quelle doit être la longueur exacte du rectangle latéral ?"
+    choices:
+      - "\\(4\\pi\\,\\text{cm}\\)"
+      - "\\(8\\pi\\,\\text{cm}\\) (environ \\(25{,}1\\,\\text{cm}\\))"
+      - "\\(16\\pi\\,\\text{cm}\\)"
+      - "\\(8\\,\\text{cm}\\)"
+    answer_index: 1
+    explanation: "La longueur du rectangle latéral égale le périmètre du cercle de base : \\(2 \\times \\pi \\times 4 = 8\\pi\\,\\text{cm} \\approx 25{,}1\\,\\text{cm}\\)."
+
+  - id: c4-maths-prismes-droits-cylindres-et-volumes-q0011
+    concept_id: "cylindre-de-revolution-patron-et-aire-disque"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Quelle est l'aire **exacte** d'un disque de **diamètre** \\(D = 12\\,\\text{cm}\\) ?"
+    choices:
+      - "\\(12\\pi\\,\\text{cm}^2\\)"
+      - "\\(36\\pi\\,\\text{cm}^2\\)"
+      - "\\(144\\pi\\,\\text{cm}^2\\)"
+      - "\\(24\\pi\\,\\text{cm}^2\\)"
+    answer_index: 1
+    explanation: "Le rayon vaut \\(R = 12 \\div 2 = 6\\,\\text{cm}\\), donc \\(\\mathcal{A} = \\pi \\times 6^2 = 36\\pi\\,\\text{cm}^2\\)."
+
+  - id: c4-maths-prismes-droits-cylindres-et-volumes-q0012
+    concept_id: "cylindre-de-revolution-patron-et-aire-disque"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Sur un patron de cylindre, un élève dessine les deux disques de base de rayon \\(2\\,\\text{cm}\\) **du même côté** du rectangle latéral. Ce patron est-il correct ?"
+    choices:
+      - "Oui, car les deux disques ont le même rayon."
+      - "Non, les deux disques doivent être placés de part et d'autre du rectangle (sur les deux côtés opposés de longueur \\(2\\pi R\\))."
+      - "Oui, à condition que les deux disques se touchent."
+      - "Non, car un cylindre n'a qu'un seul disque de base."
+    answer_index: 1
+    explanation: "Les deux bases ferment les deux extrémités opposées du cylindre : elles doivent donc être collées de part et d'autre du rectangle latéral."
+
+  # ===========================================================================
+  # Concept 4 : volume-cube-pave-prisme-et-cylindre — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-prismes-droits-cylindres-et-volumes-q0013
+    concept_id: "volume-cube-pave-prisme-et-cylindre"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Un prisme droit a une base d'aire \\(18\\,\\text{cm}^2\\) et une hauteur de \\(7\\,\\text{cm}\\). Quel est son **volume** ?"
+    choices:
+      - "\\(25\\,\\text{cm}^3\\)"
+      - "\\(63\\,\\text{cm}^3\\)"
+      - "\\(126\\,\\text{cm}^3\\)"
+      - "\\(252\\,\\text{cm}^3\\)"
+    answer_index: 2
+    explanation: "\\(\\mathcal{V} = \\mathcal{A}_{\\text{base}} \\times h = 18 \\times 7 = 126\\,\\text{cm}^3\\)."
+
+  - id: c4-maths-prismes-droits-cylindres-et-volumes-q0014
+    concept_id: "volume-cube-pave-prisme-et-cylindre"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Quel est le **volume exact** d'un cylindre de révolution de rayon \\(R = 4\\,\\text{cm}\\) et de hauteur \\(h = 5\\,\\text{cm}\\) ?"
+    choices:
+      - "\\(20\\pi\\,\\text{cm}^3\\)"
+      - "\\(40\\pi\\,\\text{cm}^3\\)"
+      - "\\(80\\pi\\,\\text{cm}^3\\)"
+      - "\\(100\\pi\\,\\text{cm}^3\\)"
+    answer_index: 2
+    explanation: "\\(\\mathcal{V} = \\pi \\times R^2 \\times h = \\pi \\times 4^2 \\times 5 = \\pi \\times 16 \\times 5 = 80\\pi\\,\\text{cm}^3\\)."
+
+  - id: c4-maths-prismes-droits-cylindres-et-volumes-q0015
+    concept_id: "volume-cube-pave-prisme-et-cylindre"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Quel est le volume d'un prisme droit de hauteur \\(8\\,\\text{cm}\\) dont la base est un triangle rectangle de côtés de l'angle droit \\(5\\,\\text{cm}\\) et \\(6\\,\\text{cm}\\) ?"
+    choices:
+      - "\\(240\\,\\text{cm}^3\\)"
+      - "\\(120\\,\\text{cm}^3\\)"
+      - "\\(30\\,\\text{cm}^3\\)"
+      - "\\(19\\,\\text{cm}^3\\)"
+    answer_index: 1
+    explanation: "Aire du triangle rectangle : \\(\\frac{5 \\times 6}{2} = 15\\,\\text{cm}^2\\). Volume : \\(15 \\times 8 = 120\\,\\text{cm}^3\\)."
+
+  - id: c4-maths-prismes-droits-cylindres-et-volumes-q0016
+    concept_id: "volume-cube-pave-prisme-et-cylindre"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Un cylindre de révolution a un **diamètre** de \\(6\\,\\text{cm}\\) et une hauteur de \\(10\\,\\text{cm}\\). Quelle est la valeur approchée de son volume (avec \\(\\pi \\approx 3{,}14\\)) ?"
+    choices:
+      - "\\(188{,}4\\,\\text{cm}^3\\)"
+      - "\\(282{,}6\\,\\text{cm}^3\\)"
+      - "\\(1\\,130{,}4\\,\\text{cm}^3\\)"
+      - "\\(90\\,\\text{cm}^3\\)"
+    answer_index: 1
+    explanation: "Rayon \\(R = 6 \\div 2 = 3\\,\\text{cm}\\). Volume exact : \\(\\pi \\times 3^2 \\times 10 = 90\\pi\\,\\text{cm}^3 \\approx 90 \\times 3{,}14 = 282{,}6\\,\\text{cm}^3\\)."
+
+  # ===========================================================================
+  # Concept 5 : conversions-volumes-et-capacites — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-prismes-droits-cylindres-et-volumes-q0017
+    concept_id: "conversions-volumes-et-capacites"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "À quelle capacité correspond exactement un volume de \\(1\\,\\text{dm}^3\\) ?"
+    choices:
+      - "\\(1\\,\\text{mL}\\)"
+      - "\\(1\\,\\text{cL}\\)"
+      - "\\(1\\,\\text{L}\\)"
+      - "\\(1\\,000\\,\\text{L}\\)"
+    answer_index: 2
+    explanation: "Par définition, \\(1\\,\\text{dm}^3 = 1\\,\\text{L}\\) (soit \\(1\\,000\\,\\text{cm}^3 = 1\\,000\\,\\text{mL}\\))."
+
+  - id: c4-maths-prismes-droits-cylindres-et-volumes-q0018
+    concept_id: "conversions-volumes-et-capacites"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Convertissez \\(4{,}5\\,\\text{m}^3\\) en litres (\\(\\text{L}\\))."
+    choices:
+      - "\\(45\\,\\text{L}\\)"
+      - "\\(450\\,\\text{L}\\)"
+      - "\\(4\\,500\\,\\text{L}\\)"
+      - "\\(0{,}0045\\,\\text{L}\\)"
+    answer_index: 2
+    explanation: "\\(1\\,\\text{m}^3 = 1\\,000\\,\\text{dm}^3 = 1\\,000\\,\\text{L}\\), donc \\(4{,}5\\,\\text{m}^3 = 4\\,500\\,\\text{L}\\)."
+
+  - id: c4-maths-prismes-droits-cylindres-et-volumes-q0019
+    concept_id: "conversions-volumes-et-capacites"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Une canette cylindrique a un volume de \\(330\\,\\text{cm}^3\\). Quelle est sa contenance en **centilitres** (\\(\\text{cL}\\)) ?"
+    choices:
+      - "\\(3{,}3\\,\\text{cL}\\)"
+      - "\\(33\\,\\text{cL}\\)"
+      - "\\(330\\,\\text{cL}\\)"
+      - "\\(0{,}33\\,\\text{cL}\\)"
+    answer_index: 1
+    explanation: "\\(330\\,\\text{cm}^3 = 330\\,\\text{mL} = 33\\,\\text{cL}\\) (soit \\(0{,}33\\,\\text{L}\\))."
+
+  - id: c4-maths-prismes-droits-cylindres-et-volumes-q0020
+    concept_id: "conversions-volumes-et-capacites"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Une piscine en forme de pavé droit mesure \\(8\\,\\text{m}\\) de long, \\(4\\,\\text{m}\\) de large et est remplie sur une hauteur de \\(1{,}5\\,\\text{m}\\). Combien de **litres** d'eau contient-elle ?"
+    choices:
+      - "\\(48\\,\\text{L}\\)"
+      - "\\(4\\,800\\,\\text{L}\\)"
+      - "\\(48\\,000\\,\\text{L}\\)"
+      - "\\(480\\,000\\,\\text{L}\\)"
+    answer_index: 2
+    explanation: "Volume : \\(8 \\times 4 \\times 1{,}5 = 48\\,\\text{m}^3\\). Comme \\(1\\,\\text{m}^3 = 1\\,000\\,\\text{L}\\), la piscine contient \\(48\\,000\\,\\text{L}\\)."

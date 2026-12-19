@@ -1,0 +1,32 @@
+schema_version: 1
+resources:
+  - title: "MathALÉA 5e (5P10) — Reconnaître une situation de proportionnalité (CoopMaths)"
+    url: "https://coopmaths.fr/alea/?id=5P10"
+    source_domain: "coopmaths.fr"
+    type: "exercice"
+    last_verified_at: 2026-12-19
+  - title: "MathALÉA 5e (5P11) — Résoudre des problèmes de proportionnalité par procédures variées (CoopMaths)"
+    url: "https://coopmaths.fr/alea/?id=5P11"
+    source_domain: "coopmaths.fr"
+    type: "exercice"
+    last_verified_at: 2026-12-19
+  - title: "MathALÉA 5e (5P13) — Utiliser l'échelle d'une carte ou d'un plan (CoopMaths)"
+    url: "https://coopmaths.fr/alea/?id=5P13"
+    source_domain: "coopmaths.fr"
+    type: "exercice"
+    last_verified_at: 2026-12-19
+  - title: "Proportionnalité — Encyclopédie Vikidia (8-13 ans)"
+    url: "https://fr.vikidia.org/wiki/Proportionnalit%C3%A9"
+    source_domain: "fr.vikidia.org"
+    type: "article"
+    last_verified_at: 2026-12-19
+  - title: "Pourcentage — Encyclopédie Vikidia (8-13 ans)"
+    url: "https://fr.vikidia.org/wiki/Pourcentage"
+    source_domain: "fr.vikidia.org"
+    type: "article"
+    last_verified_at: 2026-12-19
+  - title: "Échelle (proportion) — Encyclopédie Wikipédia"
+    url: "https://fr.wikipedia.org/wiki/%C3%89chelle_(proportion)"
+    source_domain: "fr.wikipedia.org"
+    type: "article"
+    last_verified_at: 2026-12-19

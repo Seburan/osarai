@@ -1,0 +1,16 @@
+schema_version: 1
+assets:
+  - asset_id: partage-euclidien
+    filename: c4-maths-divisibilite-multiples-et-diviseurs--partage-euclidien.webp
+    width: 1280
+    height: 963
+    sha256: d6f6b0427a330ab1853698f0292966e28b8c9b132bebd2d59d68625e475db2c2
+    commons_title: File:Euclidean division example.svg
+    source_url: https://commons.wikimedia.org/wiki/File:Euclidean_division_example.svg
+    license_spdx: CC0-1.0
+    license_url: https://creativecommons.org/publicdomain/zero/1.0/
+    author: Dcoetzee
+    title: Euclidean division example
+    modifications_note: Rendu Wikimedia Commons (SVG langfr 1280 px) converti en WebP (qualité 85) sans modification éditoriale.
+    has_labels: false
+    hitl_verified: true

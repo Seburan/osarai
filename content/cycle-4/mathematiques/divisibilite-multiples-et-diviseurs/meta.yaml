@@ -1,0 +1,67 @@
+schema_version: 2
+cycle: "cycle-4"
+subject: "mathematiques"
+subject_code: "maths"
+theme_slug: "divisibilite-multiples-et-diviseurs"
+title: "Division euclidienne, multiples, diviseurs et critères de divisibilité"
+reperes_levels:
+  - "5eme"
+scope_exclusions:
+  - "Technique posée élémentaire de la division euclidienne déjà acquise au Cycle 3."
+  - "Prolongements culturels facultatifs (nombres premiers, crible d'Ératosthène) non exigibles en 5ème."
+  - "Décomposition systématique en produit de facteurs premiers en vue de rendre irréductible une fraction à grands termes (attendue en classe de 3ème) ; algorithme d'Euclide du PGCD et PPCM formel (hors programme du Cycle 4)."
+curriculum_sha256: "7c0ce8d792bd18271ca626a6d2aceabb89a8b45a1ed1ffa88cf8c3588e8110aa"
+qa_status: "hitl_verified"
+key_concepts:
+  - concept_id: "egalite-division-euclidienne-et-condition-reste"
+    label: "Égalité fondamentale de la division euclidienne (a = b × q + r avec 0 ≤ r < b) et factorisation par les tables"
+    reperes_level: "5eme"
+    attendus_indices: [1]
+  - concept_id: "problemes-de-partage-et-groupement"
+    label: "Interprétation concrète du quotient (q ou q + 1), des éléments restants et des éléments manquants dans un problème"
+    reperes_level: "5eme"
+    attendus_indices: [1]
+  - concept_id: "multiples-diviseurs-et-liste-par-paires"
+    label: "Lien entre reste nul, multiple, diviseur et « divisible par », et liste exhaustive des diviseurs d'un entier par paires"
+    reperes_level: "5eme"
+    attendus_indices: [2]
+  - concept_id: "criteres-de-divisibilite"
+    label: "Critères de divisibilité par 2, 5, 10, 3 et 9 et combinaisons usuelles"
+    reperes_level: "5eme"
+    attendus_indices: [2]
+  - concept_id: "algorithme-et-tableur-division-euclidienne"
+    label: "Algorithme simple pas à pas (blocs ou tableur sans conditionnelle) pour vérifier une division euclidienne ou une divisibilité"
+    reperes_level: "5eme"
+    attendus_indices: [3]
+sources_used:
+  - title: Division (mathématiques) — Vikidia
+    url: https://fr.vikidia.org/wiki/Division_(math%C3%A9matiques)
+    source_domain: fr.vikidia.org
+    authors_or_history_url: https://fr.vikidia.org/wiki/Special:History/Division_(math%C3%A9matiques)
+    license_spdx: CC-BY-SA-3.0
+    license_url: https://creativecommons.org/licenses/by-sa/3.0/
+    revision_or_date: '2700784'
+  - title: Critère de divisibilité — Vikidia
+    url: https://fr.vikidia.org/wiki/Crit%C3%A8re_de_divisibilit%C3%A9
+    source_domain: fr.vikidia.org
+    authors_or_history_url: https://fr.vikidia.org/wiki/Special:History/Crit%C3%A8re_de_divisibilit%C3%A9
+    license_spdx: CC-BY-SA-3.0
+    license_url: https://creativecommons.org/licenses/by-sa/3.0/
+    revision_or_date: '2331781'
+  - title: Multiple — Vikidia
+    url: https://fr.vikidia.org/wiki/Multiple
+    source_domain: fr.vikidia.org
+    authors_or_history_url: https://fr.vikidia.org/wiki/Special:History/Multiple
+    license_spdx: CC-BY-SA-3.0
+    license_url: https://creativecommons.org/licenses/by-sa/3.0/
+    revision_or_date: '2564479'
+  - title: Division euclidienne — Wikipédia
+    url: https://fr.wikipedia.org/wiki/Division_euclidienne
+    source_domain: fr.wikipedia.org
+    authors_or_history_url: https://fr.wikipedia.org/wiki/Special:History/Division_euclidienne
+    license_spdx: CC-BY-SA-4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0/deed.fr
+    revision_or_date: '241598308'
+last_card_seq: 20
+last_quiz_seq: 20
+retired_ids: []

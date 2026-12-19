@@ -1,0 +1,276 @@
+schema_version: 1
+questions:
+  # ===========================================================================
+  # Concept 1 : polygones-ordre-des-sommets-et-codage — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-parallelogrammes-quadrilateres-particuliers-et-aires-q0021
+    concept_id: "polygones-ordre-des-sommets-et-codage"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Comment nomme-t-on un polygone qui possède **\\(6\\) côtés** ?"
+    choices:
+      - "Un pentagone."
+      - "Un hexagone."
+      - "Un trapèze."
+      - "Un parallélogramme."
+    answer_index: 1
+    explanation: "Pentagone = \\(5\\) côtés, **hexagone** = \\(6\\) côtés, quadrilatère = \\(4\\) côtés."
+
+  - id: c4-maths-parallelogrammes-quadrilateres-particuliers-et-aires-q0022
+    concept_id: "polygones-ordre-des-sommets-et-codage"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Dans un parallélogramme nommé \\(MNPQ\\), quelles sont ses **deux diagonales** ?"
+    choices:
+      - "\\([MN]\\) et \\([PQ]\\)"
+      - "\\([MP]\\) et \\([NQ]\\)"
+      - "\\([MQ]\\) et \\([NP]\\)"
+      - "\\([MN]\\) et \\([NP]\\)"
+    answer_index: 1
+    explanation: "En suivant l'ordre \\(M - N - P - Q\\), les sommets opposés sont \\(M/P\\) et \\(N/Q\\) : les diagonales sont donc \\([MP]\\) et \\([NQ]\\)."
+
+  - id: c4-maths-parallelogrammes-quadrilateres-particuliers-et-aires-q0023
+    concept_id: "polygones-ordre-des-sommets-et-codage"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Quelle est la définition exacte d'un **trapèze** ?"
+    choices:
+      - "Un quadrilatère dont les quatre côtés sont égaux."
+      - "Un quadrilatère ayant au moins deux côtés opposés parallèles."
+      - "Un polygone à cinq côtés."
+      - "Un quadrilatère sans aucun côté parallèle."
+    answer_index: 1
+    explanation: "Un trapèze est un quadrilatère qui possède au moins une paire de côtés opposés parallèles (appelés les bases)."
+
+  - id: c4-maths-parallelogrammes-quadrilateres-particuliers-et-aires-q0024
+    concept_id: "polygones-ordre-des-sommets-et-codage"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Un quadrilatère non croisé \\(ABCD\\) est codé avec les longueurs \\(AB = CD\\), \\(BC = AD\\) et un angle droit en \\(A\\). D'après ce seul codage, quelle est la nature la plus précise que l'on peut démontrer ?"
+    choices:
+      - "Un carré."
+      - "Un rectangle."
+      - "Un losange."
+      - "Un trapèze sans autre précision."
+    answer_index: 1
+    explanation: "Côtés opposés égaux deux à deux \\(\\implies\\) parallélogramme ; avec un angle droit en \\(A\\), c'est un **rectangle** (rien ne dit que \\(AB = BC\\), donc on ne peut pas conclure carré)."
+
+  # ===========================================================================
+  # Concept 2 : definition-et-proprietes-du-parallelogramme — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-parallelogrammes-quadrilateres-particuliers-et-aires-q0025
+    concept_id: "definition-et-proprietes-du-parallelogramme"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Dans un parallélogramme \\(ABCD\\), on donne \\(\\widehat{DAB} = 70^\\circ\\). Quelle est la mesure de l'angle consécutif \\(\\widehat{ABC}\\) ?"
+    choices:
+      - "\\(20^\\circ\\)"
+      - "\\(70^\\circ\\)"
+      - "\\(110^\\circ\\)"
+      - "\\(140^\\circ\\)"
+    answer_index: 2
+    explanation: "Deux angles consécutifs d'un parallélogramme sont supplémentaires : \\(180^\\circ - 70^\\circ = 110^\\circ\\)."
+
+  - id: c4-maths-parallelogrammes-quadrilateres-particuliers-et-aires-q0026
+    concept_id: "definition-et-proprietes-du-parallelogramme"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Dans un parallélogramme \\(ABCD\\) de centre \\(O\\), on sait que \\(OA = 3{,}5\\,\\text{cm}\\). Que vaut la diagonale \\(AC\\) ?"
+    choices:
+      - "\\(3{,}5\\,\\text{cm}\\)"
+      - "\\(7\\,\\text{cm}\\)"
+      - "\\(1{,}75\\,\\text{cm}\\)"
+      - "\\(10{,}5\\,\\text{cm}\\)"
+    answer_index: 1
+    explanation: "Les diagonales se coupent en leur milieu \\(O\\), donc \\(AC = 2 \\times OA = 7\\,\\text{cm}\\)."
+
+  - id: c4-maths-parallelogrammes-quadrilateres-particuliers-et-aires-q0027
+    concept_id: "definition-et-proprietes-du-parallelogramme"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Un parallélogramme \\(EFGH\\) a un périmètre de \\(34\\,\\text{cm}\\) et \\(EF = 11\\,\\text{cm}\\). Que vaut \\(FG\\) ?"
+    choices:
+      - "\\(6\\,\\text{cm}\\)"
+      - "\\(11\\,\\text{cm}\\)"
+      - "\\(12\\,\\text{cm}\\)"
+      - "\\(23\\,\\text{cm}\\)"
+    answer_index: 0
+    explanation: "Les côtés opposés sont égaux, donc \\(EF + FG = 34 \\div 2 = 17\\,\\text{cm}\\), d'où \\(FG = 17 - 11 = 6\\,\\text{cm}\\)."
+
+  - id: c4-maths-parallelogrammes-quadrilateres-particuliers-et-aires-q0028
+    concept_id: "definition-et-proprietes-du-parallelogramme"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Laquelle de ces propriétés est **FAUSSE** pour un parallélogramme quelconque ?"
+    choices:
+      - "Ses angles opposés ont la même mesure."
+      - "Ses diagonales se coupent en leur milieu."
+      - "Ses diagonales ont toujours la même longueur."
+      - "Ses côtés opposés sont parallèles et de même longueur."
+    answer_index: 2
+    explanation: "Les diagonales d'un parallélogramme quelconque n'ont pas la même longueur (elles ne sont égales que dans le cas particulier du rectangle ou du carré)."
+
+  # ===========================================================================
+  # Concept 3 : proprietes-caracteristiques-du-parallelogramme — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-parallelogrammes-quadrilateres-particuliers-et-aires-q0029
+    concept_id: "proprietes-caracteristiques-du-parallelogramme"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Quelle condition **suffit** à démontrer qu'un quadrilatère \\(ABCD\\) est un parallélogramme ?"
+    choices:
+      - "\\(AB = CD\\) seulement."
+      - "Ses diagonales \\([AC]\\) et \\([BD]\\) ont le même milieu."
+      - "Deux de ses côtés sont parallèles seulement."
+      - "Deux de ses angles sont égaux."
+    answer_index: 1
+    explanation: "Si les diagonales d'un quadrilatère se coupent en leur milieu, c'est une propriété caractéristique prouvant qu'il s'agit d'un parallélogramme."
+
+  - id: c4-maths-parallelogrammes-quadrilateres-particuliers-et-aires-q0030
+    concept_id: "proprietes-caracteristiques-du-parallelogramme"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Dans un quadrilatère non croisé \\(RSTU\\), on sait que \\((RS) \\parallel (TU)\\) et \\(RS = TU = 6\\,\\text{cm}\\). Que peut-on conclure ?"
+    choices:
+      - "C'est forcément un rectangle."
+      - "C'est un parallélogramme (car deux côtés opposés sont à la fois parallèles et de même longueur)."
+      - "C'est forcément un losange."
+      - "On ne peut rien conclure."
+    answer_index: 1
+    explanation: "Avoir deux côtés opposés à la fois parallèles et de même longueur est une propriété caractéristique du parallélogramme."
+
+  - id: c4-maths-parallelogrammes-quadrilateres-particuliers-et-aires-q0031
+    concept_id: "proprietes-caracteristiques-du-parallelogramme"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "On construit un point \\(C\\) symétrique de \\(A\\) par rapport à \\(O\\), et un point \\(D\\) symétrique de \\(B\\) par rapport à \\(O\\) (avec \\(A, B, O\\) non alignés). Pourquoi \\(ABCD\\) est-il un parallélogramme ?"
+    choices:
+      - "Parce que \\(O\\) est le milieu commun des diagonales \\([AC]\\) et \\([BD]\\)."
+      - "Parce que \\(AB = AC\\)."
+      - "Parce que \\((AC) \\perp (BD)\\)."
+      - "Parce que \\(ABCD\\) a un angle droit."
+    answer_index: 0
+    explanation: "Par définition de la symétrie centrale de centre \\(O\\), \\(O\\) est le milieu de \\([AC]\\) et de \\([BD]\\), donc \\(ABCD\\) est un parallélogramme."
+
+  - id: c4-maths-parallelogrammes-quadrilateres-particuliers-et-aires-q0032
+    concept_id: "proprietes-caracteristiques-du-parallelogramme"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "On sait seulement que dans un quadrilatère non croisé \\(ABCD\\), \\((AB) \\parallel (CD)\\) et \\(AD = BC\\). Est-ce toujours un parallélogramme ?"
+    choices:
+      - "Oui, toujours."
+      - "Non : un trapèze isocèle vérifie ces deux conditions sans être un parallélogramme."
+      - "Oui, c'est même toujours un rectangle."
+      - "Oui, car deux côtés sont parallèles et deux côtés sont égaux."
+    answer_index: 1
+    explanation: "Piège classique : il faut que ce soient les **mêmes** deux côtés opposés qui soient à la fois parallèles et de même longueur (sinon un trapèze isocèle fournit un contre-exemple)."
+
+  # ===========================================================================
+  # Concept 4 : parallelogrammes-particuliers-et-hierarchie — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-parallelogrammes-quadrilateres-particuliers-et-aires-q0033
+    concept_id: "parallelogrammes-particuliers-et-hierarchie"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Quelle affirmation sur la hiérarchie des quadrilatères particuliers est **vraie** ?"
+    choices:
+      - "Tout rectangle est un carré."
+      - "Tout losange est un rectangle."
+      - "Tout carré est à la fois un rectangle, un losange et un parallélogramme."
+      - "Aucun carré n'est un parallélogramme."
+    answer_index: 2
+    explanation: "Le carré réunit les propriétés du rectangle (\\(4\\) angles droits) et du losange (\\(4\\) côtés égaux), qui sont tous deux des parallélogrammes."
+
+  - id: c4-maths-parallelogrammes-quadrilateres-particuliers-et-aires-q0034
+    concept_id: "parallelogrammes-particuliers-et-hierarchie"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "On sait que \\(ABCD\\) est un **parallélogramme** et que \\(AB = BC\\) (deux côtés consécutifs égaux). Quelle est la nature plus précise de \\(ABCD\\) ?"
+    choices:
+      - "Un rectangle."
+      - "Un losange."
+      - "Un carré obligatoirement."
+      - "Un trapèze non parallélogramme."
+    answer_index: 1
+    explanation: "Un parallélogramme ayant deux côtés consécutifs de même longueur a ses \\(4\\) côtés égaux : c'est un **losange**."
+
+  - id: c4-maths-parallelogrammes-quadrilateres-particuliers-et-aires-q0035
+    concept_id: "parallelogrammes-particuliers-et-hierarchie"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "On sait que \\(ABCD\\) est un **parallélogramme** dont les diagonales vérifient \\(AC = BD\\). Quelle est la nature exacte de \\(ABCD\\) ?"
+    choices:
+      - "Un losange."
+      - "Un rectangle."
+      - "Un carré obligatoirement."
+      - "Un parallélogramme quelconque."
+    answer_index: 1
+    explanation: "Un parallélogramme dont les diagonales ont la même longueur est un **rectangle**."
+
+  - id: c4-maths-parallelogrammes-quadrilateres-particuliers-et-aires-q0036
+    concept_id: "parallelogrammes-particuliers-et-hierarchie"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Un élève affirme : « Les diagonales du quadrilatère \\(ABCD\\) sont perpendiculaires, donc \\(ABCD\\) est un losange. » Pourquoi son raisonnement est-il incomplet ?"
+    choices:
+      - "Parce qu'il faut en plus des diagonales de même longueur."
+      - "Parce qu'il faut d'abord prouver que les diagonales se coupent en leur milieu (que \\(ABCD\\) est un parallélogramme)."
+      - "Parce que les diagonales d'un losange ne sont pas perpendiculaires."
+      - "Son raisonnement est complet et juste."
+    answer_index: 1
+    explanation: "Sans savoir que les diagonales se coupent en leur milieu, le quadrilatère peut être un simple cerf-volant ou un quadrilatère quelconque."
+
+  # ===========================================================================
+  # Concept 5 : aire-parallelogramme-figures-complexes-et-conversions — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-parallelogrammes-quadrilateres-particuliers-et-aires-q0037
+    concept_id: "aire-parallelogramme-figures-complexes-et-conversions"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Un parallélogramme a une base de \\(10\\,\\text{cm}\\), un côté oblique de \\(7\\,\\text{cm}\\) et une hauteur perpendiculaire à la base de \\(5\\,\\text{cm}\\). Quelle est son **aire** ?"
+    choices:
+      - "\\(70\\,\\text{cm}^2\\)"
+      - "\\(50\\,\\text{cm}^2\\)"
+      - "\\(25\\,\\text{cm}^2\\)"
+      - "\\(35\\,\\text{cm}^2\\)"
+    answer_index: 1
+    explanation: "\\(\\mathcal{A} = \\text{base} \\times \\text{hauteur perpendiculaire} = 10 \\times 5 = 50\\,\\text{cm}^2\\) (on n'utilise jamais le côté oblique de \\(7\\,\\text{cm}\\))."
+
+  - id: c4-maths-parallelogrammes-quadrilateres-particuliers-et-aires-q0038
+    concept_id: "aire-parallelogramme-figures-complexes-et-conversions"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Convertissez \\(2{,}4\\,\\text{m}^2\\) en \\(\\text{dm}^2\\), puis en \\(\\text{cm}^2\\)."
+    choices:
+      - "\\(24\\,\\text{dm}^2\\) et \\(240\\,\\text{cm}^2\\)"
+      - "\\(240\\,\\text{dm}^2\\) et \\(24\\,000\\,\\text{cm}^2\\)"
+      - "\\(2\\,400\\,\\text{dm}^2\\) et \\(240\\,000\\,\\text{cm}^2\\)"
+      - "\\(0{,}24\\,\\text{dm}^2\\) et \\(0{,}0024\\,\\text{cm}^2\\)"
+    answer_index: 1
+    explanation: "On multiplie par \\(100\\) à chaque rang d'unité d'aire : \\(2{,}4\\,\\text{m}^2 = 240\\,\\text{dm}^2 = 24\\,000\\,\\text{cm}^2\\)."
+
+  - id: c4-maths-parallelogrammes-quadrilateres-particuliers-et-aires-q0039
+    concept_id: "aire-parallelogramme-figures-complexes-et-conversions"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Une figure plane complexe est constituée d'un rectangle de \\(8\\,\\text{cm} \\times 5\\,\\text{cm}\\) surmonté d'un triangle de base \\(8\\,\\text{cm}\\) et de hauteur \\(3\\,\\text{cm}\\). Quelle est son **aire totale** ?"
+    choices:
+      - "\\(52\\,\\text{cm}^2\\)"
+      - "\\(64\\,\\text{cm}^2\\)"
+      - "\\(40\\,\\text{cm}^2\\)"
+      - "\\(26\\,\\text{cm}^2\\)"
+    answer_index: 0
+    explanation: "Rectangle : \\(8 \\times 5 = 40\\,\\text{cm}^2\\). Triangle : \\(\\frac{8 \\times 3}{2} = 12\\,\\text{cm}^2\\). Aire totale : \\(40 + 12 = 52\\,\\text{cm}^2\\)."
+
+  - id: c4-maths-parallelogrammes-quadrilateres-particuliers-et-aires-q0040
+    concept_id: "aire-parallelogramme-figures-complexes-et-conversions"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Dans un parallélogramme \\(ABCD\\), \\(AB = 12\\,\\text{cm}\\), la hauteur relative à \\((AB)\\) vaut \\(4\\,\\text{cm}\\), et \\(AD = 6\\,\\text{cm}\\). Que vaut la hauteur \\(h'\\) relative au côté \\((AD)\\) ?"
+    choices:
+      - "\\(4\\,\\text{cm}\\)"
+      - "\\(8\\,\\text{cm}\\)"
+      - "\\(6\\,\\text{cm}\\)"
+      - "\\(2\\,\\text{cm}\\)"
+    answer_index: 1
+    explanation: "L'aire vaut \\(12 \\times 4 = 48\\,\\text{cm}^2\\). Comme cette même aire vaut aussi \\(AD \\times h' = 6 \\times h'\\), on obtient \\(h' = 48 \\div 6 = 8\\,\\text{cm}\\)."

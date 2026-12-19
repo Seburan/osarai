@@ -1,0 +1,331 @@
+schema_version: 1
+questions:
+  # ===========================================================================
+  # Concept 1 : calcul-mental-decimaux-et-ordres-de-grandeur — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-enchainements-d-operations-et-priorites-q0001
+    concept_id: "calcul-mental-decimaux-et-ordres-de-grandeur"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Combien vaut le produit \\(0{,}6 \\times 7\\) ?"
+    choices:
+      - "\\(42\\)"
+      - "\\(4{,}2\\)"
+      - "\\(0{,}42\\)"
+      - "\\(7{,}6\\)"
+    answer_index: 1
+    explanation: "\\(6 \\times 7 = 42\\) dixièmes, soit \\(4{,}2\\) (un seul chiffre après la virgule au total)."
+
+  - id: c4-maths-enchainements-d-operations-et-priorites-q0002
+    concept_id: "calcul-mental-decimaux-et-ordres-de-grandeur"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Quel est le résultat exact de \\(40 \\times 0{,}03\\) ?"
+    choices:
+      - "\\(0{,}12\\)"
+      - "\\(1{,}2\\)"
+      - "\\(12\\)"
+      - "\\(0{,}012\\)"
+    answer_index: 1
+    explanation: "\\(40 \\times 3 = 120\\) centièmes, ce qui vaut \\(1{,}20 = 1{,}2\\)."
+
+  - id: c4-maths-enchainements-d-operations-et-priorites-q0003
+    concept_id: "calcul-mental-decimaux-et-ordres-de-grandeur"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Quel est le meilleur ordre de grandeur du produit \\(39{,}6 \\times 5{,}1\\) ?"
+    choices:
+      - "\\(20\\)"
+      - "\\(45\\)"
+      - "\\(200\\)"
+      - "\\(2\\,000\\)"
+    answer_index: 2
+    explanation: "\\(39{,}6 \\approx 40\\) et \\(5{,}1 \\approx 5\\), donc \\(39{,}6 \\times 5{,}1 \\approx 40 \\times 5 = 200\\)."
+
+  - id: c4-maths-enchainements-d-operations-et-priorites-q0004
+    concept_id: "calcul-mental-decimaux-et-ordres-de-grandeur"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Un élève calcule \\(48{,}5 \\div 100\\) et trouve \\(4\\,850\\). Quelle erreur a-t-il commise ?"
+    choices:
+      - "Il a divisé par \\(10\\) au lieu de diviser par \\(100\\)."
+      - "Il a multiplié par \\(100\\) au lieu de diviser par \\(100\\) ; la bonne réponse est \\(0{,}485\\)."
+      - "Il a oublié d'ajouter un zéro ; la bonne réponse est \\(48\\,500\\)."
+      - "Il n'a commis aucune erreur car \\(48{,}5 \\div 100 = 4\\,850\\)."
+    answer_index: 1
+    explanation: "Diviser par \\(100\\) rend le nombre \\(100\\) fois plus petit (décalage de 2 rangs vers la gauche) : \\(48{,}5 \\div 100 = 0{,}485\\)."
+
+  # ===========================================================================
+  # Concept 2 : division-par-un-nombre-decimal — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-enchainements-d-operations-et-priorites-q0005
+    concept_id: "division-par-un-nombre-decimal"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Quelle division possède exactement le même quotient que \\(8{,}4 \\div 0{,}7\\) ?"
+    choices:
+      - "\\(8{,}4 \\div 7\\)"
+      - "\\(84 \\div 7\\)"
+      - "\\(840 \\div 7\\)"
+      - "\\(84 \\div 70\\)"
+    answer_index: 1
+    explanation: "On multiplie le dividende et le diviseur par le même nombre \\(10\\) : \\(8{,}4 \\times 10 = 84\\) et \\(0{,}7 \\times 10 = 7\\), donc \\(8{,}4 \\div 0{,}7 = 84 \\div 7 = 12\\)."
+
+  - id: c4-maths-enchainements-d-operations-et-priorites-q0006
+    concept_id: "division-par-un-nombre-decimal"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Combien vaut \\(3{,}6 \\div 0{,}12\\) ?"
+    choices:
+      - "\\(0{,}3\\)"
+      - "\\(3\\)"
+      - "\\(30\\)"
+      - "\\(300\\)"
+    answer_index: 2
+    explanation: "En multipliant dividende et diviseur par \\(100\\), on obtient \\(360 \\div 12 = 30\\)."
+
+  - id: c4-maths-enchainements-d-operations-et-priorites-q0007
+    concept_id: "division-par-un-nombre-decimal"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Une bouteille de \\(1{,}5\\,\\text{L}\\) sert à remplir des verres de \\(0{,}25\\,\\text{L}\\). Combien de verres pleins peut-on servir ?"
+    choices:
+      - "\\(4\\) verres"
+      - "\\(6\\) verres"
+      - "\\(15\\) verres"
+      - "\\(60\\) verres"
+    answer_index: 1
+    explanation: "\\(1{,}5 \\div 0{,}25 = 150 \\div 25 = 6\\) verres."
+
+  - id: c4-maths-enchainements-d-operations-et-priorites-q0008
+    concept_id: "division-par-un-nombre-decimal"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Pour calculer \\(4{,}5 \\div 0{,}005\\), quelle écriture équivalente rend le diviseur entier ?"
+    choices:
+      - "\\(45 \\div 5 = 9\\)"
+      - "\\(450 \\div 5 = 90\\)"
+      - "\\(4\\,500 \\div 5 = 900\\)"
+      - "\\(4\\,500 \\div 50 = 90\\)"
+    answer_index: 2
+    explanation: "Le diviseur \\(0{,}005\\) a 3 chiffres après la virgule : on multiplie dividende et diviseur par \\(1\\,000\\), ce qui donne \\(4\\,500 \\div 5 = 900\\)."
+
+  # ===========================================================================
+  # Concept 3 : priorites-operatoires-sans-et-avec-parentheses — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-enchainements-d-operations-et-priorites-q0009
+    concept_id: "priorites-operatoires-sans-et-avec-parentheses"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Combien vaut l'expression \\(4 + 5 \\times 6\\) ?"
+    choices:
+      - "\\(54\\)"
+      - "\\(34\\)"
+      - "\\(29\\)"
+      - "\\(15\\)"
+    answer_index: 1
+    explanation: "La multiplication est prioritaire sur l'addition : \\(5 \\times 6 = 30\\), puis \\(4 + 30 = 34\\)."
+
+  - id: c4-maths-enchainements-d-operations-et-priorites-q0010
+    concept_id: "priorites-operatoires-sans-et-avec-parentheses"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Quel est le résultat de \\(15 - 4 + 3\\) ?"
+    choices:
+      - "\\(8\\)"
+      - "\\(14\\)"
+      - "\\(16\\)"
+      - "\\(22\\)"
+    answer_index: 1
+    explanation: "S'il n'y a que des soustractions et additions, on calcule de gauche à droite : \\(15 - 4 = 11\\), puis \\(11 + 3 = 14\\)."
+
+  - id: c4-maths-enchainements-d-operations-et-priorites-q0011
+    concept_id: "priorites-operatoires-sans-et-avec-parentheses"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Quel est le résultat de \\(40 \\div 8 \\times 5\\) ?"
+    choices:
+      - "\\(1\\)"
+      - "\\(10\\)"
+      - "\\(25\\)"
+      - "\\(40\\)"
+    answer_index: 2
+    explanation: "À priorité égale (division et multiplication seules), on calcule de gauche à droite : \\(40 \\div 8 = 5\\), puis \\(5 \\times 5 = 25\\)."
+
+  - id: c4-maths-enchainements-d-operations-et-priorites-q0012
+    concept_id: "priorites-operatoires-sans-et-avec-parentheses"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Calculez \\(50 - [4 \\times (9 - 3) + 6]\\)."
+    choices:
+      - "\\(20\\)"
+      - "\\(26\\)"
+      - "\\(32\\)"
+      - "\\(14\\)"
+    answer_index: 0
+    explanation: "Parenthèses intérieures : \\(9 - 3 = 6\\). Crochets : \\(4 \\times 6 + 6 = 24 + 6 = 30\\). Enfin : \\(50 - 30 = 20\\)."
+
+  # ===========================================================================
+  # Concept 4 : trait-de-fraction-et-traduction-en-expression — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-enchainements-d-operations-et-priorites-q0013
+    concept_id: "trait-de-fraction-et-traduction-en-expression"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Quelle écriture en ligne est équivalente à \\(\\frac{18 + 6}{4}\\) ?"
+    choices:
+      - "\\(18 + 6 \\div 4\\)"
+      - "\\((18 + 6) \\div 4\\)"
+      - "\\(18 \\div 4 + 6\\)"
+      - "\\(4 \\div (18 + 6)\\)"
+    answer_index: 1
+    explanation: "Le trait de fraction regroupe tout le numérateur comme s'il était entre parenthèses : \\((18 + 6) \\div 4 = 24 \\div 4 = 6\\)."
+
+  - id: c4-maths-enchainements-d-operations-et-priorites-q0014
+    concept_id: "trait-de-fraction-et-traduction-en-expression"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Combien vaut \\(\\frac{15 + 9}{10 - 2 \\times 3}\\) ?"
+    choices:
+      - "\\(1\\)"
+      - "\\(6\\)"
+      - "\\(8\\)"
+      - "\\(12\\)"
+    answer_index: 1
+    explanation: "Numérateur : \\(15 + 9 = 24\\). Dénominateur : \\(10 - 6 = 4\\) (multiplication prioritaire). Quotient : \\(24 \\div 4 = 6\\)."
+
+  - id: c4-maths-enchainements-d-operations-et-priorites-q0015
+    concept_id: "trait-de-fraction-et-traduction-en-expression"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Quelle expression unique traduit le programme : « Choisir \\(7\\), ajouter \\(3\\), puis multiplier le résultat par \\(6\\) » ?"
+    choices:
+      - "\\(7 + 3 \\times 6\\)"
+      - "\\((7 + 3) \\times 6\\)"
+      - "\\(7 \\times 6 + 3\\)"
+      - "\\(7 + (3 \\times 6)\\)"
+    answer_index: 1
+    explanation: "Sans parenthèses, \\(3 \\times 6\\) serait effectué en premier. Pour multiplier la somme obtenue par \\(6\\), il faut écrire \\((7 + 3) \\times 6 = 60\\)."
+
+  - id: c4-maths-enchainements-d-operations-et-priorites-q0016
+    concept_id: "trait-de-fraction-et-traduction-en-expression"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Un club achète \\(4\\) ballons à \\(18\\,\\text{€}\\) et \\(6\\) chasubles à \\(5\\,\\text{€}\\), puis partage équitablement la dépense entre \\(3\\) équipes. Quelle expression donne la part d'une équipe ?"
+    choices:
+      - "\\(4 \\times 18 + 6 \\times 5 \\div 3\\)"
+      - "\\((4 \\times 18 + 6 \\times 5) \\div 3\\)"
+      - "\\(4 \\times (18 + 6) \\times 5 \\div 3\\)"
+      - "\\((4 + 6) \\times (18 + 5) \\div 3\\)"
+    answer_index: 1
+    explanation: "La dépense totale est \\(4 \\times 18 + 6 \\times 5 = 72 + 30 = 102\\,\\text{€}\\), qu'on divise entièrement par \\(3\\) grâce aux parenthèses : \\(102 \\div 3 = 34\\,\\text{€}\\)."
+
+  # ===========================================================================
+  # Concept 5 : vocabulaire-somme-difference-produit-quotient — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-enchainements-d-operations-et-priorites-q0017
+    concept_id: "vocabulaire-somme-difference-produit-quotient"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Quelle est la nature de l'expression \\(8 + 3 \\times 5\\) ?"
+    choices:
+      - "Un produit, car on commence par la multiplication."
+      - "Une somme, car la dernière opération effectuée est l'addition."
+      - "Une différence, car il y a deux nombres distincts."
+      - "Un quotient, car \\(8\\) et \\(3\\) sont entiers."
+    answer_index: 1
+    explanation: "On nomme toujours une expression par sa **dernière** opération effectuée : ici \\(8 + 15\\) est une somme."
+
+  - id: c4-maths-enchainements-d-operations-et-priorites-q0018
+    concept_id: "vocabulaire-somme-difference-produit-quotient"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Dans l'expression \\((9 - 4) \\times 6\\), comment appelle-t-on \\((9 - 4)\\) et \\(6\\) ?"
+    choices:
+      - "Les deux termes du produit."
+      - "Les deux facteurs du produit."
+      - "Les deux quotients de la différence."
+      - "Le dividende et le diviseur."
+    answer_index: 1
+    explanation: "La dernière opération est une multiplication : l'expression est un **produit** dont les deux **facteurs** sont \\((9 - 4)\\) et \\(6\\)."
+
+  - id: c4-maths-enchainements-d-operations-et-priorites-q0019
+    concept_id: "vocabulaire-somme-difference-produit-quotient"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Quelle expression correspond à « la différence du produit de \\(7\\) par \\(4\\) et de \\(9\\) » ?"
+    choices:
+      - "\\(7 \\times (4 - 9)\\)"
+      - "\\(7 \\times 4 - 9\\)"
+      - "\\(9 - 7 \\times 4\\)"
+      - "\\((7 - 4) \\times 9\\)"
+    answer_index: 1
+    explanation: "« La différence de A et de B » s'écrit \\(A - B\\). Avec \\(A = 7 \\times 4\\) et \\(B = 9\\), on obtient \\(7 \\times 4 - 9\\)."
+
+  - id: c4-maths-enchainements-d-operations-et-priorites-q0020
+    concept_id: "vocabulaire-somme-difference-produit-quotient"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Comment nomme-t-on l'expression \\(12 + \\frac{14 - 2}{3}\\) ?"
+    choices:
+      - "Le quotient de la somme de \\(12\\) et \\(14 - 2\\) par \\(3\\)."
+      - "La somme de \\(12\\) et du quotient de la différence de \\(14\\) et \\(2\\) par \\(3\\)."
+      - "La différence de \\(12 + 14\\) et du quotient de \\(2\\) par \\(3\\)."
+      - "Le produit de \\(12\\) par le quotient de \\(14 - 2\\) par \\(3\\)."
+    answer_index: 1
+    explanation: "On calcule d'abord la fraction \\(\\frac{14 - 2}{3} = 4\\), puis on additionne \\(12\\) en dernier : c'est donc une **somme** dont le second terme est un **quotient**."
+
+  # ===========================================================================
+  # Concept 6 : distributivite-simple-numerique — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-enchainements-d-operations-et-priorites-q0021
+    concept_id: "distributivite-simple-numerique"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Quelle écriture applique correctement la distributivité pour calculer \\(17 \\times 102\\) ?"
+    choices:
+      - "\\(17 \\times 100 + 2 = 1\\,702\\)"
+      - "\\(17 \\times 100 + 17 \\times 2 = 1\\,734\\)"
+      - "\\(17 + 100 \\times 2 = 217\\)"
+      - "\\(17 \\times 100 \\times 2 = 3\\,400\\)"
+    answer_index: 1
+    explanation: "On distribue le facteur \\(17\\) aux deux termes de \\(100 + 2\\) : \\(17 \\times 100 + 17 \\times 2 = 1\\,700 + 34 = 1\\,734\\)."
+
+  - id: c4-maths-enchainements-d-operations-et-priorites-q0022
+    concept_id: "distributivite-simple-numerique"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Comment calculer mentalement \\(24 \\times 99\\) par distributivité ?"
+    choices:
+      - "\\(24 \\times 100 - 1 = 2\\,399\\)"
+      - "\\(24 \\times 100 - 24 \\times 1 = 2\\,376\\)"
+      - "\\(24 \\times 90 + 9 = 2\\,169\\)"
+      - "\\(24 \\times 100 + 24 \\times 1 = 2\\,424\\)"
+    answer_index: 1
+    explanation: "\\(99 = 100 - 1\\), donc \\(24 \\times (100 - 1) = 24 \\times 100 - 24 \\times 1 = 2\\,400 - 24 = 2\\,376\\)."
+
+  - id: c4-maths-enchainements-d-operations-et-priorites-q0023
+    concept_id: "distributivite-simple-numerique"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Quelle factorisation permet de calculer mentalement \\(13 \\times 7 + 13 \\times 3\\) ?"
+    choices:
+      - "\\(13 \\times (7 + 3) = 130\\)"
+      - "\\(26 \\times (7 + 3) = 260\\)"
+      - "\\(13 \\times (7 \\times 3) = 273\\)"
+      - "\\((13 + 13) \\times 10 = 260\\)"
+    answer_index: 0
+    explanation: "Le facteur commun \\(13\\) n'est écrit qu'une seule fois devant la parenthèse : \\(13 \\times (7 + 3) = 13 \\times 10 = 130\\)."
+
+  - id: c4-maths-enchainements-d-operations-et-priorites-q0024
+    concept_id: "distributivite-simple-numerique"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Calculez astucieusement \\(3{,}8 \\times 14 - 3{,}8 \\times 4\\) en factorisant."
+    choices:
+      - "\\(3{,}8\\)"
+      - "\\(38\\)"
+      - "\\(380\\)"
+      - "\\(0\\)"
+    answer_index: 1
+    explanation: "On factorise par le facteur commun \\(3{,}8\\) : \\(3{,}8 \\times (14 - 4) = 3{,}8 \\times 10 = 38\\)."

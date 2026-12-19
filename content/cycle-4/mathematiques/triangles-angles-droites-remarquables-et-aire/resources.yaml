@@ -1,0 +1,32 @@
+schema_version: 1
+resources:
+  - title: "MathALÉA 5e (5G20) — Construire des triangles connaissant des longueurs et des angles (CoopMaths)"
+    url: "https://coopmaths.fr/alea/?id=5G20"
+    source_domain: "coopmaths.fr"
+    type: "exercice"
+    last_verified_at: 2026-12-19
+  - title: "MathALÉA 5e (5G21-1) — Utiliser l'inégalité triangulaire (CoopMaths)"
+    url: "https://coopmaths.fr/alea/?id=5G21-1"
+    source_domain: "coopmaths.fr"
+    type: "exercice"
+    last_verified_at: 2026-12-19
+  - title: "MathALÉA 5e (5G31-2) — Calculer un angle dans un triangle (CoopMaths)"
+    url: "https://coopmaths.fr/alea/?id=5G31-2"
+    source_domain: "coopmaths.fr"
+    type: "exercice"
+    last_verified_at: 2026-12-19
+  - title: "MathALÉA 5e (5M10) — Calculer le périmètre et l'aire des figures usuelles dont le triangle (CoopMaths)"
+    url: "https://coopmaths.fr/alea/?id=5M10"
+    source_domain: "coopmaths.fr"
+    type: "exercice"
+    last_verified_at: 2026-12-19
+  - title: "Triangle — Encyclopédie Vikidia (8-13 ans)"
+    url: "https://fr.vikidia.org/wiki/Triangle"
+    source_domain: "fr.vikidia.org"
+    type: "article"
+    last_verified_at: 2026-12-19
+  - title: "Médiatrice — Encyclopédie Vikidia (8-13 ans)"
+    url: "https://fr.vikidia.org/wiki/M%C3%A9diatrice"
+    source_domain: "fr.vikidia.org"
+    type: "article"
+    last_verified_at: 2026-12-19

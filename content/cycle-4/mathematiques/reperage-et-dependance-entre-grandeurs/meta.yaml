@@ -1,0 +1,52 @@
+schema_version: 2
+cycle: "cycle-4"
+subject: "mathematiques"
+subject_code: "maths"
+theme_slug: "reperage-et-dependance-entre-grandeurs"
+title: "Repérage dans le plan et dépendance entre grandeurs"
+reperes_levels:
+  - "5eme"
+scope_exclusions:
+  - "Vocabulaire formel des fonctions (image, antécédents) et étude des fonctions linéaires, affines et de la fonction carré (réservés à la classe de 3ème)."
+  - "Calcul de distances ou de coordonnées du milieu dans un repère orthonormé du plan (programme de Seconde)."
+curriculum_sha256: "e4c7aa053cc7f0472cc929f7370d86415fda4ae87779a95e2fda542d5b2e6a33"
+qa_status: "hitl_verified"
+key_concepts:
+  - concept_id: "repere-orthogonal-et-axes"
+    label: "Repère orthogonal du plan : origine O(0 ; 0), axe horizontal des abscisses, axe vertical des ordonnées et graduations"
+    reperes_level: "5eme"
+    attendus_indices: [1]
+  - concept_id: "lire-et-placer-coordonnees-relatives"
+    label: "Lecture et placement de points de coordonnées relatives (x ; y) dans les quatre quadrants et sur les axes"
+    reperes_level: "5eme"
+    attendus_indices: [1]
+  - concept_id: "dependance-en-fonction-de-et-tableaux"
+    label: "Expression « en fonction de », production et lecture dans les deux sens d'un tableau de valeurs"
+    reperes_level: "5eme"
+    attendus_indices: [2]
+  - concept_id: "lecture-graphique-dans-les-deux-sens"
+    label: "Lecture et interprétation d'un graphique cartésien (courbe ou nuage de points) dans les deux sens et placement de points"
+    reperes_level: "5eme"
+    attendus_indices: [2]
+  - concept_id: "formules-et-caracterisation-proportionnalite"
+    label: "Lien entre formule simple et tableau de valeurs, production d'une formule de dépendance et caractérisation graphique de la proportionnalité"
+    reperes_level: "5eme"
+    attendus_indices: [3]
+sources_used:
+  - title: Coordonnées cartésiennes — Wikipédia
+    url: https://fr.wikipedia.org/wiki/Coordonn%C3%A9es_cart%C3%A9siennes
+    source_domain: fr.wikipedia.org
+    authors_or_history_url: https://fr.wikipedia.org/wiki/Special:History/Coordonn%C3%A9es_cart%C3%A9siennes
+    license_spdx: CC-BY-SA-4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0/deed.fr
+    revision_or_date: '240485243'
+  - title: Repère affine — Wikipédia
+    url: https://fr.wikipedia.org/wiki/Rep%C3%A8re_affine
+    source_domain: fr.wikipedia.org
+    authors_or_history_url: https://fr.wikipedia.org/wiki/Special:History/Rep%C3%A8re_affine
+    license_spdx: CC-BY-SA-4.0
+    license_url: https://creativecommons.org/licenses/by-sa/4.0/deed.fr
+    revision_or_date: '240043436'
+last_card_seq: 20
+last_quiz_seq: 20
+retired_ids: []

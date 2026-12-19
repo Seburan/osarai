@@ -1,0 +1,276 @@
+schema_version: 1
+questions:
+  # ===========================================================================
+  # Concept 1 : effectifs-et-organisation-donnees — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-statistiques-effectifs-frequences-et-moyenne-q0001
+    concept_id: "effectifs-et-organisation-donnees"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "On relève les notes suivantes : `12 ; 15 ; 12 ; 14 ; 12 ; 18 ; 15`. Quel est l'**effectif** de la note `12` ?"
+    choices:
+      - "\\(2\\)"
+      - "\\(3\\)"
+      - "\\(7\\)"
+      - "\\(12\\)"
+    answer_index: 1
+    explanation: "La note `12` apparaît \\(3\\) fois dans la série : son effectif est \\(3\\) (tandis que l'effectif total est \\(7\\))."
+
+  - id: c4-maths-statistiques-effectifs-frequences-et-moyenne-q0002
+    concept_id: "effectifs-et-organisation-donnees"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Un club de lecture compte \\(40\\) inscrits répartis en quatre genres préférés : \\(14\\) romans d'aventure, \\(9\\) bandes dessinées, \\(11\\) romans policiers et le reste en science-fiction. Quel est l'effectif de la science-fiction ?"
+    choices:
+      - "\\(6\\) inscrits."
+      - "\\(8\\) inscrits."
+      - "\\(16\\) inscrits."
+      - "\\(34\\) inscrits."
+    answer_index: 0
+    explanation: "\\(14 + 9 + 11 = 34\\), donc l'effectif manquant est \\(40 - 34 = 6\\) inscrits."
+
+  - id: c4-maths-statistiques-effectifs-frequences-et-moyenne-q0003
+    concept_id: "effectifs-et-organisation-donnees"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Dans un tableau statistique, les effectifs des quatre catégories sont \\(5\\), \\(12\\), \\(8\\) et \\(15\\). Quel est l'**effectif total** ?"
+    choices:
+      - "\\(4\\)"
+      - "\\(15\\)"
+      - "\\(40\\)"
+      - "\\(100\\)"
+    answer_index: 2
+    explanation: "L'effectif total est la somme de tous les effectifs : \\(5 + 12 + 8 + 15 = 40\\)."
+
+  - id: c4-maths-statistiques-effectifs-frequences-et-moyenne-q0004
+    concept_id: "effectifs-et-organisation-donnees"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Dans une enquête auprès de \\(20\\) élèves sur le nombre de frères et sœurs, \\(6\\) élèves répondent « \\(0\\) ». Que signifie le nombre \\(6\\) ?"
+    choices:
+      - "C'est la valeur étudiée (le nombre de frères et sœurs)."
+      - "C'est la fréquence en pourcentage."
+      - "C'est la moyenne de la série."
+      - "C'est l'effectif de la valeur « \\(0\\) »."
+    answer_index: 3
+    explanation: "La valeur étudiée est « \\(0\\) frère ou sœur » et le nombre d'élèves concernés (\\(6\\)) est son effectif."
+
+  # ===========================================================================
+  # Concept 2 : frequences-et-coherence — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-statistiques-effectifs-frequences-et-moyenne-q0005
+    concept_id: "frequences-et-coherence"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Dans un groupe de \\(20\\) élèves, \\(9\\) élèves pratiquent la musique. Quelle est la **fréquence** (en écriture décimale et en pourcentage) de ces élèves ?"
+    choices:
+      - "\\(0{,}45\\) soit \\(45\\,\\%\\)"
+      - "\\(0{,}9\\) soit \\(90\\,\\%\\)"
+      - "\\(0{,}09\\) soit \\(9\\,\\%\\)"
+      - "\\(2{,}22\\) soit \\(222\\,\\%\\)"
+    answer_index: 0
+    explanation: "\\(f = \\frac{9}{20} = \\frac{45}{100} = 0{,}45 = 45\\,\\%\\)."
+
+  - id: c4-maths-statistiques-effectifs-frequences-et-moyenne-q0006
+    concept_id: "frequences-et-coherence"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Parmi les nombres suivants, lequel **ne peut pas** être une fréquence statistique ?"
+    choices:
+      - "\\(0\\)"
+      - "\\(\\frac{3}{8}\\)"
+      - "\\(1{,}05\\)"
+      - "\\(62{,}5\\,\\%\\)"
+    answer_index: 2
+    explanation: "Toute fréquence vérifie \\(0 \\le f \\le 1\\) (entre \\(0\\,\\%\\) et \\(100\\,\\%\\)). Or \\(1{,}05 > 1\\), c'est impossible."
+
+  - id: c4-maths-statistiques-effectifs-frequences-et-moyenne-q0007
+    concept_id: "frequences-et-coherence"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Les fréquences de trois catégories d'un tableau sont \\(32\\,\\%\\), \\(45\\,\\%\\) et \\(18\\,\\%\\). Quelle est la fréquence de la quatrième et dernière catégorie ?"
+    choices:
+      - "\\(15\\,\\%\\)"
+      - "\\(5\\,\\%\\)"
+      - "\\(95\\,\\%\\)"
+      - "\\(0{,}5\\,\\%\\)"
+    answer_index: 1
+    explanation: "La somme des fréquences vaut \\(100\\,\\%\\) : \\(100 - (32 + 45 + 18) = 100 - 95 = 5\\,\\%\\)."
+
+  - id: c4-maths-statistiques-effectifs-frequences-et-moyenne-q0008
+    concept_id: "frequences-et-coherence"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Dans une classe de \\(32\\) élèves, la fréquence des élèves demi-pensionnaires est \\(\\frac{5}{8}\\). Combien d'élèves sont demi-pensionnaires ?"
+    choices:
+      - "\\(16\\) élèves."
+      - "\\(24\\) élèves."
+      - "\\(18\\) élèves."
+      - "\\(20\\) élèves."
+    answer_index: 3
+    explanation: "Effectif \\(= \\text{fréquence} \\times \\text{effectif total} = \\frac{5}{8} \\times 32 = 5 \\times 4 = 20\\) élèves."
+
+  # ===========================================================================
+  # Concept 3 : graphiques-statistiques-et-tableur — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-statistiques-effectifs-frequences-et-moyenne-q0009
+    concept_id: "graphiques-statistiques-et-tableur"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Dans un tableur, les nombres d'entrées au cinéma de lundi à dimanche sont en `B2` jusqu'à `B8`. Quelle formule saisir en `B9` pour calculer le **total** de la semaine ?"
+    choices:
+      - "`SOMME(B2:B8)`"
+      - "`=SOMME(B2:B8)`"
+      - "`=MOYENNE(B2:B8)`"
+      - "`=B2+B8`"
+    answer_index: 1
+    explanation: "Toute formule de tableur doit commencer par `=`, et `B2:B8` désigne toute la plage de `B2` à `B8` (contrairement à `B2+B8` qui n'additionne que deux cellules)."
+
+  - id: c4-maths-statistiques-effectifs-frequences-et-moyenne-q0010
+    concept_id: "graphiques-statistiques-et-tableur"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Quelle formule de tableur permet de calculer la **moyenne** des notes stockées dans les cellules `C2`, `C3`, `C4`, `C5` et `C6` ?"
+    choices:
+      - "`=MOYENNE(C2:C6)`"
+      - "`MOYENNE(C2:C6)`"
+      - "`=SOMME(C2:C6)`"
+      - "`=C2/C6`"
+    answer_index: 0
+    explanation: "La fonction intégrée `=MOYENNE(C2:C6)` additionne les \\(5\\) cellules et divise automatiquement par \\(5\\)."
+
+  - id: c4-maths-statistiques-effectifs-frequences-et-moyenne-q0011
+    concept_id: "graphiques-statistiques-et-tableur"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "On souhaite représenter l'**évolution** de la hauteur d'une plante mesurée chaque jour pendant deux semaines. Quel graphique est le plus adapté ?"
+    choices:
+      - "Un diagramme circulaire."
+      - "Un diagramme en 3D sans graduations."
+      - "Un graphique cartésien (courbe) avec le temps en abscisse et la hauteur en ordonnée."
+      - "Un tableau sans titre ni unité."
+    answer_index: 2
+    explanation: "Un graphique cartésien met clairement en évidence une évolution continue dans le temps."
+
+  - id: c4-maths-statistiques-effectifs-frequences-et-moyenne-q0012
+    concept_id: "graphiques-statistiques-et-tableur"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "On souhaite montrer comment se répartit le budget total (\\(100\\,\\%\\)) d'une sortie scolaire entre transport, musée et repas. Quel graphique met le mieux en avant ces **parts d'un tout** ?"
+    choices:
+      - "Une droite graduée."
+      - "Un graphique cartésien."
+      - "Un nuage de points."
+      - "Un diagramme circulaire (en 2D)."
+    answer_index: 3
+    explanation: "Le diagramme circulaire est spécialement conçu pour visualiser la répartition en parts d'un ensemble total (\\(100\\,\\% = 360^\\circ\\))."
+
+  # ===========================================================================
+  # Concept 4 : diagramme-circulaire-et-graphiques-trompeurs — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-statistiques-effectifs-frequences-et-moyenne-q0013
+    concept_id: "diagramme-circulaire-et-graphiques-trompeurs"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Dans un sondage auprès de \\(40\\) élèves, \\(10\\) élèves préfèrent la bande dessinée. Quel sera l'**angle** du secteur correspondant sur un **diagramme circulaire** ?"
+    choices:
+      - "\\(25^\\circ\\)"
+      - "\\(45^\\circ\\)"
+      - "\\(90^\\circ\\)"
+      - "\\(100^\\circ\\)"
+    answer_index: 2
+    explanation: "La fréquence est \\(\\frac{10}{40} = \\frac{1}{4} = 0{,}25\\), donc l'angle mesure \\(0{,}25 \\times 360^\\circ = 90^\\circ\\)."
+
+  - id: c4-maths-statistiques-effectifs-frequences-et-moyenne-q0014
+    concept_id: "diagramme-circulaire-et-graphiques-trompeurs"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Sur un diagramme circulaire, un secteur mesure \\(72^\\circ\\). Quel **pourcentage** du total représente-t-il ?"
+    choices:
+      - "\\(20\\,\\%\\)"
+      - "\\(72\\,\\%\\)"
+      - "\\(25\\,\\%\\)"
+      - "\\(18\\,\\%\\)"
+    answer_index: 0
+    explanation: "La fréquence vaut \\(\\frac{72^\\circ}{360^\\circ} = \\frac{1}{5} = 0{,}20 = 20\\,\\%\\)."
+
+  - id: c4-maths-statistiques-effectifs-frequences-et-moyenne-q0015
+    concept_id: "diagramme-circulaire-et-graphiques-trompeurs"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Un diagramme en barres compare les ventes de deux marques : marque A = \\(98\\) et marque B = \\(102\\), mais l'axe vertical commence à \\(96\\) au lieu de \\(0\\). Quel est l'effet trompeur produit ?"
+    choices:
+      - "Les deux barres paraissent de même hauteur."
+      - "La barre B paraît trois fois plus haute que la barre A, exagérant fortement un faible écart réel."
+      - "La barre A paraît plus haute que la barre B."
+      - "L'axe tronqué ne change rien à la perception visuelle."
+    answer_index: 1
+    explanation: "Au-dessus de \\(96\\), la barre A a une hauteur de \\(98 - 96 = 2\\) unités et la barre B de \\(102 - 96 = 6\\) unités (trois fois plus !), alors que \\(102\\) est très proche de \\(98\\)."
+
+  - id: c4-maths-statistiques-effectifs-frequences-et-moyenne-q0016
+    concept_id: "diagramme-circulaire-et-graphiques-trompeurs"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "Sur un diagramme circulaire incliné en **3D**, un secteur bleu de \\(5\\,\\%\\) au premier plan semble plus grand qu'un secteur noir de \\(11\\,\\%\\) à l'arrière-plan. Comment éviter cette illusion ?"
+    choices:
+      - "En ajoutant encore plus d'épaisseur 3D."
+      - "En supprimant les pourcentages."
+      - "En tronquant l'axe vertical."
+      - "En traçant un diagramme circulaire à plat en 2D, où les aires des secteurs sont exactement proportionnelles aux fréquences."
+    answer_index: 3
+    explanation: "Un diagramme circulaire en 2D à plat évite toute déformation de perspective et garantit une lecture fidèle des proportions."
+
+  # ===========================================================================
+  # Concept 5 : moyenne-simple-et-interpretation — 4 QCM
+  # ===========================================================================
+  - id: c4-maths-statistiques-effectifs-frequences-et-moyenne-q0017
+    concept_id: "moyenne-simple-et-interpretation"
+    reperes_level: "5eme"
+    difficulty: "facile"
+    question: "Voici les \\(5\\) temps (en secondes) d'un coureur : `14 ; 16 ; 15 ; 13 ; 17`. Quelle est la **moyenne simple** de cette série ?"
+    choices:
+      - "\\(14\\,\\text{s}\\)"
+      - "\\(15\\,\\text{s}\\)"
+      - "\\(15{,}5\\,\\text{s}\\)"
+      - "\\(75\\,\\text{s}\\)"
+    answer_index: 1
+    explanation: "\\(\\frac{14 + 16 + 15 + 13 + 17}{5} = \\frac{75}{5} = 15\\,\\text{s}\\)."
+
+  - id: c4-maths-statistiques-effectifs-frequences-et-moyenne-q0018
+    concept_id: "moyenne-simple-et-interpretation"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Les masses de six sacs sont toutes comprises entre \\(2{,}4\\,\\text{kg}\\) et \\(4{,}1\\,\\text{kg}\\). Sans aucun calcul, laquelle de ces valeurs est **impossible** pour la moyenne ?"
+    choices:
+      - "\\(2{,}9\\,\\text{kg}\\)"
+      - "\\(3{,}5\\,\\text{kg}\\)"
+      - "\\(4{,}3\\,\\text{kg}\\)"
+      - "\\(2{,}4\\,\\text{kg}\\)"
+    answer_index: 2
+    explanation: "La moyenne vérifie toujours \\(\\text{min} \\le \\text{moyenne} \\le \\text{max}\\). Comme \\(4{,}3 > 4{,}1\\), cette valeur est impossible."
+
+  - id: c4-maths-statistiques-effectifs-frequences-et-moyenne-q0019
+    concept_id: "moyenne-simple-et-interpretation"
+    reperes_level: "5eme"
+    difficulty: "moyen"
+    question: "Trois notes d'un élève sont \\(10\\), \\(14\\) et \\(15\\). Quelle note doit-il obtenir au \\(4\\)e devoir pour que sa moyenne des \\(4\\) devoirs soit exactement **\\(14\\)** ?"
+    choices:
+      - "\\(17\\)"
+      - "\\(15\\)"
+      - "\\(14\\)"
+      - "\\(16\\)"
+    answer_index: 0
+    explanation: "Pour une moyenne de \\(14\\) sur \\(4\\) devoirs, il faut un total de \\(14 \\times 4 = 56\\) points. La somme actuelle est \\(10 + 14 + 15 = 39\\), donc la \\(4\\)e note vaut \\(56 - 39 = 17\\)."
+
+  - id: c4-maths-statistiques-effectifs-frequences-et-moyenne-q0020
+    concept_id: "moyenne-simple-et-interpretation"
+    reperes_level: "5eme"
+    difficulty: "difficile"
+    question: "On connaît les notes d'une série : `10 ; 11 ; 12 ; 11 ; 11`. On ajoute une \\(6\\)e note égale à `20`. Comment évolue la **moyenne** ?"
+    choices:
+      - "Elle diminue."
+      - "Elle reste exactement égale à \\(11\\)."
+      - "Elle devient égale à \\(20\\)."
+      - "Elle augmente (elle passe de \\(11\\) à \\(12{,}5\\)), car la moyenne est sensible aux valeurs extrêmes."
+    answer_index: 3
+    explanation: "Ancienne moyenne : \\(\\frac{55}{5} = 11\\). Nouvelle moyenne : \\(\\frac{55 + 20}{6} = \\frac{75}{6} = 12{,}5\\). Ajouter une valeur supérieure à la moyenne la fait augmenter."

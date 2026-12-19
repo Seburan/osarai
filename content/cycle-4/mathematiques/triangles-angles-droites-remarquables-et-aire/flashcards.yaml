@@ -1,0 +1,180 @@
+schema_version: 1
+cards:
+  # ===========================================================================
+  # Concept 1 : somme-des-angles-et-triangles-particuliers — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-triangles-angles-droites-remarquables-et-aire-c0001
+    concept_id: "somme-des-angles-et-triangles-particuliers"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Dans tout triangle, la somme des mesures des trois angles vaut {{c1::180::nombre}}° ; dans un triangle équilatéral, chaque angle mesure {{c2::60::nombre}}°."
+    back: ""
+
+  - id: c4-maths-triangles-angles-droites-remarquables-et-aire-c0002
+    concept_id: "somme-des-angles-et-triangles-particuliers"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Comment démontre-t-on en 5ème que la somme des angles d'un triangle \\(ABC\\) vaut \\(180^\\circ\\) ?"
+    back: "On trace la parallèle à \\((BC)\\) passant par \\(A\\) : elle forme avec \\((AB)\\) et \\((AC)\\) deux angles **alternes-internes** égaux à \\(\\widehat{B}\\) et \\(\\widehat{C}\\), qui forment avec \\(\\widehat{A}\\) un **angle plat** de \\(180^\\circ\\)."
+
+  - id: c4-maths-triangles-angles-droites-remarquables-et-aire-c0003
+    concept_id: "somme-des-angles-et-triangles-particuliers"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Un triangle \\(ABC\\) est isocèle en \\(A\\) et \\(\\widehat{A} = 36^\\circ\\). Calculez \\(\\widehat{B}\\) et \\(\\widehat{C}\\)."
+    back: "Les deux angles à la base sont égaux : \\(\\widehat{B} = \\widehat{C} = \\frac{180^\\circ - 36^\\circ}{2} = \\frac{144^\\circ}{2} = 72^\\circ\\)."
+
+  - id: c4-maths-triangles-angles-droites-remarquables-et-aire-c0004
+    concept_id: "somme-des-angles-et-triangles-particuliers"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Que valent les deux angles aigus d'un **triangle rectangle** ? Et d'un **triangle rectangle isocèle** ?"
+    back: "Dans tout triangle rectangle, les deux angles aigus sont **complémentaires** (somme \\(= 90^\\circ\\)). S'il est en plus isocèle, chacun de ses deux angles aigus mesure **\\(45^\\circ\\)**."
+
+  # ===========================================================================
+  # Concept 2 : inegalite-triangulaire-et-constructions — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-triangles-angles-droites-remarquables-et-aire-c0005
+    concept_id: "inegalite-triangulaire-et-constructions"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "D'après l'**inégalité triangulaire**, un triangle est constructible si et seulement si la longueur du {{c1::plus grand}} côté est strictement {{c2::inférieure::inférieure ou supérieure ?}} à la somme des longueurs des deux autres côtés."
+    back: ""
+
+  - id: c4-maths-triangles-angles-droites-remarquables-et-aire-c0006
+    concept_id: "inegalite-triangulaire-et-constructions"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Peut-on construire un triangle dont les côtés mesurent \\(4\\,\\text{cm}\\), \\(5\\,\\text{cm}\\) et \\(10\\,\\text{cm}\\) ? Justifiez."
+    back: "**Non** : le plus grand côté mesure \\(10\\,\\text{cm}\\), et \\(4 + 5 = 9 < 10\\). L'inégalité triangulaire n'est pas vérifiée."
+
+  - id: c4-maths-triangles-angles-droites-remarquables-et-aire-c0007
+    concept_id: "inegalite-triangulaire-et-constructions"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Que se passe-t-il géométriquement si les longueurs vérifient l'**égalité** \\(AC = AB + BC\\) (ex. \\(11 = 5 + 6\\)) ?"
+    back: "Les points **\\(A, B, C\\) sont alignés** avec \\(B \\in [AC]\\) : le triangle est **aplati** (non constructible comme vrai triangle)."
+
+  - id: c4-maths-triangles-angles-droites-remarquables-et-aire-c0008
+    concept_id: "inegalite-triangulaire-et-constructions"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Quelles sont les **trois combinaisons classiques de données** permettant de construire un triangle unique (à superposition près) ?"
+    back: "1) Les **\\(3\\) longueurs** des côtés (règle + compas) ; 2) **\\(2\\) côtés et l'angle compris** entre eux (règle + rapporteur) ; 3) **\\(1\\) côté et les \\(2\\) angles adjacents** à ce côté."
+
+  # ===========================================================================
+  # Concept 3 : mediatrices-et-cercle-circonscrit — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-triangles-angles-droites-remarquables-et-aire-c0009
+    concept_id: "mediatrices-et-cercle-circonscrit"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Dans tout triangle, les trois {{c1::médiatrices}} des côtés sont concourantes en un point qui est le centre du {{c2::cercle circonscrit}} au triangle."
+    back: ""
+
+  - id: c4-maths-triangles-angles-droites-remarquables-et-aire-c0010
+    concept_id: "mediatrices-et-cercle-circonscrit"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Pourquoi le point d'intersection \\(O\\) des médiatrices d'un triangle \\(ABC\\) est-il le centre du cercle passant par \\(A, B\\) et \\(C\\) ?"
+    back: "Tout point d'une médiatrice est équidistant des extrémités du segment : \\(O\\) est sur les médiatrices de \\([AB]\\) et \\([BC]\\), donc \\(OA = OB = OC\\) ; le cercle de centre \\(O\\) et de rayon \\(OA\\) passe par \\(A, B\\) et \\(C\\)."
+
+  - id: c4-maths-triangles-angles-droites-remarquables-et-aire-c0011
+    concept_id: "mediatrices-et-cercle-circonscrit"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Combien de médiatrices suffit-il de tracer pour construire le centre du **cercle circonscrit** d'un triangle ?"
+    back: "Il suffit d'en tracer **\\(2\\)** (car les \\(3\\) médiatrices sont concourantes au même point ; la \\(3^{\\text{e}}\\) sert de vérification)."
+
+  - id: c4-maths-triangles-angles-droites-remarquables-et-aire-c0012
+    concept_id: "mediatrices-et-cercle-circonscrit"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Où se situe le centre du cercle circonscrit dans un **triangle équilatéral**, dans un **triangle isocèle** et dans un **triangle rectangle** ?"
+    back: "Triangle équilatéral : au centre (confondu avec le croisement des hauteurs et médianes). Triangle isocèle : sur l'axe de symétrie. Triangle rectangle : au **milieu du plus grand côté (l'hypoténuse)**."
+
+  # ===========================================================================
+  # Concept 4 : hauteurs-et-medianes-d-un-triangle — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-triangles-angles-droites-remarquables-et-aire-c0013
+    concept_id: "hauteurs-et-medianes-d-un-triangle"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "Dans un triangle, la droite remarquable passant par un sommet et le **milieu** du côté opposé est une {{c1::médiane}} ; celle passant par un sommet et **perpendiculaire** au côté opposé est une {{c2::hauteur}}."
+    back: ""
+
+  - id: c4-maths-triangles-angles-droites-remarquables-et-aire-c0014
+    concept_id: "hauteurs-et-medianes-d-un-triangle"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Où tombe le pied d'une **hauteur** dans un triangle possédant un **angle obtus** (triangle obtusangle) ?"
+    back: "Pour les deux sommets des angles aigus, la hauteur tombe **à l'extérieur du triangle**, perpendiculairement au **prolongement** du côté opposé."
+    asset_id: "hauteurs-triangles"
+    asset_role: "back_reference"
+
+  - id: c4-maths-triangles-angles-droites-remarquables-et-aire-c0015
+    concept_id: "hauteurs-et-medianes-d-un-triangle"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Dans un triangle \\(ABC\\) rectangle en \\(A\\), que sont deux des trois hauteurs du triangle ?"
+    back: "Les droites **\\((AB)\\) et \\((AC)\\)** (les deux côtés de l'angle droit) sont elles-mêmes deux hauteurs du triangle, et les trois hauteurs sont concourantes au sommet \\(A\\)."
+
+  - id: c4-maths-triangles-angles-droites-remarquables-et-aire-c0016
+    concept_id: "hauteurs-et-medianes-d-un-triangle"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Quelle est la principale différence entre une **médiatrice**, une **médiane** et une **hauteur** (droites remarquables d'un triangle) ?"
+    back: "Médiatrice : **milieu + angle droit** (ne passe pas forcément par un sommet). Médiane : **sommet + milieu**. Hauteur : **sommet + angle droit**."
+
+  # ===========================================================================
+  # Concept 5 : aire-d-un-triangle-et-partage-par-une-mediane — 4 cartes
+  # ===========================================================================
+  - id: c4-maths-triangles-angles-droites-remarquables-et-aire-c0017
+    concept_id: "aire-d-un-triangle-et-partage-par-une-mediane"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "cloze"
+    front: "L'aire d'un triangle de base \\(b\\) et de hauteur associée \\(h\\) vaut \\(\\mathcal{A} =\\) {{c1::\\(\\frac{b \\times h}{2}\\)::formule}}."
+    back: ""
+
+  - id: c4-maths-triangles-angles-droites-remarquables-et-aire-c0018
+    concept_id: "aire-d-un-triangle-et-partage-par-une-mediane"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Pourquoi une **médiane** \\([AM]\\) d'un triangle \\(ABC\\) partage-t-elle toujours \\(ABC\\) en **deux triangles de même aire** ?"
+    back: "Parce que \\(M\\) est le milieu de \\([BC]\\) (donc les bases \\(BM\\) et \\(MC\\) sont **égales**) et que les triangles \\(ABM\\) et \\(ACM\\) ont exactement la **même hauteur** \\(h_A\\) issue de \\(A\\) : \\(\\frac{BM \\times h_A}{2} = \\frac{MC \\times h_A}{2}\\)."
+
+  - id: c4-maths-triangles-angles-droites-remarquables-et-aire-c0019
+    concept_id: "aire-d-un-triangle-et-partage-par-une-mediane"
+    reperes_level: "5eme"
+    priority: "essentiel"
+    type: "basic"
+    front: "Calculez l'aire d'un triangle \\(ABC\\) dont la base \\(BC = 9\\,\\text{cm}\\) et la hauteur issue de \\(A\\) vaut \\(h_A = 6\\,\\text{cm}\\) (même si \\(h_A\\) est extérieure au triangle)."
+    back: "\\(\\mathcal{A} = \\frac{BC \\times h_A}{2} = \\frac{9 \\times 6}{2} = \\frac{54}{2} = 27\\,\\text{cm}^2\\)."
+    asset_id: "hauteurs-triangles"
+    asset_role: "back_reference"
+
+  - id: c4-maths-triangles-angles-droites-remarquables-et-aire-c0020
+    concept_id: "aire-d-un-triangle-et-partage-par-une-mediane"
+    reperes_level: "5eme"
+    priority: "approfondissement"
+    type: "basic"
+    front: "Un triangle a une base de \\(0{,}8\\,\\text{m}\\) et une hauteur associée de \\(50\\,\\text{cm}\\). Calculez son aire en \\(\\text{cm}^2\\) puis en \\(\\text{dm}^2\\)."
+    back: "On convertit : \\(0{,}8\\,\\text{m} = 80\\,\\text{cm}\\). Aire : \\(\\frac{80 \\times 50}{2} = 2\\,000\\,\\text{cm}^2 = 20\\,\\text{dm}^2\\) (car \\(1\\,\\text{dm}^2 = 100\\,\\text{cm}^2\\))."
