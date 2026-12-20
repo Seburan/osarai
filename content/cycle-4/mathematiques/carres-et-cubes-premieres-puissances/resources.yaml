@@ -1,5 +1,17 @@
 schema_version: 1
 resources:
+  - title: "Calculer un nombre au carré ou au cube (5ème) — Yvan Monka"
+    url: "https://www.youtube.com/watch?v=VEZsnBEXbKI"
+    source_domain: "youtube.com"
+    type: "video"
+    channel_url: "https://www.youtube.com/@YMONKA"
+    last_verified_at: 2026-12-19
+  - title: "Calculer avec des nombres au carré ou au cube (5ème) — Yvan Monka"
+    url: "https://www.youtube.com/watch?v=xyu5XC_ySeY"
+    source_domain: "youtube.com"
+    type: "video"
+    channel_url: "https://www.youtube.com/@YMONKA"
+    last_verified_at: 2026-12-19
   - title: "MathALÉA — Exercices interactifs de mathématiques au collège (CoopMaths)"
     url: "https://coopmaths.fr/alea/"
     source_domain: "coopmaths.fr"
@@ -18,15 +30,5 @@ resources:
   - title: "Volume — Encyclopédie Vikidia (8-13 ans)"
     url: "https://fr.vikidia.org/wiki/Volume"
     source_domain: "fr.vikidia.org"
-    type: "article"
-    last_verified_at: 2026-12-19
-  - title: "Cube (algèbre) — Encyclopédie Wikipédia"
-    url: "https://fr.wikipedia.org/wiki/Cube_(alg%C3%A8bre)"
-    source_domain: "fr.wikipedia.org"
-    type: "article"
-    last_verified_at: 2026-12-19
-  - title: "Carré (algèbre) — Encyclopédie Wikipédia"
-    url: "https://fr.wikipedia.org/wiki/Carr%C3%A9_(alg%C3%A8bre)"
-    source_domain: "fr.wikipedia.org"
     type: "article"
     last_verified_at: 2026-12-19

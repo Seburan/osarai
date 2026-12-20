@@ -1,5 +1,17 @@
 schema_version: 1
 resources:
+  - title: "LE COURS : Nombres relatifs (5ème) — Yvan Monka"
+    url: "https://www.youtube.com/watch?v=YivvFtSuzno"
+    source_domain: "youtube.com"
+    type: "video"
+    channel_url: "https://www.youtube.com/@YMONKA"
+    last_verified_at: 2026-12-19
+  - title: "Effectuer des additions et soustractions de nombres relatifs (5ème) — Yvan Monka"
+    url: "https://www.youtube.com/watch?v=9L4lz1NMPoY"
+    source_domain: "youtube.com"
+    type: "video"
+    channel_url: "https://www.youtube.com/@YMONKA"
+    last_verified_at: 2026-12-19
   - title: "MathALÉA 5e (5R10) — Utiliser la notion d'opposé (CoopMaths)"
     url: "https://coopmaths.fr/alea/?id=5R10"
     source_domain: "coopmaths.fr"
@@ -18,10 +30,5 @@ resources:
   - title: "Nombre entier relatif — Encyclopédie Vikidia (8-13 ans)"
     url: "https://fr.vikidia.org/wiki/Nombre_entier_relatif"
     source_domain: "fr.vikidia.org"
-    type: "article"
-    last_verified_at: 2026-12-19
-  - title: "Nombre négatif — Encyclopédie Wikipédia"
-    url: "https://fr.wikipedia.org/wiki/Nombre_n%C3%A9gatif"
-    source_domain: "fr.wikipedia.org"
     type: "article"
     last_verified_at: 2026-12-19

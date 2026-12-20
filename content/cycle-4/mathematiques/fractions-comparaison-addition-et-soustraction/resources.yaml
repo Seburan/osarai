@@ -1,5 +1,17 @@
 schema_version: 1
 resources:
+  - title: "LE COURS : Les fractions (6ème-5ème) — Yvan Monka"
+    url: "https://www.youtube.com/watch?v=m0HUFgWbgsA"
+    source_domain: "youtube.com"
+    type: "video"
+    channel_url: "https://www.youtube.com/@YMONKA"
+    last_verified_at: 2026-12-19
+  - title: "Effectuer des additions et soustractions de fractions (6ème-5ème) — Yvan Monka"
+    url: "https://www.youtube.com/watch?v=lGShZVQlXMQ"
+    source_domain: "youtube.com"
+    type: "video"
+    channel_url: "https://www.youtube.com/@YMONKA"
+    last_verified_at: 2026-12-19
   - title: "MathALÉA 5e (5N13) — Reconnaître et produire des fractions égales (CoopMaths)"
     url: "https://coopmaths.fr/alea/?id=5N13"
     source_domain: "coopmaths.fr"
@@ -18,15 +30,5 @@ resources:
   - title: "Fraction — Encyclopédie Vikidia (8-13 ans)"
     url: "https://fr.vikidia.org/wiki/Fraction"
     source_domain: "fr.vikidia.org"
-    type: "article"
-    last_verified_at: 2026-12-19
-  - title: "Nombre rationnel — Encyclopédie Vikidia (8-13 ans)"
-    url: "https://fr.vikidia.org/wiki/Nombre_rationnel"
-    source_domain: "fr.vikidia.org"
-    type: "article"
-    last_verified_at: 2026-12-19
-  - title: "Fraction (mathématiques) — Encyclopédie Wikipédia"
-    url: "https://fr.wikipedia.org/wiki/Fraction_(math%C3%A9matiques)"
-    source_domain: "fr.wikipedia.org"
     type: "article"
     last_verified_at: 2026-12-19

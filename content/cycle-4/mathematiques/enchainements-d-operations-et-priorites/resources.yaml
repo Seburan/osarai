@@ -1,5 +1,17 @@
 schema_version: 1
 resources:
+  - title: "COURS : Règles de calcul (5ème) — Yvan Monka"
+    url: "https://www.youtube.com/watch?v=r1dzDGtPm7A"
+    source_domain: "youtube.com"
+    type: "video"
+    channel_url: "https://www.youtube.com/@YMONKA"
+    last_verified_at: 2026-12-19
+  - title: "Effectuer des calculs avec des priorités (5ème) — Yvan Monka"
+    url: "https://www.youtube.com/watch?v=TJH-fiwAt5s"
+    source_domain: "youtube.com"
+    type: "video"
+    channel_url: "https://www.youtube.com/@YMONKA"
+    last_verified_at: 2026-12-19
   - title: "MathALÉA 5e (5C12) — Effectuer un enchaînement d'opérations avec priorités (CoopMaths)"
     url: "https://coopmaths.fr/alea/?id=5C12"
     source_domain: "coopmaths.fr"
@@ -18,10 +30,5 @@ resources:
   - title: "Priorité des opérations — Encyclopédie Vikidia (8-13 ans)"
     url: "https://fr.vikidia.org/wiki/Priorit%C3%A9_des_op%C3%A9rations"
     source_domain: "fr.vikidia.org"
-    type: "article"
-    last_verified_at: 2026-12-19
-  - title: "Distributivité — Encyclopédie Wikipédia"
-    url: "https://fr.wikipedia.org/wiki/Distributivit%C3%A9"
-    source_domain: "fr.wikipedia.org"
     type: "article"
     last_verified_at: 2026-12-19

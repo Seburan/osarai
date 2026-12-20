@@ -9,6 +9,16 @@ Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) 
 
 ---
 
+## [0.8.2] - 2026-12-20
+
+### Contenus pédagogiques (`CC BY-SA 4.0`) — Enrichissement vidéo Yvan Monka (`16/16` thèmes de Mathématiques 5ème)
+- **Mathématiques Cycle 4 (`5ème`, `resources.yaml`) — Intégration de `32` vidéos pédagogiques vérifiées d'Yvan Monka (`@YMONKA`)** : ajout de `2` vidéos de cours et méthodes ciblées de niveau 5ème (chaîne officielle `https://www.youtube.com/@YMONKA`, vérifiées `HTTP 200` via `uv run osarai probe-links` et `check-urls`) en tête des ressources externes de chacun des `16` thèmes de Mathématiques 5ème (Nombres et calculs, Espace et géométrie, Statistiques et probabilités, Proportionnalité et repérage, Algorithmique Scratch), portant chaque fiche à `6` ressources complémentaires équilibrées (`2` vidéos + exercices interactifs `MathALÉA` + manuels `Sésamath` / articles `Vikidia`/`Wikipédia`) sans aucune modification des fiches de cours, flashcards ni QCM validés en Phase 1.
+
+### Modifié (Documentation & Feuille de route Phase 2)
+- **Feuille de route Phase 2 (`README.md`, `docs/designs/osarai-mvp-architecture.md`) — Ajout de `6` chantiers structurants et actualisation du statut Mathématiques 5ème** : enrichissement de la feuille de route Phase 2 avec l'audit et l'élargissement des sources YouTube éducatives (`sources.yaml`), l'ajout d'un onglet d'exercices guidés à indices progressifs déroulables, un système de gamification locale sans serveur, l'évaluation exploratoire des solutions d'IA de création de bandes dessinées pédagogiques, la refonte de la documentation d'architecture (transition MVP → projet long terme) et la refonte complète de la documentation utilisateur (élèves, parents, enseignants) ; mise à jour connexe du tableau `README.md` pour refléter les `16/16` thèmes de Mathématiques 5ème publiés.
+
+---
+
 ## [0.8.1] - 2026-12-19
 
 ### Corrigé (Outillage CLI & Portail statique)

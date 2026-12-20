@@ -1,5 +1,17 @@
 schema_version: 1
 resources:
+  - title: "LE COURS : Divisibilité (5ème) — Yvan Monka"
+    url: "https://www.youtube.com/watch?v=kQJ1dYqA6ZU"
+    source_domain: "youtube.com"
+    type: "video"
+    channel_url: "https://www.youtube.com/@YMONKA"
+    last_verified_at: 2026-12-19
+  - title: "Reconnaître un multiple ou un diviseur (5ème) — Yvan Monka"
+    url: "https://www.youtube.com/watch?v=-PLZFlAG99Q"
+    source_domain: "youtube.com"
+    type: "video"
+    channel_url: "https://www.youtube.com/@YMONKA"
+    last_verified_at: 2026-12-19
   - title: "MathALÉA 5e (5C10) — Division euclidienne : quotient et reste (CoopMaths)"
     url: "https://coopmaths.fr/alea/?id=5C10"
     source_domain: "coopmaths.fr"
@@ -18,15 +30,5 @@ resources:
   - title: "Critère de divisibilité — Encyclopédie Vikidia (8-13 ans)"
     url: "https://fr.vikidia.org/wiki/Crit%C3%A8re_de_divisibilit%C3%A9"
     source_domain: "fr.vikidia.org"
-    type: "article"
-    last_verified_at: 2026-12-19
-  - title: "Division (mathématiques) — Encyclopédie Vikidia (8-13 ans)"
-    url: "https://fr.vikidia.org/wiki/Division_(math%C3%A9matiques)"
-    source_domain: "fr.vikidia.org"
-    type: "article"
-    last_verified_at: 2026-12-19
-  - title: "Division euclidienne — Encyclopédie Wikipédia"
-    url: "https://fr.wikipedia.org/wiki/Division_euclidienne"
-    source_domain: "fr.wikipedia.org"
     type: "article"
     last_verified_at: 2026-12-19
