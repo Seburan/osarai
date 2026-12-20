@@ -1,5 +1,17 @@
 schema_version: 1
 resources:
+  - title: "LE COURS : Angles alternes-internes et correspondants (5ème) — Yvan Monka"
+    url: "https://www.youtube.com/watch?v=OHGq5bqx11A"
+    source_domain: "youtube.com"
+    type: "video"
+    channel_url: "https://www.youtube.com/@YMONKA"
+    last_verified_at: 2026-12-19
+  - title: "Utiliser les angles alternes-internes (5ème) — Yvan Monka"
+    url: "https://www.youtube.com/watch?v=v7XmtQhOP9I"
+    source_domain: "youtube.com"
+    type: "video"
+    channel_url: "https://www.youtube.com/@YMONKA"
+    last_verified_at: 2026-12-19
   - title: "MathALÉA 5e (5G30) — Caractérisations angulaires du parallélisme : alternes-internes et correspondants (CoopMaths)"
     url: "https://coopmaths.fr/alea/?id=5G30"
     source_domain: "coopmaths.fr"
@@ -17,11 +29,6 @@ resources:
     last_verified_at: 2026-12-19
   - title: "Angles alternes-internes — Encyclopédie Wikipédia"
     url: "https://fr.wikipedia.org/wiki/Angles_alternes-internes"
-    source_domain: "fr.wikipedia.org"
-    type: "article"
-    last_verified_at: 2026-12-19
-  - title: "Angles correspondants — Encyclopédie Wikipédia"
-    url: "https://fr.wikipedia.org/wiki/Angles_correspondants"
     source_domain: "fr.wikipedia.org"
     type: "article"
     last_verified_at: 2026-12-19

@@ -1,5 +1,17 @@
 schema_version: 1
 resources:
+  - title: "LE COURS : Statistiques (5ème) — Yvan Monka"
+    url: "https://www.youtube.com/watch?v=jnxny9HUqt0"
+    source_domain: "youtube.com"
+    type: "video"
+    channel_url: "https://www.youtube.com/@YMONKA"
+    last_verified_at: 2026-12-19
+  - title: "Calculer une moyenne (5ème) — Yvan Monka"
+    url: "https://www.youtube.com/watch?v=h0urYAnMUNI"
+    source_domain: "youtube.com"
+    type: "video"
+    channel_url: "https://www.youtube.com/@YMONKA"
+    last_verified_at: 2026-12-19
   - title: "MathALÉA 5e (5S11) — Lire et interpréter tableaux, diagrammes et graphiques (CoopMaths)"
     url: "https://coopmaths.fr/alea/?id=5S11"
     source_domain: "coopmaths.fr"
@@ -18,15 +30,5 @@ resources:
   - title: "Statistique — Encyclopédie Vikidia (8-13 ans)"
     url: "https://fr.vikidia.org/wiki/Statistique"
     source_domain: "fr.vikidia.org"
-    type: "article"
-    last_verified_at: 2026-12-19
-  - title: "Moyenne — Encyclopédie Vikidia (8-13 ans)"
-    url: "https://fr.vikidia.org/wiki/Moyenne"
-    source_domain: "fr.vikidia.org"
-    type: "article"
-    last_verified_at: 2026-12-19
-  - title: "Diagramme circulaire — Encyclopédie Wikipédia"
-    url: "https://fr.wikipedia.org/wiki/Diagramme_circulaire"
-    source_domain: "fr.wikipedia.org"
     type: "article"
     last_verified_at: 2026-12-19

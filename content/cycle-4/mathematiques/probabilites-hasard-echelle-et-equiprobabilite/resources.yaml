@@ -1,5 +1,17 @@
 schema_version: 1
 resources:
+  - title: "LE COURS : Probabilités (6ème-5ème) — Yvan Monka"
+    url: "https://www.youtube.com/watch?v=g9CT15Tz7TI"
+    source_domain: "youtube.com"
+    type: "video"
+    channel_url: "https://www.youtube.com/@YMONKA"
+    last_verified_at: 2026-12-19
+  - title: "Effectuer des calculs de probabilités très simples (6ème-5ème) — Yvan Monka"
+    url: "https://www.youtube.com/watch?v=a9Mb5v7Z4Mw"
+    source_domain: "youtube.com"
+    type: "video"
+    channel_url: "https://www.youtube.com/@YMONKA"
+    last_verified_at: 2026-12-19
   - title: "MathALÉA 5e (5S20) — Placer un évènement sur une échelle de probabilités (CoopMaths)"
     url: "https://coopmaths.fr/alea/?id=5S20"
     source_domain: "coopmaths.fr"
@@ -18,10 +30,5 @@ resources:
   - title: "Probabilité — Encyclopédie Vikidia (8-13 ans)"
     url: "https://fr.vikidia.org/wiki/Probabilit%C3%A9"
     source_domain: "fr.vikidia.org"
-    type: "article"
-    last_verified_at: 2026-12-19
-  - title: "Équiprobabilité — Encyclopédie Wikipédia"
-    url: "https://fr.wikipedia.org/wiki/%C3%89quiprobabilit%C3%A9"
-    source_domain: "fr.wikipedia.org"
     type: "article"
     last_verified_at: 2026-12-19

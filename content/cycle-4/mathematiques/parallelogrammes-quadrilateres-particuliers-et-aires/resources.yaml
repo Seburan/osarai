@@ -1,5 +1,17 @@
 schema_version: 1
 resources:
+  - title: "LE COURS : Parallélogrammes (5ème) — Yvan Monka"
+    url: "https://www.youtube.com/watch?v=BSCmpuN83us"
+    source_domain: "youtube.com"
+    type: "video"
+    channel_url: "https://www.youtube.com/@YMONKA"
+    last_verified_at: 2026-12-19
+  - title: "Calculer l'aire d'un parallélogramme (5ème) — Yvan Monka"
+    url: "https://www.youtube.com/watch?v=BTLoR9iZXnM"
+    source_domain: "youtube.com"
+    type: "video"
+    channel_url: "https://www.youtube.com/@YMONKA"
+    last_verified_at: 2026-12-19
   - title: "MathALÉA 5e (5G40-1) — Connaître et construire un parallélogramme (CoopMaths)"
     url: "https://coopmaths.fr/alea/?id=5G40-1"
     source_domain: "coopmaths.fr"
@@ -17,16 +29,6 @@ resources:
     last_verified_at: 2026-12-19
   - title: "Parallélogramme — Encyclopédie Vikidia (8-13 ans)"
     url: "https://fr.vikidia.org/wiki/Parall%C3%A9logramme"
-    source_domain: "fr.vikidia.org"
-    type: "article"
-    last_verified_at: 2026-12-19
-  - title: "Losange — Encyclopédie Vikidia (8-13 ans)"
-    url: "https://fr.vikidia.org/wiki/Losange"
-    source_domain: "fr.vikidia.org"
-    type: "article"
-    last_verified_at: 2026-12-19
-  - title: "Aire — Encyclopédie Vikidia (8-13 ans)"
-    url: "https://fr.vikidia.org/wiki/Aire"
     source_domain: "fr.vikidia.org"
     type: "article"
     last_verified_at: 2026-12-19
