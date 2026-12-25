@@ -9,3 +9,4 @@ Ce dossier consigne les **décisions d'architecture structurantes** (*Architectu
 | **[0003](0003-immutable-ids-and-css-occlusions.md)** | Identifiants permanents monotones (`retired_ids`) et masques/flèches CSS non destructifs sur schémas libres | Acceptée |
 | **[0004](0004-exam-first-and-annual-vs-cycle-bo.md)** | Doctrine « Contrôle de Collège » (*Exam-First*), partition BO annualisée vs cycle et audit *Zero-YAML* | Acceptée |
 | **[0005](0005-modern-web-guidance-and-progressive-enhancement.md)** | Conformité **Modern Web Guidance**, politique navigateur Baseline et amélioration progressive sans polyfill externe | Acceptée |
+| **[0006](0006-client-side-fsrs-and-local-storage-v2.md)** | Planificateur **FSRS-5** côté client, stockage local `v2` (migration sans perte `v1 → v2`), `catalog.json` et `/progression/` | Acceptée |

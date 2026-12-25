@@ -35,17 +35,17 @@ flowchart LR
 
 ## 3. Jalons Priorisés
 
-### P0 — Jalon 2.1 (`v0.9.0`) : Refonte Documentaire & Portail `/guide/` — *En cours*
+### P0 — Jalon 2.1 (`v0.9.0`) : Refonte Documentaire & Portail `/guide/` — *Livré*
 - **Documentation d'architecture modulaire (`docs/designs/`)** : séparation claire en 5 documents spécialisés (vue d'ensemble, contenus/schémas, CLI/gouvernance, portail web & *Modern Web Guidance*, workflow rédactionnel) + archivage propre de [`osarai-mvp-architecture.md`](designs/osarai-mvp-architecture.md).
 - **Journal de décisions d'architecture (`docs/adr/`)** : formalisation des 5 ADR fondateurs, dont l'ADR dédié à la conformité **Modern Web Guidance** et à l'amélioration progressive sans polyfill externe.
 - **Documentation Utilisateur dédiée (`docs/guide/` + portail web `/guide/`)** : guides clairs et accessibles, distincts de la documentation technique, structurés par public (**Élève**, **Parent**, **Enseignant**) et directement consultables dans Osarai.
 
-### P1 — Jalon 2.2 (`v1.0.0`) : Socle Local `v2`, Répétition Espacée (*SRS* FSRS) & Page `/progression/` — *Planifié*
-- **Couche de stockage unifiée (`storage.js`) & `dist/catalog.json`** : migration automatique sans perte `osarai:v1:*` → `osarai:v2:*`, historique QCM par notion et par tentative, journal d'activité quotidien local et sauvegarde **`osarai-backup-v2.json`** rétrocompatible `v1`.
-- **Planificateur FSRS côté client (`srs.js`)** : implémentation ouverte FSRS-5 en JS natif (~120 lignes, zéro dépendance), 4 boutons gradués (*À revoir* / *Difficile* / *Bien* / *Facile*) affichant la prochaine échéance, calcul de probabilité de rétention `R` et double mode **Révision espacée** vs **Révision libre (veille de contrôle)**.
-- **Tableau de bord `/progression/` & allègement du header** : file quotidienne « À réviser aujourd'hui » groupée par thème (liens profonds `?tab=flashcards&filter=due`), maîtrise par matière/thème/notion, courbes SVG natives accessibles, export/import (fusion ou remplacement) et réinitialisation granulaire confirmée.
+### P1 — Jalon 2.2 (`v1.0.0`) : Socle Local `v2`, Répétition Espacée (*SRS* FSRS) & Page `/progression/` — *Livré*
+- **Couche de stockage unifiée (`storage.js`) & `dist/catalog.json`** : migration automatique sans perte `osarai:v1:*` → `osarai:v2:*`, historique QCM par notion et par tentative, journal d'activité quotidien local (`365` jours) et sauvegarde **`osarai-backup-v2.json`** rétrocompatible `v1` (fusion ou remplacement après aperçu).
+- **Planificateur FSRS côté client (`srs.js`)** : implémentation ouverte FSRS-5 en JS natif (zéro dépendance), 4 boutons gradués (*À revoir* / *Difficile* / *Bien* / *Facile*) affichant la prochaine échéance, calcul de probabilité de rétention `R` et double mode **Révision espacée (`À réviser (SRS)`)** vs **Révision libre (veille de contrôle)**.
+- **Tableau de bord `/progression/` & allègement du header** : file quotidienne « À réviser aujourd'hui » groupée par thème (liens profonds `?tab=flashcards&filter=due`), maîtrise par matière/thème/notion, courbes SVG natives accessibles doublées de tableaux `sr-only`, export/import et réinitialisation granulaire confirmée par `<dialog closedby="any">`.
 
-### P1 — Jalon 2.3 (`v1.1.0`) : Gamification Locale Bienveillante — *Planifié*
+### P1 — Jalon 2.3 (`v1.1.0`) : Gamification Locale Bienveillante — *Prochain jalon*
 - **Badges de maîtrise progressifs** : paliers par notion, thème (*Découvert* / *Solide* / *Maîtrisé*), matière et méthode, calculés de manière déterministe depuis les données FSRS + QCM locales.
 - **Régularité bienveillante** : objectifs hebdomadaires personnalisables et suivi par semaines actives réussies (zéro pénalité punitive en cas d'absence ou de vacances, zéro classement anxiogène).
 - **Retours visuels sobres & accessibles** : annonces polies (`role="status"`), galerie sur `/progression/`, pastilles de palier sur `subject.html` et respect intégral de `prefers-reduced-motion`.

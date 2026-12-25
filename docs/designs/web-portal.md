@@ -11,10 +11,13 @@ Osarai génère un site **100 % statique** déployable sur GitHub Pages (y compr
 - **Rendu mathématique 100 % local** : [`KaTeX`](https://katex.org/) (licence `MIT`) et ses polices `.woff2` sont embarqués sous `src/osarai/web_assets/vendor/katex/` — aucune requête vers un CDN tiers.
 - **Îlots JS ES Modules natifs** (`src/osarai/web_assets/js/`) : zéro bundler, zéro framework, zéro `Node.js` :
   - `theme-init.js` : script synchrone minimal dans `<head>` évitant tout flash lumineux (*FOUC*) lors du chargement du thème clair/sombre choisi.
-  - `app.js` : orchestration globale (filtrage unifié par niveau/cycle `#grade-select`, onglets ARIA + `hidden="until-found"`, `<dialog>` zoom panoramique mobile, repli léger Popover/Dialog, sauvegarde JSON `osarai-backup`).
+  - `srs.js` : planificateur pur et déterministe **FSRS-5** côté client (zéro dépendance, 19 paramètres standards, calcul de stabilité `S`, difficulté `D`, probabilité de rétention `R` et protection des révisions anticipées *veille de contrôle*).
+  - `storage.js` : couche de stockage local unifiée `v2`, migration automatique idempotente et sans perte `osarai:v1:progress:*` → `osarai:v2:progress:*`, journal d'activité quotidien (`365` jours), export `osarai-backup-v2.json`, import validé (`v1`/`v2`, fusion ou remplacement) et réinitialisations granulaires.
+  - `app.js` : orchestration globale (migration `v1→v2`, filtrage unifié par niveau/cycle `#grade-select`, onglets ARIA + `?tab=` + `hidden="until-found"`, `<dialog>` zoom panoramique mobile, repli léger Popover/Dialog, pastille synchrone `#header-due-badge` et bandeau de reprise `#home-srs-banner`).
   - `search.js` : recherche instantanée en mémoire sur `dist/search-index.json` (insensible aux accents et ligatures, `< 50 ms`).
-  - `flashcards.js` : cartes `basic`, cartes `cloze` dépliées par indice, masques CSS & flèches SVG `role="pointer"`, raccourcis clavier et intégration future du moteur SRS FSRS (`v1.0.0`).
-  - `quiz.js` : QCM 4 choix, mélange, difficulté, bouton *Passer (pas encore vu)*, explication immédiate et reprise des erreurs mémorisées.
+  - `flashcards.js` : cartes `basic`, cartes `cloze` dépliées par indice, masques CSS & flèches SVG `role="pointer"`, modes *À réviser (SRS)* (`?filter=due`) et *Révision libre (veille de contrôle)*, 4 boutons FSRS avec intervalles projetés et raccourcis clavier `Espace`, `1`–`4`, `←`/`→`.
+  - `quiz.js` : QCM 4 choix, mélange, difficulté, bouton *Passer (pas encore vu)*, explication immédiate, suivi par question (`items[item_id]`), historique des 20 dernières séances (`attempts[]`) et reprise des erreurs mémorisées.
+  - `progression.js` : tableau de bord `/progression/` alimenté par `dist/catalog.json` et `storage.js` (file quotidienne par thème, KPI, maîtrise par matière/thème/notion clé, graphiques SVG doublés de tableaux `sr-only`, gestion des sauvegardes et réinitialisations confirmées).
   - `feedback.js` : quarantaine locale immédiate par `(item_id, content_hash)` et export `osarai-feedback-v1` (partage mobile / presse-papiers / GitHub Issue plafonné à `<= 5 500` octets encodés).
 
 ---
@@ -27,8 +30,8 @@ Osarai génère un site **100 % statique** déployable sur GitHub Pages (y compr
 | `/<cycle>/<subject>/` | `subject.html` | Liste complète des thèmes de la matière dans l'ordre officiel du BO : thèmes publiés cliquables + thèmes non encore rédigés grisés (`theme-card--unpublished`, sans `<a>`, non tabulables) |
 | `/<cycle>/<subject>/<theme_slug>/` | `theme.html` | Page de révision à 4 onglets (*Fiche de synthèse*, *Cartes mémoire*, *Quiz QCM*, *Ressources*), bandeau `related_themes` et données pré-rendues `#theme-data` |
 | `/guide/` et `/guide/<eleve\|parent\|enseignant>/` | `guide.html` | Documentation utilisateur grand public compilée depuis `docs/guide/*.md` (`v0.9.0`) |
-| `/progression/` *(Jalon 2.2 — `v1.0.0`)* | `progression.html` | Tableau de bord local SRS + QCM, file « À réviser aujourd'hui », courbes SVG, export/import/reset et galerie de badges (`v1.1.0`) |
-| `/search-index.json`, `/manifest.webmanifest` | — | Index de recherche et manifeste Web App installable sur écran d'accueil mobile/iPadOS |
+| `/progression/` | `progression.html` | Tableau de bord local SRS + QCM, file « À réviser aujourd'hui », maîtrise par notion clé, courbes SVG accessibles, export/import/reset (`v1.0.0`) et future galerie de badges (`v1.1.0`) |
+| `/catalog.json`, `/search-index.json`, `/manifest.webmanifest` | — | Catalogue des thèmes/notions/items pour `/progression/`, index de recherche et manifeste Web App installable sur écran d'accueil mobile/iPadOS |
 
 ---
 
@@ -64,12 +67,20 @@ default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-sr
 - Aucun script inline exécutable, aucun attribut `onclick=...`, aucune ressource distante.
 - Toute donnée lue depuis `localStorage` ou saisie par l'utilisateur est injectée dans le DOM **exclusivement via `textContent`** (jamais `innerHTML`).
 
-### B. Schéma de stockage local (`v1` actuel → `v2` Phase 2)
-- **Actuel (`v1`)** :
+### B. Schéma de stockage local (`v2` en vigueur depuis `v1.0.0`)
+
+> Référence décisionnelle : [`ADR 0006 — Répétition espacée FSRS-5 côté client et stockage local v2`](../adr/0006-client-side-fsrs-and-local-storage-v2.md).
+
+- **Préférences transversales (rétrocompatibles `v1`)** :
   - `osarai:v1:grade` : portée active (`6eme`, `5eme`, `4eme`, `3eme`, `cycle-4`, `all`).
-  - `osarai:v1:theme` : préférence manuelle (`light` / `dark`, supprimée si identique au système).
-  - `osarai:v1:progress:<cycle>:<subject>:<slug>` : `{ cards: { [item_id]: { state, updated_at } }, quiz: { best_score, total, missed_ids, updated_at } }`.
+  - `osarai:v1:theme` : préférence manuelle (`light` / `dark`, supprimée si identique au système ; lue par `theme-init.js`).
   - `osarai:v1:flags` : panier de signalements en quarantaine (`osarai-feedback-v1`).
-  - Sauvegarde portable : `osarai-backup-v1.json` + appel conditionnel à `navigator.storage.persist()` (mitigation de la purge à 7 jours de Safari/iPadOS).
-- **Évolution planifiée (`v2` — Jalon 2.2 `v1.0.0`)** :
-  - Module unifié `storage.js` avec migration automatique sans perte `v1 → v2`, état FSRS complet par `card_id`, historique QCM par notion et par tentative, journal d'activité quotidien `osarai:v2:activity`, catalogue léger `dist/catalog.json` et sauvegarde `osarai-backup-v2.json` rétrocompatible `v1`.
+- **Progression et activité `v2` (`storage.js`)** :
+  - `osarai:v2:progress:<cycle>:<subject>:<slug>` :
+    - `cards[item_id]` : état FSRS-5 (`state`: `new | learning | review | relearning`, stabilité `s` en jours, difficulté `d` dans `[1, 10]`, `reps`, `lapses`, `last_rating`, `due`, `last_review`).
+    - `quiz` : `best_score`, `total`, `missed_ids`, `updated_at`, détail `items[item_id]` (`attempts`, `correct`, `last_ok`, `updated_at`) et `attempts[]` (`20` dernières séances `{ date, score, answered, total, mode }`).
+  - `osarai:v2:activity` : agrégat journalier local glissant sur `365` jours (`days[YYYY-MM-DD] = { cards_reviewed, quiz_answered, themes_touched }`).
+  - `osarai:v2:meta` : métadonnées locales (`migrated_v1_at`, `last_export_at` pour le rappel de sauvegarde à 14 jours).
+- **Migration sans perte & Sauvegarde portable** :
+  - Migration automatique idempotente de tout `osarai:v1:progress:*` au démarrage (`connu` → `review` `s=4 j`, `a_revoir` → `relearning` due immédiatement, `quiz` préservé).
+  - Export **`osarai-backup-v2.json`** et import validé rétrocompatible **`osarai-backup-v1.json`** avec aperçu et choix **Fusionner** (par date la plus récente) ou **Remplacer**, plus appel conditionnel à `navigator.storage.persist()` (mitigation de la purge Safari/iPadOS à 7 jours).
