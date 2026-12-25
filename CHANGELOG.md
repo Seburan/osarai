@@ -9,6 +9,18 @@ Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) 
 
 ---
 
+## [1.0.0] - 2026-12-25
+
+### Ajouté (Répétition Espacée FSRS-5, Stockage Local `v2` & Tableau de Bord `/progression/` — Phase 2 Jalon 2.2)
+- **Moteur de répétition espacée FSRS-5 côté client (`src/osarai/web_assets/js/srs.js`, `flashcards.js`, `theme.html`, `main.css`) — Révision adaptative à 4 boutons et mode « Veille de contrôle »** : implémentation pure et déterministe de l'algorithme ouvert FSRS-5 sans dépendance externe, remplaçant l'évaluation binaire par 4 niveaux gradués (*À revoir* `1`, *Difficile* `2`, *Bien* `3`, *Facile* `4`) avec affichage en temps réel du prochain délai projeté (`10 min`, `1 j`, `3 j`, `16 j`…) et de `4` paliers lisibles de maîtrise (*Nouvelle*, *En apprentissage*, *En consolidation*, *Maîtrisée*) ; ajout du filtre dédié **À réviser (SRS)** (activable par lien profond `?tab=flashcards&filter=due`) priorisant les cartes dues du jour puis de petits lots de `10` nouvelles cartes, tandis que le mode **Toutes (libre)** protège la stabilité long terme lors des révisions anticipées la veille d'un devoir.
+- **Couche de stockage local unifiée `v2` & catalogue statique (`src/osarai/web_assets/js/storage.js`, `quiz.js`, `src/osarai/site_builder.py`) — Migration sans perte `v1 → v2`, suivi QCM par notion et sauvegarde `osarai-backup-v2.json`** : introduction du schéma `osarai:v2:progress:*` (états FSRS complets + détail QCM par question `items[item_id]` et `20` dernières séances `attempts[]`) et du journal d'activité local sur `365` jours (`osarai:v2:activity`), avec migration automatique et idempotente des anciennes données `v1` au premier chargement ; génération au build de `dist/catalog.json` (`osarai-catalog-v1`) et prise en charge de l'export `osarai-backup-v2.json` ainsi que de l'import validé rétrocompatible `v1`/`v2` avec aperçu structuré et choix **Fusionner** ou **Remplacer**.
+- **Page dédiée `/progression/` & allègement de l'en-tête (`src/osarai/templates/progression.html`, `base.html`, `home.html`, `src/osarai/web_assets/js/progression.js`, `app.js`) — Tableau de bord local accessible conforme Modern Web Guidance** : ajout d'un accès direct **Progression** dans l'en-tête avec pastille synchrone des cartes dues (`< 1 ms`, zéro requête réseau) et d'un bandeau de reprise conditionnel sur l'accueil (`CLS = 0,000` à la première visite) ; création du tableau de bord `/progression/` regroupant la file « À réviser aujourd'hui » groupée par thème, les indicateurs de maîtrise par matière/chapitre/notion clé (`<progress>` natif, barres segmentées + légendes textuelles, `<details>` par `key_concepts`), deux graphiques SVG natifs (activité sur 14 jours et évolution des derniers QCM) doublés de tableaux sémantiques `sr-only`, le rappel de sauvegarde à 14 jours et la réinitialisation granulaire (*thème*, *matière* ou *tout*) sécurisée par `<dialog closedby="any">` et `<form method="dialog">`.
+
+### Modifié (Documentation Utilisateur & Architecture)
+- **Guides `/guide/` & ADR (`docs/guide/{index,eleve,parent}.md`, `docs/designs/web-portal.md`, `docs/roadmap.md`, `docs/adr/0006-client-side-fsrs-and-local-storage-v2.md`)** : mise à jour complète des guides Élève et Parent pour documenter la répétition espacée FSRS, les raccourcis clavier `1`–`4`, le tableau de bord `/progression/`, la sauvegarde `osarai-backup-v2.json` (fusion/remplacement) et la réinitialisation granulaire, accompagnée de l'ADR `0006` et de la mise à jour de la feuille de route Phase 2.
+
+---
+
 ## [0.9.0] - 2026-12-25
 
 ### Ajouté (Documentation Utilisateur, Portail `/guide/` & Architecture Long Terme — Phase 2 Jalon 2.1)
