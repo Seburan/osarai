@@ -1,6 +1,16 @@
-// Îlot de révision des cartes mémoire (`basic`, `cloze` dépliées, masques et flèches SVG)
+// Îlot de révision des cartes mémoire (`basic`, `cloze` dépliées, masques/flèches SVG et FSRS-5)
 
 import { isItemQuarantined } from "./feedback.js";
+import {
+  MASTERY_LABELS,
+  RATING_LABELS,
+  formatIntervalFr,
+  getMasteryBucket,
+  isCardDue,
+  isCardNew,
+  previewIntervals,
+  reviewCard,
+} from "./srs.js";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 const GRADE_ORDER = { "6eme": 0, "5eme": 1, "4eme": 2, "3eme": 3, "cycle-4": 3, all: 3 };
@@ -12,6 +22,9 @@ const GRADE_LABELS = {
   "cycle-4": "3ème (Cycle 4)",
   all: "3ème (Collège)",
 };
+const VALID_FILTERS = new Set(["due", "all", "essentiel", "a_revoir"]);
+const NEW_BATCH_SIZE = 10;
+const MS_PER_DAY = 24 * 60 * 60 * 1000;
 
 function createSvgEl(tagName, attrs = {}) {
   const el = document.createElementNS(SVG_NS, tagName);
@@ -286,11 +299,28 @@ export function shuffleCopy(items) {
   return copy;
 }
 
+function isCardToReview(cardState) {
+  if (!cardState) return false;
+  return cardState.state === "relearning" || cardState.last_rating === 1;
+}
+
+function formatDueMeta(cardState, nowMs) {
+  if (!cardState || isCardNew(cardState)) return "";
+  if (isCardDue(cardState, nowMs)) return " · Due aujourd'hui";
+  if (!cardState.due) return "";
+  const diffDays = (Date.parse(cardState.due) - nowMs) / MS_PER_DAY;
+  if (!Number.isFinite(diffDays) || diffDays <= 0) return " · Due aujourd'hui";
+  return ` · Prochaine : ${formatIntervalFr(diffDays)}`;
+}
+
 export function initFlashcards({
   themeData,
+  themeKey,
+  baseUrl = "",
   getGrade,
   readThemeProgress,
   writeThemeProgress,
+  recordActivity,
   renderMath,
   openFlagModal,
   requestPersist,
@@ -301,12 +331,15 @@ export function initFlashcards({
 
   const filterButtons = Array.from(document.querySelectorAll("[data-card-filter]"));
   const shuffleBtn = document.getElementById("btn-shuffle-cards");
+  const dueCountEl = document.getElementById("due-only-count");
   const reviewCountEl = document.getElementById("review-only-count");
   const allLevelsWrap = document.getElementById("cards-all-levels-wrap");
   const allLevelsToggle = document.getElementById("cards-all-levels-toggle");
+  const modeBanner = document.getElementById("cards-mode-banner");
   const gradeBanner = document.getElementById("cards-grade-banner");
 
-  let activeFilter = "all";
+  const urlFilter = new URLSearchParams(window.location.search).get("filter");
+  let activeFilter = VALID_FILTERS.has(urlFilter) ? urlFilter : "all";
   let includeAllLevels = true;
   if (allLevelsToggle) {
     allLevelsToggle.checked = true;
@@ -316,13 +349,23 @@ export function initFlashcards({
   let currentIndex = 0;
   let isRevealed = false;
   let pendingSpaceReveal = false;
+  let hadDueInSession = false;
+  let sessionNewIds = [];
+  let lastRatedNote = "";
+
+  function syncFilterButtonsUI() {
+    for (const b of filterButtons) {
+      const selected = (b.dataset.cardFilter || "all") === activeFilter;
+      b.setAttribute("aria-pressed", selected ? "true" : "false");
+    }
+  }
 
   function rebuildShuffleOrder() {
     const shuffledIds = shuffleCopy(themeData.flashcards.map((c) => c.item_id));
     shuffledRank = new Map(shuffledIds.map((id, idx) => [id, idx]));
   }
 
-  function getDeck() {
+  function getDeckContext(nowMs = Date.now()) {
     const grade = getGrade();
     const maxOrder = GRADE_ORDER[grade] ?? 1;
     const progress = readThemeProgress();
@@ -354,59 +397,196 @@ export function initFlashcards({
       ? nonQuarantined
       : nonQuarantined.filter((c) => (GRADE_ORDER[c.reperes_level] ?? 1) <= maxOrder);
 
-    const reviewTotal = gradeFiltered.filter(
-      (c) => cardStates[c.item_id] && cardStates[c.item_id].state === "a_revoir"
-    ).length;
+    const dueList = gradeFiltered
+      .filter((c) => isCardDue(cardStates[c.item_id], nowMs))
+      .sort((a, b) => {
+        const sa = cardStates[a.item_id];
+        const sb = cardStates[b.item_id];
+        const aRelearn = sa?.state === "relearning" ? 0 : 1;
+        const bRelearn = sb?.state === "relearning" ? 0 : 1;
+        if (aRelearn !== bRelearn) return aRelearn - bRelearn;
+        return (Date.parse(sa?.due || "") || 0) - (Date.parse(sb?.due || "") || 0);
+      });
+
+    const newList = gradeFiltered.filter((c) => isCardNew(cardStates[c.item_id]));
+    const studiedCount = gradeFiltered.length - newList.length;
+    const reviewTotal = gradeFiltered.filter((c) => isCardToReview(cardStates[c.item_id])).length;
+
+    if (dueCountEl) {
+      dueCountEl.textContent = `(${dueList.length})`;
+    }
     if (reviewCountEl) {
       reviewCountEl.textContent = `(${reviewTotal})`;
     }
 
     let filtered = gradeFiltered;
-    if (activeFilter === "essentiel") {
+    let srsSubmode = "free";
+
+    if (activeFilter === "due") {
+      if (dueList.length > 0) {
+        hadDueInSession = true;
+        filtered = dueList;
+        srsSubmode = "due";
+      } else {
+        const activeNewBatch = sessionNewIds.length
+          ? gradeFiltered.filter(
+              (c) => sessionNewIds.includes(c.item_id) && isCardNew(cardStates[c.item_id])
+            )
+          : [];
+        if (activeNewBatch.length > 0) {
+          filtered = activeNewBatch;
+          srsSubmode = "new-batch";
+        } else if (!hadDueInSession && studiedCount === 0 && newList.length > 0) {
+          const initialBatch = newList.slice(0, NEW_BATCH_SIZE);
+          sessionNewIds = initialBatch.map((c) => c.item_id);
+          filtered = initialBatch;
+          srsSubmode = "new-batch";
+        } else {
+          filtered = [];
+          srsSubmode = "caught-up";
+        }
+      }
+    } else if (activeFilter === "essentiel") {
       filtered = gradeFiltered.filter((c) => c.priority === "essentiel");
     } else if (activeFilter === "a_revoir") {
-      filtered = gradeFiltered.filter(
-        (c) => cardStates[c.item_id] && cardStates[c.item_id].state === "a_revoir"
-      );
+      filtered = gradeFiltered.filter((c) => isCardToReview(cardStates[c.item_id]));
     }
 
-    if (isShuffled && shuffledRank) {
-      return [...filtered].sort(
+    if (isShuffled && shuffledRank && activeFilter !== "due") {
+      filtered = [...filtered].sort(
         (a, b) => (shuffledRank.get(a.item_id) ?? 0) - (shuffledRank.get(b.item_id) ?? 0)
       );
     }
-    return filtered;
+
+    return {
+      deck: filtered,
+      cardStates,
+      dueList,
+      newList,
+      studiedCount,
+      srsSubmode,
+    };
   }
 
-  function markCardState(itemId, state) {
+  function applyRating(card, rating) {
+    const nowMs = Date.now();
     const progress = readThemeProgress();
     if (!progress.cards || typeof progress.cards !== "object") {
       progress.cards = {};
     }
-    progress.cards[itemId] = {
-      state,
-      updated_at: new Date().toISOString(),
-    };
+    const prevState = progress.cards[card.item_id];
+    const nextState = reviewCard(prevState, rating, nowMs);
+    const intervalLabel = formatIntervalFr(nextState.interval_days);
+    const { interval_days: _ignored, ...persistedState } = nextState;
+
+    progress.cards[card.item_id] = persistedState;
     writeThemeProgress(progress);
+    if (typeof recordActivity === "function") {
+      recordActivity({ cardsDelta: 1, themeKey }, nowMs);
+    }
     if (typeof requestPersist === "function") {
       requestPersist();
     }
+
+    lastRatedNote = `Carte notée « ${RATING_LABELS[rating]} » — prochaine révision dans ${intervalLabel}.`;
+    isRevealed = false;
+
+    const { deck: nextDeck } = getDeckContext(nowMs);
+    const stillPresent = nextDeck.some((c) => c.item_id === card.item_id);
+    if (!nextDeck.length) {
+      currentIndex = 0;
+    } else if (stillPresent) {
+      currentIndex = (currentIndex + 1) % nextDeck.length;
+    } else {
+      currentIndex = currentIndex % nextDeck.length;
+    }
+    render(true);
   }
 
   function render(shouldScrollTop = false) {
-    const deck = getDeck();
+    const nowMs = Date.now();
+    const { deck, cardStates, newList, srsSubmode } = getDeckContext(nowMs);
     stage.replaceChildren();
 
+    if (modeBanner) {
+      if (activeFilter === "due" && srsSubmode === "due") {
+        modeBanner.hidden = false;
+        modeBanner.textContent =
+          "Mode Révision espacée (SRS) : priorité aux cartes dues aujourd'hui selon leur courbe d'oubli.";
+      } else if (activeFilter === "due" && srsSubmode === "new-batch") {
+        modeBanner.hidden = false;
+        modeBanner.textContent =
+          "Mode Révision espacée (SRS) : découverte d'un lot de nouvelles cartes (jusqu'à 10 par série).";
+      } else if (activeFilter === "all" || activeFilter === "essentiel") {
+        modeBanner.hidden = false;
+        modeBanner.textContent =
+          "Mode Révision libre (veille de contrôle) : toutes les cartes sont accessibles sans raccourcir votre planning long terme.";
+      } else {
+        modeBanner.hidden = true;
+      }
+    }
+
     if (deck.length === 0) {
-      const empty = document.createElement("p");
-      empty.className = "empty-state";
-      empty.textContent =
-        activeFilter === "a_revoir"
-          ? "Aucune carte marquée « À revoir » dans cette sélection."
-          : "Aucune carte mémoire active pour ce filtre ou ce niveau.";
-      stage.appendChild(empty);
+      const emptyBox = document.createElement("div");
+      emptyBox.className = "empty-state";
+
+      const msg = document.createElement("p");
+      if (activeFilter === "due") {
+        msg.textContent =
+          newList.length > 0
+            ? `Bravo ! Toutes les cartes dues de ce thème sont à jour. Il reste ${newList.length} nouvelle(s) carte(s) à découvrir.`
+            : "Bravo ! Toutes les cartes dues de ce thème sont à jour pour aujourd'hui.";
+      } else if (activeFilter === "a_revoir") {
+        msg.textContent = "Aucune carte marquée « À revoir » dans cette sélection.";
+      } else {
+        msg.textContent = "Aucune carte mémoire active pour ce filtre ou ce niveau.";
+      }
+      emptyBox.appendChild(msg);
+
+      if (activeFilter === "due") {
+        const actions = document.createElement("div");
+        actions.className = "study-actions-group";
+
+        if (newList.length > 0) {
+          const discoverBtn = document.createElement("button");
+          discoverBtn.type = "button";
+          discoverBtn.className = "btn btn-primary";
+          const batchCount = Math.min(NEW_BATCH_SIZE, newList.length);
+          discoverBtn.textContent = `Découvrir ${batchCount} nouvelle(s) carte(s)`;
+          discoverBtn.addEventListener("click", () => {
+            sessionNewIds = newList.slice(0, NEW_BATCH_SIZE).map((c) => c.item_id);
+            currentIndex = 0;
+            isRevealed = false;
+            render(true);
+          });
+          actions.appendChild(discoverBtn);
+        }
+
+        const freeBtn = document.createElement("button");
+        freeBtn.type = "button";
+        freeBtn.className = "btn btn-outline";
+        freeBtn.textContent = "Révision libre (toutes les cartes)";
+        freeBtn.addEventListener("click", () => {
+          activeFilter = "all";
+          syncFilterButtonsUI();
+          currentIndex = 0;
+          isRevealed = false;
+          render(true);
+        });
+        actions.appendChild(freeBtn);
+
+        const progLink = document.createElement("a");
+        progLink.href = `${baseUrl}/progression/`;
+        progLink.className = "btn btn-subtle";
+        progLink.textContent = "Voir ma progression";
+        actions.appendChild(progLink);
+
+        emptyBox.appendChild(actions);
+      }
+
+      stage.appendChild(emptyBox);
       if (shouldScrollTop) {
-        scrollStudyTop(empty);
+        scrollStudyTop(emptyBox);
       }
       return;
     }
@@ -415,11 +595,20 @@ export function initFlashcards({
       currentIndex = 0;
     }
     const card = deck[currentIndex];
-    const progress = readThemeProgress();
-    const savedState = progress.cards?.[card.item_id]?.state || null;
+    const savedCard = cardStates[card.item_id] || null;
+    const bucket = getMasteryBucket(savedCard, nowMs);
 
     const box = document.createElement("div");
     box.className = "flashcard-box";
+
+    if (lastRatedNote) {
+      const srNotice = document.createElement("p");
+      srNotice.className = "sr-only";
+      srNotice.setAttribute("role", "status");
+      srNotice.textContent = lastRatedNote;
+      box.appendChild(srNotice);
+      lastRatedNote = "";
+    }
 
     const metaBar = document.createElement("div");
     metaBar.className = "study-meta-bar";
@@ -431,12 +620,8 @@ export function initFlashcards({
       (card.priority === "essentiel" ? "Essentiel" : "Approfondissement");
 
     const statusSpan = document.createElement("span");
-    statusSpan.textContent =
-      savedState === "a_revoir"
-        ? "Statut : À revoir"
-        : savedState === "connu"
-          ? "Statut : Connu"
-          : "Non évaluée";
+    statusSpan.className = `srs-status-pill srs-status-pill--${bucket}`;
+    statusSpan.textContent = `${MASTERY_LABELS[bucket]}${formatDueMeta(savedCard, nowMs)}`;
 
     metaBar.append(posSpan, statusSpan);
     box.appendChild(metaBar);
@@ -479,10 +664,10 @@ export function initFlashcards({
       box.appendChild(answerPanel);
     }
 
-    // Zone 1 : Barre d'auto-évaluation (centrée avant réponse, 2 colonnes gauche/droite après)
+    // Zone 1 : Révélation ou 4 boutons FSRS avec délai projeté
     const evalBar = document.createElement("div");
     evalBar.className = isRevealed
-      ? "card-eval-bar card-eval-bar--split"
+      ? "card-eval-bar card-eval-bar--srs"
       : "card-eval-bar card-eval-bar--single";
 
     if (!isRevealed) {
@@ -496,34 +681,34 @@ export function initFlashcards({
       });
       evalBar.appendChild(revealBtn);
     } else {
-      const reviewBtn = document.createElement("button");
-      reviewBtn.type = "button";
-      reviewBtn.className = "btn btn-amber btn-eval";
-      reviewBtn.textContent = "À revoir";
-      reviewBtn.addEventListener("click", () => {
-        markCardState(card.item_id, "a_revoir");
-        isRevealed = false;
-        const nextDeck = getDeck();
-        currentIndex = nextDeck.length ? (currentIndex + 1) % nextDeck.length : 0;
-        render(true);
-      });
+      const previews = previewIntervals(savedCard, nowMs);
+      const ratingsSpec = [
+        { rating: 1, cls: "btn-srs-again", label: RATING_LABELS[1] },
+        { rating: 2, cls: "btn-srs-hard", label: RATING_LABELS[2] },
+        { rating: 3, cls: "btn-srs-good", label: RATING_LABELS[3] },
+        { rating: 4, cls: "btn-srs-easy", label: RATING_LABELS[4] },
+      ];
+      for (const spec of ratingsSpec) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `btn btn-srs ${spec.cls}`;
+        btn.dataset.srsRating = String(spec.rating);
 
-      const knownBtn = document.createElement("button");
-      knownBtn.type = "button";
-      knownBtn.className = "btn btn-success btn-eval";
-      knownBtn.textContent = "Je connais";
-      knownBtn.addEventListener("click", () => {
-        markCardState(card.item_id, "connu");
-        isRevealed = false;
-        const nextDeck = getDeck();
-        currentIndex = nextDeck.length ? (currentIndex + 1) % nextDeck.length : 0;
-        render(true);
-      });
+        const titleSpan = document.createElement("span");
+        titleSpan.className = "srs-btn-label";
+        titleSpan.textContent = spec.label;
 
-      evalBar.append(reviewBtn, knownBtn);
+        const intervalSpan = document.createElement("span");
+        intervalSpan.className = "srs-btn-interval";
+        intervalSpan.textContent = previews[spec.rating].label;
+
+        btn.append(titleSpan, intervalSpan);
+        btn.addEventListener("click", () => applyRating(card, spec.rating));
+        evalBar.appendChild(btn);
+      }
     }
 
-    // Zone 2 : Barre de navigation alignée gauche / droite (séparée de l'évaluation)
+    // Zone 2 : Navigation gauche / droite
     const navBar = document.createElement("div");
     navBar.className = "card-nav-bar";
 
@@ -583,11 +768,12 @@ export function initFlashcards({
 
   for (const btn of filterButtons) {
     btn.addEventListener("click", () => {
-      activeFilter = btn.dataset.cardFilter || "all";
-      for (const b of filterButtons) {
-        const selected = b === btn;
-        b.setAttribute("aria-pressed", selected ? "true" : "false");
+      const next = btn.dataset.cardFilter || "all";
+      activeFilter = VALID_FILTERS.has(next) ? next : "all";
+      if (activeFilter !== "due") {
+        sessionNewIds = [];
       }
+      syncFilterButtonsUI();
       currentIndex = 0;
       isRevealed = false;
       render(false);
@@ -630,7 +816,7 @@ export function initFlashcards({
 
   document.addEventListener("keydown", (event) => {
     if (!canHandleStudyKey(event)) return;
-    const deck = getDeck();
+    const { deck } = getDeckContext();
     if (deck.length === 0) return;
 
     const tgt = event.target instanceof Element ? event.target : null;
@@ -653,14 +839,10 @@ export function initFlashcards({
       return;
     }
 
-    if ((event.key === "1" || event.key === "2") && isRevealed) {
+    if (["1", "2", "3", "4"].includes(event.key) && isRevealed) {
       event.preventDefault();
       const currentCard = deck[Math.min(currentIndex, deck.length - 1)];
-      markCardState(currentCard.item_id, event.key === "1" ? "a_revoir" : "connu");
-      isRevealed = false;
-      const nextDeck = getDeck();
-      currentIndex = nextDeck.length ? (currentIndex + 1) % nextDeck.length : 0;
-      render(true);
+      applyRating(currentCard, Number(event.key));
       return;
     }
 
@@ -697,5 +879,6 @@ export function initFlashcards({
     render(false);
   });
 
+  syncFilterButtonsUI();
   render(false);
 }

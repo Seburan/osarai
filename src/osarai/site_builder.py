@@ -857,6 +857,8 @@ def build_site(
     )
 
     subjects_view: list[dict[str, Any]] = []
+    catalog_subjects: list[dict[str, Any]] = []
+    catalog_themes: list[dict[str, Any]] = []
     search_entries: list[dict[str, Any]] = []
     total_themes = 0
     total_curriculum_themes = 0
@@ -978,14 +980,25 @@ def build_site(
                     }
                 )
 
+            theme_concepts = [
+                {
+                    "concept_id": c.concept_id,
+                    "label": c.label,
+                    "reperes_level": c.reperes_level,
+                }
+                for c in meta.key_concepts
+            ]
+
             theme_data_payload = {
                 "cycle": meta.cycle,
                 "subject": meta.subject,
                 "subject_code": meta.subject_code,
                 "theme_slug": meta.theme_slug,
+                "title": meta.title,
                 "build_sha": build_sha,
                 "repo_url": resolved_repo_url,
                 "retired_ids": list(meta.retired_ids),
+                "concepts": theme_concepts,
                 "assets": assets_by_id,
                 "flashcards": expanded_cards,
                 "quiz": serialized_quiz,
@@ -1059,6 +1072,41 @@ def build_site(
                     ),
                 }
             )
+            catalog_themes.append(
+                {
+                    "key": f"{meta.cycle}:{meta.subject}:{meta.theme_slug}",
+                    "url": theme_rel_url,
+                    "cycle": meta.cycle,
+                    "subject": meta.subject,
+                    "subject_code": meta.subject_code,
+                    "subject_label": curr.subject_label,
+                    "theme_slug": meta.theme_slug,
+                    "title": meta.title,
+                    "reperes_levels": list(meta.reperes_levels),
+                    "retired_ids": list(meta.retired_ids),
+                    "concepts": theme_concepts,
+                    "card_items": [
+                        {
+                            "item_id": c["item_id"],
+                            "concept_id": c["concept_id"],
+                            "reperes_level": c["reperes_level"],
+                            "priority": c["priority"],
+                            "content_hash": c["content_hash"],
+                        }
+                        for c in expanded_cards
+                    ],
+                    "quiz_items": [
+                        {
+                            "item_id": q["item_id"],
+                            "concept_id": q["concept_id"],
+                            "reperes_level": q["reperes_level"],
+                            "difficulty": q["difficulty"],
+                            "content_hash": q["content_hash"],
+                        }
+                        for q in serialized_quiz
+                    ],
+                }
+            )
             total_themes += 1
 
         # Générer la page matière si elle est déclarée dans curriculum/
@@ -1113,6 +1161,19 @@ def build_site(
             "bo_sources": [b.model_dump(mode="json") for b in curr.bo_sources],
         }
         subjects_view.append(subject_record)
+        catalog_subjects.append(
+            {
+                "cycle": curr.cycle,
+                "subject": curr.subject,
+                "subject_code": curr.subject_code,
+                "subject_label": curr.subject_label,
+                "url": subj_url,
+                "reperes_levels": sorted_subj_grades,
+                "published_themes_count": pub_all,
+                "total_themes_count": tot_all,
+                "grade_counts": grade_counts,
+            }
+        )
 
         dest_subj_dir = output_dir / curr.cycle / curr.subject
         dest_subj_dir.mkdir(parents=True, exist_ok=True)
@@ -1136,6 +1197,17 @@ def build_site(
         jinja_env=jinja_env,
     )
 
+    prog_dir = output_dir / "progression"
+    prog_dir.mkdir(parents=True, exist_ok=True)
+    prog_html = jinja_env.get_template("progression.html").render(
+        base_url=norm_base,
+        repo_url=resolved_repo_url,
+        build_sha=build_sha,
+        available_grades=portal_available_grades,
+        is_progression_page=True,
+    )
+    (prog_dir / "index.html").write_text(prog_html, encoding="utf-8")
+
     home_html = jinja_env.get_template("home.html").render(
         base_url=norm_base,
         repo_url=resolved_repo_url,
@@ -1149,6 +1221,17 @@ def build_site(
 
     (output_dir / "search-index.json").write_text(
         json.dumps(search_entries, ensure_ascii=False, separators=(",", ":")) + "\n",
+        encoding="utf-8",
+    )
+
+    catalog_payload = {
+        "schema": "osarai-catalog-v1",
+        "build_sha": build_sha,
+        "subjects": catalog_subjects,
+        "themes": catalog_themes,
+    }
+    (output_dir / "catalog.json").write_text(
+        json.dumps(catalog_payload, ensure_ascii=False, separators=(",", ":")) + "\n",
         encoding="utf-8",
     )
 
