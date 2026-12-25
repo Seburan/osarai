@@ -98,6 +98,11 @@
                 <span>Passer au thème clair</span>
               </span>
             </button>
+            {% if has_guide %}
+            <a href="{{ base_url }}/guide/" class="btn btn-subtle tools-popover-item">
+              Guide d'utilisation
+            </a>
+            {% endif %}
             <button type="button" id="btn-export-backup" class="btn btn-subtle tools-popover-item">
               Sauvegarder ma progression
             </button>
@@ -155,7 +160,7 @@
       <div class="footer-meta-bar">
         <p id="app-version" class="footer-version">
           Osarai <code>v{{ APP_VERSION }}</code> · build <code>{{ build_sha }}</code> ·
-          <a href="{{ repo_url }}/releases" target="_blank" rel="noopener noreferrer" class="footer-release-link">Notes de version</a>
+          {% if has_guide %}<a href="{{ base_url }}/guide/" class="footer-release-link">Guide d'utilisation</a> · {% endif %}<a href="{{ repo_url }}/releases" target="_blank" rel="noopener noreferrer" class="footer-release-link">Notes de version</a>
         </p>
       </div>
     </div>

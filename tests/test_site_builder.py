@@ -539,3 +539,73 @@ def test_sources_yaml_allows_yvan_monka_ymonka_handle() -> None:
     policy = SourcesPolicy.model_validate(load_yaml(repo_root / "sources.yaml"))
     assert policy.is_allowed_youtube_channel("https://www.youtube.com/@YMONKA")
     assert policy.is_allowed_youtube_channel("https://www.youtube.com/@YvanMonka")
+
+
+def test_build_site_compiles_user_guide_pages(sample_repo: Path, tmp_path: Path) -> None:
+    """Vérifie la compilation des guides utilisateurs `/guide/` (liens, tableaux, CSP et a11y)."""
+    # 1) Sans `docs/guide/`, aucun lien mort `/guide/` n'est généré
+    dist_no_guide = tmp_path / "dist_no_guide"
+    summary_empty = build_site(sample_repo, dist_no_guide, base_url="/osarai")
+    assert summary_empty.guide_pages_count == 0
+    assert not (dist_no_guide / "guide").exists()
+    assert "/osarai/guide/" not in (dist_no_guide / "index.html").read_text(encoding="utf-8")
+
+    # 2) Avec `docs/guide/*.md`, compilation des 4 parcours et réécriture des liens `.md`
+    guide_dir = sample_repo / "docs" / "guide"
+    guide_dir.mkdir(parents=True, exist_ok=True)
+    (guide_dir / "index.md").write_text(
+        "# Guide d'utilisation d'Osarai\n\n"
+        "Découvrez [Parcours Élève](eleve.md) et [Parcours Parent](parent.md).\n",
+        encoding="utf-8",
+    )
+    (guide_dir / "eleve.md").write_text(
+        "# Guide Élève\n\n"
+        "## Raccourcis\n\n"
+        "| Touche | Action |\n"
+        "| :---: | :--- |\n"
+        "| `Espace` | Retourner |\n\n"
+        "<script>alert(1)</script>\n",
+        encoding="utf-8",
+    )
+    (guide_dir / "parent.md").write_text(
+        "## Vie privée\n\nZéro compte et sauvegarde locale.\n",
+        encoding="utf-8",
+    )
+    (guide_dir / "enseignant.md").write_text(
+        "# Guide Enseignant\n\n"
+        "Licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).\n",
+        encoding="utf-8",
+    )
+
+    dist_with_guide = tmp_path / "dist_with_guide"
+    summary = build_site(sample_repo, dist_with_guide, base_url="/osarai")
+    assert summary.guide_pages_count == 4
+    assert summary.to_dict()["guide_pages_count"] == 4
+
+    home_html = (dist_with_guide / "index.html").read_text(encoding="utf-8")
+    assert 'href="/osarai/guide/"' in home_html
+    assert "Guide d&#39;utilisation" in home_html or "Guide d'utilisation" in home_html
+
+    idx_html = (dist_with_guide / "guide" / "index.html").read_text(encoding="utf-8")
+    assert idx_html.count("<h1") == 1
+    assert 'href="/osarai/guide/eleve/"' in idx_html
+    assert 'href="/osarai/guide/parent/"' in idx_html
+    assert "guide-cards-grid" in idx_html
+    assert 'href="/osarai/guide/"' in idx_html and 'aria-current="page"' in idx_html
+
+    eleve_html = (dist_with_guide / "guide" / "eleve" / "index.html").read_text(encoding="utf-8")
+    assert eleve_html.count("<h1") == 1
+    assert 'class="table-wrapper"' in eleve_html
+    assert 'aria-label="Tableau récapitulatif du guide"' in eleve_html
+    assert 'scope="col"' in eleve_html
+    assert "<script>alert(1)</script>" not in eleve_html
+    assert "&lt;script&gt;alert(1)&lt;/script&gt;" in eleve_html
+
+    parent_html = (dist_with_guide / "guide" / "parent" / "index.html").read_text(encoding="utf-8")
+    assert "Guide Parent" in parent_html  # fallback sur `default_title` sans `# H1`
+
+    ens_html = (dist_with_guide / "guide" / "enseignant" / "index.html").read_text(encoding="utf-8")
+    assert (
+        'href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" '
+        'target="_blank" rel="noopener noreferrer"' in ens_html
+    )

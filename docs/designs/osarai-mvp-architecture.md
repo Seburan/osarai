@@ -1,7 +1,11 @@
+> [!NOTE]
+> **Document d'archive historique (Phase 1 MVP).**  
+> Cette spécification a cadré la mise en œuvre initiale d'Osarai (`v0.1.0` → `v0.8.2`). À compter de la **Phase 2 (`v0.9.0`)**, la documentation d'architecture vivante est désormais maintenue de manière modulaire dans [`docs/designs/index.md`](index.md), complétée par le journal de décisions [`docs/adr/`](../adr/), la feuille de route [`docs/roadmap.md`](../roadmap.md) et la documentation utilisateur [`docs/guide/index.md`](../guide/index.md).
+
 # Osarai MVP : Plateforme Statique de Révisions du Collège à Rédaction Assistée par Agents IA
 
 *   **Auteur** : Severin Ferrand
-*   **Statut** : Livré (*Implemented — Phase 1 MVP en production*)
+*   **Statut** : Archive historique (*Phase 1 MVP livrée — remplacée par [`docs/designs/index.md`](index.md)*)
 *   **Date** : 2026-11-15 (mis à jour le 2026-11-28)
 
 --------------------------------------------------------------------------------

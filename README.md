@@ -88,18 +88,12 @@ L'architecture couvre les **8 disciplines fondamentales du Collège** (`Cycle 3`
 | **Anglais — LV1** (`anglais` / `en`) | Programme Cycle 4 prêt | Programme Cycle 4 (5ème–3ème : 26 thèmes, BO mai 2025) découpé ; Cycle 3 à initialiser | Cycle 3 (6ème) & Cycle 4 (5ème–3ème) |
 | **Technologie** (`technologie` / `techno`) | Programme Cycle 4 prêt | Programme Cycle 4 (5ème–3ème : 14 thèmes spiralaires, BO février 2024) découpé | Cycle 4 (5ème–3ème) |
 
-### Feuille de route Phase 2 et au-delà
-- **Paquets Anki (`.apkg`) hiérarchiques pré-compilés via `genanki`** : 3 granularités (Thème, Matière, Méga-Deck Niveau sous `Collège::<Niveau>::<Matière>::<Thème>`), diffusion automatisée sur GitHub Releases (et méga-paquets sur AnkiWeb) appuyée sans migration sur les identifiants permanents (`guid` déterministe) et noms d'images plats définis dès la Phase 1.
-- **Évaluation et audit de qualité pédagogique des cartes mémoire et QCM** : combinaison des contrôles déterministes Python (`osarai validate`) et d'une compétence d'audit par sous-agents critiques isolés (conformité BO sous « voile d'ignorance », atomicité des cartes, plausibilité des distracteurs QCM et clarté des explications, sans coût API).
-- **Répétition espacée dans le navigateur (*SRS*)** : planificateur *FSRS* / *SM-2* côté client avec file quotidienne de cartes dues et courbe de progression locale.
-- **Page dédiée « Mes données & Statistiques »** : espace centralisé de gestion de la progression locale regroupant l'export, l'import, la réinitialisation (*reset* global ou par matière/thème avec confirmation) et les statistiques détaillées d'avancement (cartes maîtrisées / à revoir, scores aux QCM, suivi par classe), permettant d'alléger les raccourcis d'en-tête du MVP.
-- **Figures géométriques et schémas SVG par code Python** pour les *Mathématiques* et la *Physique-Chimie*, orchestration par lots bornée, statistiques d'audience agrégées conformes au référentiel d'exemption de la CNIL, ouverture aux LV2/options du Collège et **extension structurelle au Lycée général et technologique (`2nde`, `1ère`, `Terminale`)**.
-- **Audit et élargissement des sources YouTube éducatives (`sources.yaml`)** : revue complète des chaînes YouTube déjà autorisées (normalisation des handles `oEmbed` canoniques) et sélection de nouvelles chaînes francophones de référence par discipline du collège.
-- **Onglet *Exercices guidés* à indices progressifs** : ajout d'un onglet d'exercices d'application par thème accompagné d'une cascade d'indices déroulables/dévoilables pas à pas avant le corrigé détaillé (rendu KaTeX inclus) pour encourager la recherche autonome.
-- **Système de gamification locale** : mécaniques de motivation sans compte ni serveur (séries de révision bienveillantes, badges de maîtrise par thème et matière, objectifs hebdomadaires), persistées exclusivement en local (`localStorage`/`IndexedDB`) et sauvegardables via `osarai-backup`.
-- **Évaluation des solutions d'IA de création de bandes dessinées pédagogiques** : étude exploratoire technique, pédagogique et juridique (cohérence graphique, exactitude disciplinaire, validation HITL, compatibilité `CC BY-SA 4.0` et accessibilité) avant toute intégration.
-- **Refonte de la documentation d'architecture (passage du MVP au long terme)** : évolution de `docs/designs/osarai-mvp-architecture.md` vers une documentation d'architecture pérenne et modulaire (architecture système, contrats de données, décisions *ADR* et gouvernance multi-niveaux).
-- **Refonte complète de la documentation utilisateur** : création de guides dédiés aux **élèves**, **parents** et **enseignants** (prise en main du portail, révisions, installation Web App mobile/tablette, sauvegarde `osarai-backup`, signalements), distincts de la documentation technique développeur/contributeur.
+### Feuille de route Phase 2 (priorisée dans [`docs/roadmap.md`](docs/roadmap.md))
+- **P0 — `v0.9.0` (Livré)** : refonte modulaire de l'architecture ([`docs/designs/index.md`](docs/designs/index.md) & [`docs/adr/`](docs/adr/)), feuille de route longue durée ([`docs/roadmap.md`](docs/roadmap.md)) et **Documentation Utilisateur** dédiée ([`docs/guide/`](docs/guide/index.md) + portail web `/guide/`).
+- **P1 — `v1.0.0` (Prochain jalon)** : socle local `v2` (`storage.js`, `osarai-backup-v2.json` rétrocompatible `v1`), **répétition espacée FSRS** côté client (`4` boutons avec délais + mode *Veille de contrôle*) et page dédiée **`/progression/`** (file quotidienne par thème, statistiques, courbes SVG, export/import/reset).
+- **P1 — `v1.1.0`** : **gamification locale bienveillante** sans compte ni serveur (badges de maîtrise par notion/thème/matière, objectifs hebdomadaires et régularité sans pénalité).
+- **P2 — `v1.2.0` → `v1.3.0`** : usine éditoriale Phase 2 (audit YouTube, figures SVG par script Python, `audit-theme`, lots bornés), onglet *Exercices guidés* à indices progressifs et paquets **Anki `.apkg`** (`genanki`) sur GitHub Releases.
+- **P3 — `v1.4.0+`** : couverture complète Collège (`6ème`–`3ème`, LV2), mesure d'audience exemptée CNIL, étude exploratoire BD pédagogiques IA et **extension au Lycée (`2nde`–`Terminale`)**.
 
 ---
 
@@ -108,14 +102,17 @@ L'architecture couvre les **8 disciplines fondamentales du Collège** (`Cycle 3`
 ```text
 osarai/
 ├── LICENSE                             # Licence Apache-2.0 (code, gabarits, compétences, CI)
-├── LICENSE-CONTENT                     # Licence CC BY-SA 4.0 (contenus pédagogiques)
+├── LICENSE-CONTENT                     # Licence CC BY-SA 4.0 (contenus pédagogiques & guide)
 ├── CONTRIBUTING.md                     # Gouvernance de double licence, core.symlinks et guide
 ├── AGENTS.md                           # Règles communes aux agents IA (CLAUDE.md -> AGENTS.md)
 ├── pyproject.toml                      # Configuration Python (>= 3.12) et dépendances uv
 ├── uv.lock                             # Verrouillage des paquets Python
 ├── sources.yaml                        # Politique déclarative des domaines et licences
-├── docs/designs/
-│   └── osarai-mvp-architecture.md      # Spécification d'architecture MVP de référence
+├── docs/
+│   ├── roadmap.md                      # Feuille de route long terme priorisée (P0 -> P3)
+│   ├── guide/                          # Documentation utilisateur (Élève, Parent, Enseignant -> /guide/)
+│   ├── designs/                        # Architecture technique modulaire (+ archive MVP)
+│   └── adr/                            # Journal de décisions d'architecture (ADR 0001..0005)
 ├── .agents/skills/                     # Compétences portables (init-curriculum, audit-curriculum, author-theme, update-theme, fix-flagged-cards)
 ├── .claude/skills/                     # Liens symboliques vers ../../.agents/skills/*
 ├── curriculum/                         # Manifeste BO Éduscol et découpages thématiques par matière
@@ -176,12 +173,13 @@ uv run python -m http.server -d .osarai_tmp/gh_pages_sim 8000
 
 ## Contribuer & Documentation
 
-Consultez le [Journal des Versions (`CHANGELOG.md`)](CHANGELOG.md), le [Guide de Contribution (`CONTRIBUTING.md`)](CONTRIBUTING.md) et la [Spécification d'Architecture MVP (`docs/designs/osarai-mvp-architecture.md`)](docs/designs/osarai-mvp-architecture.md).
+- **Documentation Utilisateur (Élève, Parent, Enseignant)** : [Guide d'utilisation (`docs/guide/index.md`)](docs/guide/index.md) — également compilé sur le portail web (`/guide/`).
+- **Documentation Technique & Gouvernance** : [Architecture modulaire (`docs/designs/index.md`)](docs/designs/index.md), [Décisions d'architecture (`docs/adr/`)](docs/adr/README.md), [Feuille de route (`docs/roadmap.md`)](docs/roadmap.md), [Guide de Contribution (`CONTRIBUTING.md`)](CONTRIBUTING.md) et [Journal des Versions (`CHANGELOG.md`)](CHANGELOG.md).
 
 ---
 
 ## Licences
 
 - **Code source, gabarits, compétences IA et workflows** : [Apache License 2.0](LICENSE) (la bibliothèque embarquée KaTeX conserve sa licence `MIT` dans `vendor/katex/LICENSE`).
-- **Contenus pédagogiques (`content/` et `curriculum/`)** : [Creative Commons Attribution - Partage dans les Mêmes Conditions 4.0 International (`CC BY-SA 4.0`)](LICENSE-CONTENT).
+- **Contenus pédagogiques (`content/`, `curriculum/` et `docs/guide/`)** : [Creative Commons Attribution - Partage dans les Mêmes Conditions 4.0 International (`CC BY-SA 4.0`)](LICENSE-CONTENT).
 - **Illustrations tierces (`content/**/assets/`) et programmes officiels** : chaque illustration conserve sa licence libre d'origine documentée dans `assets.yaml`, et les programmes officiels de l'Éducation nationale relèvent de la *Licence Ouverte Etalab 2.0*.

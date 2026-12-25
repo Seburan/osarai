@@ -2,6 +2,8 @@
 
 Merci de contribuer à **Osarai**, plateforme libre et statique de révisions scolaires pour le collège français.
 
+> **Documentation de référence** : [Guide Utilisateur (`docs/guide/`)](docs/guide/index.md) · [Architecture (`docs/designs/`)](docs/designs/index.md) · [Décisions ADR (`docs/adr/`)](docs/adr/README.md) · [Feuille de route (`docs/roadmap.md`)](docs/roadmap.md).
+
 ---
 
 ## 1. Gouvernance de Double Licence (Dérogation expresse à la Section 5 d'`Apache-2.0`)
@@ -11,8 +13,8 @@ Le dépôt Osarai distingue trois périmètres juridiques :
 1. **Code source, tests, gabarits, compétences IA et intégration continue (`Apache-2.0`)** :
    Les répertoires et fichiers `src/`, `tests/`, `.agents/`, `.claude/`, `AGENTS.md`, `CHANGELOG.md`, `pyproject.toml`, `uv.lock`, `sources.yaml` et `.github/` sont régis par la licence [Apache License 2.0](LICENSE).
    *(Exception ressources tierces embarquées : les fichiers de la bibliothèque KaTeX sous `src/osarai/web_assets/vendor/katex/` conservent leur licence `MIT` d'origine).*
-2. **Contenus pédagogiques et découpages de programmes (`CC BY-SA 4.0`)** :
-   **Par dérogation expresse à la section 5 (*« 5. Submission of Contributions »*) de [`LICENSE`](LICENSE) (`Apache-2.0`)**, toute création, correction ou modification portant sur les fichiers situés sous `content/` et `curriculum/` est soumise exclusivement par son auteur sous la licence **[Creative Commons Attribution - Partage dans les Mêmes Conditions 4.0 International (`CC BY-SA 4.0`)](LICENSE-CONTENT)**.
+2. **Contenus pédagogiques, découpages de programmes et guides utilisateurs (`CC BY-SA 4.0`)** :
+   **Par dérogation expresse à la section 5 (*« 5. Submission of Contributions »*) de [`LICENSE`](LICENSE) (`Apache-2.0`)**, toute création, correction ou modification portant sur les fichiers situés sous `content/`, `curriculum/` et `docs/guide/` est soumise exclusivement par son auteur sous la licence **[Creative Commons Attribution - Partage dans les Mêmes Conditions 4.0 International (`CC BY-SA 4.0`)](LICENSE-CONTENT)**.
 3. **Illustrations tierces importées (`content/**/assets/`)** :
    Les schémas et cartes importés depuis Wikimedia Commons sous `content/**/assets/` conservent leur licence libre d'origine (`CC0-1.0`, `CC-PDM-1.0`, `CC-BY-2.0..4.0` ou `CC-BY-SA-2.0..4.0`), telle que documentée dans `assets.yaml` avec mention systématique des adaptations techniques (`modifications_note`).
 

@@ -9,6 +9,14 @@ Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) 
 
 ---
 
+## [0.9.0] - 2026-12-25
+
+### Ajouté (Documentation Utilisateur, Portail `/guide/` & Architecture Long Terme — Phase 2 Jalon 2.1)
+- **Portail web & Documentation utilisateur (`docs/guide/*.md`, `src/osarai/site_builder.py`, `src/osarai/templates/guide.html`, `base.html`, `main.css`) — Guide grand public Élève / Parent / Enseignant compilé sur `/guide/`** : création d'une documentation utilisateur claire et sans jargon technique structurée en trois parcours dédiés (*Parcours Élève* : choix du niveau, 4 onglets, raccourcis clavier, zoom schémas et installation Web App ; *Parcours Parent* : vie privée zéro compte, sauvegarde/transfert `osarai-backup` y compris Safari/iPadOS et signalements ; *Parcours Enseignant* : alignement BO 2024–2026, partage ENT/Pronote et réutilisation `CC BY-SA 4.0`), automatiquement compilée dans `dist/guide/` (`4` pages HTML statiques accessibles depuis le menu *Outils* et le pied de page, conformes **Modern Web Guidance** et WCAG 2.2 AA).
+- **Architecture modulaire, Journal ADR & Feuille de route Phase 2 (`docs/designs/`, `docs/adr/`, `docs/roadmap.md`, `README.md`, `AGENTS.md`, `CONTRIBUTING.md`) — Transition du pilote MVP vers un projet pérenne** : découpage de la spécification technique sous `docs/designs/` en `5` documents maintenables (`index.md`, `content-and-schemas.md`, `cli-and-governance.md`, `web-portal.md`, `authoring-workflow.md`) avec conservation en archive historique de `docs/designs/osarai-mvp-architecture.md`, création de `5` *Architecture Decision Records* dans `docs/adr/` (`0001` à `0005`, incluant l'ADR dédié à la conformité **Modern Web Guidance** et à l'amélioration progressive sans polyfill externe), et publication d'une feuille de route priorisée `P0 → P3` dans `docs/roadmap.md` préparant le socle `v2` + SRS FSRS + `/progression/` (`v1.0.0`) et la gamification locale (`v1.1.0`).
+
+---
+
 ## [0.8.2] - 2026-12-20
 
 ### Contenus pédagogiques (`CC BY-SA 4.0`) — Enrichissement vidéo Yvan Monka (`16/16` thèmes de Mathématiques 5ème)

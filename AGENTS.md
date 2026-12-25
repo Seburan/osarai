@@ -2,7 +2,7 @@
 
 Ce document définit les règles impératives applicables à tout agent de code intervenant sur le dépôt **Osarai** (**Antigravity**, **Claude Code**, **OpenAI Codex**, etc.). Le fichier `CLAUDE.md` est un lien symbolique relatif pointant vers ce fichier unique.
 
-Référence d'architecture faisant foi : [`docs/designs/osarai-mvp-architecture.md`](docs/designs/osarai-mvp-architecture.md).
+Références d'architecture faisant foi : [`docs/designs/index.md`](docs/designs/index.md), [`docs/adr/`](docs/adr/README.md) et [`docs/roadmap.md`](docs/roadmap.md) *(archive historique MVP : [`docs/designs/osarai-mvp-architecture.md`](docs/designs/osarai-mvp-architecture.md))*.
 
 ---
 
@@ -33,7 +33,7 @@ Référence d'architecture faisant foi : [`docs/designs/osarai-mvp-architecture.
 
 1. **Séparation des périmètres juridiques** :
    - Code source, tests, gabarits HTML/CSS/JS, compétences `.agents/skills/` et workflows CI : **`Apache-2.0`** (`LICENSE`), à l'exception de KaTeX embarqué sous `src/osarai/web_assets/vendor/katex/` (**`MIT`**).
-   - Découpages officiels `curriculum/` et contenus pédagogiques `content/` : **`CC BY-SA 4.0`** (`LICENSE-CONTENT`), par dérogation expresse à la section 5 d'`Apache-2.0`.
+   - Découpages officiels `curriculum/`, contenus pédagogiques `content/` et guides utilisateurs `docs/guide/` : **`CC BY-SA 4.0`** (`LICENSE-CONTENT`), par dérogation expresse à la section 5 d'`Apache-2.0`.
    - Illustrations sous `content/**/assets/` : conservent leur licence libre d'origine documentée dans `assets.yaml` (`allowed_licenses` de `sources.yaml`) avec `modifications_note` renseigné.
 2. **Étanchéité stricte vis-à-vis des sources non libres ou `CC BY-NC-SA`** :
    - N'aspirez, ne lisez et ne paraphrasez **jamais** le corps d'articles ou de manuels issus de sites propriétaires ou non commerciaux (*Lelivrescolaire.fr*, *Lumni*, *Kartable*, *SchoolMouv*, etc.).

@@ -66,6 +66,63 @@ CYCLE_LABELS: dict[str, str] = {
     "cycle-4": "Cycle 4 (5ème, 4ème, 3ème)",
 }
 
+GUIDE_PAGES_SPEC: tuple[dict[str, str], ...] = (
+    {
+        "slug": "index",
+        "filename": "index.md",
+        "nav_label": "Présentation",
+        "url": "/guide/",
+        "eyebrow": "Documentation utilisateur",
+        "default_title": "Guide d'utilisation d'Osarai",
+        "description": (
+            "Découvrir Osarai et choisir votre parcours de prise en main : "
+            "Élève, Parent ou Enseignant."
+        ),
+    },
+    {
+        "slug": "eleve",
+        "filename": "eleve.md",
+        "nav_label": "Parcours Élève",
+        "url": "/guide/eleve/",
+        "eyebrow": "Parcours Élève",
+        "card_tag": "Collégien · 6ème à 3ème",
+        "default_title": "Guide Élève — Réviser efficacement ses contrôles",
+        "description": (
+            "Choisir sa classe, utiliser les fiches de cours, les cartes mémoire, "
+            "les QCM corrigés, les raccourcis clavier et la Web App mobile."
+        ),
+    },
+    {
+        "slug": "parent",
+        "filename": "parent.md",
+        "nav_label": "Parcours Parent",
+        "url": "/guide/parent/",
+        "eyebrow": "Parcours Parent",
+        "card_tag": "Famille · Vie privée & sauvegarde",
+        "default_title": "Guide Parent — Vie privée, sauvegarde et suivi des révisions",
+        "description": (
+            "Comprendre le fonctionnement sans compte ni cookie, sauvegarder la progression "
+            "(notamment sur iPad/Safari) et transmettre un signalement d'erreur."
+        ),
+    },
+    {
+        "slug": "enseignant",
+        "filename": "enseignant.md",
+        "nav_label": "Parcours Enseignant",
+        "url": "/guide/enseignant/",
+        "eyebrow": "Parcours Enseignant",
+        "card_tag": "Classe · BO & licence libre",
+        "default_title": "Guide Enseignant — Programmes officiels, partage et réutilisation libre",
+        "description": (
+            "Alignement Bulletin Officiel, partage de liens directs sur ENT/Pronote "
+            "et droits de réutilisation libre sous licence CC BY-SA 4.0."
+        ),
+    },
+)
+
+GUIDE_LEADING_H1_RE = re.compile(r"^\s*#\s+(.+?)\s*(?:\r?\n|$)")
+EXTERNAL_LINK_RE = re.compile(r'<a\s+href="(https?://[^"]+)">')
+
 SUMMARY_BOLD_TERM_RE = re.compile(r"\*\*([^*]{2,80})\*\*")
 SUMMARY_SUBHEADING_RE = re.compile(r"^#{3,4}\s+(.+)$", re.MULTILINE)
 SUMMARY_IMAGE_ALT_RE = re.compile(r"!\[([^\]]+)\]\(assets/")
@@ -170,6 +227,7 @@ class BuildSummary:
     themes_count: int
     search_entries_count: int
     curriculum_themes_count: int = 0
+    guide_pages_count: int = 0
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -181,6 +239,7 @@ class BuildSummary:
             "themes_count": self.themes_count,
             "curriculum_themes_count": self.curriculum_themes_count,
             "search_entries_count": self.search_entries_count,
+            "guide_pages_count": self.guide_pages_count,
         }
 
 
@@ -401,11 +460,16 @@ def _enhance_summary_images(
     return img_tag_re.sub(_replace, summary_html)
 
 
-def _enhance_summary_tables(summary_html: str) -> str:
+def _enhance_summary_tables(
+    summary_html: str,
+    *,
+    region_label: str = "Tableau récapitulatif du cours",
+) -> str:
     """Ajoute `scope="col"` aux en-têtes et encapsule les tableaux pour le scroll mobile."""
     thead_re = re.compile(r"<thead>[\s\S]*?</thead>")
     th_re = re.compile(r"<th(?![^>]*\bscope=)(\s+[^>]*?)?>")
     table_re = re.compile(r"<table>[\s\S]*?</table>")
+    safe_label = html.escape(region_label, quote=True)
 
     def _scope_thead(match: re.Match[str]) -> str:
         return th_re.sub(lambda m: f'<th scope="col"{m.group(1) or ""}>', match.group(0))
@@ -413,8 +477,8 @@ def _enhance_summary_tables(summary_html: str) -> str:
     with_scopes = thead_re.sub(_scope_thead, summary_html)
     return table_re.sub(
         lambda m: (
-            '<div class="table-wrapper" tabindex="0" role="region" '
-            f'aria-label="Tableau récapitulatif du cours">{m.group(0)}</div>'
+            f'<div class="table-wrapper" tabindex="0" role="region" '
+            f'aria-label="{safe_label}">{m.group(0)}</div>'
         ),
         with_scopes,
     )
@@ -691,6 +755,78 @@ def _write_manifest(output_dir: Path, norm_base_url: str) -> None:
     )
 
 
+def _build_guide_pages(
+    repo_root: Path,
+    output_dir: Path,
+    *,
+    norm_base: str,
+    resolved_repo_url: str,
+    build_sha: str,
+    available_grades: list[str],
+    md: MarkdownIt,
+    jinja_env: Environment,
+) -> int:
+    """Compile les guides utilisateurs `docs/guide/*.md` vers `dist/guide/`."""
+    guide_root = repo_root / "docs" / "guide"
+    if not guide_root.is_dir():
+        return 0
+
+    existing_specs = [
+        spec for spec in GUIDE_PAGES_SPEC if (guide_root / spec["filename"]).is_file()
+    ]
+    if not existing_specs:
+        return 0
+
+    link_targets = {spec["filename"]: f"{norm_base}{spec['url']}" for spec in existing_specs}
+    guide_nav = [
+        {"slug": spec["slug"], "nav_label": spec["nav_label"], "url": spec["url"]}
+        for spec in existing_specs
+    ]
+    profile_cards = [spec for spec in existing_specs if spec["slug"] != "index"]
+    template = jinja_env.get_template("guide.html")
+
+    for spec in existing_specs:
+        raw_md = (guide_root / spec["filename"]).read_text(encoding="utf-8")
+        h1_match = GUIDE_LEADING_H1_RE.match(raw_md)
+        if h1_match:
+            page_title = h1_match.group(1).strip()
+            body_md = raw_md[h1_match.end() :].lstrip("\r\n")
+        else:
+            page_title = spec["default_title"]
+            body_md = raw_md
+
+        body_html = _enhance_summary_tables(
+            md.render(body_md), region_label="Tableau récapitulatif du guide"
+        )
+        for md_name, target_href in link_targets.items():
+            body_html = body_html.replace(f'href="{md_name}"', f'href="{target_href}"')
+        body_html = EXTERNAL_LINK_RE.sub(
+            r'<a href="\1" target="_blank" rel="noopener noreferrer">', body_html
+        )
+
+        page_ctx = {
+            **spec,
+            "title": page_title,
+            "body_html": body_html,
+        }
+        rendered = template.render(
+            base_url=norm_base,
+            repo_url=resolved_repo_url,
+            build_sha=build_sha,
+            available_grades=available_grades,
+            page=page_ctx,
+            guide_nav=guide_nav,
+            profile_cards=profile_cards,
+        )
+        dest_dir = (
+            output_dir / "guide" if spec["slug"] == "index" else output_dir / "guide" / spec["slug"]
+        )
+        dest_dir.mkdir(parents=True, exist_ok=True)
+        (dest_dir / "index.html").write_text(rendered, encoding="utf-8")
+
+    return len(existing_specs)
+
+
 def build_site(
     repo_root: Path,
     output_dir: Path,
@@ -715,6 +851,10 @@ def build_site(
 
     md = create_markdown_renderer()
     jinja_env = _create_jinja_env()
+    guide_root = repo_root / "docs" / "guide"
+    jinja_env.globals["has_guide"] = guide_root.is_dir() and any(
+        (guide_root / spec["filename"]).is_file() for spec in GUIDE_PAGES_SPEC
+    )
 
     subjects_view: list[dict[str, Any]] = []
     search_entries: list[dict[str, Any]] = []
@@ -985,6 +1125,17 @@ def build_site(
         )
         (dest_subj_dir / "index.html").write_text(subj_html, encoding="utf-8")
 
+    guide_pages_count = _build_guide_pages(
+        repo_root,
+        output_dir,
+        norm_base=norm_base,
+        resolved_repo_url=resolved_repo_url,
+        build_sha=build_sha,
+        available_grades=portal_available_grades,
+        md=md,
+        jinja_env=jinja_env,
+    )
+
     home_html = jinja_env.get_template("home.html").render(
         base_url=norm_base,
         repo_url=resolved_repo_url,
@@ -1010,4 +1161,5 @@ def build_site(
         themes_count=total_themes,
         curriculum_themes_count=total_curriculum_themes,
         search_entries_count=len(search_entries),
+        guide_pages_count=guide_pages_count,
     )
