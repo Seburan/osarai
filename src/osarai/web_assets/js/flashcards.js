@@ -320,6 +320,7 @@ export function initFlashcards({
   getGrade,
   readThemeProgress,
   writeThemeProgress,
+  setThemeSrsPaused,
   recordActivity,
   renderMath,
   openFlagModal,
@@ -461,6 +462,7 @@ export function initFlashcards({
     return {
       deck: filtered,
       cardStates,
+      srsPaused: Boolean(progress.srs_paused),
       dueList,
       newList,
       studiedCount,
@@ -505,8 +507,29 @@ export function initFlashcards({
 
   function render(shouldScrollTop = false) {
     const nowMs = Date.now();
-    const { deck, cardStates, newList, srsSubmode } = getDeckContext(nowMs);
+    const { deck, cardStates, srsPaused, newList, srsSubmode } = getDeckContext(nowMs);
     stage.replaceChildren();
+
+    if (srsPaused) {
+      const pauseBar = document.createElement("div");
+      pauseBar.className = "paused-theme-banner";
+      const txt = document.createElement("span");
+      txt.textContent =
+        "Les rappels SRS de ce chapitre sont en pause (contrôle passé). Vous pouvez réviser librement ou réactiver les rappels.";
+      pauseBar.appendChild(txt);
+      if (typeof setThemeSrsPaused === "function") {
+        const resumeBtn = document.createElement("button");
+        resumeBtn.type = "button";
+        resumeBtn.className = "btn btn-outline";
+        resumeBtn.textContent = "Réactiver les rappels";
+        resumeBtn.addEventListener("click", () => {
+          setThemeSrsPaused(false);
+          render(false);
+        });
+        pauseBar.appendChild(resumeBtn);
+      }
+      stage.appendChild(pauseBar);
+    }
 
     if (modeBanner) {
       if (activeFilter === "due" && srsSubmode === "due") {

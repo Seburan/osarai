@@ -224,7 +224,7 @@ export function convertV1ThemeToV2(v1Obj, nowMs = Date.now()) {
     }
   }
 
-  return { cards, quiz };
+  return { cards, quiz, srs_paused: false };
 }
 
 function normalizeV2ThemeProgress(rawObj) {
@@ -244,7 +244,7 @@ function normalizeV2ThemeProgress(rawObj) {
     }
   }
   const quiz = normalizeQuizObject(rawObj?.quiz);
-  return { cards, quiz };
+  return { cards, quiz, srs_paused: Boolean(rawObj?.srs_paused) };
 }
 
 export function migrateV1ToV2IfNeeded(nowMs = Date.now()) {
@@ -284,14 +284,14 @@ export function migrateV1ToV2IfNeeded(nowMs = Date.now()) {
 
 export function readThemeProgress(themeKey) {
   if (!PROGRESS_KEY_RE.test(themeKey)) {
-    return { cards: {}, quiz: null };
+    return { cards: {}, quiz: null, srs_paused: false };
   }
   try {
     const raw = window.localStorage.getItem(`${V2_PROGRESS_PREFIX}${themeKey}`);
-    if (!raw) return { cards: {}, quiz: null };
+    if (!raw) return { cards: {}, quiz: null, srs_paused: false };
     return normalizeV2ThemeProgress(JSON.parse(raw));
   } catch {
-    return { cards: {}, quiz: null };
+    return { cards: {}, quiz: null, srs_paused: false };
   }
 }
 
@@ -306,6 +306,12 @@ export function writeThemeProgress(themeKey, nextObj) {
   window.dispatchEvent(
     new CustomEvent("osarai:progress-changed", { detail: { themeKey } })
   );
+}
+
+export function setThemeSrsPaused(themeKey, paused) {
+  if (!PROGRESS_KEY_RE.test(themeKey)) return;
+  const current = readThemeProgress(themeKey);
+  writeThemeProgress(themeKey, { ...current, srs_paused: Boolean(paused) });
 }
 
 export function readAllProgress() {
@@ -412,17 +418,21 @@ export function summarizeLocalProgressSync(now = Date.now()) {
   const flaggedIds = getOpenFlaggedItemIds();
   let dueCards = 0;
   let dueThemes = 0;
+  let pausedThemes = 0;
   let studiedThemes = 0;
   let studiedCards = 0;
   let firstDueThemeKey = null;
 
   for (const [themeKey, entry] of Object.entries(all)) {
     const cardEntries = Object.entries(entry.cards || {});
+    const isPaused = Boolean(entry.srs_paused);
+    if (isPaused) pausedThemes += 1;
+
     let themeDue = 0;
     for (const [itemId, cardState] of cardEntries) {
       if (flaggedIds.has(itemId)) continue;
       studiedCards += 1;
-      if (isCardDue(cardState, now)) {
+      if (!isPaused && isCardDue(cardState, now)) {
         dueCards += 1;
         themeDue += 1;
       }
@@ -436,7 +446,7 @@ export function summarizeLocalProgressSync(now = Date.now()) {
     }
   }
 
-  return { dueCards, dueThemes, studiedThemes, studiedCards, firstDueThemeKey };
+  return { dueCards, dueThemes, pausedThemes, studiedThemes, studiedCards, firstDueThemeKey };
 }
 
 export function buildBackupV2Payload() {
@@ -619,7 +629,7 @@ export function applyBackupPayload(normalized, mode = "merge") {
   } else {
     const localAll = readAllProgress();
     for (const [shortKey, incoming] of Object.entries(normalized.progress)) {
-      const local = localAll[shortKey] || { cards: {}, quiz: null };
+      const local = localAll[shortKey] || { cards: {}, quiz: null, srs_paused: false };
       const mergedCards = { ...local.cards };
       for (const [itemId, card] of Object.entries(incoming.cards || {})) {
         mergedCards[itemId] = mergeCardRecords(mergedCards[itemId], card);
@@ -628,7 +638,11 @@ export function applyBackupPayload(normalized, mode = "merge") {
       try {
         window.localStorage.setItem(
           `${V2_PROGRESS_PREFIX}${shortKey}`,
-          JSON.stringify({ cards: mergedCards, quiz: mergedQuiz })
+          JSON.stringify({
+            cards: mergedCards,
+            quiz: mergedQuiz,
+            srs_paused: Boolean(local.srs_paused || incoming.srs_paused),
+          })
         );
       } catch {
         // Ignorer si quota plein

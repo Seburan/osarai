@@ -64,8 +64,9 @@ Retrouve une sélection courte et vérifiée de vidéos explicatives, d'exercice
 
 Clique sur le bouton **Progression** en haut de l'écran (une pastille t'indique directement combien de cartes sont dues aujourd'hui) :
 - **À réviser aujourd'hui** : la liste de tous les chapitres qui ont des cartes prêtes à réviser, avec un bouton **Réviser** qui ouvre directement la bonne pile.
-- **Maîtrise par matière, par chapitre et par notion clé** : suis l'avancement de tes cartes (*Nouvelles*, *En apprentissage*, *En consolidation*, *Maîtrisées*) et déplie **Détail par notion clé** sur un chapitre pour repérer immédiatement les notions à consolider avant un contrôle.
-- **Activité et évolution des scores** : visualise ton activité des 14 derniers jours et la progression de tes derniers QCM.
+- **Mettre un chapitre en pause après un contrôle** : une fois un devoir passé, tu peux cliquer sur **Mettre en pause** pour masquer ses rappels sans effacer ta maîtrise ni ton historique ; tu pourras le **réactiver** en un clic avant un contrôle bilan ou le Brevet.
+- **Maîtrise par matière, par chapitre et par notion clé** : suis séparément ta progression **Cartes mémoire** et **Quiz QCM** sur le total du programme, et déplie **Détail par notion clé** sur un chapitre pour repérer immédiatement les notions à consolider avant un contrôle.
+- **Activité et évolution des scores** : visualise ton activité des 7 derniers jours (cartes et QCM), tes 14 derniers jours d'activité et la progression de tes derniers QCM.
 
 ## 4. Confort de lecture et installation sur téléphone ou tablette
 

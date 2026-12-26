@@ -79,6 +79,7 @@ default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-sr
   - `osarai:v2:progress:<cycle>:<subject>:<slug>` :
     - `cards[item_id]` : état FSRS-5 (`state`: `new | learning | review | relearning`, stabilité `s` en jours, difficulté `d` dans `[1, 10]`, `reps`, `lapses`, `last_rating`, `due`, `last_review`).
     - `quiz` : `best_score`, `total`, `missed_ids`, `updated_at`, détail `items[item_id]` (`attempts`, `correct`, `last_ok`, `updated_at`) et `attempts[]` (`20` dernières séances `{ date, score, answered, total, mode }`).
+    - `srs_paused` : booléen réversible masquant un chapitre (ex. après un contrôle) de la file quotidienne et des pastilles de rappel sans supprimer sa maîtrise ni son historique.
   - `osarai:v2:activity` : agrégat journalier local glissant sur `365` jours (`days[YYYY-MM-DD] = { cards_reviewed, quiz_answered, themes_touched }`).
   - `osarai:v2:meta` : métadonnées locales (`migrated_v1_at`, `last_export_at` pour le rappel de sauvegarde à 14 jours).
 - **Migration sans perte & Sauvegarde portable** :

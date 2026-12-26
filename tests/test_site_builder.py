@@ -648,7 +648,10 @@ def test_build_site_emits_catalog_json_progression_page_and_srs_controls(
     assert EXPECTED_CSP in prog_html
     assert prog_html.count("<h1") == 1
     assert 'id="progression-root"' in prog_html
+    assert 'id="due-queue-heading" tabindex="-1"' in prog_html
     assert 'id="progression-due-list"' in prog_html
+    assert "Progression Cartes (niveau)" in prog_html
+    assert "Progression QCM (niveau)" in prog_html
     assert 'id="chart-activity-wrap"' in prog_html
     assert 'id="chart-quiz-wrap"' in prog_html
     assert 'id="btn-export-backup-v2"' in prog_html

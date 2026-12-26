@@ -2262,6 +2262,86 @@ dialog::backdrop {
   color: var(--text-muted);
 }
 
+.due-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.paused-themes-details {
+  margin-block-start: 0.35rem;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 0.35rem 0.95rem 0.75rem;
+  background-color: var(--bg-subtle);
+}
+
+.paused-themes-details summary {
+  cursor: pointer;
+  min-block-size: var(--target-size);
+  padding-block: 0.55rem;
+  align-content: center;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.paused-themes-list {
+  list-style: none;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.paused-theme-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.85rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+}
+
+.paused-theme-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.paused-theme-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+  padding: 0.75rem 1rem;
+  margin-block-end: 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--color-amber);
+  background-color: var(--bg-warn-soft);
+  color: var(--text-main);
+  font-size: 0.9rem;
+}
+
+.paused-pill {
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  border: 1px dashed var(--color-amber);
+  background-color: var(--bg-warn-soft);
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+.btn-pause-toggle--inline {
+  font-size: 0.82rem;
+  padding: 0.35rem 0.65rem;
+}
+
 .kpi-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
@@ -2287,10 +2367,16 @@ dialog::backdrop {
 
 .kpi-value {
   margin: 0 0 0.2rem;
-  font-size: 1.65rem;
+  font-size: 1.5rem;
   font-weight: 800;
-  line-height: 1.15;
+  line-height: 1.2;
   color: var(--text-main);
+}
+
+.kpi-fraction {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--text-muted);
 }
 
 .kpi-sub {
@@ -2370,8 +2456,15 @@ dialog::backdrop {
   border-radius: 999px;
 }
 
-.mastery-bar-wrap {
+.mastery-metric-block {
   margin-block-end: 0.9rem;
+}
+
+.mastery-metric-label {
+  margin: 0 0 0.35rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-main);
 }
 
 .mastery-bar {
@@ -2390,7 +2483,9 @@ dialog::backdrop {
 }
 
 .mastery-seg--mastered,
-.mastery-dot--mastered {
+.mastery-dot--mastered,
+.mastery-seg--quiz-pass,
+.mastery-dot--quiz-pass {
   background-color: var(--color-success);
 }
 
@@ -2402,6 +2497,11 @@ dialog::backdrop {
 .mastery-seg--learning,
 .mastery-dot--learning {
   background-color: var(--color-amber);
+}
+
+.mastery-seg--quiz-fail,
+.mastery-dot--quiz-fail {
+  background-color: var(--color-danger);
 }
 
 .mastery-seg--new,
@@ -2484,6 +2584,21 @@ dialog::backdrop {
   border: 1px solid var(--border-subtle);
   font-weight: 600;
   color: var(--text-main);
+}
+
+.mastery-pct-tag--global {
+  background-color: var(--bg-accent-soft);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.mastery-theme-row.is-paused {
+  border-style: dashed;
+}
+
+#due-queue-heading:focus:not(:focus-visible) {
+  outline: none;
 }
 
 .due-inline-link {

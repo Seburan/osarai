@@ -15,6 +15,7 @@ import {
   recordDailyActivity,
   setGrade,
   setStoredTheme,
+  setThemeSrsPaused,
   summarizeLocalProgressSync,
   writeThemeProgress,
 } from "./storage.js";
@@ -337,7 +338,8 @@ function initProgressIndicators({ baseUrl }) {
   const homeLink = document.getElementById("home-srs-primary-link");
 
   function sync() {
-    const { dueCards, dueThemes, studiedThemes, studiedCards } = summarizeLocalProgressSync();
+    const { dueCards, dueThemes, pausedThemes, studiedThemes, studiedCards } =
+      summarizeLocalProgressSync();
 
     if (headerBadge) {
       headerBadge.textContent = String(dueCards);
@@ -347,16 +349,24 @@ function initProgressIndicators({ baseUrl }) {
     if (homeBanner && homeSummary && homeLink) {
       if (dueCards > 0) {
         homeBanner.hidden = false;
+        const pausedSuffix =
+          pausedThemes > 0
+            ? ` (${pausedThemes} chapitre${pausedThemes > 1 ? "s" : ""} en pause)`
+            : "";
         homeSummary.textContent =
           `Vous avez ${dueCards} carte${dueCards > 1 ? "s" : ""} due${dueCards > 1 ? "s" : ""} aujourd'hui ` +
-          `sur ${dueThemes} thème${dueThemes > 1 ? "s" : ""}.`;
+          `sur ${dueThemes} thème${dueThemes > 1 ? "s" : ""}${pausedSuffix}.`;
         homeLink.href = `${baseUrl}/progression/`;
         homeLink.textContent = `Réviser maintenant (${dueCards})`;
       } else if (studiedThemes > 0) {
         homeBanner.hidden = false;
+        const pausedSuffix =
+          pausedThemes > 0
+            ? ` · ${pausedThemes} chapitre${pausedThemes > 1 ? "s" : ""} en pause`
+            : "";
         homeSummary.textContent =
           `Aucune carte due aujourd'hui · ${studiedCards} carte${studiedCards > 1 ? "s" : ""} ` +
-          `suivie${studiedCards > 1 ? "s" : ""} sur ${studiedThemes} thème${studiedThemes > 1 ? "s" : ""}.`;
+          `suivie${studiedCards > 1 ? "s" : ""} sur ${studiedThemes} thème${studiedThemes > 1 ? "s" : ""}${pausedSuffix}.`;
         homeLink.href = `${baseUrl}/progression/`;
         homeLink.textContent = "Voir ma progression";
       } else {
@@ -468,6 +478,7 @@ function bootstrap() {
         getGrade,
         readThemeProgress: readProgress,
         writeThemeProgress: writeProgress,
+        setThemeSrsPaused: (paused) => setThemeSrsPaused(themeKey, paused),
         recordActivity: recordDailyActivity,
         renderMath,
         openFlagModal: feedbackApi.openFlagModal,
