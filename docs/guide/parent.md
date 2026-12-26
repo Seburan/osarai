@@ -38,3 +38,9 @@ Votre enfant n'a pas besoin de compte pour signaler une coquille, une ambiguït�
    - Sur tablette ou smartphone, utilisez **Copier / Partager le signalement** pour vous l'envoyer par message ou e-mail.
    - Depuis un ordinateur disposant d'un compte GitHub, cliquez sur **Ouvrir une Issue GitHub** pour transmettre directement le rapport pré-rempli aux mainteneurs.
 3. Dès que l'erreur est corrigée et publiée sur le site, la carte corrigée réapparaît automatiquement dans les révisions de votre enfant.
+
+## 5. Contribuer au projet et réutiliser les ressources
+
+Osarai est un projet libre et participatif hébergé sur **[GitHub (`Seburan/osarai`)](https://github.com/Seburan/osarai)** :
+- **Suggérer un chapitre ou une fonctionnalité** : si vous souhaitez voir un chapitre précis ajouté en priorité, proposer une amélioration ergonomique ou contribuer au contenu ou au code, vous pouvez ouvrir une suggestion sur les **[Issues GitHub](https://github.com/Seburan/osarai/issues)** ou consulter le **[Guide de contribution (`CONTRIBUTING.md`)](https://github.com/Seburan/osarai/blob/main/CONTRIBUTING.md)**.
+- **Ressources libres en formats ouverts** : tous les cours, cartes mémoire et QCM sont mis à disposition en fichiers texte **Markdown** et **YAML** sous licence `CC BY-SA 4.0`, librement réutilisables pour tout projet éducatif ou associatif.

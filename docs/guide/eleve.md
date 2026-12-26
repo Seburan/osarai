@@ -76,8 +76,7 @@ Clique sur le bouton **Progression** en haut de l'écran (une pastille t'indique
   - **Sur Android (Chrome)** : touche le menu `⋮` en haut à droite puis **Ajouter à l'écran d'accueil** ou **Installer l'application**.
   - En plus d'un accès direct en plein écran, l'installation sur l'écran d'accueil aide ton téléphone ou ton iPad à mieux conserver ta progression dans la durée.
 
-## 5. Tu repères une erreur ou une question bizarre ?
+## 5. Tu repères une erreur ou tu as une idée ?
 
-Sous chaque carte mémoire et chaque question de QCM, touche **Signaler une erreur**, choisis le motif et confirme :
-- La carte ou la question est **immédiatement mise de côté** de tes séances pour ne plus te gêner.
-- Ouvre ensuite le bouton **Signalements** en haut de l'écran pour **copier ou partager le résumé** à un parent ou un professeur afin que l'erreur soit corrigée pour tout le monde.
+- **Signaler une erreur** : sous chaque carte mémoire et chaque question de QCM, touche **Signaler une erreur**, choisis le motif et confirme. La carte ou la question est **immédiatement mise de côté** de tes séances pour ne plus te gêner ; ouvre ensuite le bouton **Signalements** en haut de l'écran pour **copier ou partager le résumé** à un parent ou un professeur afin que l'erreur soit corrigée pour tout le monde.
+- **Proposer un chapitre ou une amélioration** : Osarai est un projet ouvert qui évolue grâce aux retours des élèves, parents et professeurs. Si tu aimerais voir un nouveau chapitre ou une nouvelle fonctionnalité, parles-en à un parent ou un professeur qui pourra transmettre ton idée sur la page publique du projet (toujours sans créer de compte).
