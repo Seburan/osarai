@@ -1,6 +1,6 @@
 # ADR 0006 — Répétition Espacée FSRS-5 Côté Client et Stockage Local `v2`
 
-- **Statut** : Acceptée (`v1.0.0`)
+- **Statut** : Acceptée (`v0.10.0`)
 - **Date** : 2026-12-25
 
 ## Contexte

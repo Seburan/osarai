@@ -17,16 +17,18 @@ La **Phase 1** a validé l'architecture *Content-as-Code*, la gouvernance de dou
 
 ---
 
-## 2. Vue d'Ensemble de la Phase 2 (`v0.9.0` → `v1.4.0+`)
+## 2. Vue d'Ensemble de la Phase 2 (`v0.9.0` → `v0.14.0+`, pré-`v1.0.0`)
+
+> Osarai reste volontairement en numérotation pré-`1.0.0` (`0.10.0`, `0.11.0`, …) pendant la construction de la Phase 2 ; le passage en **`v1.0.0`** interviendra uniquement sur décision produit lorsque la solution sera jugée suffisamment complète.
 
 ```mermaid
 flowchart LR
     J21["Jalon 2.1 — v0.9.0 (P0)<br/>Refonte Docs & Guide /guide/"]
-    J22["Jalon 2.2 — v1.0.0 (P1)<br/>Socle v2 + SRS FSRS + /progression/"]
-    J23["Jalon 2.3 — v1.1.0 (P1)<br/>Gamification locale bienveillante"]
-    J24["Jalon 2.4 — v1.2.0 (P2)<br/>Usine à contenu (YouTube, SVG, audit-theme, lots)"]
-    J25["Jalon 2.5 — v1.3.0 (P2)<br/>Exercices guidés + Export Anki .apkg"]
-    J26["Jalon 2.6+ — v1.4.0+ (P3)<br/>CNIL, BD IA exploratoire, 6e/4e/3e & Lycée"]
+    J22["Jalon 2.2 — v0.10.0 (P1)<br/>Socle v2 + SRS FSRS + /progression/"]
+    J23["Jalon 2.3 — v0.11.0 (P1)<br/>Gamification locale bienveillante"]
+    J24["Jalon 2.4 — v0.12.0 (P2)<br/>Usine à contenu (YouTube, SVG, audit-theme, lots)"]
+    J25["Jalon 2.5 — v0.13.0 (P2)<br/>Exercices guidés + Export Anki .apkg"]
+    J26["Jalon 2.6+ — v0.14.0+ (P3)<br/>CNIL, BD IA exploratoire, 6e/4e/3e & Lycée"]
 
     J21 --> J22 --> J23 --> J24 --> J25 --> J26
 ```
@@ -40,26 +42,26 @@ flowchart LR
 - **Journal de décisions d'architecture (`docs/adr/`)** : formalisation des 5 ADR fondateurs, dont l'ADR dédié à la conformité **Modern Web Guidance** et à l'amélioration progressive sans polyfill externe.
 - **Documentation Utilisateur dédiée (`docs/guide/` + portail web `/guide/`)** : guides clairs et accessibles, distincts de la documentation technique, structurés par public (**Élève**, **Parent**, **Enseignant**) et directement consultables dans Osarai.
 
-### P1 — Jalon 2.2 (`v1.0.0`) : Socle Local `v2`, Répétition Espacée (*SRS* FSRS) & Page `/progression/` — *Livré*
-- **Couche de stockage unifiée (`storage.js`) & `dist/catalog.json`** : migration automatique sans perte `osarai:v1:*` → `osarai:v2:*`, historique QCM par notion et par tentative, journal d'activité quotidien local (`365` jours) et sauvegarde **`osarai-backup-v2.json`** rétrocompatible `v1` (fusion ou remplacement après aperçu).
+### P1 — Jalon 2.2 (`v0.10.0`) : Socle Local `v2`, Répétition Espacée (*SRS* FSRS) & Page `/progression/` — *Livré*
+- **Couche de stockage unifiée (`storage.js`) & `dist/catalog.json`** : migration automatique sans perte `osarai:v1:*` → `osarai:v2:*`, historique QCM par notion et par tentative, journal d'activité quotidien local (`365` jours), mise en pause réversible par chapitre (`srs_paused`) et sauvegarde **`osarai-backup-v2.json`** rétrocompatible `v1` (fusion ou remplacement après aperçu).
 - **Planificateur FSRS côté client (`srs.js`)** : implémentation ouverte FSRS-5 en JS natif (zéro dépendance), 4 boutons gradués (*À revoir* / *Difficile* / *Bien* / *Facile*) affichant la prochaine échéance, calcul de probabilité de rétention `R` et double mode **Révision espacée (`À réviser (SRS)`)** vs **Révision libre (veille de contrôle)**.
-- **Tableau de bord `/progression/` & allègement du header** : file quotidienne « À réviser aujourd'hui » groupée par thème (liens profonds `?tab=flashcards&filter=due`), maîtrise par matière/thème/notion, courbes SVG natives accessibles doublées de tableaux `sr-only`, export/import et réinitialisation granulaire confirmée par `<dialog closedby="any">`.
+- **Tableau de bord `/progression/` & allègement du header** : file quotidienne « À réviser aujourd'hui » groupée par thème avec mise en pause réversible (liens profonds `?tab=flashcards&filter=due`), maîtrise symétrique Cartes/QCM par niveau/matière/thème/notion, courbes SVG natives accessibles doublées de tableaux dans `<div class="sr-only">`, export/import et réinitialisation granulaire confirmée par `<dialog closedby="any">`.
 
-### P1 — Jalon 2.3 (`v1.1.0`) : Gamification Locale Bienveillante — *Prochain jalon*
+### P1 — Jalon 2.3 (`v0.11.0`) : Gamification Locale Bienveillante — *Prochain jalon*
 - **Badges de maîtrise progressifs** : paliers par notion, thème (*Découvert* / *Solide* / *Maîtrisé*), matière et méthode, calculés de manière déterministe depuis les données FSRS + QCM locales.
 - **Régularité bienveillante** : objectifs hebdomadaires personnalisables et suivi par semaines actives réussies (zéro pénalité punitive en cas d'absence ou de vacances, zéro classement anxiogène).
 - **Retours visuels sobres & accessibles** : annonces polies (`role="status"`), galerie sur `/progression/`, pastilles de palier sur `subject.html` et respect intégral de `prefers-reduced-motion`.
 
-### P2 — Jalon 2.4 (`v1.2.0`) : Usine Éditoriale Phase 2 — *Planifié*
+### P2 — Jalon 2.4 (`v0.12.0`) : Usine Éditoriale Phase 2 — *Planifié*
 - **Audit et élargissement des sources YouTube éducatives (`sources.yaml`)** : revue des chaînes existantes, normalisation des handles `oEmbed` canoniques et sélection transparente de nouvelles chaînes francophones couvrant les 8 disciplines du collège.
 - **Figures géométriques et circuits électriques SVG générés par script Python** : production déterministe et vérifiée visuellement pour les thèmes de *Mathématiques* et *Physique-Chimie* pauvres en schémas Wikimedia Commons.
 - **Audit qualité pédagogique (`audit-theme`) & orchestration par lots bornés** : sous-agents critiques isolés sous « voile d'ignorance » (atomicité des cartes, plausibilité des distracteurs QCM, clarté des explications) et génération par lots de 3 à 5 thèmes dans `.osarai_staging/` avec revue HITL groupée.
 
-### P2 — Jalon 2.5 (`v1.3.0`) : Pédagogie Active & Écosystème Anki — *Planifié*
+### P2 — Jalon 2.5 (`v0.13.0`) : Pédagogie Active & Écosystème Anki — *Planifié*
 - **Onglet *Exercices guidés* à indices progressifs (`exercises.yaml`)** : énoncés compatibles KaTeX avec cascade d'indices déroulables (`<details>` natifs accessibles) avant le corrigé complet.
 - **Compilation binaire Anki (`.apkg`) via `genanki`** : hiérarchie `Collège::<Niveau>::<Matière>::<Thème>`, 3 granularités (Thème, Matière, Méga-Deck Niveau), `guid` déterministes sans perte d'historique SRS et diffusion automatisée sur GitHub Releases (et méga-paquets sur AnkiWeb).
 
-### P3 — Jalon 2.6+ (`v1.4.0+`) : Déploiement Multi-Cycles, Audience CNIL & Veille — *Horizon long terme*
+### P3 — Jalon 2.6+ (`v0.14.0+` → `v1.0.0`) : Déploiement Multi-Cycles, Audience CNIL & Veille — *Horizon long terme*
 - **Couverture intégrale du Collège (`6ème`–`3ème`)** : finalisation des `86` thèmes de 5ème restants, initialisation des `6` programmes manquants de Cycle 3 (`6ème`), déploiement `4ème`/`3ème` et ouverture aux LV2 (*Espagnol*, *Allemand*).
 - **Mesure d'audience publique exemptée CNIL** : intégration optionnelle (`--analytics-domain` au build) d'une solution agrégée auto-hébergée dans l'UE conforme au référentiel d'exemption CNIL (zéro cookie, zéro consentement mineur requis).
 - **Veille bandes dessinées pédagogiques IA** : étude exploratoire comparative (exactitude disciplinaire, stabilité graphique, souveraineté, compatibilité `CC BY-SA 4.0`, accessibilité) avant toute décision d'intégration.

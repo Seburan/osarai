@@ -2,14 +2,14 @@
 
 Toutes les évolutions notables de la plateforme **Osarai** (application web, outillage CLI Python et contenus pédagogiques du collège) sont documentées dans ce fichier.
 
-Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet suit la [Gestion sémantique de version (SemVer)](https://semver.org/lang/fr/) :
-- **Majeure (`X.0.0`)** : évolution d'architecture majeure ou rupture de schéma local (`osarai-backup`, répétition espacée, export Anki).
-- **Mineure (`0.Y.0`)** : ajout d'une fonctionnalité utilisateur ou d'une nouvelle matière (`curriculum/`).
+Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet suit la [Gestion sémantique de version (SemVer)](https://semver.org/lang/fr/) en série pré-`1.0.0` (`0.Y.Z`) tant que la plateforme est en construction active :
+- **Majeure (`1.0.0`, puis `X.0.0`)** : passage en `1.0.0` réservé à la décision produit explicite lorsque la solution sera jugée complète.
+- **Mineure (`0.Y.0`)** : nouveau jalon fonctionnel, évolution majeure d'architecture/schéma local (`osarai-backup`, répétition espacée, export Anki) ou ajout d'une nouvelle matière (`curriculum/`).
 - **Corrective (`0.Y.Z`)** : ajout ou mise à jour de contenu d'un thème (`content/`), amélioration ergonomique, accessibilité, outillage ou correction mise en ligne.
 
 ---
 
-## [1.0.0] - 2026-12-25
+## [0.10.0] - 2026-12-25
 
 ### Ajouté (Répétition Espacée FSRS-5, Stockage Local `v2` & Tableau de Bord `/progression/` — Phase 2 Jalon 2.2)
 - **Moteur de répétition espacée FSRS-5 côté client (`src/osarai/web_assets/js/srs.js`, `flashcards.js`, `theme.html`, `main.css`) — Révision adaptative à 4 boutons et mode « Veille de contrôle »** : implémentation pure et déterministe de l'algorithme ouvert FSRS-5 sans dépendance externe, remplaçant l'évaluation binaire par 4 niveaux gradués (*À revoir* `1`, *Difficile* `2`, *Bien* `3`, *Facile* `4`) avec affichage en temps réel du prochain délai projeté (`10 min`, `1 j`, `3 j`, `16 j`…) et de `4` paliers lisibles de maîtrise (*Nouvelle*, *En apprentissage*, *En consolidation*, *Maîtrisée*) ; ajout du filtre dédié **À réviser (SRS)** (activable par lien profond `?tab=flashcards&filter=due`) priorisant les cartes dues du jour puis de petits lots de `10` nouvelles cartes, tandis que le mode **Toutes (libre)** protège la stabilité long terme lors des révisions anticipées la veille d'un devoir.
@@ -25,7 +25,7 @@ Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) 
 
 ### Ajouté (Documentation Utilisateur, Portail `/guide/` & Architecture Long Terme — Phase 2 Jalon 2.1)
 - **Portail web & Documentation utilisateur (`docs/guide/*.md`, `src/osarai/site_builder.py`, `src/osarai/templates/guide.html`, `base.html`, `main.css`) — Guide grand public Élève / Parent / Enseignant compilé sur `/guide/`** : création d'une documentation utilisateur claire et sans jargon technique structurée en trois parcours dédiés (*Parcours Élève* : choix du niveau, 4 onglets, raccourcis clavier, zoom schémas et installation Web App ; *Parcours Parent* : vie privée zéro compte, sauvegarde/transfert `osarai-backup` y compris Safari/iPadOS et signalements ; *Parcours Enseignant* : alignement BO 2024–2026, partage ENT/Pronote et réutilisation `CC BY-SA 4.0`), automatiquement compilée dans `dist/guide/` (`4` pages HTML statiques accessibles depuis le menu *Outils* et le pied de page, conformes **Modern Web Guidance** et WCAG 2.2 AA).
-- **Architecture modulaire, Journal ADR & Feuille de route Phase 2 (`docs/designs/`, `docs/adr/`, `docs/roadmap.md`, `README.md`, `AGENTS.md`, `CONTRIBUTING.md`) — Transition du pilote MVP vers un projet pérenne** : découpage de la spécification technique sous `docs/designs/` en `5` documents maintenables (`index.md`, `content-and-schemas.md`, `cli-and-governance.md`, `web-portal.md`, `authoring-workflow.md`) avec conservation en archive historique de `docs/designs/osarai-mvp-architecture.md`, création de `5` *Architecture Decision Records* dans `docs/adr/` (`0001` à `0005`, incluant l'ADR dédié à la conformité **Modern Web Guidance** et à l'amélioration progressive sans polyfill externe), et publication d'une feuille de route priorisée `P0 → P3` dans `docs/roadmap.md` préparant le socle `v2` + SRS FSRS + `/progression/` (`v1.0.0`) et la gamification locale (`v1.1.0`).
+- **Architecture modulaire, Journal ADR & Feuille de route Phase 2 (`docs/designs/`, `docs/adr/`, `docs/roadmap.md`, `README.md`, `AGENTS.md`, `CONTRIBUTING.md`) — Transition du pilote MVP vers un projet pérenne** : découpage de la spécification technique sous `docs/designs/` en `5` documents maintenables (`index.md`, `content-and-schemas.md`, `cli-and-governance.md`, `web-portal.md`, `authoring-workflow.md`) avec conservation en archive historique de `docs/designs/osarai-mvp-architecture.md`, création de `5` *Architecture Decision Records* dans `docs/adr/` (`0001` à `0005`, incluant l'ADR dédié à la conformité **Modern Web Guidance** et à l'amélioration progressive sans polyfill externe), et publication d'une feuille de route priorisée `P0 → P3` dans `docs/roadmap.md` préparant le socle `v2` + SRS FSRS + `/progression/` (`v0.10.0`) et la gamification locale (`v0.11.0`).
 
 ---
 

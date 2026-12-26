@@ -30,7 +30,7 @@ Osarai génère un site **100 % statique** déployable sur GitHub Pages (y compr
 | `/<cycle>/<subject>/` | `subject.html` | Liste complète des thèmes de la matière dans l'ordre officiel du BO : thèmes publiés cliquables + thèmes non encore rédigés grisés (`theme-card--unpublished`, sans `<a>`, non tabulables) |
 | `/<cycle>/<subject>/<theme_slug>/` | `theme.html` | Page de révision à 4 onglets (*Fiche de synthèse*, *Cartes mémoire*, *Quiz QCM*, *Ressources*), bandeau `related_themes` et données pré-rendues `#theme-data` |
 | `/guide/` et `/guide/<eleve\|parent\|enseignant>/` | `guide.html` | Documentation utilisateur grand public compilée depuis `docs/guide/*.md` (`v0.9.0`) |
-| `/progression/` | `progression.html` | Tableau de bord local SRS + QCM, file « À réviser aujourd'hui », maîtrise par notion clé, courbes SVG accessibles, export/import/reset (`v1.0.0`) et future galerie de badges (`v1.1.0`) |
+| `/progression/` | `progression.html` | Tableau de bord local SRS + QCM, file « À réviser aujourd'hui », maîtrise par notion clé, courbes SVG accessibles, export/import/reset (`v0.10.0`) et future galerie de badges (`v0.11.0`) |
 | `/catalog.json`, `/search-index.json`, `/manifest.webmanifest` | — | Catalogue des thèmes/notions/items pour `/progression/`, index de recherche et manifeste Web App installable sur écran d'accueil mobile/iPadOS |
 
 ---
@@ -67,7 +67,7 @@ default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-sr
 - Aucun script inline exécutable, aucun attribut `onclick=...`, aucune ressource distante.
 - Toute donnée lue depuis `localStorage` ou saisie par l'utilisateur est injectée dans le DOM **exclusivement via `textContent`** (jamais `innerHTML`).
 
-### B. Schéma de stockage local (`v2` en vigueur depuis `v1.0.0`)
+### B. Schéma de stockage local (`v2` en vigueur depuis `v0.10.0`)
 
 > Référence décisionnelle : [`ADR 0006 — Répétition espacée FSRS-5 côté client et stockage local v2`](../adr/0006-client-side-fsrs-and-local-storage-v2.md).
 
