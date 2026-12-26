@@ -1,0 +1,206 @@
+{% extends "base.html" %}
+
+{% block title %}Ma progression &amp; révisions espacées | Osarai{% endblock %}
+{% block og_title %}Ma progression &amp; révisions espacées — Osarai{% endblock %}
+{% block meta_description %}Suivez vos révisions espacées (FSRS), votre maîtrise par matière et par notion clé, l'évolution de vos scores QCM et gérez vos sauvegardes locales sans compte.{% endblock %}
+{% block og_description %}Tableau de bord local de révision espacée et de suivi de progression Osarai (zéro compte, 100 % privé sur votre appareil).{% endblock %}
+
+{% block content %}
+<nav class="breadcrumb" aria-label="Fil d'Ariane">
+  <ol>
+    <li><a href="{{ base_url }}/">Accueil</a></li>
+    <li><a href="{{ base_url }}/progression/" aria-current="page">Ma progression</a></li>
+  </ol>
+</nav>
+
+<header class="page-header progression-header">
+  <p class="eyebrow">Tableau de bord local · Zéro compte · Répétition espacée FSRS</p>
+  <h1>Ma progression &amp; révisions espacées</h1>
+  <p class="page-lead">
+    Retrouvez vos cartes dues du jour, votre niveau de maîtrise par matière et par notion clé
+    (<strong data-current-grade-label>classe de 5ème</strong>), ainsi que vos sauvegardes locales.
+  </p>
+</header>
+
+<p id="progression-status" class="sr-only" role="status" aria-live="polite"></p>
+
+<div id="progression-root" class="progression-root">
+  <noscript>
+    <div class="empty-state">
+      <p>Activez JavaScript pour consulter votre tableau de bord de progression locale, vos cartes à réviser et gérer vos sauvegardes JSON.</p>
+    </div>
+  </noscript>
+
+  <section class="progression-section" aria-labelledby="due-queue-heading">
+    <div class="section-header">
+      <div class="section-header-title">
+        <h2 id="due-queue-heading" tabindex="-1">À réviser aujourd'hui</h2>
+        <span id="progression-due-pill" class="coverage-pill">0 carte due</span>
+      </div>
+    </div>
+    <div id="progression-due-list" class="due-queue-list">
+      <div class="empty-state">
+        <p>Aucune carte due pour aujourd'hui ! Ouvrez un chapitre pour démarrer une séance de cartes mémoire en répétition espacée.</p>
+        <a href="{{ base_url }}/" class="btn btn-outline">Explorer les matières</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="progression-section" aria-labelledby="overview-heading">
+    <div class="section-header">
+      <h2 id="overview-heading">Vue d'ensemble &amp; maîtrise</h2>
+    </div>
+    <div id="progression-kpi-grid" class="kpi-grid">
+      <article class="kpi-card">
+        <p class="kpi-label">À réviser aujourd'hui</p>
+        <p class="kpi-value">0 carte</p>
+        <p class="kpi-sub">0 thème actif</p>
+      </article>
+      <article class="kpi-card">
+        <p class="kpi-label">Progression Cartes (niveau)</p>
+        <p class="kpi-value">0 % <span class="kpi-fraction">(0 / 0)</span></p>
+        <p class="kpi-sub">0 maîtrisée · 0 étudiée</p>
+      </article>
+      <article class="kpi-card">
+        <p class="kpi-label">Progression QCM (niveau)</p>
+        <p class="kpi-value">0 % <span class="kpi-fraction">(0 / 0)</span></p>
+        <p class="kpi-sub">Aucun QCM testé pour ce niveau</p>
+      </article>
+      <article class="kpi-card">
+        <p class="kpi-label">Activité (7 derniers jours)</p>
+        <p class="kpi-value">0 révision</p>
+        <p class="kpi-sub">0 carte · 0 QCM · 0 j actif</p>
+      </article>
+    </div>
+    <div id="progression-subjects-list" class="mastery-subjects-list"></div>
+  </section>
+
+  <section class="progression-section" aria-labelledby="charts-heading">
+    <div class="section-header">
+      <h2 id="charts-heading">Activité et évolution des scores</h2>
+    </div>
+    <div class="charts-grid">
+      <article class="chart-card">
+        <h3>Activité quotidienne (14 derniers jours)</h3>
+        <div id="chart-activity-wrap" class="chart-wrap"></div>
+      </article>
+      <article class="chart-card">
+        <h3>Évolution des derniers QCM</h3>
+        <div id="chart-quiz-wrap" class="chart-wrap"></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="donnees-locales" class="progression-section" aria-labelledby="local-data-heading">
+    <div class="section-header">
+      <h2 id="local-data-heading">Gérer mes données locales</h2>
+    </div>
+
+    <div id="backup-reminder-banner" class="info-banner info-banner--warn" hidden></div>
+
+    <div class="data-management-grid">
+      <article class="data-card">
+        <h3>Sauvegarde portable (JSON)</h3>
+        <p class="section-note">
+          Exportez votre progression SRS, votre historique QCM et vos signalements dans un fichier
+          <code>osarai-backup-v2.json</code> pour les transférer ou les mettre à l'abri (recommandé sur iPad / Safari).
+        </p>
+        <p id="backup-last-export-meta" class="backup-meta"></p>
+        <div class="data-actions-row">
+          <button type="button" id="btn-export-backup-v2" class="btn btn-primary">
+            Exporter ma sauvegarde
+          </button>
+          <button type="button" id="btn-import-backup-v2" class="btn btn-outline">
+            Importer une sauvegarde
+          </button>
+          <input type="file" id="input-import-backup-v2" accept="application/json,.json" hidden>
+        </div>
+      </article>
+
+      <article class="data-card">
+        <h3>Réinitialisation granulaire</h3>
+        <p class="section-note">
+          Effacez uniquement la progression d'un chapitre, d'une matière ou de tout l'appareil, sans toucher aux autres données.
+        </p>
+
+        <fieldset class="radio-fieldset">
+          <legend>Périmètre à réinitialiser</legend>
+          <div class="radio-options">
+            <div class="radio-option">
+              <input type="radio" id="reset-scope-theme" name="reset-scope" value="theme" checked>
+              <label for="reset-scope-theme">Un thème précis</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" id="reset-scope-subject" name="reset-scope" value="subject">
+              <label for="reset-scope-subject">Une matière complète</label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" id="reset-scope-all" name="reset-scope" value="all">
+              <label for="reset-scope-all">Toute ma progression sur cet appareil</label>
+            </div>
+          </div>
+        </fieldset>
+
+        <div id="reset-theme-wrap" class="field-group">
+          <label for="reset-theme-select">Choisir le thème</label>
+          <select id="reset-theme-select" class="select-input"></select>
+        </div>
+
+        <div id="reset-subject-wrap" class="field-group" hidden>
+          <label for="reset-subject-select">Choisir la matière</label>
+          <select id="reset-subject-select" class="select-input"></select>
+        </div>
+
+        <div class="data-actions-row">
+          <button type="button" id="btn-open-reset-dialog" class="btn btn-danger-subtle">
+            Réinitialiser la sélection
+          </button>
+        </div>
+      </article>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block extra_dialogs %}
+<dialog id="import-backup-dialog" class="modal-dialog" closedby="any" aria-labelledby="import-backup-title">
+  <form method="dialog" id="import-backup-form" class="modal-surface">
+    <div class="modal-header">
+      <h2 id="import-backup-title">Importer une sauvegarde Osarai</h2>
+      <button type="submit" value="cancel" class="btn-icon" aria-label="Annuler l'importation">✕</button>
+    </div>
+    <div id="import-backup-preview" class="backup-preview-box"></div>
+    <fieldset class="radio-fieldset">
+      <legend>Comment appliquer cette sauvegarde ?</legend>
+      <div class="radio-options">
+        <div class="radio-option">
+          <input type="radio" id="import-mode-merge" name="import-mode" value="merge" checked>
+          <label for="import-mode-merge">Fusionner (recommandé) — garde les révisions les plus récentes</label>
+        </div>
+        <div class="radio-option">
+          <input type="radio" id="import-mode-replace" name="import-mode" value="replace">
+          <label for="import-mode-replace">Remplacer toute la progression locale sur cet appareil</label>
+        </div>
+      </div>
+    </fieldset>
+    <div class="modal-actions">
+      <button type="submit" value="cancel" class="btn btn-subtle" autofocus>Annuler</button>
+      <button type="submit" value="confirm" class="btn btn-primary">Confirmer l'importation</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="reset-confirm-dialog" class="modal-dialog" closedby="any" aria-labelledby="reset-confirm-title">
+  <form method="dialog" id="reset-confirm-form" class="modal-surface">
+    <div class="modal-header">
+      <h2 id="reset-confirm-title">Confirmer la réinitialisation</h2>
+      <button type="submit" value="cancel" class="btn-icon" aria-label="Annuler la réinitialisation">✕</button>
+    </div>
+    <p id="reset-confirm-message" class="modal-lead"></p>
+    <div class="modal-actions">
+      <button type="submit" value="cancel" class="btn btn-subtle" autofocus>Annuler</button>
+      <button type="submit" value="confirm" class="btn btn-danger">Confirmer la suppression</button>
+    </div>
+  </form>
+</dialog>
+{% endblock %}

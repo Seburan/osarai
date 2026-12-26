@@ -16,9 +16,11 @@ const DIFFICULTY_LABELS = { facile: "Facile", moyen: "Moyen", difficile: "Diffic
 
 export function initQuiz({
   themeData,
+  themeKey,
   getGrade,
   readThemeProgress,
   writeThemeProgress,
+  recordActivity,
   renderMath,
   openFlagModal,
   requestPersist,
@@ -155,6 +157,51 @@ export function initQuiz({
     render(shouldScrollTop);
   }
 
+  function recordQuestionOutcome(itemId, isCorrect) {
+    const nowMs = Date.now();
+    const nowIso = new Date(nowMs).toISOString();
+    const progress = readThemeProgress();
+    const prevQuiz = progress.quiz || {
+      best_score: 0,
+      total: 0,
+      missed_ids: [],
+      updated_at: nowIso,
+      items: {},
+      attempts: [],
+    };
+    const items = { ...(prevQuiz.items || {}) };
+    const prevEntry = items[itemId] || { attempts: 0, correct: 0, last_ok: false, updated_at: nowIso };
+    items[itemId] = {
+      attempts: prevEntry.attempts + 1,
+      correct: prevEntry.correct + (isCorrect ? 1 : 0),
+      last_ok: Boolean(isCorrect),
+      updated_at: nowIso,
+    };
+
+    const nextMissed = Array.isArray(prevQuiz.missed_ids) ? [...prevQuiz.missed_ids] : [];
+    const missIdx = nextMissed.indexOf(itemId);
+    if (!isCorrect && missIdx === -1) {
+      nextMissed.push(itemId);
+    } else if (isCorrect && missIdx !== -1) {
+      nextMissed.splice(missIdx, 1);
+    }
+
+    progress.quiz = {
+      ...prevQuiz,
+      missed_ids: nextMissed,
+      updated_at: nowIso,
+      items,
+      attempts: Array.isArray(prevQuiz.attempts) ? prevQuiz.attempts : [],
+    };
+    writeThemeProgress(progress);
+    if (typeof recordActivity === "function") {
+      recordActivity({ quizDelta: 1, themeKey }, nowMs);
+    }
+    if (typeof requestPersist === "function") {
+      requestPersist();
+    }
+  }
+
   function saveCompletedQuiz(totalCount) {
     const skippedCount = sessionSkippedIds.length;
     const answeredCount = totalCount - skippedCount;
@@ -162,6 +209,7 @@ export function initQuiz({
       return;
     }
 
+    const nowIso = new Date().toISOString();
     const progress = readThemeProgress();
     const prevQuiz = progress.quiz || null;
     const isFullDifficultyRun = subsetMode === "none" && activeDifficulty === "all";
@@ -181,13 +229,24 @@ export function initQuiz({
       nextMissedIds = keptPrevious;
     }
 
+    const prevAttempts = Array.isArray(prevQuiz?.attempts) ? [...prevQuiz.attempts] : [];
+    prevAttempts.push({
+      date: nowIso,
+      score,
+      answered: answeredCount,
+      total: totalCount,
+      mode: subsetMode !== "none" ? subsetMode : activeDifficulty,
+    });
+
     progress.quiz = {
       best_score: isFullDifficultyRun
         ? Math.max(prevQuiz?.best_score ?? 0, score)
         : (prevQuiz?.best_score ?? score),
       total: isFullDifficultyRun ? totalCount : (prevQuiz?.total || totalCount),
       missed_ids: nextMissedIds,
-      updated_at: new Date().toISOString(),
+      updated_at: nowIso,
+      items: prevQuiz?.items && typeof prevQuiz.items === "object" ? prevQuiz.items : {},
+      attempts: prevAttempts.slice(-20),
     };
     writeThemeProgress(progress);
     if (typeof requestPersist === "function") {
@@ -376,11 +435,13 @@ export function initQuiz({
       if (!sessionAnsweredIds.includes(q.item_id)) {
         sessionAnsweredIds.push(q.item_id);
       }
-      if (idx === effectiveAnswerIndex) {
+      const isCorrect = idx === effectiveAnswerIndex;
+      if (isCorrect) {
         score += 1;
       } else if (!sessionMissedIds.includes(q.item_id)) {
         sessionMissedIds.push(q.item_id);
       }
+      recordQuestionOutcome(q.item_id, isCorrect);
       render(false);
     }
 

@@ -74,6 +74,15 @@
           </select>
         </div>
 
+        <a
+          href="{{ base_url }}/progression/"
+          class="btn btn-outline progress-trigger"
+          {% if is_progression_page %}aria-current="page"{% endif %}
+        >
+          Progression
+          <span id="header-due-badge" class="count-pill count-pill--due" hidden>0</span>
+        </a>
+
         <div class="tools-menu-wrap">
           <button
             type="button"
@@ -103,13 +112,9 @@
               Guide d'utilisation
             </a>
             {% endif %}
-            <button type="button" id="btn-export-backup" class="btn btn-subtle tools-popover-item">
-              Sauvegarder ma progression
-            </button>
-            <button type="button" id="btn-import-backup" class="btn btn-subtle tools-popover-item">
-              Importer une sauvegarde
-            </button>
-            <input type="file" id="input-import-backup" accept="application/json,.json" hidden>
+            <a href="{{ base_url }}/progression/#donnees-locales" class="btn btn-subtle tools-popover-item">
+              Sauvegarder / Gérer mes données
+            </a>
           </div>
         </div>
 
@@ -149,8 +154,8 @@
         <div>
           <h2 class="footer-heading">Vie privée &amp; mentions légales</h2>
           <p>
-            <strong>Zéro compte, zéro cookie, zéro traceur tiers</strong> : vos repères « À revoir » et
-            signalements restent stockés uniquement sur votre appareil (<code>localStorage</code>).
+            <strong>Zéro compte, zéro cookie, zéro traceur tiers</strong> : votre progression, vos
+            révisions espacées et vos signalements restent stockés uniquement sur votre appareil (<code>localStorage</code>).
             Éditeur : Severin Ferrand (<a href="{{ repo_url }}" target="_blank" rel="noopener noreferrer">dépôt public GitHub</a>) ·
             Hébergement statique : GitHub Pages (GitHub, Inc.).
           </p>
@@ -160,6 +165,7 @@
       <div class="footer-meta-bar">
         <p id="app-version" class="footer-version">
           Osarai <code>v{{ APP_VERSION }}</code> · build <code>{{ build_sha }}</code> ·
+          <a href="{{ base_url }}/progression/" class="footer-release-link">Ma progression</a> ·
           {% if has_guide %}<a href="{{ base_url }}/guide/" class="footer-release-link">Guide d'utilisation</a> · {% endif %}<a href="{{ repo_url }}/releases" target="_blank" rel="noopener noreferrer" class="footer-release-link">Notes de version</a>
         </p>
       </div>

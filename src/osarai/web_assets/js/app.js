@@ -1,14 +1,25 @@
 // Point d'entrée ES Module du portail Osarai (`app.js`)
 
-import { initFeedbackUI, readFlags, reconcileFlagsWithTheme, writeFlags } from "./feedback.js";
+import { initFeedbackUI, reconcileFlagsWithTheme } from "./feedback.js";
 import { initFlashcards } from "./flashcards.js";
+import { initProgression } from "./progression.js";
 import { initQuiz } from "./quiz.js";
 import { initSearch } from "./search.js";
+import {
+  THEME_STORAGE_KEY,
+  VALID_GRADES,
+  getGrade,
+  getStoredTheme,
+  migrateV1ToV2IfNeeded,
+  readThemeProgress,
+  recordDailyActivity,
+  setGrade,
+  setStoredTheme,
+  setThemeSrsPaused,
+  summarizeLocalProgressSync,
+  writeThemeProgress,
+} from "./storage.js";
 
-const GRADE_STORAGE_KEY = "osarai:v1:grade";
-const THEME_STORAGE_KEY = "osarai:v1:theme";
-const PROGRESS_PREFIX = "osarai:v1:progress:";
-const VALID_GRADES = new Set(["6eme", "5eme", "4eme", "3eme", "cycle-4", "all"]);
 const SCOPE_LEVELS = {
   "6eme": ["6eme"],
   "5eme": ["5eme"],
@@ -25,7 +36,6 @@ const SCOPE_HERO_LABELS = {
   "cycle-4": "Cycle 4 — 5ème, 4ème, 3ème",
   all: "tout le collège — 6ème à 3ème",
 };
-const PROGRESS_KEY_RE = /^(cycle-3|cycle-4):([a-z-]+):([a-z0-9]+(?:-[a-z0-9]+)*)$/;
 
 let persistRequested = false;
 function requestPersistentStorage() {
@@ -45,28 +55,6 @@ export function renderMath(rootEl) {
     ],
     throwOnError: false,
   });
-}
-
-function getGrade() {
-  try {
-    const stored = window.localStorage.getItem(GRADE_STORAGE_KEY);
-    if (stored && VALID_GRADES.has(stored)) {
-      return stored;
-    }
-  } catch {
-    // Repli silencieux sur 5ème
-  }
-  return "5eme";
-}
-
-function setGrade(grade) {
-  const safeGrade = VALID_GRADES.has(grade) ? grade : "5eme";
-  try {
-    window.localStorage.setItem(GRADE_STORAGE_KEY, safeGrade);
-  } catch {
-    // Stockage local indisponible
-  }
-  window.dispatchEvent(new CustomEvent("osarai:grade-changed", { detail: { grade: safeGrade } }));
 }
 
 function showToast(message) {
@@ -242,6 +230,15 @@ function initTabs() {
       panel.addEventListener("beforematch", () => activateTab(tab, false));
     }
   });
+
+  // Activation directe via lien profond (`?tab=flashcards`, `?tab=quiz`, `?tab=resources`)
+  const requestedTab = new URLSearchParams(window.location.search).get("tab");
+  if (requestedTab) {
+    const targetTab = document.getElementById(`tab-${requestedTab}`);
+    if (targetTab && tabs.includes(targetTab)) {
+      activateTab(targetTab, false);
+    }
+  }
 }
 
 function centerZoomView(zoomBody, cloned) {
@@ -334,118 +331,54 @@ function initDialogsAndZoom() {
   }
 }
 
-function validateBackupPayload(obj) {
-  if (!obj || typeof obj !== "object") return false;
-  if (obj.schema !== "osarai-backup-v1") return false;
-  if (!VALID_GRADES.has(obj.grade)) return false;
-  if (typeof obj.exported_at !== "string") return false;
-  if (!obj.progress || typeof obj.progress !== "object" || Array.isArray(obj.progress)) {
-    return false;
-  }
-  for (const [key, val] of Object.entries(obj.progress)) {
-    if (!PROGRESS_KEY_RE.test(key)) return false;
-    if (!val || typeof val !== "object") return false;
-  }
-  if (!Array.isArray(obj.flags)) return false;
-  return true;
-}
+function initProgressIndicators({ baseUrl }) {
+  const headerBadge = document.getElementById("header-due-badge");
+  const homeBanner = document.getElementById("home-srs-banner");
+  const homeSummary = document.getElementById("home-srs-summary");
+  const homeLink = document.getElementById("home-srs-primary-link");
 
-function closeToolsPopover() {
-  const toolsPopover = document.getElementById("header-tools-popover");
-  if (!toolsPopover) return;
-  if (typeof toolsPopover.hidePopover === "function" && toolsPopover.matches(":popover-open")) {
-    toolsPopover.hidePopover();
-  }
-  toolsPopover.classList.remove(":popover-open");
-}
+  function sync() {
+    const { dueCards, dueThemes, pausedThemes, studiedThemes, studiedCards } =
+      summarizeLocalProgressSync();
 
-function initBackupControls() {
-  const exportBtn = document.getElementById("btn-export-backup");
-  const importBtn = document.getElementById("btn-import-backup");
-  const fileInput = document.getElementById("input-import-backup");
+    if (headerBadge) {
+      headerBadge.textContent = String(dueCards);
+      headerBadge.hidden = dueCards === 0;
+    }
 
-  if (exportBtn) {
-    exportBtn.addEventListener("click", () => {
-      closeToolsPopover();
-      const progress = {};
-      try {
-        for (let i = 0; i < window.localStorage.length; i += 1) {
-          const k = window.localStorage.key(i);
-          if (k && k.startsWith(PROGRESS_PREFIX)) {
-            const shortKey = k.slice(PROGRESS_PREFIX.length);
-            if (PROGRESS_KEY_RE.test(shortKey)) {
-              progress[shortKey] = JSON.parse(window.localStorage.getItem(k) || "{}");
-            }
-          }
-        }
-      } catch {
-        // Ignorer les entrées illisibles
+    if (homeBanner && homeSummary && homeLink) {
+      if (dueCards > 0) {
+        homeBanner.hidden = false;
+        const pausedSuffix =
+          pausedThemes > 0
+            ? ` (${pausedThemes} chapitre${pausedThemes > 1 ? "s" : ""} en pause)`
+            : "";
+        homeSummary.textContent =
+          `Vous avez ${dueCards} carte${dueCards > 1 ? "s" : ""} due${dueCards > 1 ? "s" : ""} aujourd'hui ` +
+          `sur ${dueThemes} thème${dueThemes > 1 ? "s" : ""}${pausedSuffix}.`;
+        homeLink.href = `${baseUrl}/progression/`;
+        homeLink.textContent = `Réviser maintenant (${dueCards})`;
+      } else if (studiedThemes > 0) {
+        homeBanner.hidden = false;
+        const pausedSuffix =
+          pausedThemes > 0
+            ? ` · ${pausedThemes} chapitre${pausedThemes > 1 ? "s" : ""} en pause`
+            : "";
+        homeSummary.textContent =
+          `Aucune carte due aujourd'hui · ${studiedCards} carte${studiedCards > 1 ? "s" : ""} ` +
+          `suivie${studiedCards > 1 ? "s" : ""} sur ${studiedThemes} thème${studiedThemes > 1 ? "s" : ""}${pausedSuffix}.`;
+        homeLink.href = `${baseUrl}/progression/`;
+        homeLink.textContent = "Voir ma progression";
+      } else {
+        homeBanner.hidden = true;
       }
-
-      const payload = {
-        schema: "osarai-backup-v1",
-        exported_at: new Date().toISOString(),
-        grade: getGrade(),
-        progress,
-        flags: readFlags(),
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-      const blobUrl = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = blobUrl;
-      a.download = "osarai-backup-v1.json";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(blobUrl);
-      showToast("Sauvegarde osarai-backup-v1.json téléchargée.");
-    });
+    }
   }
 
-  if (importBtn && fileInput) {
-    importBtn.addEventListener("click", () => {
-      closeToolsPopover();
-      fileInput.value = "";
-      fileInput.click();
-    });
-
-    fileInput.addEventListener("change", async () => {
-      const file = fileInput.files && fileInput.files[0];
-      if (!file) return;
-      try {
-        const text = await file.text();
-        const parsed = JSON.parse(text);
-        if (!validateBackupPayload(parsed)) {
-          showToast("Fichier de sauvegarde invalide (attendu : osarai-backup-v1).");
-          return;
-        }
-        for (const [shortKey, val] of Object.entries(parsed.progress)) {
-          window.localStorage.setItem(
-            `${PROGRESS_PREFIX}${shortKey}`,
-            JSON.stringify({
-              cards: val.cards && typeof val.cards === "object" ? val.cards : {},
-              quiz: val.quiz && typeof val.quiz === "object" ? val.quiz : null,
-            })
-          );
-        }
-        writeFlags(parsed.flags);
-        setGrade(parsed.grade);
-        requestPersistentStorage();
-        showToast("Progression et signalements restaurés avec succès.");
-      } catch {
-        showToast("Impossible de lire ce fichier JSON de sauvegarde.");
-      }
-    });
-  }
-}
-
-function getStoredTheme() {
-  try {
-    const val = window.localStorage.getItem(THEME_STORAGE_KEY);
-    return val === "light" || val === "dark" ? val : null;
-  } catch {
-    return null;
-  }
+  window.addEventListener("osarai:progress-changed", sync);
+  window.addEventListener("osarai:flags-changed", sync);
+  window.addEventListener("storage", sync);
+  sync();
 }
 
 function initThemeToggle() {
@@ -469,18 +402,10 @@ function initThemeToggle() {
       const target = rendered === "dark" ? "light" : "dark";
 
       if (target === sysScheme) {
-        try {
-          window.localStorage.removeItem(THEME_STORAGE_KEY);
-        } catch {
-          // Stockage local indisponible
-        }
+        setStoredTheme(null);
         applyMeta(null);
       } else {
-        try {
-          window.localStorage.setItem(THEME_STORAGE_KEY, target);
-        } catch {
-          // Appliquer tout de même le thème à la page courante
-        }
+        setStoredTheme(target);
         applyMeta(target);
       }
     });
@@ -498,6 +423,8 @@ function bootstrap() {
   const baseUrl = htmlEl.dataset.baseUrl || "";
   const repoUrl = htmlEl.dataset.repoUrl || "https://github.com/Seburan/osarai";
 
+  migrateV1ToV2IfNeeded();
+
   if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) {
     requestPersistentStorage();
   }
@@ -508,12 +435,21 @@ function bootstrap() {
   initTabs();
   initDialogsAndZoom();
   initSearch({ baseUrl });
-  initBackupControls();
+  initProgressIndicators({ baseUrl });
 
   const feedbackApi = initFeedbackUI({
     repoUrl,
     requestPersist: requestPersistentStorage,
   });
+
+  if (document.getElementById("progression-root")) {
+    initProgression({
+      baseUrl,
+      getGrade,
+      showToast,
+      requestPersist: requestPersistentStorage,
+    });
+  }
 
   const summaryPanel = document.getElementById("panel-summary");
   if (summaryPanel) {
@@ -531,35 +467,19 @@ function bootstrap() {
 
     if (themeData) {
       reconcileFlagsWithTheme(themeData);
-      const progressStorageKey = `${PROGRESS_PREFIX}${themeData.cycle}:${themeData.subject}:${themeData.theme_slug}`;
-
-      const readThemeProgress = () => {
-        try {
-          const raw = window.localStorage.getItem(progressStorageKey);
-          if (!raw) return { cards: {}, quiz: null };
-          const obj = JSON.parse(raw);
-          return {
-            cards: obj && typeof obj.cards === "object" ? obj.cards : {},
-            quiz: obj && typeof obj.quiz === "object" ? obj.quiz : null,
-          };
-        } catch {
-          return { cards: {}, quiz: null };
-        }
-      };
-
-      const writeThemeProgress = (nextObj) => {
-        try {
-          window.localStorage.setItem(progressStorageKey, JSON.stringify(nextObj));
-        } catch {
-          // Stockage local indisponible
-        }
-      };
+      const themeKey = `${themeData.cycle}:${themeData.subject}:${themeData.theme_slug}`;
+      const readProgress = () => readThemeProgress(themeKey);
+      const writeProgress = (nextObj) => writeThemeProgress(themeKey, nextObj);
 
       initFlashcards({
         themeData,
+        themeKey,
+        baseUrl,
         getGrade,
-        readThemeProgress,
-        writeThemeProgress,
+        readThemeProgress: readProgress,
+        writeThemeProgress: writeProgress,
+        setThemeSrsPaused: (paused) => setThemeSrsPaused(themeKey, paused),
+        recordActivity: recordDailyActivity,
         renderMath,
         openFlagModal: feedbackApi.openFlagModal,
         requestPersist: requestPersistentStorage,
@@ -567,9 +487,11 @@ function bootstrap() {
 
       initQuiz({
         themeData,
+        themeKey,
         getGrade,
-        readThemeProgress,
-        writeThemeProgress,
+        readThemeProgress: readProgress,
+        writeThemeProgress: writeProgress,
+        recordActivity: recordDailyActivity,
         renderMath,
         openFlagModal: feedbackApi.openFlagModal,
         requestPersist: requestPersistentStorage,

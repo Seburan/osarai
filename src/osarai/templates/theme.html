@@ -116,11 +116,18 @@
 >
   <div class="tab-panel-surface">
     <div class="island-toolbar">
-      <div class="filter-pills" role="group" aria-label="Filtrer la pile de cartes">
-        <button type="button" class="pill-btn" data-card-filter="all" aria-pressed="true">Toutes</button>
-        <button type="button" class="pill-btn" data-card-filter="essentiel" aria-pressed="false">Essentielles</button>
+      <div class="filter-pills" role="group" aria-label="Mode et filtre de la pile de cartes">
+        <button type="button" class="pill-btn" data-card-filter="due" aria-pressed="false">
+          À réviser (SRS) <span id="due-only-count" class="count-inline">(0)</span>
+        </button>
+        <button type="button" class="pill-btn" data-card-filter="all" aria-pressed="true">
+          Toutes (libre)
+        </button>
+        <button type="button" class="pill-btn" data-card-filter="essentiel" aria-pressed="false">
+          Essentielles
+        </button>
         <button type="button" class="pill-btn" data-card-filter="a_revoir" aria-pressed="false">
-          À revoir uniquement <span id="review-only-count" class="count-inline">(0)</span>
+          À revoir <span id="review-only-count" class="count-inline">(0)</span>
         </button>
       </div>
       <div class="toolbar-secondary">
@@ -139,12 +146,13 @@
         </label>
       </div>
     </div>
+    <p id="cards-mode-banner" class="info-banner" hidden></p>
     <p id="cards-grade-banner" class="info-banner" hidden></p>
     <div id="flashcards-stage" class="study-stage" aria-live="polite">
       <noscript>Activez JavaScript pour utiliser les cartes mémoire interactives (la Fiche de Synthèse reste intégralement lisible ci-dessus).</noscript>
     </div>
     <p class="keyboard-hint">
-      Raccourcis clavier : <kbd>Espace</kbd> voir la réponse · <kbd>1</kbd> À revoir · <kbd>2</kbd> Je connais · <kbd>←</kbd> <kbd>→</kbd> naviguer
+      Raccourcis clavier : <kbd>Espace</kbd> voir la réponse · <kbd>1</kbd> À revoir · <kbd>2</kbd> Difficile · <kbd>3</kbd> Bien · <kbd>4</kbd> Facile · <kbd>←</kbd> <kbd>→</kbd> naviguer
     </p>
   </div>
 </section>

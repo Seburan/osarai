@@ -90,10 +90,10 @@ L'architecture couvre les **8 disciplines fondamentales du Collège** (`Cycle 3`
 
 ### Feuille de route Phase 2 (priorisée dans [`docs/roadmap.md`](docs/roadmap.md))
 - **P0 — `v0.9.0` (Livré)** : refonte modulaire de l'architecture ([`docs/designs/index.md`](docs/designs/index.md) & [`docs/adr/`](docs/adr/)), feuille de route longue durée ([`docs/roadmap.md`](docs/roadmap.md)) et **Documentation Utilisateur** dédiée ([`docs/guide/`](docs/guide/index.md) + portail web `/guide/`).
-- **P1 — `v1.0.0` (Prochain jalon)** : socle local `v2` (`storage.js`, `osarai-backup-v2.json` rétrocompatible `v1`), **répétition espacée FSRS** côté client (`4` boutons avec délais + mode *Veille de contrôle*) et page dédiée **`/progression/`** (file quotidienne par thème, statistiques, courbes SVG, export/import/reset).
-- **P1 — `v1.1.0`** : **gamification locale bienveillante** sans compte ni serveur (badges de maîtrise par notion/thème/matière, objectifs hebdomadaires et régularité sans pénalité).
-- **P2 — `v1.2.0` → `v1.3.0`** : usine éditoriale Phase 2 (audit YouTube, figures SVG par script Python, `audit-theme`, lots bornés), onglet *Exercices guidés* à indices progressifs et paquets **Anki `.apkg`** (`genanki`) sur GitHub Releases.
-- **P3 — `v1.4.0+`** : couverture complète Collège (`6ème`–`3ème`, LV2), mesure d'audience exemptée CNIL, étude exploratoire BD pédagogiques IA et **extension au Lycée (`2nde`–`Terminale`)**.
+- **P1 — `v0.10.0` (Livré)** : socle local `v2` (`storage.js`, `osarai-backup-v2.json` rétrocompatible `v1`), **répétition espacée FSRS-5** côté client (`4` boutons avec délais + mode *Veille de contrôle*) et page dédiée **`/progression/`** (file quotidienne avec mise en pause réversible, statistiques alignées Cartes/QCM, courbes SVG, export/import/reset).
+- **P1 — `v0.11.0` (Prochain jalon)** : **gamification locale bienveillante** sans compte ni serveur (badges de maîtrise par notion/thème/matière, objectifs hebdomadaires et régularité sans pénalité).
+- **P2 — `v0.12.0` → `v0.13.0`** : usine éditoriale Phase 2 (audit YouTube, figures SVG par script Python, `audit-theme`, lots bornés), onglet *Exercices guidés* à indices progressifs et paquets **Anki `.apkg`** (`genanki`) sur GitHub Releases.
+- **P3 — `v0.14.0+`** *(puis **`v1.0.0`** sur décision produit une fois la plateforme jugée complète)* : couverture complète Collège (`6ème`–`3ème`, LV2), mesure d'audience exemptée CNIL, étude exploratoire BD pédagogiques IA et **extension au Lycée (`2nde`–`Terminale`)**.
 
 ---
 
@@ -112,7 +112,7 @@ osarai/
 │   ├── roadmap.md                      # Feuille de route long terme priorisée (P0 -> P3)
 │   ├── guide/                          # Documentation utilisateur (Élève, Parent, Enseignant -> /guide/)
 │   ├── designs/                        # Architecture technique modulaire (+ archive MVP)
-│   └── adr/                            # Journal de décisions d'architecture (ADR 0001..0005)
+│   └── adr/                            # Journal de décisions d'architecture (ADR 0001..0006)
 ├── .agents/skills/                     # Compétences portables (init-curriculum, audit-curriculum, author-theme, update-theme, fix-flagged-cards)
 ├── .claude/skills/                     # Liens symboliques vers ../../.agents/skills/*
 ├── curriculum/                         # Manifeste BO Éduscol et découpages thématiques par matière

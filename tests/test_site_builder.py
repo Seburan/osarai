@@ -609,3 +609,73 @@ def test_build_site_compiles_user_guide_pages(sample_repo: Path, tmp_path: Path)
         'href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" '
         'target="_blank" rel="noopener noreferrer"' in ens_html
     )
+
+
+def test_build_site_emits_catalog_json_progression_page_and_srs_controls(
+    sample_repo: Path, tmp_path: Path
+) -> None:
+    """Vérifie `catalog.json`, `/progression/`, les modules SRS/v2 et les liens d'en-tête."""
+    dist_dir = tmp_path / "dist_v100"
+    summary = build_site(sample_repo, dist_dir, base_url="/osarai")
+    assert summary.themes_count == 1
+
+    # 1) Modules JS purs copiés dans `dist/assets/js/`
+    for js_name in ("srs.js", "storage.js", "progression.js", "flashcards.js", "quiz.js", "app.js"):
+        assert (dist_dir / "assets" / "js" / js_name).is_file()
+
+    # 2) Catalogue léger `catalog.json`
+    catalog_path = dist_dir / "catalog.json"
+    assert catalog_path.is_file()
+    catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+    assert catalog["schema"] == "osarai-catalog-v1"
+    assert catalog["build_sha"] == summary.build_sha
+    assert len(catalog["subjects"]) == 1
+    assert catalog["subjects"][0]["url"] == "/cycle-4/svt/"
+    assert len(catalog["themes"]) == 1
+    th = catalog["themes"][0]
+    assert th["key"] == "cycle-4:svt:la-respiration"
+    assert th["url"] == "/cycle-4/svt/la-respiration/"
+    assert len(th["concepts"]) >= 1
+    assert len(th["card_items"]) >= 20
+    assert len(th["quiz_items"]) >= 10
+    assert all("content_hash" in c and "concept_id" in c for c in th["card_items"])
+    assert all("content_hash" in q and "concept_id" in q for q in th["quiz_items"])
+
+    # 3) Page `/progression/` : CSP stricte, radios accessibles et `<form method="dialog">`
+    prog_path = dist_dir / "progression" / "index.html"
+    assert prog_path.is_file()
+    prog_html = prog_path.read_text(encoding="utf-8")
+    assert EXPECTED_CSP in prog_html
+    assert prog_html.count("<h1") == 1
+    assert 'id="progression-root"' in prog_html
+    assert 'id="due-queue-heading" tabindex="-1"' in prog_html
+    assert 'id="progression-due-list"' in prog_html
+    assert "Progression Cartes (niveau)" in prog_html
+    assert "Progression QCM (niveau)" in prog_html
+    assert 'id="chart-activity-wrap"' in prog_html
+    assert 'id="chart-quiz-wrap"' in prog_html
+    assert 'id="btn-export-backup-v2"' in prog_html
+    assert 'id="btn-import-backup-v2"' in prog_html
+    assert 'id="import-backup-dialog"' in prog_html
+    assert 'id="reset-confirm-dialog"' in prog_html
+    assert '<form method="dialog"' in prog_html
+    assert 'name="reset-scope"' in prog_html
+    assert 'name="import-mode"' in prog_html
+    assert 'aria-current="page"' in prog_html
+    for sub_url in SUBRESOURCE_URL_RE.findall(prog_html):
+        assert not sub_url.startswith(("http://", "https://", "//")), sub_url
+
+    # 4) En-tête allégé (lien Progression + pastille due), bandeau d'accueil et filtre SRS du thème
+    home_html = (dist_dir / "index.html").read_text(encoding="utf-8")
+    assert 'href="/osarai/progression/"' in home_html
+    assert 'id="header-due-badge"' in home_html
+    assert 'id="home-srs-banner"' in home_html
+    assert 'href="/osarai/progression/#donnees-locales"' in home_html
+    assert 'id="btn-export-backup"' not in home_html
+
+    theme_html = (dist_dir / "cycle-4" / "svt" / "la-respiration" / "index.html").read_text(
+        encoding="utf-8"
+    )
+    assert 'data-card-filter="due"' in theme_html
+    assert 'id="due-only-count"' in theme_html
+    assert "<kbd>3</kbd>" in theme_html and "<kbd>4</kbd>" in theme_html

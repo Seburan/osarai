@@ -23,18 +23,27 @@ Chaque chapitre est organisé en quatre onglets conçus pour t'accompagner du d�
 - **Schémas et repères** & **Pièges fréquents au contrôle** : les illustrations du cours et les erreurs classiques à éviter.
 - **Astuce recherche** : sur ordinateur, tu peux faire `Ctrl + F` (ou `Cmd + F` sur Mac) même si un autre onglet est ouvert : la fiche s'affichera automatiquement si le mot recherché s'y trouve.
 
-### Onglet 2 — Cartes Mémoire
+### Onglet 2 — Cartes Mémoire & Répétition espacée (SRS)
 Les cartes mémoire permettent de t'entraîner activement au lieu de simplement relire ton cahier :
 - **Trois formats de cartes** : question/réponse classique, texte à trous (`[…]`) et **schéma ou carte masquée** (la zone à identifier est cachée sous un cache `?` ou désignée par une flèche).
 - **Agrandir un schéma** : sur petit écran, touche le bouton **Agrandir le schéma** pour l'afficher en plein écran et le faire glisser au doigt.
-- **Évalue-toi honnêtement** : après avoir affiché la réponse, clique sur **À revoir** si tu as hésité ou fait une erreur, ou sur **Je connais** si la réponse est solide.
-- **Cible tes révisions** : utilise les boutons **Toutes**, **Essentielles** (l'indispensable du contrôle), **À revoir uniquement** et **Mélanger** pour éviter d'apprendre dans un ordre fixe.
+- **Évalue-toi honnêtement avec les 4 boutons de répétition espacée (FSRS)** : après avoir affiché la réponse, choisis le bouton correspondant à ta facilité de rappel — chaque bouton t'affiche déjà le délai avant la prochaine révision :
+  - **À revoir** (`1`, ex. `10 min`) : tu as oublié ou hésité, la carte revient très vite.
+  - **Difficile** (`2`, ex. `1 j`) : tu as trouvé avec effort, la carte revient bientôt.
+  - **Bien** (`3`, ex. `3 j`) : réponse solide, l'intervalle s'allonge progressivement.
+  - **Facile** (`4`, ex. `16 j`) : réponse instantanée, la carte s'espace davantage.
+- **Deux modes complémentaires selon le moment** :
+  - **À réviser (SRS)** : idéal pour réviser un peu chaque jour (5 à 10 minutes). Osarai te présente uniquement les cartes dues aujourd'hui (puis de petits lots de nouvelles cartes) pour mémoriser durablement.
+  - **Toutes (libre) / Essentielles** (*veille de contrôle*) : te laisse revoir 100 % du chapitre ou les cartes essentielles à tout moment avant un devoir, **sans raccourcir** ton planning long terme sur les cartes déjà maîtrisées.
+  - Le filtre **À revoir** et le bouton **Mélanger** restent disponibles à tout moment.
 
 | Touche clavier | Action sur les Cartes Mémoire |
 | :---: | :--- |
-| `Espace` | Afficher la réponse (ou passer à la carte suivante) |
-| `1` | Marquer **À revoir** |
-| `2` | Marquer **Je connais** |
+| `Espace` | Afficher la réponse |
+| `1` | Noter **À revoir** |
+| `2` | Noter **Difficile** |
+| `3` | Noter **Bien** |
+| `4` | Noter **Facile** |
 | `←` / `→` | Carte précédente / suivante |
 
 ### Onglet 3 — Quiz QCM
@@ -51,7 +60,15 @@ Les cartes mémoire permettent de t'entraîner activement au lieu de simplement 
 ### Onglet 4 — Ressources
 Retrouve une sélection courte et vérifiée de vidéos explicatives, d'exercices interactifs (*MathALÉA*, *Lumni*, *Vikidia*…) pour approfondir le chapitre autrement.
 
-## 3. Confort de lecture et installation sur téléphone ou tablette
+## 3. Suivre tes progrès dans « Ma progression »
+
+Clique sur le bouton **Progression** en haut de l'écran (une pastille t'indique directement combien de cartes sont dues aujourd'hui) :
+- **À réviser aujourd'hui** : la liste de tous les chapitres qui ont des cartes prêtes à réviser, avec un bouton **Réviser** qui ouvre directement la bonne pile.
+- **Mettre un chapitre en pause après un contrôle** : une fois un devoir passé, tu peux cliquer sur **Mettre en pause** pour masquer ses rappels sans effacer ta maîtrise ni ton historique ; tu pourras le **réactiver** en un clic avant un contrôle bilan ou le Brevet.
+- **Maîtrise par matière, par chapitre et par notion clé** : suis séparément ta progression **Cartes mémoire** et **Quiz QCM** sur le total du programme, et déplie **Détail par notion clé** sur un chapitre pour repérer immédiatement les notions à consolider avant un contrôle.
+- **Activité et évolution des scores** : visualise ton activité des 7 derniers jours (cartes et QCM), tes 14 derniers jours d'activité et la progression de tes derniers QCM.
+
+## 4. Confort de lecture et installation sur téléphone ou tablette
 
 - **Mode sombre** : ouvre le menu **Outils** en haut à droite puis clique sur **Passer au thème sombre** pour reposer tes yeux le soir.
 - **Installer Osarai sur l'écran d'accueil (Web App)** :
@@ -59,8 +76,7 @@ Retrouve une sélection courte et vérifiée de vidéos explicatives, d'exercice
   - **Sur Android (Chrome)** : touche le menu `⋮` en haut à droite puis **Ajouter à l'écran d'accueil** ou **Installer l'application**.
   - En plus d'un accès direct en plein écran, l'installation sur l'écran d'accueil aide ton téléphone ou ton iPad à mieux conserver ta progression dans la durée.
 
-## 4. Tu repères une erreur ou une question bizarre ?
+## 5. Tu repères une erreur ou tu as une idée ?
 
-Sous chaque carte mémoire et chaque question de QCM, touche **Signaler une erreur**, choisis le motif et confirme :
-- La carte ou la question est **immédiatement mise de côté** de tes séances pour ne plus te gêner.
-- Ouvre ensuite le bouton **Signalements** en haut de l'écran pour **copier ou partager le résumé** à un parent ou un professeur afin que l'erreur soit corrigée pour tout le monde.
+- **Signaler une erreur** : sous chaque carte mémoire et chaque question de QCM, touche **Signaler une erreur**, choisis le motif et confirme. La carte ou la question est **immédiatement mise de côté** de tes séances pour ne plus te gêner ; ouvre ensuite le bouton **Signalements** en haut de l'écran pour **copier ou partager le résumé** à un parent ou un professeur afin que l'erreur soit corrigée pour tout le monde.
+- **Proposer un chapitre ou une amélioration** : Osarai est un projet ouvert qui évolue grâce aux retours des élèves, parents et professeurs. Si tu aimerais voir un nouveau chapitre ou une nouvelle fonctionnalité, parles-en à un parent ou un professeur qui pourra transmettre ton idée sur la page publique du projet (toujours sans créer de compte).

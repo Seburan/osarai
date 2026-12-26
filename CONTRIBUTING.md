@@ -114,7 +114,7 @@ uv run osarai validate --against-ref origin/main
 ```
 
 ### Versionnage SemVer, `CHANGELOG.md` et GitHub Releases
-Lors d'une nouvelle version mise en ligne (**Majeure `X.0.0`**, **Mineure `0.Y.0`** pour une nouvelle fonctionnalité ou un nouveau thème/matière, **Corrective `0.Y.Z`** pour un correctif déployé), mettez à jour de concert `src/osarai/__init__.py`, `pyproject.toml`, `uv.lock` (`uv sync --frozen --reinstall-package osarai`) et ajoutez une section détaillée `## [X.Y.Z] - YYYY-MM-DD` en tête de [`CHANGELOG.md`](CHANGELOG.md). Dès le déploiement réussi sur `main`, le workflow GitHub Actions publie automatiquement le tag `vX.Y.Z` et la *GitHub Release* correspondante.
+Tant que le projet est en série pré-`1.0.0` (`0.Y.Z`), lors d'une nouvelle version mise en ligne (**Mineure `0.Y.0`** pour une nouvelle fonctionnalité utilisateur, un jalon Phase 2, une évolution majeure d'architecture/schéma ou une nouvelle matière `curriculum/`, **Corrective `0.Y.Z`** pour un thème `content/` ou un correctif déployé ; la **Majeure `1.0.0`** étant réservée à la décision produit explicite lorsque la solution sera jugée complète), mettez à jour de concert `src/osarai/__init__.py`, `pyproject.toml`, `uv.lock` (`uv sync --frozen --reinstall-package osarai`) et ajoutez une section détaillée `## [X.Y.Z] - YYYY-MM-DD` en tête de [`CHANGELOG.md`](CHANGELOG.md). Dès le déploiement réussi sur `main`, le workflow GitHub Actions publie automatiquement le tag `vX.Y.Z` et la *GitHub Release* correspondante.
 
 ### Aperçu local et checklist navigateur (*DevTools*)
 1. **Aperçu racine (`http://localhost:8000`)** :
@@ -132,7 +132,7 @@ Lors d'une nouvelle version mise en ligne (**Majeure `X.0.0`**, **Mineure `0.Y.0
    - Toute évolution HTML/CSS/JS sous `src/osarai/templates/` ou `src/osarai/web_assets/` doit suivre les référentiels **`modern-web-guidance`** (en amélioration progressive sans polyfill externe, conformément à [`AGENTS.md`](AGENTS.md)).
    - **Onglet *Console*, *Network* & *Lighthouse*** : aucune erreur console ni `Content-Security-Policy`, **zéro requête vers un domaine externe** (icône SVG, polices et CSS KaTeX chargés localement), absence de débordement horizontal à `320 px` de large, et maintien des scores Lighthouse à `100` (*Accessibility*, *Best Practices*, *SEO*).
    - **Modes clair / sombre** : ouvrez le panneau **Outils** dans l'en-tête pour basculer entre le thème clair et le thème sombre et vérifier que le conteneur d'illustration `.asset-container` conserve son fond `#ffffff`, que les masques d'occultation (`target` ambre `#b45309` `?` et `mask` ardoise) sont 100 % opaques et alignés, et que le bouton *Agrandir le schéma* ouvre la boîte `<dialog>` plein écran.
-   - **Quarantaine & Sauvegarde** : le signalement d'une carte ou d'un QCM l'écarte immédiatement dans `localStorage`, génère un JSON valide pour `uv run osarai validate --feedback <fichier>`, et l'export/import `osarai-backup-v1.json` (accessible depuis **Outils**) restaure la progression.
+   - **Quarantaine & Sauvegarde** : le signalement d'une carte ou d'un QCM l'écarte immédiatement dans `localStorage`, génère un JSON valide pour `uv run osarai validate --feedback <fichier>`, et l'export/import `osarai-backup-v2.json` (accessible depuis `/progression/#donnees-locales`, rétrocompatible `v1`) restaure ou fusionne la progression.
 
 ### Dépannage fréquent (*Troubleshooting*)
 - **`CoverageWarning: No data was collected (no-data-collected)` (`Total coverage: 0.00%`) lors de `pytest --cov`** :
