@@ -338,35 +338,61 @@ function initProgressIndicators({ baseUrl }) {
   const homeLink = document.getElementById("home-srs-primary-link");
 
   function sync() {
-    const { dueCards, dueThemes, pausedThemes, studiedThemes, studiedCards } =
-      summarizeLocalProgressSync();
+    const {
+      dueCards,
+      dueQuizzes,
+      totalDue,
+      dueThemes,
+      pausedThemes,
+      studiedThemes,
+      studiedCards,
+      studiedQuizzes,
+    } = summarizeLocalProgressSync();
 
     if (headerBadge) {
-      headerBadge.textContent = String(dueCards);
-      headerBadge.hidden = dueCards === 0;
+      headerBadge.textContent = String(totalDue);
+      headerBadge.hidden = totalDue === 0;
     }
 
     if (homeBanner && homeSummary && homeLink) {
-      if (dueCards > 0) {
+      if (totalDue > 0) {
         homeBanner.hidden = false;
+        const dueParts = [];
+        if (dueCards > 0) {
+          dueParts.push(`${dueCards} carte${dueCards > 1 ? "s" : ""}`);
+        }
+        if (dueQuizzes > 0) {
+          dueParts.push(`${dueQuizzes} QCM`);
+        }
         const pausedSuffix =
           pausedThemes > 0
             ? ` (${pausedThemes} chapitre${pausedThemes > 1 ? "s" : ""} en pause)`
             : "";
         homeSummary.textContent =
-          `Vous avez ${dueCards} carte${dueCards > 1 ? "s" : ""} due${dueCards > 1 ? "s" : ""} aujourd'hui ` +
+          `À réviser aujourd'hui : ${dueParts.join(" et ")} ` +
           `sur ${dueThemes} thème${dueThemes > 1 ? "s" : ""}${pausedSuffix}.`;
         homeLink.href = `${baseUrl}/progression/`;
-        homeLink.textContent = `Réviser maintenant (${dueCards})`;
+        homeLink.textContent = `Réviser maintenant (${totalDue})`;
       } else if (studiedThemes > 0) {
         homeBanner.hidden = false;
+        const trackedParts = [];
+        if (studiedCards > 0) {
+          trackedParts.push(`${studiedCards} carte${studiedCards > 1 ? "s" : ""}`);
+        }
+        if (studiedQuizzes > 0) {
+          trackedParts.push(`${studiedQuizzes} QCM`);
+        }
+        const trackedSummary =
+          trackedParts.length > 0
+            ? `${trackedParts.join(" et ")} suivi${studiedCards + studiedQuizzes > 1 ? "s" : ""}`
+            : "suivi actif";
         const pausedSuffix =
           pausedThemes > 0
             ? ` · ${pausedThemes} chapitre${pausedThemes > 1 ? "s" : ""} en pause`
             : "";
         homeSummary.textContent =
-          `Aucune carte due aujourd'hui · ${studiedCards} carte${studiedCards > 1 ? "s" : ""} ` +
-          `suivie${studiedCards > 1 ? "s" : ""} sur ${studiedThemes} thème${studiedThemes > 1 ? "s" : ""}${pausedSuffix}.`;
+          `Aucun élément dû aujourd'hui · ${trackedSummary} ` +
+          `sur ${studiedThemes} thème${studiedThemes > 1 ? "s" : ""}${pausedSuffix}.`;
         homeLink.href = `${baseUrl}/progression/`;
         homeLink.textContent = "Voir ma progression";
       } else {
@@ -488,9 +514,11 @@ function bootstrap() {
       initQuiz({
         themeData,
         themeKey,
+        baseUrl,
         getGrade,
         readThemeProgress: readProgress,
         writeThemeProgress: writeProgress,
+        setThemeSrsPaused: (paused) => setThemeSrsPaused(themeKey, paused),
         recordActivity: recordDailyActivity,
         renderMath,
         openFlagModal: feedbackApi.openFlagModal,

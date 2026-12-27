@@ -1,7 +1,7 @@
 // Couche de stockage local unifiée v2, migration sans perte v1 -> v2 et sauvegarde portable
 
 import { readFlags, writeFlags } from "./feedback.js";
-import { isCardDue, normalizeCardState } from "./srs.js";
+import { isCardDueNowOrLearnAhead, normalizeCardState } from "./srs.js";
 
 export const GRADE_STORAGE_KEY = "osarai:v1:grade";
 export const THEME_STORAGE_KEY = "osarai:v1:theme";
@@ -120,14 +120,46 @@ function normalizeQuizObject(rawQuiz) {
       if (!safeKey(id) || !isPlainObject(entry)) continue;
       const attempts = Math.max(0, Math.floor(Number(entry.attempts) || 0));
       const correct = Math.min(attempts, Math.max(0, Math.floor(Number(entry.correct) || 0)));
+      const itemUpdatedAt =
+        typeof entry.updated_at === "string" && Number.isFinite(Date.parse(entry.updated_at))
+          ? entry.updated_at
+          : updated_at;
+      let srs = null;
+      if (isPlainObject(entry.srs)) {
+        const normSrs = normalizeCardState(entry.srs);
+        if (normSrs.reps > 0 || normSrs.state !== "new") {
+          srs = normSrs;
+        }
+      } else if (attempts > 0) {
+        const ts = Date.parse(itemUpdatedAt) || Date.now();
+        srs = entry.last_ok
+          ? {
+              state: "review",
+              s: 3.17,
+              d: 5.28,
+              reps: attempts,
+              lapses: Math.max(0, attempts - correct),
+              last_rating: 3,
+              last_review: itemUpdatedAt,
+              due: new Date(ts + 3 * MS_PER_DAY).toISOString(),
+            }
+          : {
+              state: "relearning",
+              s: 0.5,
+              d: 6.5,
+              reps: attempts,
+              lapses: Math.max(1, attempts - correct),
+              last_rating: 1,
+              last_review: itemUpdatedAt,
+              due: itemUpdatedAt,
+            };
+      }
       items[id] = {
         attempts,
         correct,
         last_ok: Boolean(entry.last_ok),
-        updated_at:
-          typeof entry.updated_at === "string" && Number.isFinite(Date.parse(entry.updated_at))
-            ? entry.updated_at
-            : updated_at,
+        updated_at: itemUpdatedAt,
+        srs,
       };
     }
   }
@@ -417,27 +449,41 @@ export function summarizeLocalProgressSync(now = Date.now()) {
   const all = readAllProgress();
   const flaggedIds = getOpenFlaggedItemIds();
   let dueCards = 0;
+  let dueQuizzes = 0;
   let dueThemes = 0;
   let pausedThemes = 0;
   let studiedThemes = 0;
   let studiedCards = 0;
+  let studiedQuizzes = 0;
   let firstDueThemeKey = null;
 
   for (const [themeKey, entry] of Object.entries(all)) {
     const cardEntries = Object.entries(entry.cards || {});
+    const quizEntries = Object.entries(entry.quiz?.items || {});
     const isPaused = Boolean(entry.srs_paused);
     if (isPaused) pausedThemes += 1;
 
-    let themeDue = 0;
+    let themeDueCards = 0;
     for (const [itemId, cardState] of cardEntries) {
       if (flaggedIds.has(itemId)) continue;
       studiedCards += 1;
-      if (!isPaused && isCardDue(cardState, now)) {
+      if (!isPaused && isCardDueNowOrLearnAhead(cardState, now)) {
         dueCards += 1;
-        themeDue += 1;
+        themeDueCards += 1;
       }
     }
-    if (themeDue > 0) {
+
+    let themeDueQuizzes = 0;
+    for (const [itemId, qRec] of quizEntries) {
+      if (flaggedIds.has(itemId) || !qRec || qRec.attempts <= 0) continue;
+      studiedQuizzes += 1;
+      if (!isPaused && qRec.srs && isCardDueNowOrLearnAhead(qRec.srs, now)) {
+        dueQuizzes += 1;
+        themeDueQuizzes += 1;
+      }
+    }
+
+    if (themeDueCards > 0 || themeDueQuizzes > 0) {
       dueThemes += 1;
       if (!firstDueThemeKey) firstDueThemeKey = themeKey;
     }
@@ -446,7 +492,17 @@ export function summarizeLocalProgressSync(now = Date.now()) {
     }
   }
 
-  return { dueCards, dueThemes, pausedThemes, studiedThemes, studiedCards, firstDueThemeKey };
+  return {
+    dueCards,
+    dueQuizzes,
+    totalDue: dueCards + dueQuizzes,
+    dueThemes,
+    pausedThemes,
+    studiedThemes,
+    studiedCards,
+    studiedQuizzes,
+    firstDueThemeKey,
+  };
 }
 
 export function buildBackupV2Payload() {
@@ -565,6 +621,7 @@ function mergeQuizRecords(localQuiz, incomingQuiz) {
         correct: Math.max(loc.correct, inItem.correct),
         last_ok: inItemTs >= locItemTs ? inItem.last_ok : loc.last_ok,
         updated_at: inItemTs >= locItemTs ? inItem.updated_at : loc.updated_at,
+        srs: mergeCardRecords(loc.srs, inItem.srs),
       };
     }
   }

@@ -1,7 +1,7 @@
 // Tableau de bord local `/progression/` : file SRS avec pause, maîtrise symétrique Cartes/QCM, courbes SVG et gestion des données
 
 import { isItemQuarantined } from "./feedback.js";
-import { getMasteryBucket, isCardDue } from "./srs.js";
+import { getMasteryBucket, isCardDueNowOrLearnAhead } from "./srs.js";
 import {
   applyBackupPayload,
   buildBackupV2Payload,
@@ -95,6 +95,7 @@ function computeThemeStats(theme, progressEntry, nowMs) {
       quizTotal: 0,
       quizAnswered: 0,
       quizPassed: 0,
+      quizDue: 0,
     });
   }
 
@@ -102,7 +103,7 @@ function computeThemeStats(theme, progressEntry, nowMs) {
     const st = cardsMap[card.item_id] || null;
     const b = getMasteryBucket(st, nowMs);
     buckets[b] += 1;
-    const isDue = isCardDue(st, nowMs);
+    const isDue = isCardDueNowOrLearnAhead(st, nowMs);
     if (isDue) rawDueCount += 1;
 
     const cs = conceptStatsMap.get(card.concept_id);
@@ -123,6 +124,7 @@ function computeThemeStats(theme, progressEntry, nowMs) {
   let quizAnsweredItems = 0;
   let quizPassedItems = 0;
   let quizFailedItems = 0;
+  let rawQuizDueCount = 0;
   const quizItemsMap = quizEntry?.items || {};
 
   for (const q of activeQuizzes) {
@@ -136,12 +138,17 @@ function computeThemeStats(theme, progressEntry, nowMs) {
       } else {
         quizFailedItems += 1;
       }
+      const isQDue = Boolean(qRec.srs && isCardDueNowOrLearnAhead(qRec.srs, nowMs));
+      if (isQDue) rawQuizDueCount += 1;
       if (cs) {
         cs.quizAnswered += 1;
         if (qRec.last_ok) cs.quizPassed += 1;
+        if (!srsPaused && isQDue) cs.quizDue += 1;
       }
     }
   }
+  const quizDueCount = srsPaused ? 0 : rawQuizDueCount;
+  const totalDueCount = dueCount + quizDueCount;
 
   const quizTotal = activeQuizzes.length;
   // Repli rétrocompatible pour les thèmes migrés depuis v1 (sans détail `quiz.items`)
@@ -187,6 +194,9 @@ function computeThemeStats(theme, progressEntry, nowMs) {
     buckets,
     rawDueCount,
     dueCount,
+    rawQuizDueCount,
+    quizDueCount,
+    totalDueCount,
     cardPct,
     quizTotal,
     quizAnsweredItems,
@@ -595,7 +605,7 @@ export function initProgression({ baseUrl, getGrade, showToast, requestPersist }
     showToast(msg);
 
     if (restoreFocusToDue) {
-      const nextBtn = dueList?.querySelector(".due-row a.btn-primary");
+      const nextBtn = dueList?.querySelector(".due-row a.btn");
       if (nextBtn) {
         nextBtn.focus();
       } else if (dueHeading) {
@@ -671,18 +681,19 @@ export function initProgression({ baseUrl, getGrade, showToast, requestPersist }
     const allThemeStats = (catalog.themes || []).map((th) =>
       computeThemeStats(th, allProgress[th.key], nowMs)
     );
-    const totalDueAllGrades = allThemeStats.reduce((acc, s) => acc + s.dueCount, 0);
+    const totalDueAllGrades = allThemeStats.reduce((acc, s) => acc + s.totalDueCount, 0);
 
-    // 1. File « À réviser aujourd'hui » + Chapitres en pause
+    // 1. File unifiée « À réviser aujourd'hui » (Cartes + QCM) + Chapitres en pause
     const dueStats = themeStats
-      .filter((s) => !s.srsPaused && s.dueCount > 0)
-      .sort((a, b) => b.dueCount - a.dueCount);
+      .filter((s) => !s.srsPaused && s.totalDueCount > 0)
+      .sort((a, b) => b.totalDueCount - a.totalDueCount);
     const pausedStats = themeStats.filter((s) => s.srsPaused);
-    const scopedDueTotal = dueStats.reduce((acc, s) => acc + s.dueCount, 0);
+    const scopedDueCards = dueStats.reduce((acc, s) => acc + s.dueCount, 0);
+    const scopedDueQuizzes = dueStats.reduce((acc, s) => acc + s.quizDueCount, 0);
+    const scopedDueTotal = scopedDueCards + scopedDueQuizzes;
 
     if (duePill) {
-      duePill.textContent =
-        scopedDueTotal > 1 ? `${scopedDueTotal} cartes dues` : `${scopedDueTotal} carte due`;
+      duePill.textContent = `${scopedDueTotal} à réviser`;
     }
 
     if (dueList) {
@@ -693,10 +704,10 @@ export function initProgression({ baseUrl, getGrade, showToast, requestPersist }
         const p = document.createElement("p");
         p.textContent =
           totalDueAllGrades > 0
-            ? `Aucune carte due pour ce niveau (${totalDueAllGrades} carte(s) due(s) dans d'autres niveaux — changez le sélecteur Niveau en haut).`
+            ? `Aucun élément dû pour ce niveau (${totalDueAllGrades} à réviser dans d'autres niveaux — changez le sélecteur Niveau en haut).`
             : pausedStats.length > 0
-              ? "Aucune carte due active pour aujourd'hui. Vous pouvez réactiver un chapitre en pause ci-dessous ou démarrer un nouveau chapitre."
-              : "Aucune carte due pour aujourd'hui ! Ouvrez un chapitre pour démarrer une séance de cartes mémoire en répétition espacée.";
+              ? "Aucun élément dû actif pour aujourd'hui. Vous pouvez réactiver un chapitre en pause ci-dessous ou démarrer un nouveau chapitre."
+              : "Aucun élément dû pour aujourd'hui ! Ouvrez un chapitre pour démarrer une séance de cartes mémoire ou de QCM en répétition espacée.";
         const link = document.createElement("a");
         link.href = `${baseUrl}/`;
         link.className = "btn btn-outline";
@@ -718,10 +729,17 @@ export function initProgression({ baseUrl, getGrade, showToast, requestPersist }
           const title = document.createElement("h3");
           title.textContent = st.theme.title;
 
+          const dueParts = [];
+          if (st.dueCount > 0) {
+            dueParts.push(`${st.dueCount} carte${st.dueCount > 1 ? "s" : ""}`);
+          }
+          if (st.quizDueCount > 0) {
+            dueParts.push(`${st.quizDueCount} QCM`);
+          }
           const sub = document.createElement("p");
           sub.className = "due-row-meta";
           sub.textContent =
-            `${st.dueCount} carte${st.dueCount > 1 ? "s" : ""} à réviser · ` +
+            `${dueParts.join(" · ")} à réviser · ` +
             `Cartes ${st.cardPct} % (${st.cardsSolid}/${st.cardsTotal}) · ` +
             `QCM ${st.quizTotalPct} % (${st.quizPassedItems}/${st.quizTotal})`;
 
@@ -730,10 +748,21 @@ export function initProgression({ baseUrl, getGrade, showToast, requestPersist }
           const actions = document.createElement("div");
           actions.className = "due-row-actions";
 
-          const cta = document.createElement("a");
-          cta.href = `${baseUrl}${st.theme.url}?tab=flashcards&filter=due`;
-          cta.className = "btn btn-primary";
-          cta.textContent = `Réviser (${st.dueCount})`;
+          if (st.dueCount > 0) {
+            const ctaCards = document.createElement("a");
+            ctaCards.href = `${baseUrl}${st.theme.url}?tab=flashcards&filter=due`;
+            ctaCards.className = "btn btn-primary";
+            ctaCards.textContent = `Cartes (${st.dueCount})`;
+            actions.appendChild(ctaCards);
+          }
+
+          if (st.quizDueCount > 0) {
+            const ctaQuiz = document.createElement("a");
+            ctaQuiz.href = `${baseUrl}${st.theme.url}?tab=quiz&mode=due`;
+            ctaQuiz.className = st.dueCount > 0 ? "btn btn-outline" : "btn btn-primary";
+            ctaQuiz.textContent = `QCM (${st.quizDueCount})`;
+            actions.appendChild(ctaQuiz);
+          }
 
           const pauseBtn = document.createElement("button");
           pauseBtn.type = "button";
@@ -747,7 +776,7 @@ export function initProgression({ baseUrl, getGrade, showToast, requestPersist }
             handlePauseToggle(st.theme.key, st.theme.title, true, true);
           });
 
-          actions.append(cta, pauseBtn);
+          actions.appendChild(pauseBtn);
           row.append(info, actions);
           dueList.appendChild(row);
         }
@@ -828,13 +857,14 @@ export function initProgression({ baseUrl, getGrade, showToast, requestPersist }
     if (kpiGrid) {
       kpiGrid.replaceChildren();
       const dueSub =
-        `${dueStats.length} thème${dueStats.length > 1 ? "s" : ""} actif${dueStats.length > 1 ? "s" : ""}` +
+        `${scopedDueCards} carte${scopedDueCards > 1 ? "s" : ""} · ${scopedDueQuizzes} QCM · ` +
+        `${dueStats.length} thème${dueStats.length > 1 ? "s" : ""}` +
         (pausedStats.length > 0 ? ` · ${pausedStats.length} en pause` : "");
 
       const kpis = [
         {
           label: "À réviser aujourd'hui",
-          value: `${scopedDueTotal} carte${scopedDueTotal > 1 ? "s" : ""}`,
+          value: `${scopedDueTotal} à réviser`,
           sub: dueSub,
         },
         {
@@ -933,7 +963,7 @@ export function initProgression({ baseUrl, getGrade, showToast, requestPersist }
           for (const st of subjThemes) {
             subjCardsTotal += st.cardsTotal;
             subjCardsSolid += st.cardsSolid;
-            subjDueTotal += st.dueCount;
+            subjDueTotal += st.totalDueCount;
             subjBuckets.new += st.buckets.new;
             subjBuckets.learning += st.buckets.learning;
             subjBuckets.consolidating += st.buckets.consolidating;
@@ -972,7 +1002,7 @@ export function initProgression({ baseUrl, getGrade, showToast, requestPersist }
               ? subj.grade_counts[scope]
               : subj.grade_counts?.all || [subjThemes.length, subj.total_themes_count];
           metaSpan.textContent = `${pair[0]} / ${pair[1]} thème(s) disponible(s)${
-            subjDueTotal > 0 ? ` · ${subjDueTotal} due(s)` : ""
+            subjDueTotal > 0 ? ` · ${subjDueTotal} à réviser` : ""
           }`;
 
           head.append(h3, metaSpan);
@@ -1067,15 +1097,24 @@ export function initProgression({ baseUrl, getGrade, showToast, requestPersist }
               pausedTag.className = "paused-pill";
               pausedTag.textContent = "En pause";
               tBadges.appendChild(pausedTag);
-            } else if (st.dueCount > 0) {
-              const dueLink = document.createElement("a");
-              dueLink.href = `${baseUrl}${st.theme.url}?tab=flashcards&filter=due`;
-              dueLink.className = "due-inline-link";
-              dueLink.textContent = `${st.dueCount} à réviser`;
-              tBadges.appendChild(dueLink);
+            } else {
+              if (st.dueCount > 0) {
+                const dueCardsLink = document.createElement("a");
+                dueCardsLink.href = `${baseUrl}${st.theme.url}?tab=flashcards&filter=due`;
+                dueCardsLink.className = "due-inline-link";
+                dueCardsLink.textContent = `${st.dueCount} carte${st.dueCount > 1 ? "s" : ""} à réviser`;
+                tBadges.appendChild(dueCardsLink);
+              }
+              if (st.quizDueCount > 0) {
+                const dueQuizLink = document.createElement("a");
+                dueQuizLink.href = `${baseUrl}${st.theme.url}?tab=quiz&mode=due`;
+                dueQuizLink.className = "due-inline-link";
+                dueQuizLink.textContent = `${st.quizDueCount} QCM à réviser`;
+                tBadges.appendChild(dueQuizLink);
+              }
             }
 
-            if (st.cardsStudied > 0 || st.srsPaused) {
+            if (st.cardsStudied > 0 || st.quizAnsweredItems > 0 || st.srsPaused) {
               const togglePauseBtn = document.createElement("button");
               togglePauseBtn.type = "button";
               togglePauseBtn.className = "btn btn-subtle btn-pause-toggle btn-pause-toggle--inline";
@@ -1118,13 +1157,18 @@ export function initProgression({ baseUrl, getGrade, showToast, requestPersist }
                   !st.srsPaused && cs.cardsDue > 0
                     ? ` (${cs.cardsDue} due${cs.cardsDue > 1 ? "s" : ""})`
                     : "";
-                const testedPart =
-                  cs.quizAnswered > 0 && cs.quizAnswered < cs.quizTotal
-                    ? ` (${cs.quizAnswered} testé${cs.quizAnswered > 1 ? "s" : ""})`
-                    : "";
+                const quizExtraParts = [];
+                if (!st.srsPaused && cs.quizDue > 0) {
+                  quizExtraParts.push(`${cs.quizDue} dû${cs.quizDue > 1 ? "s" : ""}`);
+                }
+                if (cs.quizAnswered > 0 && cs.quizAnswered < cs.quizTotal) {
+                  quizExtraParts.push(`${cs.quizAnswered} testé${cs.quizAnswered > 1 ? "s" : ""}`);
+                }
+                const quizExtra =
+                  quizExtraParts.length > 0 ? ` (${quizExtraParts.join(", ")})` : "";
                 cMetrics.textContent =
                   `Cartes : ${cs.cardsSolid}/${cs.cardsTotal} consolidées${duePart} · ` +
-                  `QCM : ${cs.quizPassed}/${cs.quizTotal} réussis${testedPart} · ` +
+                  `QCM : ${cs.quizPassed}/${cs.quizTotal} réussis${quizExtra} · ` +
                   `Maîtrise : ${cs.masteryPct} %`;
 
                 const cProg = document.createElement("progress");

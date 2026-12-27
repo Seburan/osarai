@@ -1,7 +1,15 @@
-// Îlot interactif de Quiz QCM (4 choix, filtres, mélange, saut « pas encore vu » et flèches SVG)
+// Îlot interactif de Quiz QCM (FSRS-5 automatique, séries courtes de 10, Par notion / Aléatoire, saut S et flèches SVG)
 
 import { isItemQuarantined } from "./feedback.js";
-import { buildAssetFigure, hasOpenOverlay, scrollStudyTop, shuffleCopy } from "./flashcards.js";
+import {
+  buildAssetFigure,
+  buildConceptRankMap,
+  hasOpenOverlay,
+  scrollStudyTop,
+  shuffleCopy,
+  sortByConceptOrder,
+} from "./flashcards.js";
+import { formatIntervalFr, isCardDueNowOrLearnAhead, reviewCard } from "./srs.js";
 
 const GRADE_ORDER = { "6eme": 0, "5eme": 1, "4eme": 2, "3eme": 3, "cycle-4": 3, all: 3 };
 const GRADE_LABELS = {
@@ -13,13 +21,16 @@ const GRADE_LABELS = {
   all: "3ème (Collège)",
 };
 const DIFFICULTY_LABELS = { facile: "Facile", moyen: "Moyen", difficile: "Difficile" };
+const SRS_BATCH_SIZE = 10;
 
 export function initQuiz({
   themeData,
   themeKey,
+  baseUrl = "",
   getGrade,
   readThemeProgress,
   writeThemeProgress,
+  setThemeSrsPaused,
   recordActivity,
   renderMath,
   openFlagModal,
@@ -27,44 +38,59 @@ export function initQuiz({
 }) {
   const panel = document.getElementById("panel-quiz");
   const stage = document.getElementById("quiz-stage");
+  const modeBanner = document.getElementById("quiz-mode-banner");
   const progressLabel = document.getElementById("quiz-progress-label");
+  const modeButtons = Array.from(document.querySelectorAll("[data-quiz-mode]"));
+  const dueCountEl = document.getElementById("quiz-due-count");
+  const difficultyGroup = document.getElementById("quiz-difficulty-group");
   const difficultyButtons = Array.from(document.querySelectorAll("[data-quiz-difficulty]"));
-  const shuffleBtn = document.getElementById("btn-shuffle-quiz");
-  const retrySavedBtn = document.getElementById("btn-retry-saved-missed");
+  const orderGroup = document.getElementById("quiz-order-group");
+  const orderButtons = Array.from(document.querySelectorAll("[data-quiz-order]"));
   const allLevelsWrap = document.getElementById("quiz-all-levels-wrap");
   const allLevelsToggle = document.getElementById("quiz-all-levels-toggle");
   const gradeBanner = document.getElementById("quiz-grade-banner");
 
   if (!stage || !themeData || !Array.isArray(themeData.quiz)) return;
 
+  const conceptRankMap = buildConceptRankMap(themeData.concepts);
+  const urlMode = new URLSearchParams(window.location.search).get("mode");
+  let activeMode = urlMode === "all" ? "all" : "due";
   let activeDifficulty = "all";
-  let isShuffled = false;
-  let shuffledPlan = null;
+  let freeOrder = "concept"; // "concept" | "random"
   let includeAllLevels = true;
   if (allLevelsToggle) {
     allLevelsToggle.checked = true;
   }
+
   let subsetMode = "none"; // "none" | "missed" | "skipped"
-  let subsetIdsSnapshot = [];
+  let sessionQuestions = [];
+  let choiceOrders = new Map();
   let qIndex = 0;
   let selectedChoice = null;
+  let lastSrsFeedback = "";
   let score = 0;
   let sessionMissedIds = [];
   let sessionAnsweredIds = [];
   let sessionSkippedIds = [];
   let pendingSpaceNext = false;
 
-  function rebuildShufflePlan() {
-    const order = shuffleCopy(themeData.quiz.map((q) => q.item_id));
-    shuffledPlan = new Map(
-      order.map((itemId, idx) => [
-        itemId,
-        {
-          rank: idx,
-          choiceOrder: shuffleCopy([0, 1, 2, 3]),
-        },
-      ])
-    );
+  function syncToolbarUI() {
+    for (const b of modeButtons) {
+      const selected = (b.dataset.quizMode || "due") === activeMode;
+      b.setAttribute("aria-pressed", selected ? "true" : "false");
+    }
+    const isFree = activeMode === "all";
+    if (difficultyGroup) difficultyGroup.hidden = !isFree;
+    if (orderGroup) orderGroup.hidden = !isFree;
+
+    for (const b of difficultyButtons) {
+      const selected = (b.dataset.quizDifficulty || "all") === activeDifficulty;
+      b.setAttribute("aria-pressed", selected ? "true" : "false");
+    }
+    for (const b of orderButtons) {
+      const selected = (b.dataset.quizOrder || "concept") === freeOrder;
+      b.setAttribute("aria-pressed", selected ? "true" : "false");
+    }
   }
 
   function getGradePool() {
@@ -97,63 +123,75 @@ export function initQuiz({
       : available.filter((q) => (GRADE_ORDER[q.reperes_level] ?? 1) <= maxOrder);
   }
 
-  function getSavedActiveMissedIds(gradePool) {
-    const saved = readThemeProgress().quiz?.missed_ids;
-    if (!Array.isArray(saved) || saved.length === 0) return [];
-    const activeIds = new Set(gradePool.map((q) => q.item_id));
-    return saved.filter((id) => activeIds.has(id));
+  function getDueAndUnseen(gradePool, nowMs = Date.now()) {
+    const itemsMap = readThemeProgress().quiz?.items || {};
+    const dueList = gradePool
+      .filter((q) => {
+        const rec = itemsMap[q.item_id];
+        return Boolean(rec && rec.attempts > 0 && rec.srs && isCardDueNowOrLearnAhead(rec.srs, nowMs));
+      })
+      .sort((a, b) => {
+        const sa = itemsMap[a.item_id]?.srs;
+        const sb = itemsMap[b.item_id]?.srs;
+        return (Date.parse(sa?.due || "") || 0) - (Date.parse(sb?.due || "") || 0);
+      });
+    const unseenList = gradePool.filter((q) => {
+      const rec = itemsMap[q.item_id];
+      return !rec || rec.attempts === 0;
+    });
+    if (dueCountEl) {
+      dueCountEl.textContent = `(${dueList.length})`;
+    }
+    return { dueList, unseenList };
   }
 
-  function syncSavedMissedButton(gradePool) {
-    if (!retrySavedBtn) return;
-    const savedMissed = getSavedActiveMissedIds(gradePool);
-    if (subsetMode !== "missed" && savedMissed.length > 0) {
-      retrySavedBtn.hidden = false;
-      retrySavedBtn.textContent = `Revoir mes erreurs (${savedMissed.length})`;
-    } else {
-      retrySavedBtn.hidden = true;
+  function assignChoiceOrders(questions, shuffleChoices) {
+    choiceOrders = new Map();
+    for (const q of questions) {
+      choiceOrders.set(q.item_id, shuffleChoices ? shuffleCopy([0, 1, 2, 3]) : [0, 1, 2, 3]);
     }
   }
 
-  function getPool() {
-    const gradePool = getGradePool();
-    syncSavedMissedButton(gradePool);
-
-    let filtered = gradePool;
-    if (subsetMode !== "none" && subsetIdsSnapshot.length > 0) {
-      const targetSet = new Set(subsetIdsSnapshot);
-      filtered = gradePool.filter((q) => targetSet.has(q.item_id));
-    } else if (activeDifficulty !== "all") {
-      filtered = gradePool.filter((q) => q.difficulty === activeDifficulty);
-    }
-
-    if (isShuffled && shuffledPlan) {
-      return [...filtered].sort(
-        (a, b) => (shuffledPlan.get(a.item_id)?.rank ?? 0) - (shuffledPlan.get(b.item_id)?.rank ?? 0)
-      );
-    }
-    return filtered;
-  }
-
-  function setDifficultyButtonsUI(nextDiff) {
-    activeDifficulty = nextDiff;
-    for (const b of difficultyButtons) {
-      const selected = (b.dataset.quizDifficulty || "all") === nextDiff;
-      b.setAttribute("aria-pressed", selected ? "true" : "false");
-    }
-  }
-
-  function resetSession(mode = "none", shouldScrollTop = false) {
+  function startSession({ mode = "none", subsetIds = null, shouldScrollTop = false } = {}) {
     subsetMode = mode;
-    if (isShuffled) {
-      rebuildShufflePlan();
+    const gradePool = getGradePool();
+    const { dueList, unseenList } = getDueAndUnseen(gradePool);
+
+    if (mode !== "none" && Array.isArray(subsetIds) && subsetIds.length > 0) {
+      const targetSet = new Set(subsetIds);
+      const subset = gradePool.filter((q) => targetSet.has(q.item_id));
+      sessionQuestions = activeMode === "due" || freeOrder === "random" ? shuffleCopy(subset) : subset;
+      assignChoiceOrders(sessionQuestions, activeMode === "due" || freeOrder === "random");
+    } else if (activeMode === "due") {
+      const picked = dueList.slice(0, SRS_BATCH_SIZE);
+      if (picked.length < SRS_BATCH_SIZE && unseenList.length > 0) {
+        const remainingSlots = SRS_BATCH_SIZE - picked.length;
+        picked.push(...shuffleCopy(unseenList).slice(0, remainingSlots));
+      }
+      sessionQuestions = picked;
+      assignChoiceOrders(sessionQuestions, true);
+    } else {
+      let filtered = gradePool;
+      if (activeDifficulty !== "all") {
+        filtered = gradePool.filter((q) => q.difficulty === activeDifficulty);
+      }
+      if (freeOrder === "random") {
+        sessionQuestions = shuffleCopy(filtered);
+        assignChoiceOrders(sessionQuestions, true);
+      } else {
+        sessionQuestions = sortByConceptOrder(filtered, conceptRankMap);
+        assignChoiceOrders(sessionQuestions, false);
+      }
     }
+
     qIndex = 0;
     selectedChoice = null;
+    lastSrsFeedback = "";
     score = 0;
     sessionMissedIds = [];
     sessionAnsweredIds = [];
     sessionSkippedIds = [];
+    syncToolbarUI();
     render(shouldScrollTop);
   }
 
@@ -170,12 +208,25 @@ export function initQuiz({
       attempts: [],
     };
     const items = { ...(prevQuiz.items || {}) };
-    const prevEntry = items[itemId] || { attempts: 0, correct: 0, last_ok: false, updated_at: nowIso };
+    const prevEntry = items[itemId] || {
+      attempts: 0,
+      correct: 0,
+      last_ok: false,
+      updated_at: nowIso,
+      srs: null,
+    };
+
+    const rating = isCorrect ? 3 : 1;
+    const nextSrsFull = reviewCard(prevEntry.srs, rating, nowMs);
+    const intervalLabel = formatIntervalFr(nextSrsFull.interval_days);
+    const { interval_days: _ignored, ...persistedSrs } = nextSrsFull;
+
     items[itemId] = {
       attempts: prevEntry.attempts + 1,
       correct: prevEntry.correct + (isCorrect ? 1 : 0),
       last_ok: Boolean(isCorrect),
       updated_at: nowIso,
+      srs: persistedSrs,
     };
 
     const nextMissed = Array.isArray(prevQuiz.missed_ids) ? [...prevQuiz.missed_ids] : [];
@@ -200,6 +251,11 @@ export function initQuiz({
     if (typeof requestPersist === "function") {
       requestPersist();
     }
+
+    return {
+      isCorrect,
+      intervalLabel,
+    };
   }
 
   function saveCompletedQuiz(totalCount) {
@@ -212,10 +268,15 @@ export function initQuiz({
     const nowIso = new Date().toISOString();
     const progress = readThemeProgress();
     const prevQuiz = progress.quiz || null;
-    const isFullDifficultyRun = subsetMode === "none" && activeDifficulty === "all";
+    const isFullDifficultyRun =
+      activeMode === "all" && subsetMode === "none" && activeDifficulty === "all";
 
     let nextMissedIds = [...sessionMissedIds];
-    if ((!isFullDifficultyRun || skippedCount > 0) && prevQuiz && Array.isArray(prevQuiz.missed_ids)) {
+    if (
+      (!isFullDifficultyRun || skippedCount > 0) &&
+      prevQuiz &&
+      Array.isArray(prevQuiz.missed_ids)
+    ) {
       const answeredSet = new Set(sessionAnsweredIds);
       const missedNowSet = new Set(sessionMissedIds);
       const keptPrevious = prevQuiz.missed_ids.filter(
@@ -235,7 +296,12 @@ export function initQuiz({
       score,
       answered: answeredCount,
       total: totalCount,
-      mode: subsetMode !== "none" ? subsetMode : activeDifficulty,
+      mode:
+        subsetMode !== "none"
+          ? subsetMode
+          : activeMode === "due"
+            ? "srs"
+            : activeDifficulty,
     });
 
     progress.quiz = {
@@ -254,20 +320,44 @@ export function initQuiz({
     }
   }
 
+  function appendPausedBannerIfNeeded() {
+    if (!readThemeProgress().srs_paused) return;
+    const pauseBar = document.createElement("div");
+    pauseBar.className = "paused-theme-banner";
+    const txt = document.createElement("span");
+    txt.textContent =
+      "Les rappels SRS de ce chapitre sont en pause (contrôle passé). Vous pouvez vous entraîner librement ou réactiver les rappels.";
+    pauseBar.appendChild(txt);
+    if (typeof setThemeSrsPaused === "function") {
+      const resumeBtn = document.createElement("button");
+      resumeBtn.type = "button";
+      resumeBtn.className = "btn btn-outline";
+      resumeBtn.textContent = "Réactiver les rappels";
+      resumeBtn.addEventListener("click", () => {
+        setThemeSrsPaused(false);
+        render(false);
+      });
+      pauseBar.appendChild(resumeBtn);
+    }
+    stage.appendChild(pauseBar);
+  }
+
   function renderSummaryScreen(totalCount, shouldScrollTop = false) {
     const skippedCount = sessionSkippedIds.length;
     const answeredCount = Math.max(0, totalCount - skippedCount);
 
     saveCompletedQuiz(totalCount);
-    syncSavedMissedButton(getGradePool());
+    const gradePool = getGradePool();
+    const { dueList, unseenList } = getDueAndUnseen(gradePool);
     stage.replaceChildren();
+    appendPausedBannerIfNeeded();
 
     if (progressLabel) {
       if (answeredCount > 0) {
         const skipSuffix = skippedCount > 0 ? ` · ${skippedCount} passée(s)` : "";
-        progressLabel.textContent = `Séance terminée : ${score} / ${answeredCount} répondue(s)${skipSuffix}`;
+        progressLabel.textContent = `Série terminée : ${score} / ${answeredCount} répondue(s)${skipSuffix}`;
       } else {
-        progressLabel.textContent = `Séance terminée : ${skippedCount} question(s) passée(s)`;
+        progressLabel.textContent = `Série terminée : ${skippedCount} question(s) passée(s)`;
       }
     }
 
@@ -291,7 +381,7 @@ export function initQuiz({
           ? "Bravo ! Toutes les questions auxquelles vous avez répondu sont réussies."
           : "Bravo ! Toutes les questions de cette série ont été réussies.";
     } else {
-      sub.textContent = `Il reste ${sessionMissedIds.length} question(s) répondue(s) à consolider.`;
+      sub.textContent = `Il reste ${sessionMissedIds.length} question(s) à consolider (elles reviendront en priorité dans « À réviser (SRS) »).`;
     }
     box.appendChild(sub);
 
@@ -312,33 +402,61 @@ export function initQuiz({
       retryBtn.className = "btn btn-amber";
       retryBtn.textContent = `Relancer mes erreurs (${sessionMissedIds.length})`;
       retryBtn.addEventListener("click", () => {
-        subsetIdsSnapshot = [...sessionMissedIds];
-        resetSession("missed", true);
+        startSession({ mode: "missed", subsetIds: [...sessionMissedIds], shouldScrollTop: true });
       });
       actions.appendChild(retryBtn);
     }
 
-    if (skippedCount > 0) {
-      const viewSkippedBtn = document.createElement("button");
-      viewSkippedBtn.type = "button";
-      viewSkippedBtn.className = "btn btn-subtle";
-      viewSkippedBtn.textContent = `Voir les questions passées (${skippedCount})`;
-      viewSkippedBtn.addEventListener("click", () => {
-        subsetIdsSnapshot = [...sessionSkippedIds];
-        resetSession("skipped", true);
-      });
-      actions.appendChild(viewSkippedBtn);
-    }
+    if (activeMode === "due") {
+      const remainingTotal = dueList.length + unseenList.length;
+      if (remainingTotal > 0) {
+        const nextCount = Math.min(SRS_BATCH_SIZE, remainingTotal);
+        const nextSeriesBtn = document.createElement("button");
+        nextSeriesBtn.type = "button";
+        nextSeriesBtn.className = "btn btn-primary";
+        nextSeriesBtn.textContent = `Série suivante (${nextCount} question${nextCount > 1 ? "s" : ""})`;
+        nextSeriesBtn.addEventListener("click", () => {
+          startSession({ mode: "none", shouldScrollTop: true });
+        });
+        actions.appendChild(nextSeriesBtn);
+      }
 
-    const restartBtn = document.createElement("button");
-    restartBtn.type = "button";
-    restartBtn.className = "btn btn-primary";
-    restartBtn.textContent = "Recommencer tout le QCM";
-    restartBtn.addEventListener("click", () => {
-      subsetIdsSnapshot = [];
-      resetSession("none", true);
-    });
-    actions.appendChild(restartBtn);
+      const freeBtn = document.createElement("button");
+      freeBtn.type = "button";
+      freeBtn.className = "btn btn-outline";
+      freeBtn.textContent = "Entraînement libre (toutes)";
+      freeBtn.addEventListener("click", () => {
+        activeMode = "all";
+        startSession({ mode: "none", shouldScrollTop: true });
+      });
+      actions.appendChild(freeBtn);
+
+      const progLink = document.createElement("a");
+      progLink.href = `${baseUrl}/progression/`;
+      progLink.className = "btn btn-subtle";
+      progLink.textContent = "Voir ma progression";
+      actions.appendChild(progLink);
+    } else {
+      if (skippedCount > 0) {
+        const viewSkippedBtn = document.createElement("button");
+        viewSkippedBtn.type = "button";
+        viewSkippedBtn.className = "btn btn-subtle";
+        viewSkippedBtn.textContent = `Voir les questions passées (${skippedCount})`;
+        viewSkippedBtn.addEventListener("click", () => {
+          startSession({ mode: "skipped", subsetIds: [...sessionSkippedIds], shouldScrollTop: true });
+        });
+        actions.appendChild(viewSkippedBtn);
+      }
+
+      const restartBtn = document.createElement("button");
+      restartBtn.type = "button";
+      restartBtn.className = "btn btn-primary";
+      restartBtn.textContent = "Recommencer tout le QCM";
+      restartBtn.addEventListener("click", () => {
+        startSession({ mode: "none", shouldScrollTop: true });
+      });
+      actions.appendChild(restartBtn);
+    }
 
     box.appendChild(actions);
     stage.appendChild(box);
@@ -348,9 +466,10 @@ export function initQuiz({
   }
 
   function skipCurrentQuestion() {
-    const pool = getPool();
-    if (pool.length === 0 || qIndex >= pool.length || selectedChoice !== null) return;
-    const q = pool[qIndex];
+    if (sessionQuestions.length === 0 || qIndex >= sessionQuestions.length || selectedChoice !== null) {
+      return;
+    }
+    const q = sessionQuestions[qIndex];
     if (!sessionSkippedIds.includes(q.item_id)) {
       sessionSkippedIds.push(q.item_id);
     }
@@ -359,44 +478,87 @@ export function initQuiz({
   }
 
   function render(shouldScrollTop = false) {
-    const pool = getPool();
+    const gradePool = getGradePool();
+    getDueAndUnseen(gradePool);
     stage.replaceChildren();
+    appendPausedBannerIfNeeded();
 
-    if (pool.length === 0) {
+    if (modeBanner) {
+      modeBanner.hidden = false;
+      if (activeMode === "due") {
+        modeBanner.textContent =
+          "Mode Révision espacée (SRS) : séries de 10 questions max — priorité aux erreurs et questions dues, puis questions non encore testées (choix mélangés).";
+      } else {
+        modeBanner.textContent =
+          freeOrder === "random"
+            ? "Mode Entraînement libre (veille de contrôle · ordre aléatoire) : réussir une question en avance ne raccourcit jamais votre planning long terme."
+            : "Mode Entraînement libre (veille de contrôle · par notion) : réussir une question en avance ne raccourcit jamais votre planning long terme.";
+      }
+    }
+
+    if (sessionQuestions.length === 0) {
       if (progressLabel) progressLabel.textContent = "";
-      const empty = document.createElement("p");
-      empty.className = "empty-state";
-      empty.textContent =
-        activeDifficulty !== "all"
-          ? `Aucune question QCM de difficulté « ${DIFFICULTY_LABELS[activeDifficulty] || activeDifficulty} » pour ce niveau.`
-          : "Aucune question QCM disponible pour ce niveau.";
-      stage.appendChild(empty);
+      const emptyBox = document.createElement("div");
+      emptyBox.className = "empty-state";
+
+      const p = document.createElement("p");
+      if (activeMode === "due") {
+        p.textContent =
+          "Bravo ! Toutes les questions QCM de ce chapitre sont à jour pour aujourd'hui.";
+      } else if (activeDifficulty !== "all") {
+        p.textContent = `Aucune question QCM de difficulté « ${DIFFICULTY_LABELS[activeDifficulty] || activeDifficulty} » pour ce niveau.`;
+      } else {
+        p.textContent = "Aucune question QCM disponible pour ce niveau.";
+      }
+      emptyBox.appendChild(p);
+
+      if (activeMode === "due") {
+        const actions = document.createElement("div");
+        actions.className = "study-actions-group";
+
+        const freeBtn = document.createElement("button");
+        freeBtn.type = "button";
+        freeBtn.className = "btn btn-primary";
+        freeBtn.textContent = "Entraînement libre (toutes les questions)";
+        freeBtn.addEventListener("click", () => {
+          activeMode = "all";
+          startSession({ mode: "none", shouldScrollTop: true });
+        });
+        actions.appendChild(freeBtn);
+
+        const progLink = document.createElement("a");
+        progLink.href = `${baseUrl}/progression/`;
+        progLink.className = "btn btn-subtle";
+        progLink.textContent = "Voir ma progression";
+        actions.appendChild(progLink);
+
+        emptyBox.appendChild(actions);
+      }
+
+      stage.appendChild(emptyBox);
       return;
     }
 
-    if (qIndex >= pool.length) {
-      renderSummaryScreen(pool.length, shouldScrollTop);
+    if (qIndex >= sessionQuestions.length) {
+      renderSummaryScreen(sessionQuestions.length, shouldScrollTop);
       return;
     }
 
-    const q = pool[qIndex];
-    const choiceOrder =
-      isShuffled && shuffledPlan?.has(q.item_id)
-        ? shuffledPlan.get(q.item_id).choiceOrder
-        : [0, 1, 2, 3];
+    const q = sessionQuestions[qIndex];
+    const choiceOrder = choiceOrders.get(q.item_id) || [0, 1, 2, 3];
     const effectiveAnswerIndex = choiceOrder.indexOf(q.answer_index);
     const answered = selectedChoice !== null;
 
     if (progressLabel) {
-      const best = readThemeProgress().quiz;
-      const bestSuffix = best ? ` · Meilleur score : ${best.best_score}/${best.total}` : "";
       const modePrefix =
         subsetMode === "missed"
           ? "Révision de vos erreurs · "
           : subsetMode === "skipped"
             ? "Questions passées · "
-            : "";
-      progressLabel.textContent = `${modePrefix}Question ${qIndex + 1} / ${pool.length}${bestSuffix}`;
+            : activeMode === "due"
+              ? "Série SRS · "
+              : "";
+      progressLabel.textContent = `${modePrefix}Question ${qIndex + 1} / ${sessionQuestions.length}`;
     }
 
     const box = document.createElement("div");
@@ -441,7 +603,10 @@ export function initQuiz({
       } else if (!sessionMissedIds.includes(q.item_id)) {
         sessionMissedIds.push(q.item_id);
       }
-      recordQuestionOutcome(q.item_id, isCorrect);
+      const { intervalLabel } = recordQuestionOutcome(q.item_id, isCorrect);
+      lastSrsFeedback = isCorrect
+        ? `Bien retenu — prochaine révision QCM planifiée dans ${intervalLabel}.`
+        : `À retravailler — cette question reviendra en priorité (${intervalLabel}).`;
       render(false);
     }
 
@@ -497,13 +662,19 @@ export function initQuiz({
       expDiv.innerHTML = q.explanation_html;
       box.appendChild(expDiv);
 
+      if (lastSrsFeedback) {
+        const srsNote = document.createElement("p");
+        srsNote.className = "quiz-srs-note";
+        srsNote.textContent = lastSrsFeedback;
+        box.appendChild(srsNote);
+      }
+
       if (asset && q.asset_role === "explanation_reference") {
         const { figure } = buildAssetFigure(asset, "explanation_reference", [], true);
         box.appendChild(figure);
       }
     }
 
-    // Barre d'action principale du QCM (« Passer » avant réponse, « Question suivante → » après)
     const actionBar = document.createElement("div");
     actionBar.className = "quiz-action-bar";
 
@@ -519,16 +690,16 @@ export function initQuiz({
       nextBtn.type = "button";
       nextBtn.className = "btn btn-primary";
       nextBtn.textContent =
-        qIndex + 1 < pool.length ? "Question suivante →" : "Voir mon score final";
+        qIndex + 1 < sessionQuestions.length ? "Question suivante →" : "Voir mon score final";
       nextBtn.addEventListener("click", () => {
         selectedChoice = null;
+        lastSrsFeedback = "";
         qIndex += 1;
         render(true);
       });
       actionBar.appendChild(nextBtn);
     }
 
-    // Signalement d'erreur isolé en retrait en bas
     const flagRow = document.createElement("div");
     flagRow.className = "study-flag-row";
 
@@ -558,37 +729,31 @@ export function initQuiz({
     }
   }
 
+  for (const btn of modeButtons) {
+    btn.addEventListener("click", () => {
+      activeMode = btn.dataset.quizMode === "all" ? "all" : "due";
+      startSession({ mode: "none", shouldScrollTop: false });
+    });
+  }
+
   for (const btn of difficultyButtons) {
     btn.addEventListener("click", () => {
-      setDifficultyButtonsUI(btn.dataset.quizDifficulty || "all");
-      subsetIdsSnapshot = [];
-      resetSession("none", false);
+      activeDifficulty = btn.dataset.quizDifficulty || "all";
+      startSession({ mode: "none", shouldScrollTop: false });
     });
   }
 
-  if (shuffleBtn) {
-    shuffleBtn.addEventListener("click", () => {
-      isShuffled = !isShuffled;
-      shuffleBtn.setAttribute("aria-pressed", isShuffled ? "true" : "false");
-      resetSession(subsetMode, false);
-    });
-  }
-
-  if (retrySavedBtn) {
-    retrySavedBtn.addEventListener("click", () => {
-      const savedMissed = getSavedActiveMissedIds(getGradePool());
-      if (savedMissed.length === 0) return;
-      setDifficultyButtonsUI("all");
-      subsetIdsSnapshot = [...savedMissed];
-      resetSession("missed", true);
+  for (const btn of orderButtons) {
+    btn.addEventListener("click", () => {
+      freeOrder = btn.dataset.quizOrder === "random" ? "random" : "concept";
+      startSession({ mode: "none", shouldScrollTop: false });
     });
   }
 
   if (allLevelsToggle) {
     allLevelsToggle.addEventListener("change", () => {
       includeAllLevels = Boolean(allLevelsToggle.checked);
-      subsetIdsSnapshot = [];
-      resetSession("none", false);
+      startSession({ mode: "none", shouldScrollTop: false });
     });
   }
 
@@ -606,8 +771,7 @@ export function initQuiz({
 
   document.addEventListener("keydown", (event) => {
     if (!canHandleQuizKey(event)) return;
-    const pool = getPool();
-    if (pool.length === 0 || qIndex >= pool.length) return;
+    if (sessionQuestions.length === 0 || qIndex >= sessionQuestions.length) return;
 
     const tgt = event.target instanceof Element ? event.target : null;
     const onNativeInteractive = Boolean(tgt && tgt.closest("button, a[href], summary"));
@@ -645,6 +809,7 @@ export function initQuiz({
     if (selectedChoice !== null && event.key === "Enter" && !onNativeInteractive) {
       event.preventDefault();
       selectedChoice = null;
+      lastSrsFeedback = "";
       qIndex += 1;
       render(true);
     }
@@ -656,23 +821,25 @@ export function initQuiz({
     if (!canHandleQuizKey(event) || selectedChoice === null) return;
     event.preventDefault();
     selectedChoice = null;
+    lastSrsFeedback = "";
     qIndex += 1;
     render(true);
   });
 
   window.addEventListener("osarai:grade-changed", () => {
-    subsetIdsSnapshot = [];
-    resetSession("none", false);
+    startSession({ mode: "none", shouldScrollTop: false });
   });
 
   window.addEventListener("osarai:flags-changed", () => {
     const activeIds = new Set(getGradePool().map((q) => q.item_id));
+    sessionQuestions = sessionQuestions.filter((q) => activeIds.has(q.item_id));
     sessionMissedIds = sessionMissedIds.filter((id) => activeIds.has(id));
     sessionAnsweredIds = sessionAnsweredIds.filter((id) => activeIds.has(id));
     sessionSkippedIds = sessionSkippedIds.filter((id) => activeIds.has(id));
     selectedChoice = null;
+    lastSrsFeedback = "";
     render(false);
   });
 
-  render(false);
+  startSession({ mode: "none", shouldScrollTop: false });
 }

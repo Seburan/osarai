@@ -1304,11 +1304,19 @@ a.btn:hover {
 }
 
 .filter-pills,
+.order-pills,
 .toolbar-secondary {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.4rem;
+}
+
+.toolbar-group-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-inline-end: 0.1rem;
 }
 
 .pill-btn {
@@ -1449,6 +1457,13 @@ a.btn:hover {
   @media (prefers-reduced-motion: no-preference) {
     animation: study-reveal 0.18s ease-out both;
   }
+}
+
+.quiz-srs-note {
+  margin: 0.6rem 0 0;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-muted);
 }
 
 .cloze-blank {

@@ -3,6 +3,8 @@
 export const MS_PER_MINUTE = 60 * 1000;
 export const MS_PER_DAY = 24 * 60 * 60 * 1000;
 export const AGAIN_DELAY_MINUTES = 10;
+export const LEARN_AHEAD_MINUTES = 20;
+export const LEARN_AHEAD_MS = LEARN_AHEAD_MINUTES * MS_PER_MINUTE;
 export const REQUEST_RETENTION = 0.9;
 export const MAX_INTERVAL_DAYS = 365;
 
@@ -141,6 +143,23 @@ export function isCardDue(card, now = Date.now()) {
   const norm = normalizeCardState(card);
   if (norm.state === "new" || norm.reps === 0 || !norm.due) return false;
   return toTimestamp(norm.due) <= toTimestamp(now);
+}
+
+/**
+ * Retourne vrai si la carte (ou question QCM) est échue, ou en rattrapage court-terme
+ * (`learning`/`relearning` notée « À revoir » dans la fenêtre learn-ahead de 20 min).
+ */
+export function isCardDueNowOrLearnAhead(card, now = Date.now(), learnAheadMs = LEARN_AHEAD_MS) {
+  const norm = normalizeCardState(card);
+  if (norm.state === "new" || norm.reps === 0 || !norm.due) return false;
+  const nowMs = toTimestamp(now);
+  const dueMs = toTimestamp(norm.due);
+  if (dueMs <= nowMs) return true;
+  return (
+    (norm.state === "learning" || norm.state === "relearning") &&
+    norm.last_rating === 1 &&
+    dueMs <= nowMs + learnAheadMs
+  );
 }
 
 export function isCardNew(card) {

@@ -33,9 +33,8 @@ Les cartes mémoire permettent de t'entraîner activement au lieu de simplement 
   - **Bien** (`3`, ex. `3 j`) : réponse solide, l'intervalle s'allonge progressivement.
   - **Facile** (`4`, ex. `16 j`) : réponse instantanée, la carte s'espace davantage.
 - **Deux modes complémentaires selon le moment** :
-  - **À réviser (SRS)** : idéal pour réviser un peu chaque jour (5 à 10 minutes). Osarai te présente uniquement les cartes dues aujourd'hui (puis de petits lots de nouvelles cartes) pour mémoriser durablement.
-  - **Toutes (libre) / Essentielles** (*veille de contrôle*) : te laisse revoir 100 % du chapitre ou les cartes essentielles à tout moment avant un devoir, **sans raccourcir** ton planning long terme sur les cartes déjà maîtrisées.
-  - Le filtre **À revoir** et le bouton **Mélanger** restent disponibles à tout moment.
+  - **À réviser (SRS)** *(activé par défaut)* : idéal pour réviser un peu chaque jour (5 à 10 minutes). Osarai te présente en priorité les cartes dues aujourd'hui (y compris celles que tu viens de noter **À revoir**, qui reviennent automatiquement dans la séance) puis de petits lots mélangés de 10 nouvelles cartes pour mémoriser durablement.
+  - **Toutes (libre) / Essentielles** (*veille de contrôle*) : te laisse revoir 100 % du chapitre ou les cartes essentielles à tout moment avant un devoir, **sans raccourcir** ton planning long terme sur les cartes déjà maîtrisées. Un sélecteur **Ordre : Par notion / Aléatoire** te permet alors de suivre l'ordre progressif du cours ou de t'entraîner dans le désordre.
 
 | Touche clavier | Action sur les Cartes Mémoire |
 | :---: | :--- |
@@ -47,9 +46,10 @@ Les cartes mémoire permettent de t'entraîner activement au lieu de simplement 
 | `←` / `→` | Carte précédente / suivante |
 
 ### Onglet 3 — Quiz QCM
-- Teste tes connaissances avec des questions à 4 choix filtrables par difficulté (**Toutes**, **Facile**, **Moyen**, **Difficile**) et mélangeables.
-- **Tu n'as pas encore vu une notion en classe ?** Appuie sur **Passer (pas encore vu)** (touche `S`) : la question est mise de côté sans compter comme une erreur, et tu pourras la revoir en fin de série.
-- **Comprends tes erreurs** : une explication s'affiche immédiatement après chaque réponse. En fin de QCM (et lors de ta prochaine visite), le bouton **Revoir mes erreurs** te permet de retravailler uniquement les questions ratées.
+- **Mode À réviser (SRS) activé par défaut (séries de 10 questions)** : tu ne repars jamais de la question 1 ! Osarai applique automatiquement la répétition espacée FSRS-5 à chaque réponse (bonne réponse → la question s'espace à plusieurs jours ; erreur → elle revient vite pour être consolidée), mélange l'ordre des 4 choix et enchaîne automatiquement sur les questions que tu n'as pas encore vues.
+- **Mode Toutes (libre)** : idéal la veille d'un contrôle pour filtrer par difficulté (**Toutes difficultés**, **Facile**, **Moyen**, **Difficile**) et choisir l'ordre **Par notion** (progression du cours) ou **Aléatoire**.
+- **Tu n'as pas encore vu une notion en classe ?** Appuie sur **Passer (pas encore vu)** (touche `S`) : la question est mise de côté sans compter comme une erreur et sans modifier ton planning SRS, et tu pourras la revoir en fin de série.
+- **Comprends tes erreurs** : une explication s'affiche immédiatement après chaque réponse avec le délai de prochaine révision. En fin de série, tu peux relancer immédiatement tes erreurs ou enchaîner sur la **Série suivante**.
 
 | Touche clavier | Action sur le Quiz QCM |
 | :---: | :--- |
@@ -62,8 +62,8 @@ Retrouve une sélection courte et vérifiée de vidéos explicatives, d'exercice
 
 ## 3. Suivre tes progrès dans « Ma progression »
 
-Clique sur le bouton **Progression** en haut de l'écran (une pastille t'indique directement combien de cartes sont dues aujourd'hui) :
-- **À réviser aujourd'hui** : la liste de tous les chapitres qui ont des cartes prêtes à réviser, avec un bouton **Réviser** qui ouvre directement la bonne pile.
+Clique sur le bouton **Progression** en haut de l'écran (une pastille t'indique directement combien de cartes et de QCM sont dus aujourd'hui) :
+- **À réviser aujourd'hui** : la liste de tous les chapitres qui ont des éléments prêts à réviser, avec des boutons directs **Cartes (X)** et **QCM (Y)** qui ouvrent immédiatement la bonne séance.
 - **Mettre un chapitre en pause après un contrôle** : une fois un devoir passé, tu peux cliquer sur **Mettre en pause** pour masquer ses rappels sans effacer ta maîtrise ni ton historique ; tu pourras le **réactiver** en un clic avant un contrôle bilan ou le Brevet.
 - **Maîtrise par matière, par chapitre et par notion clé** : suis séparément ta progression **Cartes mémoire** et **Quiz QCM** sur le total du programme, et déplie **Détail par notion clé** sur un chapitre pour repérer immédiatement les notions à consolider avant un contrôle.
 - **Activité et évolution des scores** : visualise ton activité des 7 derniers jours (cartes et QCM), tes 14 derniers jours d'activité et la progression de tes derniers QCM.

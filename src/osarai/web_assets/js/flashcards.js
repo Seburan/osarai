@@ -6,7 +6,7 @@ import {
   RATING_LABELS,
   formatIntervalFr,
   getMasteryBucket,
-  isCardDue,
+  isCardDueNowOrLearnAhead,
   isCardNew,
   previewIntervals,
   reviewCard,
@@ -22,7 +22,7 @@ const GRADE_LABELS = {
   "cycle-4": "3ème (Cycle 4)",
   all: "3ème (Collège)",
 };
-const VALID_FILTERS = new Set(["due", "all", "essentiel", "a_revoir"]);
+const VALID_FILTERS = new Set(["due", "all", "essentiel"]);
 const NEW_BATCH_SIZE = 10;
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
 
@@ -299,17 +299,40 @@ export function shuffleCopy(items) {
   return copy;
 }
 
-function isCardToReview(cardState) {
-  if (!cardState) return false;
-  return cardState.state === "relearning" || cardState.last_rating === 1;
+export function buildConceptRankMap(concepts) {
+  const map = new Map();
+  if (Array.isArray(concepts)) {
+    concepts.forEach((c, idx) => {
+      if (c && typeof c.concept_id === "string") {
+        map.set(c.concept_id, idx);
+      }
+    });
+  }
+  return map;
+}
+
+export function sortByConceptOrder(items, conceptRankMap) {
+  return items
+    .map((item, origIdx) => ({ item, origIdx }))
+    .sort((a, b) => {
+      const ra = conceptRankMap.has(a.item.concept_id)
+        ? conceptRankMap.get(a.item.concept_id)
+        : Number.MAX_SAFE_INTEGER;
+      const rb = conceptRankMap.has(b.item.concept_id)
+        ? conceptRankMap.get(b.item.concept_id)
+        : Number.MAX_SAFE_INTEGER;
+      if (ra !== rb) return ra - rb;
+      return a.origIdx - b.origIdx;
+    })
+    .map((entry) => entry.item);
 }
 
 function formatDueMeta(cardState, nowMs) {
   if (!cardState || isCardNew(cardState)) return "";
-  if (isCardDue(cardState, nowMs)) return " · Due aujourd'hui";
+  if (isCardDueNowOrLearnAhead(cardState, nowMs)) return " · À réviser";
   if (!cardState.due) return "";
   const diffDays = (Date.parse(cardState.due) - nowMs) / MS_PER_DAY;
-  if (!Number.isFinite(diffDays) || diffDays <= 0) return " · Due aujourd'hui";
+  if (!Number.isFinite(diffDays) || diffDays <= 0) return " · À réviser";
   return ` · Prochaine : ${formatIntervalFr(diffDays)}`;
 }
 
@@ -331,32 +354,41 @@ export function initFlashcards({
   if (!stage || !themeData || !Array.isArray(themeData.flashcards)) return;
 
   const filterButtons = Array.from(document.querySelectorAll("[data-card-filter]"));
-  const shuffleBtn = document.getElementById("btn-shuffle-cards");
+  const orderGroup = document.getElementById("cards-order-group");
+  const orderButtons = Array.from(document.querySelectorAll("[data-card-order]"));
   const dueCountEl = document.getElementById("due-only-count");
-  const reviewCountEl = document.getElementById("review-only-count");
   const allLevelsWrap = document.getElementById("cards-all-levels-wrap");
   const allLevelsToggle = document.getElementById("cards-all-levels-toggle");
   const modeBanner = document.getElementById("cards-mode-banner");
   const gradeBanner = document.getElementById("cards-grade-banner");
 
+  const conceptRankMap = buildConceptRankMap(themeData.concepts);
   const urlFilter = new URLSearchParams(window.location.search).get("filter");
-  let activeFilter = VALID_FILTERS.has(urlFilter) ? urlFilter : "all";
+  let activeFilter = VALID_FILTERS.has(urlFilter) ? urlFilter : "due";
+  let freeOrder = "concept"; // "concept" | "random"
   let includeAllLevels = true;
   if (allLevelsToggle) {
     allLevelsToggle.checked = true;
   }
-  let isShuffled = false;
   let shuffledRank = null;
   let currentIndex = 0;
   let isRevealed = false;
   let pendingSpaceReveal = false;
   let hadDueInSession = false;
+  let batchCompleted = false;
   let sessionNewIds = [];
   let lastRatedNote = "";
 
-  function syncFilterButtonsUI() {
+  function syncToolbarUI() {
     for (const b of filterButtons) {
-      const selected = (b.dataset.cardFilter || "all") === activeFilter;
+      const selected = (b.dataset.cardFilter || "due") === activeFilter;
+      b.setAttribute("aria-pressed", selected ? "true" : "false");
+    }
+    if (orderGroup) {
+      orderGroup.hidden = activeFilter === "due";
+    }
+    for (const b of orderButtons) {
+      const selected = (b.dataset.cardOrder || "concept") === freeOrder;
       b.setAttribute("aria-pressed", selected ? "true" : "false");
     }
   }
@@ -398,65 +430,70 @@ export function initFlashcards({
       ? nonQuarantined
       : nonQuarantined.filter((c) => (GRADE_ORDER[c.reperes_level] ?? 1) <= maxOrder);
 
+    // Cartes dues + rattrapage learn-ahead (triées par échéance croissante : les +10 min passent en fin de pile)
     const dueList = gradeFiltered
-      .filter((c) => isCardDue(cardStates[c.item_id], nowMs))
+      .filter((c) => isCardDueNowOrLearnAhead(cardStates[c.item_id], nowMs))
       .sort((a, b) => {
         const sa = cardStates[a.item_id];
         const sb = cardStates[b.item_id];
+        const dueA = Date.parse(sa?.due || "") || 0;
+        const dueB = Date.parse(sb?.due || "") || 0;
+        if (dueA !== dueB) return dueA - dueB;
         const aRelearn = sa?.state === "relearning" ? 0 : 1;
         const bRelearn = sb?.state === "relearning" ? 0 : 1;
-        if (aRelearn !== bRelearn) return aRelearn - bRelearn;
-        return (Date.parse(sa?.due || "") || 0) - (Date.parse(sb?.due || "") || 0);
+        return aRelearn - bRelearn;
       });
 
     const newList = gradeFiltered.filter((c) => isCardNew(cardStates[c.item_id]));
-    const studiedCount = gradeFiltered.length - newList.length;
-    const reviewTotal = gradeFiltered.filter((c) => isCardToReview(cardStates[c.item_id])).length;
 
     if (dueCountEl) {
       dueCountEl.textContent = `(${dueList.length})`;
-    }
-    if (reviewCountEl) {
-      reviewCountEl.textContent = `(${reviewTotal})`;
     }
 
     let filtered = gradeFiltered;
     let srsSubmode = "free";
 
     if (activeFilter === "due") {
-      if (dueList.length > 0) {
-        hadDueInSession = true;
-        filtered = dueList;
-        srsSubmode = "due";
-      } else {
-        const activeNewBatch = sessionNewIds.length
-          ? gradeFiltered.filter(
-              (c) => sessionNewIds.includes(c.item_id) && isCardNew(cardStates[c.item_id])
-            )
-          : [];
-        if (activeNewBatch.length > 0) {
-          filtered = activeNewBatch;
-          srsSubmode = "new-batch";
-        } else if (!hadDueInSession && studiedCount === 0 && newList.length > 0) {
-          const initialBatch = newList.slice(0, NEW_BATCH_SIZE);
-          sessionNewIds = initialBatch.map((c) => c.item_id);
-          filtered = initialBatch;
-          srsSubmode = "new-batch";
-        } else {
-          filtered = [];
-          srsSubmode = "caught-up";
-        }
-      }
-    } else if (activeFilter === "essentiel") {
-      filtered = gradeFiltered.filter((c) => c.priority === "essentiel");
-    } else if (activeFilter === "a_revoir") {
-      filtered = gradeFiltered.filter((c) => isCardToReview(cardStates[c.item_id]));
-    }
-
-    if (isShuffled && shuffledRank && activeFilter !== "due") {
-      filtered = [...filtered].sort(
-        (a, b) => (shuffledRank.get(a.item_id) ?? 0) - (shuffledRank.get(b.item_id) ?? 0)
+      const byId = new Map(gradeFiltered.map((c) => [c.item_id, c]));
+      const activeNewBatch = sessionNewIds
+        .map((id) => byId.get(id))
+        .filter((c) => c && isCardNew(cardStates[c.item_id]));
+      const immediatelyDue = dueList.filter(
+        (c) => (Date.parse(cardStates[c.item_id]?.due || "") || 0) <= nowMs
       );
+      const learnAheadDue = dueList.filter(
+        (c) => (Date.parse(cardStates[c.item_id]?.due || "") || 0) > nowMs
+      );
+
+      if (activeNewBatch.length > 0) {
+        // Les cartes ratées (+10 min learn-ahead) reviennent en fin de série, après les nouvelles du lot
+        filtered = [...immediatelyDue, ...activeNewBatch, ...learnAheadDue];
+        srsSubmode = immediatelyDue.length > 0 ? "due" : "new-batch";
+      } else if (dueList.length > 0) {
+        hadDueInSession = true;
+        filtered = [...immediatelyDue, ...learnAheadDue];
+        srsSubmode = "due";
+      } else if (!hadDueInSession && !batchCompleted && newList.length > 0) {
+        const initialBatch = shuffleCopy(newList).slice(0, NEW_BATCH_SIZE);
+        sessionNewIds = initialBatch.map((c) => c.item_id);
+        filtered = initialBatch;
+        srsSubmode = "new-batch";
+      } else {
+        filtered = [];
+        srsSubmode = "caught-up";
+      }
+    } else {
+      if (activeFilter === "essentiel") {
+        filtered = gradeFiltered.filter((c) => c.priority === "essentiel");
+      }
+      if (freeOrder === "random") {
+        if (!shuffledRank) rebuildShuffleOrder();
+        filtered = [...filtered].sort(
+          (a, b) => (shuffledRank.get(a.item_id) ?? 0) - (shuffledRank.get(b.item_id) ?? 0)
+        );
+      } else {
+        filtered = sortByConceptOrder(filtered, conceptRankMap);
+      }
     }
 
     return {
@@ -465,13 +502,14 @@ export function initFlashcards({
       srsPaused: Boolean(progress.srs_paused),
       dueList,
       newList,
-      studiedCount,
       srsSubmode,
     };
   }
 
   function applyRating(card, rating) {
     const nowMs = Date.now();
+    const wasInNewBatch =
+      activeFilter === "due" && sessionNewIds.includes(card.item_id);
     const progress = readThemeProgress();
     if (!progress.cards || typeof progress.cards !== "object") {
       progress.cards = {};
@@ -493,9 +531,22 @@ export function initFlashcards({
     lastRatedNote = `Carte notée « ${RATING_LABELS[rating]} » — prochaine révision dans ${intervalLabel}.`;
     isRevealed = false;
 
+    if (wasInNewBatch) {
+      const remainingUnseenInBatch = sessionNewIds.filter(
+        (id) => isCardNew(progress.cards[id])
+      );
+      if (remainingUnseenInBatch.length === 0) {
+        sessionNewIds = [];
+        batchCompleted = true;
+      }
+    }
+
     const { deck: nextDeck } = getDeckContext(nowMs);
     const stillPresent = nextDeck.some((c) => c.item_id === card.item_id);
     if (!nextDeck.length) {
+      currentIndex = 0;
+    } else if (activeFilter === "due") {
+      // En mode SRS, la carte suivante due passe en tête (les rattrapages +10 min reculent en fin de pile)
       currentIndex = 0;
     } else if (stillPresent) {
       currentIndex = (currentIndex + 1) % nextDeck.length;
@@ -535,15 +586,17 @@ export function initFlashcards({
       if (activeFilter === "due" && srsSubmode === "due") {
         modeBanner.hidden = false;
         modeBanner.textContent =
-          "Mode Révision espacée (SRS) : priorité aux cartes dues aujourd'hui selon leur courbe d'oubli.";
+          "Mode Révision espacée (SRS) : priorité aux cartes dues et aux cartes à retravailler (les erreurs reviennent en fin de séance).";
       } else if (activeFilter === "due" && srsSubmode === "new-batch") {
         modeBanner.hidden = false;
         modeBanner.textContent =
-          "Mode Révision espacée (SRS) : découverte d'un lot de nouvelles cartes (jusqu'à 10 par série).";
+          "Mode Révision espacée (SRS) : découverte d'une série courte de nouvelles cartes (10 max, ordre aléatoire).";
       } else if (activeFilter === "all" || activeFilter === "essentiel") {
         modeBanner.hidden = false;
         modeBanner.textContent =
-          "Mode Révision libre (veille de contrôle) : toutes les cartes sont accessibles sans raccourcir votre planning long terme.";
+          freeOrder === "random"
+            ? "Mode Révision libre (veille de contrôle · ordre aléatoire) : réviser en avance ne raccourcit jamais votre planning long terme."
+            : "Mode Révision libre (veille de contrôle · par notion) : réviser en avance ne raccourcit jamais votre planning long terme.";
       } else {
         modeBanner.hidden = true;
       }
@@ -557,10 +610,8 @@ export function initFlashcards({
       if (activeFilter === "due") {
         msg.textContent =
           newList.length > 0
-            ? `Bravo ! Toutes les cartes dues de ce thème sont à jour. Il reste ${newList.length} nouvelle(s) carte(s) à découvrir.`
-            : "Bravo ! Toutes les cartes dues de ce thème sont à jour pour aujourd'hui.";
-      } else if (activeFilter === "a_revoir") {
-        msg.textContent = "Aucune carte marquée « À revoir » dans cette sélection.";
+            ? `Bravo ! Toutes les cartes dues de ce chapitre sont à jour. Il reste ${newList.length} nouvelle(s) carte(s) à découvrir.`
+            : "Bravo ! Toutes les cartes mémoire de ce chapitre sont à jour pour aujourd'hui.";
       } else {
         msg.textContent = "Aucune carte mémoire active pour ce filtre ou ce niveau.";
       }
@@ -577,7 +628,8 @@ export function initFlashcards({
           const batchCount = Math.min(NEW_BATCH_SIZE, newList.length);
           discoverBtn.textContent = `Découvrir ${batchCount} nouvelle(s) carte(s)`;
           discoverBtn.addEventListener("click", () => {
-            sessionNewIds = newList.slice(0, NEW_BATCH_SIZE).map((c) => c.item_id);
+            batchCompleted = false;
+            sessionNewIds = shuffleCopy(newList).slice(0, NEW_BATCH_SIZE).map((c) => c.item_id);
             currentIndex = 0;
             isRevealed = false;
             render(true);
@@ -591,7 +643,7 @@ export function initFlashcards({
         freeBtn.textContent = "Révision libre (toutes les cartes)";
         freeBtn.addEventListener("click", () => {
           activeFilter = "all";
-          syncFilterButtonsUI();
+          syncToolbarUI();
           currentIndex = 0;
           isRevealed = false;
           render(true);
@@ -791,25 +843,29 @@ export function initFlashcards({
 
   for (const btn of filterButtons) {
     btn.addEventListener("click", () => {
-      const next = btn.dataset.cardFilter || "all";
-      activeFilter = VALID_FILTERS.has(next) ? next : "all";
-      if (activeFilter !== "due") {
+      const next = btn.dataset.cardFilter || "due";
+      activeFilter = VALID_FILTERS.has(next) ? next : "due";
+      if (activeFilter === "due") {
+        batchCompleted = false;
+        hadDueInSession = false;
+      } else {
         sessionNewIds = [];
       }
-      syncFilterButtonsUI();
+      syncToolbarUI();
       currentIndex = 0;
       isRevealed = false;
       render(false);
     });
   }
 
-  if (shuffleBtn) {
-    shuffleBtn.addEventListener("click", () => {
-      isShuffled = !isShuffled;
-      shuffleBtn.setAttribute("aria-pressed", isShuffled ? "true" : "false");
-      if (isShuffled) {
+  for (const btn of orderButtons) {
+    btn.addEventListener("click", () => {
+      const nextOrder = btn.dataset.cardOrder === "random" ? "random" : "concept";
+      freeOrder = nextOrder;
+      if (freeOrder === "random") {
         rebuildShuffleOrder();
       }
+      syncToolbarUI();
       currentIndex = 0;
       isRevealed = false;
       render(false);
@@ -819,6 +875,7 @@ export function initFlashcards({
   if (allLevelsToggle) {
     allLevelsToggle.addEventListener("change", () => {
       includeAllLevels = Boolean(allLevelsToggle.checked);
+      sessionNewIds = [];
       currentIndex = 0;
       isRevealed = false;
       render(false);
@@ -892,6 +949,7 @@ export function initFlashcards({
   });
 
   window.addEventListener("osarai:grade-changed", () => {
+    sessionNewIds = [];
     currentIndex = 0;
     isRevealed = false;
     render(false);
@@ -902,6 +960,6 @@ export function initFlashcards({
     render(false);
   });
 
-  syncFilterButtonsUI();
+  syncToolbarUI();
   render(false);
 }

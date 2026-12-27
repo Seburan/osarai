@@ -224,9 +224,19 @@ def test_build_site_full_theme_csp_cloze_tasl_and_search(sample_repo: Path, tmp_
     assert 'hidden="until-found"' in html_text
     assert '<div class="table-wrapper" tabindex="0" role="region"' in html_text
     assert '<th scope="col"' in html_text
-    assert 'id="btn-shuffle-cards"' in html_text
-    assert 'id="btn-shuffle-quiz"' in html_text
-    assert 'id="btn-retry-saved-missed"' in html_text
+    assert 'data-card-filter="due" aria-pressed="true"' in html_text
+    assert 'data-card-filter="a_revoir"' not in html_text
+    assert 'id="btn-shuffle-cards"' not in html_text
+    assert 'id="btn-shuffle-quiz"' not in html_text
+    assert 'id="btn-retry-saved-missed"' not in html_text
+    assert 'data-card-order="concept"' in html_text
+    assert 'data-card-order="random"' in html_text
+    assert 'data-quiz-mode="due" aria-pressed="true"' in html_text
+    assert 'data-quiz-mode="all"' in html_text
+    assert 'id="quiz-due-count"' in html_text
+    assert 'id="quiz-mode-banner"' in html_text
+    assert 'data-quiz-order="concept"' in html_text
+    assert 'data-quiz-order="random"' in html_text
     assert 'data-quiz-difficulty="facile"' in html_text
     assert 'data-quiz-difficulty="moyen"' in html_text
     assert 'data-quiz-difficulty="difficile"' in html_text
@@ -676,6 +686,11 @@ def test_build_site_emits_catalog_json_progression_page_and_srs_controls(
     theme_html = (dist_dir / "cycle-4" / "svt" / "la-respiration" / "index.html").read_text(
         encoding="utf-8"
     )
-    assert 'data-card-filter="due"' in theme_html
+    assert 'data-card-filter="due" aria-pressed="true"' in theme_html
+    assert 'data-card-filter="a_revoir"' not in theme_html
     assert 'id="due-only-count"' in theme_html
+    assert 'data-quiz-mode="due" aria-pressed="true"' in theme_html
+    assert 'id="quiz-due-count"' in theme_html
+    assert 'data-card-order="concept"' in theme_html
+    assert 'data-quiz-order="concept"' in theme_html
     assert "<kbd>3</kbd>" in theme_html and "<kbd>4</kbd>" in theme_html
