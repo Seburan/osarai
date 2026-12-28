@@ -978,7 +978,6 @@ export function initProgression({ baseUrl, getGrade, showToast, requestPersist }
           let subjDueTotal = 0;
           let subjQuizTotal = 0;
           let subjQuizSolid = 0;
-          let subjQuizStudied = 0;
 
           for (const st of subjThemes) {
             subjCardsTotal += st.cardsTotal;
@@ -991,7 +990,6 @@ export function initProgression({ baseUrl, getGrade, showToast, requestPersist }
 
             subjQuizTotal += st.quizTotal;
             subjQuizSolid += st.quizSolid;
-            subjQuizStudied += st.quizStudied;
             subjQuizBuckets.new += st.quizBuckets.new;
             subjQuizBuckets.learning += st.quizBuckets.learning;
             subjQuizBuckets.consolidating += st.quizBuckets.consolidating;
@@ -1061,13 +1059,9 @@ export function initProgression({ baseUrl, getGrade, showToast, requestPersist }
           );
 
           // Barre 2 : Quiz QCM + même légende 4 états SRS que les Cartes mémoire
-          const subjQuizStudiedNote =
-            subjQuizStudied > 0 && subjQuizStudied !== subjQuizSolid
-              ? ` · ${subjQuizStudied} étudié${subjQuizStudied > 1 ? "s" : ""}`
-              : "";
           card.appendChild(
             buildLabeledSegmentedBar({
-              labelText: `Quiz QCM : ${subjQuizPct} % (${subjQuizSolid} / ${subjQuizTotal} consolidés${subjQuizStudiedNote})`,
+              labelText: `Quiz QCM : ${subjQuizPct} % (${subjQuizSolid} / ${subjQuizTotal} consolidés)`,
               total: subjQuizTotal,
               ariaLabel: `Quiz QCM en ${subj.subject_label} : ${subjQuizPct} % consolidés (${subjQuizBuckets.mastered} maîtrisées, ${subjQuizBuckets.consolidating} en consolidation, ${subjQuizBuckets.learning} en apprentissage, ${subjQuizBuckets.new} nouvelles sur ${subjQuizTotal}).`,
               segments: [

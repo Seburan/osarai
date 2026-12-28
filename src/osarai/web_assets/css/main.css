@@ -574,12 +574,8 @@ code {
 
 .tools-popover-item {
   inline-size: 100%;
-  justify-content: flex-start;
-  text-align: start;
-}
-
-.tools-popover-item.feedback-trigger {
-  justify-content: space-between;
+  justify-content: center;
+  text-align: center;
 }
 
 /* Boutons accessibles >= 44px */
