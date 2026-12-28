@@ -91,6 +91,7 @@
             popovertarget="header-tools-popover"
           >
             Outils
+            <span id="tools-flags-badge" class="count-pill" hidden>0</span>
           </button>
           <div id="header-tools-popover" popover="auto" class="tools-popover">
             <button
@@ -115,18 +116,17 @@
             <a href="{{ base_url }}/progression/#donnees-locales" class="btn btn-subtle tools-popover-item">
               Sauvegarder / Gérer mes données
             </a>
+            <button
+              type="button"
+              id="btn-open-feedback-drawer"
+              class="btn btn-subtle tools-popover-item feedback-trigger"
+              aria-haspopup="dialog"
+            >
+              <span>Signalements</span>
+              <span id="feedback-count-badge" class="count-pill" hidden>0</span>
+            </button>
           </div>
         </div>
-
-        <button
-          type="button"
-          id="btn-open-feedback-drawer"
-          class="btn btn-outline feedback-trigger"
-          aria-haspopup="dialog"
-        >
-          Signalements
-          <span id="feedback-count-badge" class="count-pill" hidden>0</span>
-        </button>
       </div>
     </div>
     <div id="global-toast" class="toast-banner" role="status" aria-live="polite" hidden></div>

@@ -161,7 +161,7 @@ export function initQuiz({
       const targetSet = new Set(subsetIds);
       const subset = gradePool.filter((q) => targetSet.has(q.item_id));
       sessionQuestions = activeMode === "due" || freeOrder === "random" ? shuffleCopy(subset) : subset;
-      assignChoiceOrders(sessionQuestions, activeMode === "due" || freeOrder === "random");
+      assignChoiceOrders(sessionQuestions, true);
     } else if (activeMode === "due") {
       const picked = dueList.slice(0, SRS_BATCH_SIZE);
       if (picked.length < SRS_BATCH_SIZE && unseenList.length > 0) {
@@ -177,11 +177,11 @@ export function initQuiz({
       }
       if (freeOrder === "random") {
         sessionQuestions = shuffleCopy(filtered);
-        assignChoiceOrders(sessionQuestions, true);
       } else {
         sessionQuestions = sortByConceptOrder(filtered, conceptRankMap);
-        assignChoiceOrders(sessionQuestions, false);
       }
+      // Toujours mélanger uniformément les 4 choix de réponse dans tous les modes QCM
+      assignChoiceOrders(sessionQuestions, true);
     }
 
     qIndex = 0;
@@ -491,8 +491,8 @@ export function initQuiz({
       } else {
         modeBanner.textContent =
           freeOrder === "random"
-            ? "Mode Entraînement libre (veille de contrôle · ordre aléatoire) : réussir une question en avance ne raccourcit jamais votre planning long terme."
-            : "Mode Entraînement libre (veille de contrôle · par notion) : réussir une question en avance ne raccourcit jamais votre planning long terme.";
+            ? "Mode Entraînement libre (veille de contrôle · ordre aléatoire, choix mélangés) : réussir une question en avance ne raccourcit jamais votre planning long terme."
+            : "Mode Entraînement libre (veille de contrôle · par notion, choix mélangés) : réussir une question en avance ne raccourcit jamais votre planning long terme.";
       }
     }
 

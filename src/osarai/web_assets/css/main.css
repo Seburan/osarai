@@ -578,6 +578,10 @@ code {
   text-align: start;
 }
 
+.tools-popover-item.feedback-trigger {
+  justify-content: space-between;
+}
+
 /* Boutons accessibles >= 44px */
 .btn,
 .pill-btn,
@@ -2593,19 +2597,40 @@ dialog::backdrop {
 
 .mastery-pct-tag,
 .mastery-quiz-tag {
-  padding: 0.15rem 0.55rem;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2rem;
+  padding: 0.2rem 0.65rem;
   border-radius: 999px;
   background-color: var(--bg-subtle);
   border: 1px solid var(--border-subtle);
   font-weight: 600;
+  color: var(--text-muted);
+}
+
+.mastery-pct-tag--total {
+  font-weight: 700;
   color: var(--text-main);
 }
 
-.mastery-pct-tag--global {
+.mastery-action-pill {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--target-size);
+  padding: 0.25rem 0.72rem;
+  border-radius: 999px;
   background-color: var(--bg-accent-soft);
-  border-color: var(--color-primary);
+  border: 1px solid var(--color-primary);
   color: var(--color-primary);
   font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.mastery-action-pill:hover,
+.mastery-action-pill:focus-visible {
+  background-color: var(--color-primary);
+  color: var(--text-on-primary);
 }
 
 .mastery-theme-row.is-paused {
@@ -2614,24 +2639,6 @@ dialog::backdrop {
 
 #due-queue-heading:focus:not(:focus-visible) {
   outline: none;
-}
-
-.due-inline-link {
-  display: inline-flex;
-  align-items: center;
-  min-block-size: var(--target-size);
-  padding: 0.2rem 0.65rem;
-  border-radius: 999px;
-  background-color: var(--bg-accent-soft);
-  border: 1px solid var(--color-primary);
-  color: var(--color-primary);
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.due-inline-link:hover {
-  background-color: var(--color-primary);
-  color: var(--text-on-primary);
 }
 
 .concept-details {
@@ -2877,6 +2884,11 @@ dialog::backdrop {
   .progress-trigger[aria-current="page"] {
     border: 2px solid Highlight;
     text-decoration: underline;
+  }
+
+  .mastery-action-pill {
+    border: 1px solid LinkText;
+    color: LinkText;
   }
 
   .mastery-bar,

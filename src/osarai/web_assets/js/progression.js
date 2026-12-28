@@ -93,6 +93,8 @@ function computeThemeStats(theme, progressEntry, nowMs) {
       cardsSolid: 0,
       cardsDue: 0,
       quizTotal: 0,
+      quizStudied: 0,
+      quizSolid: 0,
       quizAnswered: 0,
       quizPassed: 0,
       quizDue: 0,
@@ -121,6 +123,7 @@ function computeThemeStats(theme, progressEntry, nowMs) {
   const dueCount = srsPaused ? 0 : rawDueCount;
   const cardPct = cardsTotal > 0 ? Math.round((cardsSolid / cardsTotal) * 100) : 0;
 
+  const quizBuckets = { new: 0, learning: 0, consolidating: 0, mastered: 0 };
   let quizAnsweredItems = 0;
   let quizPassedItems = 0;
   let quizFailedItems = 0;
@@ -131,6 +134,7 @@ function computeThemeStats(theme, progressEntry, nowMs) {
     const qRec = quizItemsMap[q.item_id];
     const cs = conceptStatsMap.get(q.concept_id);
     if (cs) cs.quizTotal += 1;
+    let qBucket = "new";
     if (qRec && qRec.attempts > 0) {
       quizAnsweredItems += 1;
       if (qRec.last_ok) {
@@ -138,14 +142,19 @@ function computeThemeStats(theme, progressEntry, nowMs) {
       } else {
         quizFailedItems += 1;
       }
+      const rawBucket = getMasteryBucket(qRec.srs, nowMs);
+      qBucket = rawBucket === "new" ? "learning" : rawBucket;
       const isQDue = Boolean(qRec.srs && isCardDueNowOrLearnAhead(qRec.srs, nowMs));
       if (isQDue) rawQuizDueCount += 1;
       if (cs) {
         cs.quizAnswered += 1;
+        cs.quizStudied += 1;
         if (qRec.last_ok) cs.quizPassed += 1;
+        if (qBucket === "mastered" || qBucket === "consolidating") cs.quizSolid += 1;
         if (!srsPaused && isQDue) cs.quizDue += 1;
       }
     }
+    quizBuckets[qBucket] += 1;
   }
   const quizDueCount = srsPaused ? 0 : rawQuizDueCount;
   const totalDueCount = dueCount + quizDueCount;
@@ -156,24 +165,27 @@ function computeThemeStats(theme, progressEntry, nowMs) {
     quizPassedItems = Math.min(quizTotal, Math.max(0, quizEntry.best_score || 0));
     quizAnsweredItems = Math.min(quizTotal, Math.max(quizPassedItems, quizEntry.total || 0));
     quizFailedItems = Math.max(0, quizAnsweredItems - quizPassedItems);
+    quizBuckets.learning = quizAnsweredItems;
+    quizBuckets.new = Math.max(0, quizTotal - quizAnsweredItems);
   }
-  const quizUntestedItems = Math.max(0, quizTotal - quizPassedItems - quizFailedItems);
-  const quizTotalPct = quizTotal > 0 ? Math.round((quizPassedItems / quizTotal) * 100) : 0;
+  const quizSolid = quizBuckets.mastered + quizBuckets.consolidating;
+  const quizStudied = quizTotal - quizBuckets.new;
+  const quizPct = quizTotal > 0 ? Math.round((quizSolid / quizTotal) * 100) : 0;
   const quizTestedAccuracyPct =
     quizAnsweredItems > 0 ? Math.round((quizPassedItems / quizAnsweredItems) * 100) : null;
 
   let masteryPct = 0;
   if (cardsTotal > 0 && quizTotal > 0) {
-    masteryPct = Math.round(cardPct * 0.6 + quizTotalPct * 0.4);
+    masteryPct = Math.round(cardPct * 0.6 + quizPct * 0.4);
   } else if (cardsTotal > 0) {
     masteryPct = cardPct;
   } else if (quizTotal > 0) {
-    masteryPct = quizTotalPct;
+    masteryPct = quizPct;
   }
 
   const concepts = [...conceptStatsMap.values()].map((cs) => {
     const cCardPct = cs.cardsTotal > 0 ? (cs.cardsSolid / cs.cardsTotal) * 100 : 0;
-    const cQuizPct = cs.quizTotal > 0 ? (cs.quizPassed / cs.quizTotal) * 100 : 0;
+    const cQuizPct = cs.quizTotal > 0 ? (cs.quizSolid / cs.quizTotal) * 100 : 0;
     let cMastery = 0;
     if (cs.cardsTotal > 0 && cs.quizTotal > 0) {
       cMastery = Math.round(cCardPct * 0.6 + cQuizPct * 0.4);
@@ -199,11 +211,13 @@ function computeThemeStats(theme, progressEntry, nowMs) {
     totalDueCount,
     cardPct,
     quizTotal,
+    quizBuckets,
+    quizSolid,
+    quizStudied,
+    quizPct,
     quizAnsweredItems,
     quizPassedItems,
     quizFailedItems,
-    quizUntestedItems,
-    quizTotalPct,
     quizTestedAccuracyPct,
     bestScore: quizEntry?.best_score ?? null,
     bestTotal: quizEntry?.total ?? null,
@@ -741,7 +755,7 @@ export function initProgression({ baseUrl, getGrade, showToast, requestPersist }
           sub.textContent =
             `${dueParts.join(" · ")} à réviser · ` +
             `Cartes ${st.cardPct} % (${st.cardsSolid}/${st.cardsTotal}) · ` +
-            `QCM ${st.quizTotalPct} % (${st.quizPassedItems}/${st.quizTotal})`;
+            `QCM ${st.quizPct} % (${st.quizSolid}/${st.quizTotal})`;
 
           info.append(tag, title, sub);
 
@@ -830,13 +844,19 @@ export function initProgression({ baseUrl, getGrade, showToast, requestPersist }
     const totalCardsPct = totalCards > 0 ? Math.round((totalSolid / totalCards) * 100) : 0;
 
     const totalQuizzes = themeStats.reduce((a, s) => a + s.quizTotal, 0);
+    const totalQuizMastered = themeStats.reduce((a, s) => a + s.quizBuckets.mastered, 0);
+    const totalQuizSolid = themeStats.reduce((a, s) => a + s.quizSolid, 0);
+    const totalQuizStudied = themeStats.reduce((a, s) => a + s.quizStudied, 0);
     const totalQuizPassed = themeStats.reduce((a, s) => a + s.quizPassedItems, 0);
     const totalQuizAnswered = themeStats.reduce((a, s) => a + s.quizAnsweredItems, 0);
-    const totalQuizPct = totalQuizzes > 0 ? Math.round((totalQuizPassed / totalQuizzes) * 100) : 0;
-    const quizTestedSub =
+    const totalQuizPct = totalQuizzes > 0 ? Math.round((totalQuizSolid / totalQuizzes) * 100) : 0;
+    const quizAccuracySuffix =
       totalQuizAnswered > 0
-        ? `${totalQuizPassed} réussis · ${Math.round((totalQuizPassed / totalQuizAnswered) * 100)} % sur ${totalQuizAnswered} testé${totalQuizAnswered > 1 ? "s" : ""}`
-        : "Aucun QCM testé pour ce niveau";
+        ? ` (${Math.round((totalQuizPassed / totalQuizAnswered) * 100)} % réussis)`
+        : "";
+    const quizSubText =
+      `${totalQuizMastered} maîtrisé${totalQuizMastered > 1 ? "s" : ""} · ` +
+      `${totalQuizStudied} étudié${totalQuizStudied > 1 ? "s" : ""}${quizAccuracySuffix}`;
 
     let cards7d = 0;
     let quiz7d = 0;
@@ -876,8 +896,8 @@ export function initProgression({ baseUrl, getGrade, showToast, requestPersist }
         {
           label: "Progression QCM (niveau)",
           value: `${totalQuizPct} %`,
-          fraction: `${totalQuizPassed} / ${totalQuizzes}`,
-          sub: quizTestedSub,
+          fraction: `${totalQuizSolid} / ${totalQuizzes}`,
+          sub: quizSubText,
         },
         {
           label: "Activité (7 derniers jours)",
@@ -952,13 +972,13 @@ export function initProgression({ baseUrl, getGrade, showToast, requestPersist }
             (s) => s.theme.cycle === subj.cycle && s.theme.subject === subj.subject
           );
           const subjBuckets = { new: 0, learning: 0, consolidating: 0, mastered: 0 };
+          const subjQuizBuckets = { new: 0, learning: 0, consolidating: 0, mastered: 0 };
           let subjCardsTotal = 0;
           let subjCardsSolid = 0;
           let subjDueTotal = 0;
           let subjQuizTotal = 0;
-          let subjQuizPassed = 0;
-          let subjQuizFailed = 0;
-          let subjQuizAnswered = 0;
+          let subjQuizSolid = 0;
+          let subjQuizStudied = 0;
 
           for (const st of subjThemes) {
             subjCardsTotal += st.cardsTotal;
@@ -970,18 +990,17 @@ export function initProgression({ baseUrl, getGrade, showToast, requestPersist }
             subjBuckets.mastered += st.buckets.mastered;
 
             subjQuizTotal += st.quizTotal;
-            subjQuizPassed += st.quizPassedItems;
-            subjQuizFailed += st.quizFailedItems;
-            subjQuizAnswered += st.quizAnsweredItems;
+            subjQuizSolid += st.quizSolid;
+            subjQuizStudied += st.quizStudied;
+            subjQuizBuckets.new += st.quizBuckets.new;
+            subjQuizBuckets.learning += st.quizBuckets.learning;
+            subjQuizBuckets.consolidating += st.quizBuckets.consolidating;
+            subjQuizBuckets.mastered += st.quizBuckets.mastered;
           }
-          const subjQuizUntested = Math.max(
-            0,
-            subjQuizTotal - subjQuizPassed - subjQuizFailed
-          );
           const subjCardPct =
             subjCardsTotal > 0 ? Math.round((subjCardsSolid / subjCardsTotal) * 100) : 0;
           const subjQuizPct =
-            subjQuizTotal > 0 ? Math.round((subjQuizPassed / subjQuizTotal) * 100) : 0;
+            subjQuizTotal > 0 ? Math.round((subjQuizSolid / subjQuizTotal) * 100) : 0;
 
           const card = document.createElement("article");
           card.className = "mastery-subject-card";
@@ -1041,20 +1060,29 @@ export function initProgression({ baseUrl, getGrade, showToast, requestPersist }
             })
           );
 
-          // Barre 2 : Quiz QCM + légende 3 états
-          const subjQuizTestedNote =
-            subjQuizAnswered > 0
-              ? ` · ${Math.round((subjQuizPassed / subjQuizAnswered) * 100)} % sur ${subjQuizAnswered} testé${subjQuizAnswered > 1 ? "s" : ""}`
+          // Barre 2 : Quiz QCM + même légende 4 états SRS que les Cartes mémoire
+          const subjQuizStudiedNote =
+            subjQuizStudied > 0 && subjQuizStudied !== subjQuizSolid
+              ? ` · ${subjQuizStudied} étudié${subjQuizStudied > 1 ? "s" : ""}`
               : "";
           card.appendChild(
             buildLabeledSegmentedBar({
-              labelText: `Quiz QCM : ${subjQuizPct} % (${subjQuizPassed} / ${subjQuizTotal} réussis${subjQuizTestedNote})`,
+              labelText: `Quiz QCM : ${subjQuizPct} % (${subjQuizSolid} / ${subjQuizTotal} consolidés${subjQuizStudiedNote})`,
               total: subjQuizTotal,
-              ariaLabel: `Quiz QCM en ${subj.subject_label} : ${subjQuizPct} % réussis (${subjQuizPassed} réussis, ${subjQuizFailed} à retravailler, ${subjQuizUntested} non testés sur ${subjQuizTotal}).`,
+              ariaLabel: `Quiz QCM en ${subj.subject_label} : ${subjQuizPct} % consolidés (${subjQuizBuckets.mastered} maîtrisées, ${subjQuizBuckets.consolidating} en consolidation, ${subjQuizBuckets.learning} en apprentissage, ${subjQuizBuckets.new} nouvelles sur ${subjQuizTotal}).`,
               segments: [
-                { key: "quiz-pass", count: subjQuizPassed, legendLabel: "Réussis" },
-                { key: "quiz-fail", count: subjQuizFailed, legendLabel: "À retravailler" },
-                { key: "new", count: subjQuizUntested, legendLabel: "Non testés" },
+                { key: "mastered", count: subjQuizBuckets.mastered, legendLabel: "Maîtrisées" },
+                {
+                  key: "consolidating",
+                  count: subjQuizBuckets.consolidating,
+                  legendLabel: "En consolidation",
+                },
+                {
+                  key: "learning",
+                  count: subjQuizBuckets.learning,
+                  legendLabel: "En apprentissage",
+                },
+                { key: "new", count: subjQuizBuckets.new, legendLabel: "Nouvelles" },
               ],
             })
           );
@@ -1077,44 +1105,51 @@ export function initProgression({ baseUrl, getGrade, showToast, requestPersist }
             const tBadges = document.createElement("div");
             tBadges.className = "mastery-theme-badges";
 
-            const globalTag = document.createElement("span");
-            globalTag.className = "mastery-pct-tag mastery-pct-tag--global";
-            globalTag.textContent = `Global : ${st.masteryPct} %`;
-            tBadges.appendChild(globalTag);
+            const totalTag = document.createElement("span");
+            totalTag.className = "mastery-pct-tag mastery-pct-tag--total";
+            totalTag.textContent = `Total : ${st.masteryPct} %`;
+            tBadges.appendChild(totalTag);
 
-            const cardsTag = document.createElement("span");
-            cardsTag.className = "mastery-pct-tag";
-            cardsTag.textContent = `Cartes : ${st.cardPct} % (${st.cardsSolid}/${st.cardsTotal})`;
-            tBadges.appendChild(cardsTag);
+            const cardsDueSuffix =
+              !st.srsPaused && st.dueCount > 0
+                ? ` · ${st.dueCount} due${st.dueCount > 1 ? "s" : ""}`
+                : "";
+            const cardsLink = document.createElement("a");
+            cardsLink.href =
+              `${baseUrl}${st.theme.url}?tab=flashcards` +
+              (!st.srsPaused && st.dueCount > 0 ? "&filter=due" : "");
+            cardsLink.className = "mastery-action-pill";
+            cardsLink.textContent = `Cartes : ${st.cardPct} % (${st.cardsSolid}/${st.cardsTotal})${cardsDueSuffix}`;
+            const cardsSr = document.createElement("span");
+            cardsSr.className = "sr-only";
+            cardsSr.textContent = ` — ${st.theme.title}`;
+            cardsLink.appendChild(cardsSr);
+            tBadges.appendChild(cardsLink);
 
-            const quizTag = document.createElement("span");
-            quizTag.className = "mastery-quiz-tag";
-            quizTag.textContent = `QCM : ${st.quizTotalPct} % (${st.quizPassedItems}/${st.quizTotal})`;
-            tBadges.appendChild(quizTag);
+            const quizDueSuffix =
+              !st.srsPaused && st.quizDueCount > 0
+                ? ` · ${st.quizDueCount} dû${st.quizDueCount > 1 ? "s" : ""}`
+                : "";
+            const quizLink = document.createElement("a");
+            quizLink.href =
+              `${baseUrl}${st.theme.url}?tab=quiz` +
+              (!st.srsPaused && st.quizDueCount > 0 ? "&mode=due" : "");
+            quizLink.className = "mastery-action-pill";
+            quizLink.textContent = `QCM : ${st.quizPct} % (${st.quizSolid}/${st.quizTotal})${quizDueSuffix}`;
+            const quizSr = document.createElement("span");
+            quizSr.className = "sr-only";
+            quizSr.textContent = ` — ${st.theme.title}`;
+            quizLink.appendChild(quizSr);
+            tBadges.appendChild(quizLink);
 
             if (st.srsPaused) {
               const pausedTag = document.createElement("span");
               pausedTag.className = "paused-pill";
               pausedTag.textContent = "En pause";
               tBadges.appendChild(pausedTag);
-            } else {
-              if (st.dueCount > 0) {
-                const dueCardsLink = document.createElement("a");
-                dueCardsLink.href = `${baseUrl}${st.theme.url}?tab=flashcards&filter=due`;
-                dueCardsLink.className = "due-inline-link";
-                dueCardsLink.textContent = `${st.dueCount} carte${st.dueCount > 1 ? "s" : ""} à réviser`;
-                tBadges.appendChild(dueCardsLink);
-              }
-              if (st.quizDueCount > 0) {
-                const dueQuizLink = document.createElement("a");
-                dueQuizLink.href = `${baseUrl}${st.theme.url}?tab=quiz&mode=due`;
-                dueQuizLink.className = "due-inline-link";
-                dueQuizLink.textContent = `${st.quizDueCount} QCM à réviser`;
-                tBadges.appendChild(dueQuizLink);
-              }
             }
 
-            if (st.cardsStudied > 0 || st.quizAnsweredItems > 0 || st.srsPaused) {
+            if (st.cardsStudied > 0 || st.quizStudied > 0 || st.srsPaused) {
               const togglePauseBtn = document.createElement("button");
               togglePauseBtn.type = "button";
               togglePauseBtn.className = "btn btn-subtle btn-pause-toggle btn-pause-toggle--inline";
@@ -1153,23 +1188,33 @@ export function initProgression({ baseUrl, getGrade, showToast, requestPersist }
 
                 const cMetrics = document.createElement("span");
                 cMetrics.className = "concept-metrics";
-                const duePart =
-                  !st.srsPaused && cs.cardsDue > 0
-                    ? ` (${cs.cardsDue} due${cs.cardsDue > 1 ? "s" : ""})`
-                    : "";
+                const cardExtraParts = [];
+                if (!st.srsPaused && cs.cardsDue > 0) {
+                  cardExtraParts.push(`${cs.cardsDue} due${cs.cardsDue > 1 ? "s" : ""}`);
+                }
+                if (cs.cardsStudied > cs.cardsSolid) {
+                  cardExtraParts.push(
+                    `${cs.cardsStudied} étudiée${cs.cardsStudied > 1 ? "s" : ""}`
+                  );
+                }
+                const cardExtra =
+                  cardExtraParts.length > 0 ? ` (${cardExtraParts.join(", ")})` : "";
+
                 const quizExtraParts = [];
                 if (!st.srsPaused && cs.quizDue > 0) {
                   quizExtraParts.push(`${cs.quizDue} dû${cs.quizDue > 1 ? "s" : ""}`);
                 }
-                if (cs.quizAnswered > 0 && cs.quizAnswered < cs.quizTotal) {
-                  quizExtraParts.push(`${cs.quizAnswered} testé${cs.quizAnswered > 1 ? "s" : ""}`);
+                if (cs.quizStudied > cs.quizSolid) {
+                  quizExtraParts.push(
+                    `${cs.quizStudied} étudié${cs.quizStudied > 1 ? "s" : ""}`
+                  );
                 }
                 const quizExtra =
                   quizExtraParts.length > 0 ? ` (${quizExtraParts.join(", ")})` : "";
                 cMetrics.textContent =
-                  `Cartes : ${cs.cardsSolid}/${cs.cardsTotal} consolidées${duePart} · ` +
-                  `QCM : ${cs.quizPassed}/${cs.quizTotal} réussis${quizExtra} · ` +
-                  `Maîtrise : ${cs.masteryPct} %`;
+                  `Cartes : ${cs.cardsSolid}/${cs.cardsTotal} consolidées${cardExtra} · ` +
+                  `QCM : ${cs.quizSolid}/${cs.quizTotal} consolidés${quizExtra} · ` +
+                  `Total : ${cs.masteryPct} %`;
 
                 const cProg = document.createElement("progress");
                 cProg.className = "mastery-progress mastery-progress--sm";

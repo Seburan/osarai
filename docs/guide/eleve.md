@@ -47,7 +47,7 @@ Les cartes mémoire permettent de t'entraîner activement au lieu de simplement 
 
 ### Onglet 3 — Quiz QCM
 - **Mode À réviser (SRS) activé par défaut (séries de 10 questions)** : tu ne repars jamais de la question 1 ! Osarai applique automatiquement la répétition espacée FSRS-5 à chaque réponse (bonne réponse → la question s'espace à plusieurs jours ; erreur → elle revient vite pour être consolidée), mélange l'ordre des 4 choix et enchaîne automatiquement sur les questions que tu n'as pas encore vues.
-- **Mode Toutes (libre)** : idéal la veille d'un contrôle pour filtrer par difficulté (**Toutes difficultés**, **Facile**, **Moyen**, **Difficile**) et choisir l'ordre **Par notion** (progression du cours) ou **Aléatoire**.
+- **Mode Toutes (libre)** : idéal la veille d'un contrôle pour filtrer par difficulté (**Toutes difficultés**, **Facile**, **Moyen**, **Difficile**) et choisir l'ordre **Par notion** (progression du cours) ou **Aléatoire** (les 4 choix de réponse sont toujours mélangés uniformément).
 - **Tu n'as pas encore vu une notion en classe ?** Appuie sur **Passer (pas encore vu)** (touche `S`) : la question est mise de côté sans compter comme une erreur et sans modifier ton planning SRS, et tu pourras la revoir en fin de série.
 - **Comprends tes erreurs** : une explication s'affiche immédiatement après chaque réponse avec le délai de prochaine révision. En fin de série, tu peux relancer immédiatement tes erreurs ou enchaîner sur la **Série suivante**.
 
@@ -78,5 +78,5 @@ Clique sur le bouton **Progression** en haut de l'écran (une pastille t'indique
 
 ## 5. Tu repères une erreur ou tu as une idée ?
 
-- **Signaler une erreur** : sous chaque carte mémoire et chaque question de QCM, touche **Signaler une erreur**, choisis le motif et confirme. La carte ou la question est **immédiatement mise de côté** de tes séances pour ne plus te gêner ; ouvre ensuite le bouton **Signalements** en haut de l'écran pour **copier ou partager le résumé** à un parent ou un professeur afin que l'erreur soit corrigée pour tout le monde.
+- **Signaler une erreur** : sous chaque carte mémoire et chaque question de QCM, touche **Signaler une erreur**, choisis le motif et confirme. La carte ou la question est **immédiatement mise de côté** de tes séances pour ne plus te gêner ; ouvre ensuite **Outils → Signalements** en haut à droite pour **copier ou partager le résumé** à un parent ou un professeur afin que l'erreur soit corrigée pour tout le monde.
 - **Proposer un chapitre ou une amélioration** : Osarai est un projet ouvert qui évolue grâce aux retours des élèves, parents et professeurs. Si tu aimerais voir un nouveau chapitre ou une nouvelle fonctionnalité, parles-en à un parent ou un professeur qui pourra transmettre ton idée sur la page publique du projet (toujours sans créer de compte).

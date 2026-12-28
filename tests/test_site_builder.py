@@ -675,13 +675,17 @@ def test_build_site_emits_catalog_json_progression_page_and_srs_controls(
     for sub_url in SUBRESOURCE_URL_RE.findall(prog_html):
         assert not sub_url.startswith(("http://", "https://", "//")), sub_url
 
-    # 4) En-tête allégé (lien Progression + pastille due), bandeau d'accueil et filtre SRS du thème
+    # 4) En-tête allégé (Progression + Signalements dans Outils), accueil et SRS thème
     home_html = (dist_dir / "index.html").read_text(encoding="utf-8")
     assert 'href="/osarai/progression/"' in home_html
     assert 'id="header-due-badge"' in home_html
     assert 'id="home-srs-banner"' in home_html
     assert 'href="/osarai/progression/#donnees-locales"' in home_html
     assert 'id="btn-export-backup"' not in home_html
+    assert 'id="tools-flags-badge"' in home_html
+    popover_start = home_html.index('id="header-tools-popover"')
+    popover_end = home_html.index("</div>\n        </div>", popover_start)
+    assert 'id="btn-open-feedback-drawer"' in home_html[popover_start:popover_end]
 
     theme_html = (dist_dir / "cycle-4" / "svt" / "la-respiration" / "index.html").read_text(
         encoding="utf-8"

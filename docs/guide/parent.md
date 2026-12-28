@@ -34,7 +34,7 @@ Quelques repères pratiques pour des séances courtes et productives (15 à 20 m
 
 Votre enfant n'a pas besoin de compte pour signaler une coquille, une ambiguïté ou un schéma décalé :
 1. Pendant la séance, il touche **Signaler une erreur** sur la carte ou la question concernée (elle est aussitôt mise en quarantaine locale pour ne pas perturber sa révision).
-2. En fin de séance, ouvrez le bouton **Signalements** en haut de l'écran :
+2. En fin de séance, ouvrez **Outils → Signalements** en haut à droite (une pastille sur **Outils** rappelle les signalements en attente) :
    - Sur tablette ou smartphone, utilisez **Copier / Partager le signalement** pour vous l'envoyer par message ou e-mail.
    - Depuis un ordinateur disposant d'un compte GitHub, cliquez sur **Ouvrir une Issue GitHub** pour transmettre directement le rapport pré-rempli aux mainteneurs.
 3. Dès que l'erreur est corrigée et publiée sur le site, la carte corrigée réapparaît automatiquement dans les révisions de votre enfant.
