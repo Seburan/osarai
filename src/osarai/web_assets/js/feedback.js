@@ -104,6 +104,8 @@ export function initFeedbackUI({ repoUrl, requestPersist }) {
   const drawer = document.getElementById("feedback-drawer");
   const openDrawerBtn = document.getElementById("btn-open-feedback-drawer");
   const countBadge = document.getElementById("feedback-count-badge");
+  const toolsFlagsBadge = document.getElementById("tools-flags-badge");
+  const toolsPopover = document.getElementById("header-tools-popover");
   const listEl = document.getElementById("feedback-drawer-list");
   const statusEl = document.getElementById("feedback-drawer-status");
   const shareBtn = document.getElementById("btn-share-feedback");
@@ -128,6 +130,10 @@ export function initFeedbackUI({ repoUrl, requestPersist }) {
     if (countBadge) {
       countBadge.textContent = String(openFlags.length);
       countBadge.hidden = openFlags.length === 0;
+    }
+    if (toolsFlagsBadge) {
+      toolsFlagsBadge.textContent = String(openFlags.length);
+      toolsFlagsBadge.hidden = openFlags.length === 0;
     }
 
     if (!listEl) return;
@@ -236,6 +242,16 @@ export function initFeedbackUI({ repoUrl, requestPersist }) {
 
   if (openDrawerBtn && drawer) {
     openDrawerBtn.addEventListener("click", () => {
+      if (toolsPopover) {
+        if (typeof toolsPopover.hidePopover === "function") {
+          try {
+            toolsPopover.hidePopover();
+          } catch {
+            // Déjà fermé
+          }
+        }
+        toolsPopover.classList.remove(":popover-open");
+      }
       if (statusEl) statusEl.textContent = "";
       if (confirmBar) confirmBar.hidden = true;
       renderBadgeAndDrawer();

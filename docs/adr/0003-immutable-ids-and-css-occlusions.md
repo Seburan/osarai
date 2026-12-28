@@ -24,4 +24,4 @@ Deux contraintes critiques conditionnent la pérennité d'Osarai :
 - Génération d'images anatomiques ou cartographiques par IA générative (risque élevé d'erreurs scientifiques ou géographiques).
 
 ## Conséquences
-- La migration vers la répétition espacée FSRS (`v1.0.0`) et la compilation `.apkg` (`v1.3.0`) s'appuient directement sur les `id` et images existants sans aucune migration de contenu.
+- La migration vers la répétition espacée FSRS (`v0.10.0`) et la compilation `.apkg` (`v0.13.0`) s'appuient directement sur les `id` et images existants sans aucune migration de contenu.

@@ -116,35 +116,42 @@
 >
   <div class="tab-panel-surface">
     <div class="island-toolbar">
-      <div class="filter-pills" role="group" aria-label="Filtrer la pile de cartes">
-        <button type="button" class="pill-btn" data-card-filter="all" aria-pressed="true">Toutes</button>
-        <button type="button" class="pill-btn" data-card-filter="essentiel" aria-pressed="false">Essentielles</button>
-        <button type="button" class="pill-btn" data-card-filter="a_revoir" aria-pressed="false">
-          À revoir uniquement <span id="review-only-count" class="count-inline">(0)</span>
+      <div class="filter-pills" role="group" aria-label="Mode de révision des cartes mémoire">
+        <button type="button" class="pill-btn" data-card-filter="due" aria-pressed="true">
+          À réviser (SRS) <span id="due-only-count" class="count-inline">(0)</span>
+        </button>
+        <button type="button" class="pill-btn" data-card-filter="all" aria-pressed="false">
+          Toutes (libre)
+        </button>
+        <button type="button" class="pill-btn" data-card-filter="essentiel" aria-pressed="false">
+          Essentielles
         </button>
       </div>
       <div class="toolbar-secondary">
-        <button
-          type="button"
-          id="btn-shuffle-cards"
-          class="pill-btn"
-          aria-pressed="false"
-          aria-label="Mélanger la pile de cartes mémoire"
+        <div
+          id="cards-order-group"
+          class="order-pills"
+          role="group"
+          aria-label="Ordre d'affichage des cartes en révision libre"
+          hidden
         >
-          Mélanger
-        </button>
+          <span class="toolbar-group-label" aria-hidden="true">Ordre :</span>
+          <button type="button" class="pill-btn" data-card-order="concept" aria-pressed="true">Par notion</button>
+          <button type="button" class="pill-btn" data-card-order="random" aria-pressed="false">Aléatoire</button>
+        </div>
         <label id="cards-all-levels-wrap" class="toggle-inline" hidden>
           <input type="checkbox" id="cards-all-levels-toggle" checked>
           <span>Tout le thème (inclure tous les niveaux)</span>
         </label>
       </div>
     </div>
+    <p id="cards-mode-banner" class="info-banner" hidden></p>
     <p id="cards-grade-banner" class="info-banner" hidden></p>
     <div id="flashcards-stage" class="study-stage" aria-live="polite">
       <noscript>Activez JavaScript pour utiliser les cartes mémoire interactives (la Fiche de Synthèse reste intégralement lisible ci-dessus).</noscript>
     </div>
     <p class="keyboard-hint">
-      Raccourcis clavier : <kbd>Espace</kbd> voir la réponse · <kbd>1</kbd> À revoir · <kbd>2</kbd> Je connais · <kbd>←</kbd> <kbd>→</kbd> naviguer
+      Raccourcis clavier : <kbd>Espace</kbd> voir la réponse · <kbd>1</kbd> À revoir · <kbd>2</kbd> Difficile · <kbd>3</kbd> Bien · <kbd>4</kbd> Facile · <kbd>←</kbd> <kbd>→</kbd> naviguer
     </p>
   </div>
 </section>
@@ -159,36 +166,45 @@
 >
   <div class="tab-panel-surface">
     <div class="island-toolbar">
-      <div class="filter-pills" role="group" aria-label="Filtrer les questions par difficulté">
-        <button type="button" class="pill-btn" data-quiz-difficulty="all" aria-pressed="true">Toutes</button>
-        <button type="button" class="pill-btn" data-quiz-difficulty="facile" aria-pressed="false">Facile</button>
-        <button type="button" class="pill-btn" data-quiz-difficulty="moyen" aria-pressed="false">Moyen</button>
-        <button type="button" class="pill-btn" data-quiz-difficulty="difficile" aria-pressed="false">Difficile</button>
+      <div class="filter-pills" role="group" aria-label="Mode de révision du Quiz QCM">
+        <button type="button" class="pill-btn" data-quiz-mode="due" aria-pressed="true">
+          À réviser (SRS) <span id="quiz-due-count" class="count-inline">(0)</span>
+        </button>
+        <button type="button" class="pill-btn" data-quiz-mode="all" aria-pressed="false">
+          Toutes (libre)
+        </button>
       </div>
       <div class="toolbar-secondary">
-        <button
-          type="button"
-          id="btn-shuffle-quiz"
-          class="pill-btn"
-          aria-pressed="false"
-          aria-label="Mélanger les questions du QCM"
-        >
-          Mélanger
-        </button>
-        <button
-          type="button"
-          id="btn-retry-saved-missed"
-          class="btn btn-amber"
+        <div
+          id="quiz-difficulty-group"
+          class="filter-pills"
+          role="group"
+          aria-label="Filtrer les questions par difficulté en révision libre"
           hidden
         >
-          Revoir mes erreurs
-        </button>
+          <button type="button" class="pill-btn" data-quiz-difficulty="all" aria-pressed="true">Toutes difficultés</button>
+          <button type="button" class="pill-btn" data-quiz-difficulty="facile" aria-pressed="false">Facile</button>
+          <button type="button" class="pill-btn" data-quiz-difficulty="moyen" aria-pressed="false">Moyen</button>
+          <button type="button" class="pill-btn" data-quiz-difficulty="difficile" aria-pressed="false">Difficile</button>
+        </div>
+        <div
+          id="quiz-order-group"
+          class="order-pills"
+          role="group"
+          aria-label="Ordre d'affichage des questions en révision libre"
+          hidden
+        >
+          <span class="toolbar-group-label" aria-hidden="true">Ordre :</span>
+          <button type="button" class="pill-btn" data-quiz-order="concept" aria-pressed="true">Par notion</button>
+          <button type="button" class="pill-btn" data-quiz-order="random" aria-pressed="false">Aléatoire</button>
+        </div>
         <label id="quiz-all-levels-wrap" class="toggle-inline" hidden>
           <input type="checkbox" id="quiz-all-levels-toggle" checked>
           <span>Tout le thème (inclure tous les niveaux)</span>
         </label>
       </div>
     </div>
+    <p id="quiz-mode-banner" class="info-banner" hidden></p>
     <p id="quiz-progress-label" class="progress-text"></p>
     <p id="quiz-grade-banner" class="info-banner" hidden></p>
     <div id="quiz-stage" class="study-stage" aria-live="polite">

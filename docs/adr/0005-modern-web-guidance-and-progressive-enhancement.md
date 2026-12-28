@@ -22,4 +22,4 @@ Osarai est un portail web statique sans bundler ni framework JS, utilisé au quo
 - Geler le HTML/CSS sur des motifs anciens (div cliquables, modals JS artisanaux avec focus-trap manuel) au détriment de l'accessibilité native et de la maintenabilité.
 
 ## Conséquences
-- Chaque jalon de la Phase 2 (`/guide/` en `v0.9.0`, `/progression/` et SRS en `v1.0.0`, gamification en `v1.1.0`) bénéficie d'une interface légère, native, accessible et pérenne, validée objectivement dans Chrome DevTools.
+- Chaque jalon de la Phase 2 (`/guide/` en `v0.9.0`, `/progression/` et SRS en `v0.10.0`, gamification en `v0.11.0`) bénéficie d'une interface légère, native, accessible et pérenne, validée objectivement dans Chrome DevTools.
