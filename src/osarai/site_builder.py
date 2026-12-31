@@ -755,6 +755,27 @@ def _write_manifest(output_dir: Path, norm_base_url: str) -> None:
     )
 
 
+GUIDE_HEADING_RE = re.compile(r"<(h[23])>(.*?)</\1>", re.DOTALL)
+HTML_TAG_STRIP_RE = re.compile(r"<[^>]+>")
+
+
+def _add_guide_heading_ids(html_text: str) -> str:
+    """Ajoute des identifiants d'ancre déterministes sur les titres `h2`/`h3` des guides."""
+    seen: dict[str, int] = {}
+
+    def _replace(match: re.Match[str]) -> str:
+        tag = match.group(1)
+        inner = match.group(2)
+        plain = HTML_TAG_STRIP_RE.sub("", html.unescape(inner))
+        slug = re.sub(r"[^a-z0-9]+", "-", normalize_search_text(plain)).strip("-") or "section"
+        count = seen.get(slug, 0) + 1
+        seen[slug] = count
+        anchor = slug if count == 1 else f"{slug}-{count}"
+        return f'<{tag} id="{anchor}">{inner}</{tag}>'
+
+    return GUIDE_HEADING_RE.sub(_replace, html_text)
+
+
 def _build_guide_pages(
     repo_root: Path,
     output_dir: Path,
@@ -795,8 +816,10 @@ def _build_guide_pages(
             page_title = spec["default_title"]
             body_md = raw_md
 
-        body_html = _enhance_summary_tables(
-            md.render(body_md), region_label="Tableau récapitulatif du guide"
+        body_html = _add_guide_heading_ids(
+            _enhance_summary_tables(
+                md.render(body_md), region_label="Tableau récapitulatif du guide"
+            )
         )
         for md_name, target_href in link_targets.items():
             body_html = body_html.replace(f'href="{md_name}"', f'href="{target_href}"')

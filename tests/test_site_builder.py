@@ -605,6 +605,7 @@ def test_build_site_compiles_user_guide_pages(sample_repo: Path, tmp_path: Path)
 
     eleve_html = (dist_with_guide / "guide" / "eleve" / "index.html").read_text(encoding="utf-8")
     assert eleve_html.count("<h1") == 1
+    assert '<h2 id="raccourcis">Raccourcis</h2>' in eleve_html
     assert 'class="table-wrapper"' in eleve_html
     assert 'aria-label="Tableau récapitulatif du guide"' in eleve_html
     assert 'scope="col"' in eleve_html
@@ -660,8 +661,9 @@ def test_build_site_emits_catalog_json_progression_page_and_srs_controls(
     assert 'id="progression-root"' in prog_html
     assert 'id="due-queue-heading" tabindex="-1"' in prog_html
     assert 'id="progression-due-list"' in prog_html
-    assert "Progression Cartes (niveau)" in prog_html
-    assert "Progression QCM (niveau)" in prog_html
+    assert 'class="srs-legend-bar"' in prog_html
+    assert "Maîtrise Cartes (niveau)" in prog_html
+    assert "Maîtrise QCM (niveau)" in prog_html
     assert 'id="chart-activity-wrap"' in prog_html
     assert 'id="chart-quiz-wrap"' in prog_html
     assert 'id="btn-export-backup-v2"' in prog_html

@@ -176,6 +176,23 @@ export function getMasteryBucket(card, now = Date.now()) {
   return "consolidating";
 }
 
+/**
+ * Retourne le score de maîtrise progressif dans [0, 1] :
+ * - Nouvelle ou erreur à revoir (`relearning` / `last_rating === 1`) : 0
+ * - En apprentissage réussie (`S < 7 j` et `last_rating >= 2`) : 0.35
+ * - En consolidation (`7 <= S < 21 j`) : 0.70
+ * - Maîtrisée (`S >= 21 j` et `R >= 0.7`) : 1.0
+ */
+export function getItemMasteryScore(card, now = Date.now()) {
+  const norm = normalizeCardState(card);
+  if (norm.state === "new" || norm.reps === 0) return 0;
+  if (norm.state === "relearning" || norm.last_rating === 1) return 0;
+  const bucket = getMasteryBucket(norm, now);
+  if (bucket === "mastered") return 1;
+  if (bucket === "consolidating") return 0.7;
+  return 0.35;
+}
+
 function computeGoodIntervalReference(norm, nowMs) {
   if (norm.state === "new" || norm.reps === 0) {
     return stabilityToIntervalDays(W[2]);

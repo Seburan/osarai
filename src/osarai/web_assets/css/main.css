@@ -2357,6 +2357,43 @@ dialog::backdrop {
   padding: 0.35rem 0.65rem;
 }
 
+.srs-legend-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem 1rem;
+  padding: 0.65rem 0.9rem;
+  margin-block-end: 0.9rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.srs-legend-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 1rem;
+}
+
+.srs-legend-list strong {
+  color: var(--text-main);
+}
+
+.srs-legend-help {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--target-size);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
 .kpi-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
@@ -2475,11 +2512,35 @@ dialog::backdrop {
   margin-block-end: 0.9rem;
 }
 
+.mastery-metric-block--compact {
+  margin-block-end: 0;
+}
+
+.mastery-metric-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+  margin-block-end: 0.35rem;
+}
+
 .mastery-metric-label {
-  margin: 0 0 0.35rem;
+  margin: 0;
   font-size: 0.88rem;
   font-weight: 600;
   color: var(--text-main);
+}
+
+.mastery-metric-block--compact .mastery-metric-label {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.mastery-metric-meta {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
 }
 
 .mastery-bar {
@@ -2490,6 +2551,16 @@ dialog::backdrop {
   overflow: hidden;
   border: 1px solid var(--border-subtle);
   background-color: var(--bg-subtle);
+}
+
+.mastery-bar--sm {
+  block-size: 0.5rem;
+}
+
+.theme-bars-stack {
+  display: grid;
+  gap: 0.55rem;
+  margin-block-start: 0.65rem;
 }
 
 .mastery-seg {
@@ -2661,16 +2732,30 @@ dialog::backdrop {
 
 .concept-row {
   display: grid;
-  gap: 0.25rem;
-  padding: 0.5rem 0.65rem;
+  gap: 0.35rem;
+  padding: 0.55rem 0.7rem;
   border-radius: var(--radius-sm);
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
 }
 
+.concept-row-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+}
+
 .concept-name {
   font-size: 0.88rem;
   font-weight: 600;
+  color: var(--text-main);
+}
+
+.concept-total-badge {
+  font-size: 0.8rem;
+  font-weight: 700;
   color: var(--text-main);
 }
 
