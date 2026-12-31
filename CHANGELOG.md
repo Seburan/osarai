@@ -9,6 +9,14 @@ Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) 
 
 ---
 
+## [0.10.1] - 2026-12-31
+
+### Modifié (Rationalisation de la Progression SRS & Lisibilité Élève)
+- **Score de maîtrise progressif par palier FSRS-5 (`src/osarai/web_assets/js/srs.js`, `progression.js`, `progression.html`, `main.css`) — Retour motivant dès la 1re séance et barres 4 couleurs unifiées aux 4 niveaux** : introduction de `getItemMasteryScore()` créditant chaque carte ou question QCM selon son palier SRS réel (`0 %` nouvelle ou erreur à revoir, `35 %` en apprentissage réussie `< 7 j`, `70 %` en consolidation `≥ 7 j`, `100 %` maîtrisée `≥ 21 j`), mettant fin à l'affichage décourageant de `0 %` après une première séance réussie tout en réservant `100 %` à la mémorisation durable et sans jamais gonfler le score en cas d'erreur ; ajout d'une légende explicative pré-rendue en tête de *Vue d'ensemble & maîtrise* (`CLS = 0,000`), de `2` barres segmentées 4 couleurs empilées (*Cartes mémoire* puis *Quiz QCM*) sur chaque thème, et remplacement de la barre unicolore `<progress>` de chaque notion clé par une barre segmentée 4 couleurs reflétant immédiatement le travail en cours.
+- **Guide Élève, Ancres `/guide/` & Documentation (`docs/guide/eleve.md`, `docs/guide/parent.md`, `docs/designs/web-portal.md`, `docs/adr/0006-client-side-fsrs-and-local-storage-v2.md`, `src/osarai/site_builder.py`)** : ajout de la section illustrée *« Comment est calculée ta maîtrise ? »* dans le Guide Élève avec tableau des 4 couleurs et exemple concret J1 / J+3 / J+21, génération automatique d'identifiants d'ancre déterministes sur les titres `h2`/`h3` des pages `/guide/*` afin que le lien depuis la légende de `/progression/` ouvre directement l'explication, et mise à jour de l'ADR `0006` et des tests (`tests/test_site_builder.py`).
+
+---
+
 ## [0.10.0] - 2026-12-25
 
 ### Ajouté (Répétition Espacée FSRS-5, Stockage Local `v2` & Tableau de Bord `/progression/` — Phase 2 Jalon 2.2)

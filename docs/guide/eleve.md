@@ -65,8 +65,26 @@ Retrouve une sélection courte et vérifiée de vidéos explicatives, d'exercice
 Clique sur le bouton **Progression** en haut de l'écran (une pastille t'indique directement combien de cartes et de QCM sont dus aujourd'hui) :
 - **À réviser aujourd'hui** : la liste de tous les chapitres qui ont des éléments prêts à réviser, avec des boutons directs **Cartes (X)** et **QCM (Y)** qui ouvrent immédiatement la bonne séance.
 - **Mettre un chapitre en pause après un contrôle** : une fois un devoir passé, tu peux cliquer sur **Mettre en pause** pour masquer ses rappels sans effacer ta maîtrise ni ton historique ; tu pourras le **réactiver** en un clic avant un contrôle bilan ou le Brevet.
-- **Maîtrise par matière, par chapitre et par notion clé** : suis séparément ta progression **Cartes mémoire** et **Quiz QCM** sur le total du programme, et déplie **Détail par notion clé** sur un chapitre pour repérer immédiatement les notions à consolider avant un contrôle.
+- **Maîtrise par matière, par chapitre et par notion clé** : suis séparément ta progression **Cartes mémoire** et **Quiz QCM** grâce aux mêmes barres à 4 couleurs à tous les niveaux (matière, chapitre et notions clés). Sur chaque chapitre, clique directement sur les boutons bleus **Cartes** ou **QCM** pour lancer ta révision, ou déplie **Détail par notion clé** pour repérer les notions à consolider avant un contrôle.
 - **Activité et évolution des scores** : visualise ton activité des 7 derniers jours (cartes et QCM), tes 14 derniers jours d'activité et la progression de tes derniers QCM.
+
+### Comment est calculée ta maîtrise ?
+
+En répétition espacée, réussir une question **une seule fois** aujourd'hui ne suffit pas encore pour la retenir dans 3 semaines : c'est normal qu'un premier passage ne donne pas tout de suite `100 %`. Pour récompenser tes efforts dès ta première séance tout en restant fidèle à ta mémoire long terme, chaque carte ou question QCM compte selon son palier :
+
+| Couleur sur la barre | Palier | Points de maîtrise | Ce que ça signifie pour toi |
+| :--- | :--- | :---: | :--- |
+| **Gris** | **Nouvelle** | `0 %` | Tu ne l'as pas encore vue. |
+| **Ambre** | **En apprentissage (à revoir)** | `0 %` | Tu t'es trompé ou tu as cliqué *À revoir* : corrige-la pour gagner tes premiers points ! |
+| **Ambre** | **En apprentissage (réussie)** | `35 %` | Bravo, tu l'as réussie une première fois (`< 7 jours`). Ta barre se remplit en ambre et ton pourcentage monte tout de suite ! |
+| **Bleu** | **En consolidation** | `70 %` | Tu t'en es souvenu lors de ta révision espacée (`≥ 7 jours`, ou carte notée *Facile*). |
+| **Vert** | **Maîtrisée** | `100 %` | Elle est ancrée durablement dans ta mémoire (`≥ 21 jours`). |
+
+**Exemple concret** sur un quiz de `20` questions :
+1. **Jour 1** : tu réussis `10` questions sur `20` → ta barre s'allume à moitié en **ambre** et ta maîtrise passe tout de suite à **`18 %`** (`10 × 35 % ÷ 20`). Si tu réussis les `20/20` dès le 1er jour, tu atteins **`35 %`** (*1er passage validé !*).
+2. **Quelques jours plus tard** : quand Osarai te les repropose dans *À réviser (SRS)* et que tu réussis de nouveau, tes barres passent au **bleu** et ta maîtrise grimpe vers **`70 %`**.
+3. **Au bout de 3 semaines** : les questions confirmées passent au **vert** jusqu'à **`100 %`** !
+4. Sur un chapitre ou une notion clé, le **Total** combine `60 %` de ta maîtrise *Cartes mémoire* et `40 %` de ta maîtrise *Quiz QCM*.
 
 ## 4. Confort de lecture et installation sur téléphone ou tablette
 
