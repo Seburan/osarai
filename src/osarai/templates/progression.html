@@ -48,30 +48,30 @@
 
   <section class="progression-section" aria-labelledby="overview-heading">
     <div class="section-header">
-      <h2 id="overview-heading">Vue d'ensemble &amp; maîtrise</h2>
+      <h2 id="overview-heading">Vue d'ensemble &amp; progression</h2>
     </div>
-    <div class="srs-legend-bar" aria-label="Légende des paliers de maîtrise">
+    <div class="srs-legend-bar" aria-label="Légende des paliers de répétition espacée">
       <ul class="srs-legend-list">
         <li class="mastery-legend-item">
           <span class="mastery-dot mastery-dot--mastered" aria-hidden="true"></span>
-          <span><strong>Maîtrisée</strong> (100 % · ≥ 21 j)</span>
+          <span><strong>Maîtrisée</strong> (≥ 21 j)</span>
         </li>
         <li class="mastery-legend-item">
           <span class="mastery-dot mastery-dot--consolidating" aria-hidden="true"></span>
-          <span><strong>En consolidation</strong> (70 % · ≥ 7 j)</span>
+          <span><strong>En consolidation</strong> (≥ 7 j)</span>
         </li>
         <li class="mastery-legend-item">
           <span class="mastery-dot mastery-dot--learning" aria-hidden="true"></span>
-          <span><strong>En apprentissage</strong> (35 % · &lt; 7 j)</span>
+          <span><strong>En apprentissage</strong> (&lt; 7 j)</span>
         </li>
         <li class="mastery-legend-item">
           <span class="mastery-dot mastery-dot--new" aria-hidden="true"></span>
-          <span><strong>Nouvelle / à revoir</strong> (0 %)</span>
+          <span><strong>Restante</strong> (nouvelle ou à revoir)</span>
         </li>
       </ul>
       {% if has_guide %}
-      <a href="{{ base_url }}/guide/eleve/#comment-est-calculee-ta-maitrise" class="srs-legend-help">
-        Comment est calculée ma maîtrise ?
+      <a href="{{ base_url }}/guide/eleve/#comment-fonctionne-ta-progression" class="srs-legend-help">
+        Comment fonctionne ma progression ?
       </a>
       {% endif %}
     </div>
@@ -82,14 +82,14 @@
         <p class="kpi-sub">0 carte · 0 QCM · 0 thème</p>
       </article>
       <article class="kpi-card">
-        <p class="kpi-label">Maîtrise Cartes (niveau)</p>
-        <p class="kpi-value">0 %</p>
-        <p class="kpi-sub">0 / 0 étudiée · 0 consolidée</p>
+        <p class="kpi-label">Cartes mémoire (niveau)</p>
+        <p class="kpi-value">0 / 0</p>
+        <p class="kpi-sub">0 maîtrisée · 0 consolidée · 0 en apprentissage</p>
       </article>
       <article class="kpi-card">
-        <p class="kpi-label">Maîtrise QCM (niveau)</p>
-        <p class="kpi-value">0 %</p>
-        <p class="kpi-sub">0 / 0 étudié · 0 consolidé</p>
+        <p class="kpi-label">Quiz QCM (niveau)</p>
+        <p class="kpi-value">0 / 0</p>
+        <p class="kpi-sub">0 maîtrisé · 0 consolidé · 0 en apprentissage</p>
       </article>
       <article class="kpi-card">
         <p class="kpi-label">Activité (7 derniers jours)</p>

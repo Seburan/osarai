@@ -177,20 +177,27 @@ export function getMasteryBucket(card, now = Date.now()) {
 }
 
 /**
- * Retourne le score de maîtrise progressif dans [0, 1] :
- * - Nouvelle ou erreur à revoir (`relearning` / `last_rating === 1`) : 0
- * - En apprentissage réussie (`S < 7 j` et `last_rating >= 2`) : 0.35
- * - En consolidation (`7 <= S < 21 j`) : 0.70
- * - Maîtrisée (`S >= 21 j` et `R >= 0.7`) : 1.0
+ * Retourne vrai si la carte ou question QCM est en échec actif à retravailler
+ * (`relearning` ou dernière évaluation « À revoir »).
  */
-export function getItemMasteryScore(card, now = Date.now()) {
+export function isItemToReview(card) {
   const norm = normalizeCardState(card);
-  if (norm.state === "new" || norm.reps === 0) return 0;
-  if (norm.state === "relearning" || norm.last_rating === 1) return 0;
-  const bucket = getMasteryBucket(norm, now);
-  if (bucket === "mastered") return 1;
-  if (bucket === "consolidating") return 0.7;
-  return 0.35;
+  return norm.reps > 0 && (norm.state === "relearning" || norm.last_rating === 1);
+}
+
+/**
+ * Retourne le palier exact d'affichage sur les barres de répartition 4 états :
+ * - `"mastered"` : S >= 21 j et R >= 0,7 (réussie)
+ * - `"consolidating"` : 7 <= S < 21 j (réussie)
+ * - `"learning"` : S < 7 j et réussie (`last_rating >= 2`, hors `relearning`)
+ * - `"new"` : restante (jamais vue ou erreur en attente de rattrapage)
+ */
+export function getProgressBucket(card, now = Date.now()) {
+  const norm = normalizeCardState(card);
+  if (norm.state === "new" || norm.reps === 0 || isItemToReview(norm)) {
+    return "new";
+  }
+  return getMasteryBucket(norm, now);
 }
 
 function computeGoodIntervalReference(norm, nowMs) {
