@@ -662,8 +662,8 @@ def test_build_site_emits_catalog_json_progression_page_and_srs_controls(
     assert 'id="due-queue-heading" tabindex="-1"' in prog_html
     assert 'id="progression-due-list"' in prog_html
     assert 'class="srs-legend-bar"' in prog_html
-    assert "Maîtrise Cartes (niveau)" in prog_html
-    assert "Maîtrise QCM (niveau)" in prog_html
+    assert "Cartes mémoire (niveau)" in prog_html
+    assert "Quiz QCM (niveau)" in prog_html
     assert 'id="chart-activity-wrap"' in prog_html
     assert 'id="chart-quiz-wrap"' in prog_html
     assert 'id="btn-export-backup-v2"' in prog_html

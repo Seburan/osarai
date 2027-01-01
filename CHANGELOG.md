@@ -9,6 +9,14 @@ Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) 
 
 ---
 
+## [0.10.2] - 2027-01-01
+
+### Modifié (Lisibilité de `/progression/` — Suppression des Pourcentages & Compteurs Exacts)
+- **Compteurs exacts `validés / total` & légendes chiffrées 4 états aux 3 niveaux (`src/osarai/web_assets/js/srs.js`, `progression.js`, `progression.html`, `main.css`)** : suppression complète des pourcentages de maîtrise pondérés (qui créaient un décalage visuel entre la largeur colorée des barres et le pourcentage affiché) au profit de compteurs factuels exacts (`validés / total`) strictement proportionnels au pixel près aux barres de répartition 4 couleurs (*Maîtrisées* vert `≥ 21 j`, *En consolidation* bleu `≥ 7 j`, *En apprentissage* ambre `< 7 j` réussies, *Restantes* gris pour les non vues et erreurs à revoir via `getProgressBucket` / `isItemToReview`) ; affichage systématique de la légende chiffrée 4 états (`Maîtrisées / En consolidation / En apprentissage / Restantes`, avec mention `dont N à revoir` en cas d'erreurs actives) sous chaque barre aux `3` niveaux (**Matière / Curriculum**, **Thème** et **Notion clé**).
+- **Documentation, Feuille de route & Tests (`docs/guide/eleve.md`, `docs/guide/parent.md`, `docs/designs/web-portal.md`, `docs/adr/0006-client-side-fsrs-and-local-storage-v2.md`, `docs/roadmap.md`, `tests/test_site_builder.py`)** : remplacement de la section explicative du Guide Élève par *« Comment fonctionne ta progression ? »* (zéro pourcentage, exemple concret `8 / 18 validés`), alignement de l'ADR `0006` et de la feuille de route Jalon 2.3 (motivation dédiée par points/badges), et actualisation des tests unitaires.
+
+---
+
 ## [0.10.1] - 2026-12-31
 
 ### Modifié (Rationalisation de la Progression SRS & Lisibilité Élève)

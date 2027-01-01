@@ -68,23 +68,21 @@ Clique sur le bouton **Progression** en haut de l'écran (une pastille t'indique
 - **Maîtrise par matière, par chapitre et par notion clé** : suis séparément ta progression **Cartes mémoire** et **Quiz QCM** grâce aux mêmes barres à 4 couleurs à tous les niveaux (matière, chapitre et notions clés). Sur chaque chapitre, clique directement sur les boutons bleus **Cartes** ou **QCM** pour lancer ta révision, ou déplie **Détail par notion clé** pour repérer les notions à consolider avant un contrôle.
 - **Activité et évolution des scores** : visualise ton activité des 7 derniers jours (cartes et QCM), tes 14 derniers jours d'activité et la progression de tes derniers QCM.
 
-### Comment est calculée ta maîtrise ?
+### Comment fonctionne ta progression ?
 
-En répétition espacée, réussir une question **une seule fois** aujourd'hui ne suffit pas encore pour la retenir dans 3 semaines : c'est normal qu'un premier passage ne donne pas tout de suite `100 %`. Pour récompenser tes efforts dès ta première séance tout en restant fidèle à ta mémoire long terme, chaque carte ou question QCM compte selon son palier :
+Sur **Ma progression**, chaque barre représente exactement le nombre de cartes mémoire ou de questions QCM que tu as **validées** (sans pourcentage compliqué qui pourrait prêter à confusion). La longueur colorée de la barre correspond toujours exactement au nombre affiché, et la **couleur** t'indique la solidité dans ta mémoire :
 
-| Couleur sur la barre | Palier | Points de maîtrise | Ce que ça signifie pour toi |
-| :--- | :--- | :---: | :--- |
-| **Gris** | **Nouvelle** | `0 %` | Tu ne l'as pas encore vue. |
-| **Ambre** | **En apprentissage (à revoir)** | `0 %` | Tu t'es trompé ou tu as cliqué *À revoir* : corrige-la pour gagner tes premiers points ! |
-| **Ambre** | **En apprentissage (réussie)** | `35 %` | Bravo, tu l'as réussie une première fois (`< 7 jours`). Ta barre se remplit en ambre et ton pourcentage monte tout de suite ! |
-| **Bleu** | **En consolidation** | `70 %` | Tu t'en es souvenu lors de ta révision espacée (`≥ 7 jours`, ou carte notée *Facile*). |
-| **Vert** | **Maîtrisée** | `100 %` | Elle est ancrée durablement dans ta mémoire (`≥ 21 jours`). |
+| Couleur sur la barre | Palier | Ce que ça signifie pour toi |
+| :--- | :--- | :--- |
+| **Gris** | **Restante** *(nouvelle ou à revoir)* | Pas encore vue, ou erreur que tu n'as pas encore corrigée (elle ne remplit pas la barre tant qu'elle n'est pas réussie). |
+| **Ambre** | **En apprentissage** (`< 7 jours`) | Bravo, tu l'as réussie une première fois ! La barre se remplit immédiatement en ambre. |
+| **Bleu** | **En consolidation** (`≥ 7 jours`) | Tu t'en es souvenu lors de ta révision espacée (ou tu as noté la carte *Facile*). |
+| **Vert** | **Maîtrisée** (`≥ 21 jours`) | Elle est ancrée durablement dans ta mémoire. |
 
-**Exemple concret** sur un quiz de `20` questions :
-1. **Jour 1** : tu réussis `10` questions sur `20` → ta barre s'allume à moitié en **ambre** et ta maîtrise passe tout de suite à **`18 %`** (`10 × 35 % ÷ 20`). Si tu réussis les `20/20` dès le 1er jour, tu atteins **`35 %`** (*1er passage validé !*).
-2. **Quelques jours plus tard** : quand Osarai te les repropose dans *À réviser (SRS)* et que tu réussis de nouveau, tes barres passent au **bleu** et ta maîtrise grimpe vers **`70 %`**.
-3. **Au bout de 3 semaines** : les questions confirmées passent au **vert** jusqu'à **`100 %`** !
-4. Sur un chapitre ou une notion clé, le **Total** combine `60 %` de ta maîtrise *Cartes mémoire* et `40 %` de ta maîtrise *Quiz QCM*.
+**Exemple concret** sur un quiz de `18` questions :
+1. **Jour 1** : tu réponds à `10` questions et tu en réussis `8` (`2` erreurs) → tu vois **`8 / 18 validés`**, une barre remplie exactement à `8 / 18` en **ambre**, et la légende `Maîtrisées : 0 · En consolidation : 0 · En apprentissage : 8 · Restantes : 10 (dont 2 à revoir)`.
+2. **Quelques jours plus tard** : quand tu réussis de nouveau ces questions dans *À réviser (SRS)*, elles passent au **bleu** (*En consolidation*), puis au **vert** (*Maîtrisées*) au bout de 3 semaines !
+3. **L'objectif** : faire passer progressivement toutes tes barres du gris vers l'ambre, puis le bleu, puis **100 % en vert** !
 
 ## 4. Confort de lecture et installation sur téléphone ou tablette
 
