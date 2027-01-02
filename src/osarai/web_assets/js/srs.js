@@ -102,6 +102,7 @@ export function createEmptyCard() {
     reps: 0,
     lapses: 0,
     last_rating: null,
+    had_again: false,
     due: null,
     last_review: null,
   };
@@ -119,13 +120,14 @@ export function normalizeCardState(raw) {
     : 0;
   const ratingNum = Number(raw.last_rating);
   const last_rating = [1, 2, 3, 4].includes(ratingNum) ? ratingNum : null;
+  const had_again = Boolean(raw.had_again || lapses > 0 || (reps > 0 && last_rating === 1));
   const due = typeof raw.due === "string" && Number.isFinite(Date.parse(raw.due)) ? raw.due : null;
   const last_review =
     typeof raw.last_review === "string" && Number.isFinite(Date.parse(raw.last_review))
       ? raw.last_review
       : null;
 
-  return { state, s, d, reps, lapses, last_rating, due, last_review };
+  return { state, s, d, reps, lapses, last_rating, had_again, due, last_review };
 }
 
 export function retrievability(card, now = Date.now()) {
@@ -236,6 +238,7 @@ export function reviewCard(rawCard, rating, now = Date.now()) {
         reps: 1,
         lapses: 0,
         last_rating: 1,
+        had_again: true,
         last_review: nowIso,
         due: new Date(nowMs + AGAIN_DELAY_MINUTES * MS_PER_MINUTE).toISOString(),
         interval_days: AGAIN_DELAY_MINUTES / (24 * 60),
@@ -249,6 +252,7 @@ export function reviewCard(rawCard, rating, now = Date.now()) {
       reps: 1,
       lapses: 0,
       last_rating: safeRating,
+      had_again: false,
       last_review: nowIso,
       due: new Date(nowMs + intervalDays * MS_PER_DAY).toISOString(),
       interval_days: intervalDays,
@@ -271,6 +275,7 @@ export function reviewCard(rawCard, rating, now = Date.now()) {
       reps: prev.reps + 1,
       lapses: prev.lapses + 1,
       last_rating: 1,
+      had_again: true,
       last_review: nowIso,
       due: new Date(nowMs + AGAIN_DELAY_MINUTES * MS_PER_MINUTE).toISOString(),
       interval_days: AGAIN_DELAY_MINUTES / (24 * 60),
@@ -309,6 +314,7 @@ export function reviewCard(rawCard, rating, now = Date.now()) {
     reps: prev.reps + 1,
     lapses: prev.lapses,
     last_rating: safeRating,
+    had_again: Boolean(prev.had_again || prev.lapses > 0),
     last_review: nowIso,
     due: new Date(nextDueMs).toISOString(),
     interval_days: intervalDays,

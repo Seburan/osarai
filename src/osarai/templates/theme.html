@@ -24,24 +24,6 @@
     </div>
   </div>
   <h1>{{ meta.title }}</h1>
-  {% if related_themes %}
-  <nav class="related-themes-bar" aria-label="Chapitres liés dans cette matière">
-    <span class="related-themes-label">
-      {% if related_themes | length == 1 %}Chapitre lié :{% else %}Chapitres liés :{% endif %}
-    </span>
-    <ul class="related-themes-list">
-      {% for rel in related_themes %}
-      <li>
-        {% if rel.is_published %}
-        <a class="related-theme-link" href="{{ base_url }}{{ rel.url }}">{{ rel.title }} →</a>
-        {% else %}
-        <span class="related-theme-upcoming">{{ rel.title }} <span class="preview-upcoming-tag">(à venir)</span></span>
-        {% endif %}
-      </li>
-      {% endfor %}
-    </ul>
-  </nav>
-  {% endif %}
 </header>
 
 <div class="tabs-bar" role="tablist" aria-label="Modes de révision du thème">
@@ -103,6 +85,24 @@
     <article class="prose-summary">
       {{ summary_html | safe }}
     </article>
+    {% if related_themes %}
+    <nav class="related-themes-bar related-themes-bar--summary" aria-label="Chapitres liés dans cette matière">
+      <span class="related-themes-label">
+        {% if related_themes | length == 1 %}Pour aller plus loin — Chapitre lié :{% else %}Pour aller plus loin — Chapitres liés :{% endif %}
+      </span>
+      <ul class="related-themes-list">
+        {% for rel in related_themes %}
+        <li>
+          {% if rel.is_published %}
+          <a class="related-theme-link" href="{{ base_url }}{{ rel.url }}">{{ rel.title }} →</a>
+          {% else %}
+          <span class="related-theme-upcoming">{{ rel.title }} <span class="preview-upcoming-tag">(à venir)</span></span>
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </nav>
+    {% endif %}
   </div>
 </section>
 

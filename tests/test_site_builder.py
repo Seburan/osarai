@@ -495,7 +495,13 @@ def test_build_site_renders_related_themes_bar_and_default_checked_toggles(
     resp_html = (dist_dir / "cycle-4" / "svt" / "la-respiration" / "index.html").read_text(
         encoding="utf-8"
     )
-    assert 'class="related-themes-bar"' in resp_html
+    assert 'class="related-themes-bar related-themes-bar--summary"' in resp_html
+    header_start = resp_html.index('<header class="theme-header">')
+    header_end = resp_html.index("</header>", header_start)
+    assert "related-themes-bar" not in resp_html[header_start:header_end]
+    summary_start = resp_html.index('id="panel-summary"')
+    summary_end = resp_html.index("</section>", summary_start)
+    assert "related-themes-bar--summary" in resp_html[summary_start:summary_end]
     assert (
         'class="related-theme-link" href="/osarai/cycle-4/svt/circulation-sanguine/"' in resp_html
     )
@@ -504,14 +510,14 @@ def test_build_site_renders_related_themes_bar_and_default_checked_toggles(
         'Effort musculaire et commande nerveuse <span class="preview-upcoming-tag">(à venir)</span>'
         in resp_html
     )
-    assert "Chapitres liés :" in html.unescape(resp_html)
+    assert "Pour aller plus loin — Chapitres liés :" in html.unescape(resp_html)
     assert 'id="cards-all-levels-toggle" checked' in resp_html
     assert 'id="quiz-all-levels-toggle" checked' in resp_html
 
     circ_html = (dist_dir / "cycle-4" / "svt" / "circulation-sanguine" / "index.html").read_text(
         encoding="utf-8"
     )
-    assert "Chapitre lié :" in html.unescape(circ_html)
+    assert "Pour aller plus loin — Chapitre lié :" in html.unescape(circ_html)
     assert 'class="related-theme-link" href="/osarai/cycle-4/svt/la-respiration/"' in circ_html
 
 
@@ -631,7 +637,15 @@ def test_build_site_emits_catalog_json_progression_page_and_srs_controls(
     assert summary.themes_count == 1
 
     # 1) Modules JS purs copiés dans `dist/assets/js/`
-    for js_name in ("srs.js", "storage.js", "progression.js", "flashcards.js", "quiz.js", "app.js"):
+    for js_name in (
+        "srs.js",
+        "gamification.js",
+        "storage.js",
+        "progression.js",
+        "flashcards.js",
+        "quiz.js",
+        "app.js",
+    ):
         assert (dist_dir / "assets" / "js" / js_name).is_file()
 
     # 2) Catalogue léger `catalog.json`
@@ -661,6 +675,14 @@ def test_build_site_emits_catalog_json_progression_page_and_srs_controls(
     assert 'id="progression-root"' in prog_html
     assert 'id="due-queue-heading" tabindex="-1"' in prog_html
     assert 'id="progression-due-list"' in prog_html
+    assert 'id="progression-gamification-section"' in prog_html
+    assert 'id="gamification-heading" tabindex="-1"' in prog_html
+    assert 'id="gamification-unlock-banner"' in prog_html
+    assert 'id="weekly-goal-select"' in prog_html
+    assert 'aria-describedby="weekly-goal-hint"' in prog_html
+    assert 'id="weekly-days-strip"' in prog_html
+    assert 'id="badges-collection-details"' in prog_html
+    assert "0 / 57 paliers" in prog_html
     assert 'class="srs-legend-bar"' in prog_html
     assert "Cartes mémoire (niveau)" in prog_html
     assert "Quiz QCM (niveau)" in prog_html
@@ -700,3 +722,8 @@ def test_build_site_emits_catalog_json_progression_page_and_srs_controls(
     assert 'data-card-order="concept"' in theme_html
     assert 'data-quiz-order="concept"' in theme_html
     assert "<kbd>3</kbd>" in theme_html and "<kbd>4</kbd>" in theme_html
+
+    # 5) Page matière : attributs `data-theme-key` et `data-total-items` pour pastilles synchrones
+    svt_html = (dist_dir / "cycle-4" / "svt" / "index.html").read_text(encoding="utf-8")
+    assert 'data-theme-key="cycle-4:svt:la-respiration"' in svt_html
+    assert f'data-total-items="{len(th["card_items"]) + len(th["quiz_items"])}"' in svt_html

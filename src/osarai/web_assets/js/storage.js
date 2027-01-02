@@ -1,7 +1,8 @@
 // Couche de stockage local unifiée v2, migration sans perte v1 -> v2 et sauvegarde portable
 
 import { readFlags, writeFlags } from "./feedback.js";
-import { isCardDueNowOrLearnAhead, normalizeCardState } from "./srs.js";
+import { computeTierFromBuckets } from "./gamification.js";
+import { getProgressBucket, isCardDueNowOrLearnAhead, normalizeCardState } from "./srs.js";
 
 export const GRADE_STORAGE_KEY = "osarai:v1:grade";
 export const THEME_STORAGE_KEY = "osarai:v1:theme";
@@ -12,9 +13,11 @@ export const META_STORAGE_KEY = "osarai:v2:meta";
 
 export const VALID_GRADES = new Set(["6eme", "5eme", "4eme", "3eme", "cycle-4", "all"]);
 export const PROGRESS_KEY_RE = /^(cycle-3|cycle-4):([a-z-]+):([a-z0-9]+(?:-[a-z0-9]+)*)$/;
+export const DEFAULT_WEEKLY_GOAL_DAYS = 3;
 
 const FORBIDDEN_KEYS = new Set(["__proto__", "constructor", "prototype"]);
-const MAX_QUIZ_ATTEMPTS = 20;
+const BADGE_KEY_RE = /^[a-z0-9_]+:[1-4]$/;
+const MAX_QUIZ_ATTEMPTS = 50;
 const MAX_ACTIVITY_DAYS = 365;
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
 
@@ -96,6 +99,55 @@ export function writeMeta(patch) {
     // Stockage local indisponible
   }
   return next;
+}
+
+function clampWeeklyGoalDays(value) {
+  const n = Math.floor(Number(value));
+  if (!Number.isFinite(n)) return DEFAULT_WEEKLY_GOAL_DAYS;
+  return Math.min(5, Math.max(2, n));
+}
+
+function sanitizeBadgeKeys(rawList) {
+  if (!Array.isArray(rawList)) return [];
+  const seen = new Set();
+  for (const item of rawList) {
+    if (typeof item === "string" && BADGE_KEY_RE.test(item)) {
+      seen.add(item);
+    }
+  }
+  return [...seen];
+}
+
+export function getWeeklyGoalDays() {
+  const meta = readMeta();
+  if (meta.weekly_goal_days === undefined) return DEFAULT_WEEKLY_GOAL_DAYS;
+  return clampWeeklyGoalDays(meta.weekly_goal_days);
+}
+
+export function setWeeklyGoalDays(days) {
+  const safe = clampWeeklyGoalDays(days);
+  writeMeta({ weekly_goal_days: safe });
+  window.dispatchEvent(
+    new CustomEvent("osarai:progress-changed", { detail: { weekly_goal_days: safe } })
+  );
+  return safe;
+}
+
+/**
+ * Retourne `null` si `seen_badges` n'a jamais été initialisé (première ouverture après
+ * migration depuis v0.10.x), ou le tableau validé des clés `"<badge_id>:<tier>"` vues.
+ */
+export function getSeenBadges() {
+  const meta = readMeta();
+  if (!Array.isArray(meta.seen_badges)) return null;
+  return sanitizeBadgeKeys(meta.seen_badges);
+}
+
+export function markBadgesSeen(keys) {
+  const current = getSeenBadges() || [];
+  const merged = sanitizeBadgeKeys([...current, ...(Array.isArray(keys) ? keys : [])]);
+  writeMeta({ seen_badges: merged });
+  return merged;
 }
 
 function normalizeQuizObject(rawQuiz) {
@@ -505,12 +557,64 @@ export function summarizeLocalProgressSync(now = Date.now()) {
   };
 }
 
+/**
+ * Calcule de façon synchrone (< 1 ms, zéro requête réseau) le palier d'étoiles (`0..3`)
+ * d'un thème pour l'affichage sur les pages matière (`subject.html`), en excluant les items
+ * en quarantaine et en gérant le repli rétrocompatible v1.
+ */
+export function computeStoredThemeTierSync(themeKey, totalItems, now = Date.now()) {
+  if (!PROGRESS_KEY_RE.test(themeKey) || !Number.isFinite(totalItems) || totalItems <= 0) {
+    return 0;
+  }
+  const entry = readThemeProgress(themeKey);
+  const flaggedIds = getOpenFlaggedItemIds();
+
+  let openFlagsForTheme = 0;
+  for (const flag of readFlags()) {
+    if (
+      flag &&
+      flag.status === "open" &&
+      `${flag.cycle}:${flag.subject}:${flag.theme_slug}` === themeKey
+    ) {
+      openFlagsForTheme += 1;
+    }
+  }
+  const activeTotal = Math.max(0, Math.floor(totalItems) - openFlagsForTheme);
+  if (activeTotal <= 0) return 0;
+
+  const buckets = { new: 0, learning: 0, consolidating: 0, mastered: 0 };
+  for (const [itemId, cardState] of Object.entries(entry.cards || {})) {
+    if (flaggedIds.has(itemId)) continue;
+    const b = getProgressBucket(cardState, now);
+    if (b !== "new") buckets[b] += 1;
+  }
+
+  let quizAnsweredCount = 0;
+  for (const [itemId, qRec] of Object.entries(entry.quiz?.items || {})) {
+    if (flaggedIds.has(itemId) || !qRec || qRec.attempts <= 0) continue;
+    quizAnsweredCount += 1;
+    const b = getProgressBucket(qRec.srs, now);
+    if (b !== "new") buckets[b] += 1;
+  }
+
+  if (quizAnsweredCount === 0 && entry.quiz && entry.quiz.total > 0) {
+    const fallbackPassed = Math.max(0, entry.quiz.best_score || 0);
+    const alreadyValidated = buckets.mastered + buckets.consolidating + buckets.learning;
+    buckets.learning += Math.min(Math.max(0, activeTotal - alreadyValidated), fallbackPassed);
+  }
+
+  return computeTierFromBuckets(buckets, activeTotal);
+}
+
 export function buildBackupV2Payload() {
+  const seenBadges = getSeenBadges();
   return {
     schema: "osarai-backup-v2",
     exported_at: new Date().toISOString(),
     grade: getGrade(),
     theme: getStoredTheme(),
+    weekly_goal_days: getWeeklyGoalDays(),
+    seen_badges: Array.isArray(seenBadges) ? seenBadges : [],
     progress: readAllProgress(),
     activity: readActivity(),
     flags: readFlags(),
@@ -572,6 +676,13 @@ export function inspectBackupPayload(rawObj) {
 
   const safeTheme = rawObj.theme === "light" || rawObj.theme === "dark" ? rawObj.theme : null;
   const safeFlags = rawObj.flags.filter((f) => isPlainObject(f) && typeof f.item_id === "string");
+  const safeWeeklyGoal =
+    rawObj.weekly_goal_days !== undefined && Number.isFinite(Number(rawObj.weekly_goal_days))
+      ? clampWeeklyGoalDays(rawObj.weekly_goal_days)
+      : null;
+  const safeSeenBadges = Array.isArray(rawObj.seen_badges)
+    ? sanitizeBadgeKeys(rawObj.seen_badges)
+    : null;
 
   return {
     valid: true,
@@ -584,6 +695,8 @@ export function inspectBackupPayload(rawObj) {
     normalized: {
       grade: rawObj.grade,
       theme: safeTheme,
+      weekly_goal_days: safeWeeklyGoal,
+      seen_badges: safeSeenBadges,
       progress: normalizedProgress,
       activity: { days: pruneActivityDays(normalizedDays) },
       flags: safeFlags,
@@ -596,9 +709,16 @@ function mergeCardRecords(localCard, incomingCard) {
   if (!incomingCard) return localCard;
   const localTs = localCard.last_review ? Date.parse(localCard.last_review) : 0;
   const inTs = incomingCard.last_review ? Date.parse(incomingCard.last_review) : 0;
-  if (inTs > localTs) return incomingCard;
-  if (localTs > inTs) return localCard;
-  return incomingCard.reps > localCard.reps ? incomingCard : localCard;
+  const hadAgain = Boolean(
+    localCard.had_again ||
+      incomingCard.had_again ||
+      localCard.lapses > 0 ||
+      incomingCard.lapses > 0
+  );
+  if (inTs > localTs) return { ...incomingCard, had_again: hadAgain };
+  if (localTs > inTs) return { ...localCard, had_again: hadAgain };
+  const winner = incomingCard.reps > localCard.reps ? incomingCard : localCard;
+  return { ...winner, had_again: hadAgain };
 }
 
 function mergeQuizRecords(localQuiz, incomingQuiz) {
@@ -743,6 +863,37 @@ export function applyBackupPayload(normalized, mode = "merge") {
     setStoredTheme(normalized.theme);
   }
 
+  const nextMeta = { ...readMeta() };
+  if (safeMode === "replace") {
+    if (normalized.weekly_goal_days !== null && normalized.weekly_goal_days !== undefined) {
+      nextMeta.weekly_goal_days = clampWeeklyGoalDays(normalized.weekly_goal_days);
+    }
+    if (Array.isArray(normalized.seen_badges)) {
+      nextMeta.seen_badges = sanitizeBadgeKeys(normalized.seen_badges);
+    } else {
+      delete nextMeta.seen_badges;
+    }
+  } else {
+    if (
+      nextMeta.weekly_goal_days === undefined &&
+      normalized.weekly_goal_days !== null &&
+      normalized.weekly_goal_days !== undefined
+    ) {
+      nextMeta.weekly_goal_days = clampWeeklyGoalDays(normalized.weekly_goal_days);
+    }
+    if (Array.isArray(normalized.seen_badges) || Array.isArray(nextMeta.seen_badges)) {
+      nextMeta.seen_badges = sanitizeBadgeKeys([
+        ...(Array.isArray(nextMeta.seen_badges) ? nextMeta.seen_badges : []),
+        ...(Array.isArray(normalized.seen_badges) ? normalized.seen_badges : []),
+      ]);
+    }
+  }
+  try {
+    window.localStorage.setItem(META_STORAGE_KEY, JSON.stringify(nextMeta));
+  } catch {
+    // Stockage local indisponible
+  }
+
   window.dispatchEvent(new CustomEvent("osarai:progress-changed", { detail: { mode: safeMode } }));
 }
 
@@ -764,6 +915,12 @@ export function resetAllProgress() {
   clearProgressKeysByPredicate(() => true);
   try {
     window.localStorage.removeItem(ACTIVITY_STORAGE_KEY);
+    const meta = readMeta();
+    if ("seen_badges" in meta) {
+      const nextMeta = { ...meta };
+      delete nextMeta.seen_badges;
+      window.localStorage.setItem(META_STORAGE_KEY, JSON.stringify(nextMeta));
+    }
   } catch {
     // Stockage local indisponible
   }

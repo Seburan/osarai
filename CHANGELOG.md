@@ -9,6 +9,18 @@ Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) 
 
 ---
 
+## [0.11.0] - 2027-01-02
+
+### Ajouté (Gamification Locale Bienveillante — Phase 2 Jalon 2.3)
+- **Étoiles de maîtrise sans points XP (`src/osarai/web_assets/js/gamification.js`, `progression.js`, `storage.js`, `app.js`, `subject.html`)** : ajout de `3` paliers qualitatifs strictement alignés sur les couleurs SRS (**★☆☆ Découvert** ambre dès `≥ 50 %` d'items validés, **★★☆ Solide** bleu dès `≥ 75 %` validés dont `≥ 50 %` consolidés `≥ 7 j`, **★★★ Maîtrisé** vert dès `≥ 85 %` maîtrisés `≥ 21 j`) affichés par **Notion clé**, par **Thème** (sur `/progression/` et injectés de façon synchrone sans `fetch` sur `subject.html`), cumulés par **Matière** (`★ X / Y`) et totalisés pour le **Niveau actif**, offrant une gratification immédiate dès la première séance sur une notion clé.
+- **Collection globale de `15` badges multi-niveaux (`57` paliers) & régularité hebdomadaire bienveillante (`progression.html`, `progression.js`, `srs.js`, `storage.js`, `main.css`)** : ajout dans la section pré-rendue *Étoiles, régularité & badges* (`CLS = 0,000`) d'un objectif hebdomadaire personnalisable (`2`, `3`, `4` ou `5` jours actifs par semaine lundi–dimanche via `Temporal.PlainDate` + repli midi local sans dérive DST, zéro pénalité en cas de vacances) et d'un carnet personnel de `15` badges répartis en `4` familles (`1` badge déclic unique `🌱 Premier déclic` + `14` badges évolutifs en `4` rangs `I · Bronze` → `II · Argent` → `III · Or` → `IV · Platine`, dont `🔁 Persévérance` alimenté par le nouveau drapeau rétrocompatible `had_again` sur les flashcards et `💯 Sans-faute QCM` protégé par le passage de `MAX_QUIZ_ATTEMPTS` de `20` à `50`) ; chaque niveau est identifié par `4` repères WCAG 1.4.1 / AA (étiquette + chiffre romain, `4` points `●○○○`→`●●●●`, bordures & teintes `light-dark()` contrastées `≥ 6,5:1` dont double bordure `3 px double` pour *Platine* + `@media (forced-colors: active)`, barre native `<progress>` et frise des `4` seuils), avec bandeau en ligne fermable (`ariaNotify()` + `#progression-status`) et persistance rétrocompatible de `weekly_goal_days` et `seen_badges` dans `osarai-backup-v2.json`.
+
+### Modifié (Ergonomie des Pages Thèmes, Guides & Feuille de Route)
+- **Allègement de l'en-tête des pages thèmes & lisibilité de `/progression/` (`src/osarai/templates/theme.html`, `src/osarai/web_assets/js/progression.js`, `src/osarai/web_assets/css/main.css`)** : déplacement du bandeau **Pour aller plus loin — Chapitres liés** (`related_themes`) hors de `<header class="theme-header">` vers la fin de la **Fiche de Synthèse** (`#panel-summary`), repli par défaut de la liste des chapitres de chaque matière dans un `<details class="subject-themes-details">` natif (avec préservation en mémoire de l'état ouvert/fermé lors des interactions pour naviguer rapidement entre matières sans scroll excessif), et alignement vertical systématique des métadonnées de notion clé (`.concept-head-meta`) sous leur libellé à toutes les largeurs d'écran.
+- **Guides utilisateur, Architecture & Tests (`docs/guide/eleve.md`, `docs/guide/parent.md`, `docs/designs/web-portal.md`, `docs/roadmap.md`, `tests/test_site_builder.py`)** : documentation des étoiles, de l'objectif hebdomadaire sans pénalité, des `15` badges multi-niveaux (`57` paliers) et du nouvel emplacement de *Chapitres liés*, passage de **Jalon 2.3 (`v0.11.0`)** à *Livré* dans la feuille de route, et ajout des assertions unitaires associées.
+
+---
+
 ## [0.10.2] - 2027-01-01
 
 ### Modifié (Lisibilité de `/progression/` — Suppression des Pourcentages & Compteurs Exacts)

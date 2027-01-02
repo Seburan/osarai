@@ -2,12 +2,14 @@
 
 import { initFeedbackUI, reconcileFlagsWithTheme } from "./feedback.js";
 import { initFlashcards } from "./flashcards.js";
+import { TIER_META } from "./gamification.js";
 import { initProgression } from "./progression.js";
 import { initQuiz } from "./quiz.js";
 import { initSearch } from "./search.js";
 import {
   THEME_STORAGE_KEY,
   VALID_GRADES,
+  computeStoredThemeTierSync,
   getGrade,
   getStoredTheme,
   migrateV1ToV2IfNeeded,
@@ -407,6 +409,49 @@ function initProgressIndicators({ baseUrl }) {
   sync();
 }
 
+function initSubjectTierBadges() {
+  const cards = Array.from(document.querySelectorAll(".theme-card[data-theme-key]"));
+  if (cards.length === 0) return;
+
+  function sync() {
+    for (const card of cards) {
+      const themeKey = card.dataset.themeKey || "";
+      const totalItems = Number(card.dataset.totalItems) || 0;
+      const badgesBox = card.querySelector(".grade-badges");
+      if (!badgesBox) continue;
+
+      const existing = badgesBox.querySelector(".tier-pill");
+      const tier = computeStoredThemeTierSync(themeKey, totalItems);
+      if (tier >= 1) {
+        const meta = TIER_META[tier];
+        const pill = existing || document.createElement("span");
+        pill.className = `tier-pill ${meta.className}`;
+        pill.replaceChildren();
+
+        const starsSpan = document.createElement("span");
+        starsSpan.className = "tier-pill-stars";
+        starsSpan.setAttribute("aria-hidden", "true");
+        starsSpan.textContent = meta.stars;
+
+        const labelSpan = document.createElement("span");
+        labelSpan.textContent = meta.label;
+
+        pill.append(starsSpan, document.createTextNode(" "), labelSpan);
+        if (!existing) {
+          badgesBox.prepend(pill);
+        }
+      } else if (existing) {
+        existing.remove();
+      }
+    }
+  }
+
+  window.addEventListener("osarai:progress-changed", sync);
+  window.addEventListener("osarai:flags-changed", sync);
+  window.addEventListener("storage", sync);
+  sync();
+}
+
 function initThemeToggle() {
   const toggleBtn = document.getElementById("btn-theme-toggle");
   const meta = document.querySelector('meta[name="color-scheme"]');
@@ -462,6 +507,7 @@ function bootstrap() {
   initDialogsAndZoom();
   initSearch({ baseUrl });
   initProgressIndicators({ baseUrl });
+  initSubjectTierBadges();
 
   const feedbackApi = initFeedbackUI({
     repoUrl,

@@ -37,7 +37,9 @@
     <article
       class="theme-card{% if not th.is_published %} theme-card--unpublished{% endif %}"
       data-reperes-levels="{{ th.reperes_levels | join(',') }}"
-      data-published="{{ 'true' if th.is_published else 'false' }}"{% if "5eme" not in th.reperes_levels %}
+      data-published="{{ 'true' if th.is_published else 'false' }}"{% if th.is_published %}
+      data-theme-key="{{ subject.cycle }}:{{ subject.subject }}:{{ th.theme_slug }}"
+      data-total-items="{{ th.cards_count + th.quiz_count }}"{% endif %}{% if "5eme" not in th.reperes_levels %}
       hidden{% endif %}
     >
       <div class="card-meta-row">

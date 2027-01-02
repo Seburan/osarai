@@ -312,7 +312,7 @@ export function initQuiz({
       missed_ids: nextMissedIds,
       updated_at: nowIso,
       items: prevQuiz?.items && typeof prevQuiz.items === "object" ? prevQuiz.items : {},
-      attempts: prevAttempts.slice(-20),
+      attempts: prevAttempts.slice(-50),
     };
     writeThemeProgress(progress);
     if (typeof requestPersist === "function") {

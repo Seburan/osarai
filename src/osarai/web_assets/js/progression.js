@@ -1,12 +1,21 @@
 // Tableau de bord local `/progression/` : file SRS avec pause, maîtrise symétrique Cartes/QCM, courbes SVG et gestion des données
 
 import { isItemQuarantined } from "./feedback.js";
+import {
+  TIER_META,
+  computeGamificationSummary,
+  computeTierFromBuckets,
+  detectNewlyUnlockedBadgeTiers,
+} from "./gamification.js";
 import { getProgressBucket, isCardDueNowOrLearnAhead, isItemToReview } from "./srs.js";
 import {
   applyBackupPayload,
   buildBackupV2Payload,
+  getSeenBadges,
   getStoredTheme,
+  getWeeklyGoalDays,
   inspectBackupPayload,
+  markBadgesSeen,
   readActivity,
   readAllProgress,
   readMeta,
@@ -14,6 +23,7 @@ import {
   resetSubjectProgress,
   resetThemeProgress,
   setThemeSrsPaused,
+  setWeeklyGoalDays,
   toLocalDateKey,
   writeMeta,
 } from "./storage.js";
@@ -102,12 +112,16 @@ function computeThemeStats(theme, progressEntry, nowMs) {
   }
 
   let cardsToReview = 0;
+  let perseveranceCount = 0;
   for (const card of activeCards) {
     const st = cardsMap[card.item_id] || null;
     const b = getProgressBucket(st, nowMs);
     const toRev = isItemToReview(st);
     buckets[b] += 1;
     if (toRev) cardsToReview += 1;
+    if (b !== "new" && (st?.had_again || (st?.lapses || 0) >= 1)) {
+      perseveranceCount += 1;
+    }
     const isDue = isCardDueNowOrLearnAhead(st, nowMs);
     if (isDue) rawDueCount += 1;
 
@@ -153,6 +167,9 @@ function computeThemeStats(theme, progressEntry, nowMs) {
       qToRev = isItemToReview(qRec.srs);
       qBucket = getProgressBucket(qRec.srs, nowMs);
       if (qToRev) quizToReview += 1;
+      if (qBucket !== "new" && qRec.last_ok && qRec.attempts > qRec.correct) {
+        perseveranceCount += 1;
+      }
       const isQDue = Boolean(qRec.srs && isCardDueNowOrLearnAhead(qRec.srs, nowMs));
       if (isQDue) rawQuizDueCount += 1;
       if (cs) {
@@ -185,15 +202,39 @@ function computeThemeStats(theme, progressEntry, nowMs) {
   const totalItems = cardsTotal + quizTotal;
   const totalValidated = cardsValidated + quizValidated;
 
-  const concepts = [...conceptStatsMap.values()].map((cs) => ({
-    ...cs,
-    totalItems: cs.cardsTotal + cs.quizTotal,
-    totalValidated: cs.cardsValidated + cs.quizValidated,
-  }));
+  const combinedBuckets = {
+    new: buckets.new + quizBuckets.new,
+    learning: buckets.learning + quizBuckets.learning,
+    consolidating: buckets.consolidating + quizBuckets.consolidating,
+    mastered: buckets.mastered + quizBuckets.mastered,
+  };
+  const tier = computeTierFromBuckets(combinedBuckets, totalItems);
+
+  const attempts = Array.isArray(quizEntry?.attempts) ? quizEntry.attempts : [];
+  let perfectQuizCount = 0;
+  for (const att of attempts) {
+    const denom = att.answered > 0 ? att.answered : att.total;
+    if (denom >= 8 && att.score >= denom) {
+      perfectQuizCount += 1;
+    }
+  }
+
+  const concepts = [...conceptStatsMap.values()].map((cs) => {
+    const csTotal = cs.cardsTotal + cs.quizTotal;
+    return {
+      ...cs,
+      totalItems: csTotal,
+      totalValidated: cs.cardsValidated + cs.quizValidated,
+      tier: computeTierFromBuckets(cs.buckets, csTotal),
+    };
+  });
 
   return {
     theme,
     srsPaused,
+    tier,
+    perseveranceCount,
+    perfectQuizCount,
     cardsTotal,
     cardsValidated,
     cardsToReview,
@@ -216,9 +257,27 @@ function computeThemeStats(theme, progressEntry, nowMs) {
     totalValidated,
     bestScore: quizEntry?.best_score ?? null,
     bestTotal: quizEntry?.total ?? null,
-    attempts: Array.isArray(quizEntry?.attempts) ? quizEntry.attempts : [],
+    attempts,
     concepts,
   };
+}
+
+function buildTierPill(tier, compact = false) {
+  const meta = TIER_META[tier];
+  if (!meta || tier < 1) return null;
+  const pill = document.createElement("span");
+  pill.className = `tier-pill ${meta.className}${compact ? " tier-pill--sm" : ""}`;
+
+  const starsSpan = document.createElement("span");
+  starsSpan.className = "tier-pill-stars";
+  starsSpan.setAttribute("aria-hidden", "true");
+  starsSpan.textContent = meta.stars;
+
+  const labelSpan = document.createElement("span");
+  labelSpan.textContent = meta.label;
+
+  pill.append(starsSpan, document.createTextNode(" "), labelSpan);
+  return pill;
 }
 
 function buildSegmentedBar({
@@ -269,6 +328,7 @@ function buildSegmentedBar({
   if (showLegend) {
     const legend = document.createElement("ul");
     legend.className = "mastery-legend" + (compact ? " mastery-legend--sm" : "");
+    legend.setAttribute("role", "list");
     for (const s of segments) {
       const li = document.createElement("li");
       li.className = `mastery-legend-item mastery-legend-item--${s.key}`;
@@ -607,6 +667,23 @@ export function initProgression({ baseUrl, getGrade, showToast, requestPersist }
   const dueHeading = document.getElementById("due-queue-heading");
   const duePill = document.getElementById("progression-due-pill");
   const dueList = document.getElementById("progression-due-list");
+
+  const gamificationHeading = document.getElementById("gamification-heading");
+  const gamificationTiersPill = document.getElementById("gamification-tiers-pill");
+  const unlockBanner = document.getElementById("gamification-unlock-banner");
+  const unlockText = document.getElementById("gamification-unlock-text");
+  const dismissUnlockBtn = document.getElementById("btn-dismiss-unlock-banner");
+  const starsValueEl = document.getElementById("gamification-stars-value");
+  const starsTiersEl = document.getElementById("gamification-stars-tiers");
+  const starsConceptsEl = document.getElementById("gamification-stars-concepts");
+  const weeklyGoalSelect = document.getElementById("weekly-goal-select");
+  const weeklyCurrentSummaryEl = document.getElementById("weekly-current-summary");
+  const weeklyDaysStripEl = document.getElementById("weekly-days-strip");
+  const weeklyCompletedSummaryEl = document.getElementById("weekly-completed-summary");
+  const badgesRibbonCountEl = document.getElementById("badges-ribbon-count");
+  const badgesEarnedRibbonEl = document.getElementById("badges-earned-ribbon");
+  const badgesCollectionBodyEl = document.getElementById("badges-collection-body");
+
   const kpiGrid = document.getElementById("progression-kpi-grid");
   const subjectsList = document.getElementById("progression-subjects-list");
   const activityWrap = document.getElementById("chart-activity-wrap");
@@ -632,9 +709,297 @@ export function initProgression({ baseUrl, getGrade, showToast, requestPersist }
   let catalog = null;
   let pendingImport = null;
   let pendingReset = null;
+  let pendingUnlockItems = [];
+  const openSubjectKeys = new Set();
+  const openConceptThemeKeys = new Set();
 
   function announce(msg) {
+    if (typeof document.ariaNotify === "function") {
+      try {
+        document.ariaNotify(msg, { priority: "normal" });
+        return;
+      } catch {
+        // Repli sur la live region polie
+      }
+    }
     if (statusEl) statusEl.textContent = msg;
+  }
+
+  function formatUnlockAnnouncement(items) {
+    if (items.length === 1) {
+      const { badge, rankMeta } = items[0];
+      return `Nouveau palier débloqué : ${badge.icon} ${badge.title} — ${rankMeta.pillLabel} !`;
+    }
+    const labels = items
+      .map(({ badge, rankMeta }) => `${badge.icon} ${badge.title} (${rankMeta.pillLabel})`)
+      .join(" · ");
+    return `${items.length} nouveaux paliers débloqués : ${labels}.`;
+  }
+
+  function renderGamificationSection(summary, allProgress) {
+    const { stars, weekly, badges, families } = summary;
+
+    if (gamificationTiersPill) {
+      gamificationTiersPill.textContent = `${summary.unlockedTiersCount} / ${summary.totalTiersCount} paliers`;
+    }
+
+    if (starsValueEl) {
+      starsValueEl.textContent = `★ ${stars.earned} / ${stars.possible} étoile${stars.possible > 1 ? "s" : ""}`;
+    }
+    if (starsTiersEl) {
+      starsTiersEl.textContent =
+        `${stars.tier1Count} chapitre${stars.tier1Count > 1 ? "s" : ""} ★☆☆ · ` +
+        `${stars.tier2Count} chapitre${stars.tier2Count > 1 ? "s" : ""} ★★☆ · ` +
+        `${stars.tier3Count} chapitre${stars.tier3Count > 1 ? "s" : ""} ★★★`;
+    }
+    if (starsConceptsEl) {
+      const n = stars.starredConceptsCount;
+      starsConceptsEl.textContent =
+        `${n} notion${n > 1 ? "s" : ""} clé${n > 1 ? "s" : ""} étoilée${n > 1 ? "s" : ""} ` +
+        `(sur ${stars.totalConceptsCount})`;
+    }
+
+    if (weeklyGoalSelect && weeklyGoalSelect.value !== String(weekly.goalDays)) {
+      weeklyGoalSelect.value = String(weekly.goalDays);
+    }
+    if (weeklyCurrentSummaryEl) {
+      const goalReached = weekly.currentWeekDone ? " — Objectif atteint ✓" : "";
+      weeklyCurrentSummaryEl.textContent = `Cette semaine : ${weekly.currentWeekActiveCount} / ${weekly.goalDays} jours actifs${goalReached}`;
+      weeklyCurrentSummaryEl.classList.toggle("is-goal-reached", weekly.currentWeekDone);
+    }
+    if (weeklyDaysStripEl) {
+      weeklyDaysStripEl.replaceChildren();
+      for (const day of weekly.currentWeekDays) {
+        const li = document.createElement("li");
+        li.className =
+          "week-day-pill" +
+          (day.active ? " is-active" : "") +
+          (day.isToday ? " is-today" : "");
+
+        const vis = document.createElement("span");
+        vis.setAttribute("aria-hidden", "true");
+        vis.textContent = day.active ? `${day.shortLabel} ✓` : day.shortLabel;
+
+        const sr = document.createElement("span");
+        sr.className = "sr-only";
+        sr.textContent =
+          `${day.fullLabel}${day.isToday ? " (aujourd'hui)" : ""} : ` +
+          `${day.active ? "actif" : "inactif"}`;
+
+        li.append(vis, sr);
+        weeklyDaysStripEl.appendChild(li);
+      }
+    }
+    if (weeklyCompletedSummaryEl) {
+      weeklyCompletedSummaryEl.textContent =
+        `${weekly.completedWeeksCount} semaine${weekly.completedWeeksCount > 1 ? "s" : ""} réussie${weekly.completedWeeksCount > 1 ? "s" : ""} au total · ` +
+        "vacances acceptées sans pénalité";
+    }
+
+    if (badgesRibbonCountEl) {
+      badgesRibbonCountEl.textContent =
+        `${summary.unlockedTiersCount} / ${summary.totalTiersCount} palier${summary.unlockedTiersCount > 1 ? "s" : ""} débloqué${summary.unlockedTiersCount > 1 ? "s" : ""} ` +
+        `(${summary.activeBadgesCount} / ${summary.totalBadgesCount} badge${summary.activeBadgesCount > 1 ? "s" : ""} actif${summary.activeBadgesCount > 1 ? "s" : ""})`;
+    }
+
+    if (badgesEarnedRibbonEl) {
+      badgesEarnedRibbonEl.replaceChildren();
+      const earned = badges
+        .filter((b) => b.unlocked)
+        .sort((a, b) => b.level - a.level);
+
+      if (earned.length === 0) {
+        const note = document.createElement("p");
+        note.className = "badges-empty-note";
+        note.textContent =
+          "Validez votre première carte mémoire ou question QCM pour débloquer 🌱 Premier déclic !";
+        badgesEarnedRibbonEl.appendChild(note);
+      } else {
+        const ul = document.createElement("ul");
+        ul.className = "badges-ribbon-list";
+        ul.setAttribute("role", "list");
+        for (const badge of earned) {
+          const li = document.createElement("li");
+          li.className = `badge-ribbon-pill ${badge.rankMeta.className}`;
+
+          const iconSpan = document.createElement("span");
+          iconSpan.setAttribute("aria-hidden", "true");
+          iconSpan.textContent = badge.icon;
+
+          const titleSpan = document.createElement("span");
+          titleSpan.className = "badge-ribbon-title";
+          titleSpan.textContent = badge.title;
+
+          const rankMetaWrap = document.createElement("span");
+          rankMetaWrap.className = "badge-ribbon-meta";
+
+          const rankSpan = document.createElement("span");
+          rankSpan.className = "badge-ribbon-rank";
+          rankSpan.textContent = badge.rankMeta.pillLabel;
+          rankMetaWrap.appendChild(rankSpan);
+
+          if (!badge.isUnique) {
+            const pipsSpan = document.createElement("span");
+            pipsSpan.className = "badge-pips";
+            pipsSpan.setAttribute("aria-hidden", "true");
+            pipsSpan.textContent = badge.pipsText;
+
+            const srSpan = document.createElement("span");
+            srSpan.className = "sr-only";
+            srSpan.textContent = ` (palier ${badge.level} sur ${badge.maxLevel})`;
+
+            rankMetaWrap.append(document.createTextNode(" "), pipsSpan, srSpan);
+          }
+
+          li.append(
+            iconSpan,
+            document.createTextNode(" "),
+            titleSpan,
+            document.createTextNode(" "),
+            rankMetaWrap
+          );
+
+          ul.appendChild(li);
+        }
+        badgesEarnedRibbonEl.appendChild(ul);
+      }
+    }
+
+    if (badgesCollectionBodyEl) {
+      badgesCollectionBodyEl.replaceChildren();
+      for (const fam of families) {
+        const famBadges = badges.filter((b) => b.family === fam.id);
+        const famUnlocked = famBadges.reduce((acc, b) => acc + b.level, 0);
+        const famTotal = famBadges.reduce((acc, b) => acc + b.maxLevel, 0);
+
+        const famSection = document.createElement("div");
+        famSection.className = "badge-family-block";
+
+        const famHeading = document.createElement("h4");
+        famHeading.className = "badge-family-heading";
+        famHeading.textContent = `${fam.label} — ${famUnlocked} / ${famTotal} paliers`;
+        famSection.appendChild(famHeading);
+
+        const grid = document.createElement("div");
+        grid.className = "badge-family-grid";
+
+        for (const badge of famBadges) {
+          const card = document.createElement("article");
+          card.className =
+            `badge-card ${badge.rankMeta.className}` +
+            (badge.unlocked ? " is-unlocked" : " is-locked");
+
+          const head = document.createElement("div");
+          head.className = "badge-card-head";
+
+          const titleEl = document.createElement("h5");
+          titleEl.className = "badge-card-title";
+          const iconSpan = document.createElement("span");
+          iconSpan.className = "badge-icon";
+          iconSpan.setAttribute("aria-hidden", "true");
+          iconSpan.textContent = badge.icon;
+          titleEl.append(iconSpan, document.createTextNode(` ${badge.title}`));
+
+          const rankBox = document.createElement("div");
+          rankBox.className = "badge-rank-box";
+
+          const rankPill = document.createElement("span");
+          rankPill.className = `badge-rank-pill ${badge.rankMeta.className}`;
+          rankPill.textContent = badge.rankMeta.pillLabel;
+          rankBox.appendChild(rankPill);
+
+          if (!badge.isUnique) {
+            const pips = document.createElement("span");
+            pips.className = "badge-pips";
+            pips.setAttribute("aria-hidden", "true");
+            pips.textContent = badge.pipsText;
+
+            const srPips = document.createElement("span");
+            srPips.className = "sr-only";
+            srPips.textContent = ` (palier ${badge.level} sur ${badge.maxLevel})`;
+
+            rankBox.append(pips, srPips);
+          }
+
+          head.append(titleEl, rankBox);
+
+          const descEl = document.createElement("p");
+          descEl.className = "badge-card-desc";
+          descEl.textContent = badge.description;
+
+          const progWrap = document.createElement("div");
+          progWrap.className = "badge-progress-wrap";
+
+          const progId = `badge-prog-${badge.id}`;
+          const progLabel = document.createElement("p");
+          progLabel.id = progId;
+          progLabel.className = "badge-progress-text";
+          progLabel.textContent = badge.detailNote
+            ? `${badge.progressText} (${badge.detailNote})`
+            : badge.progressText;
+
+          const progEl = document.createElement("progress");
+          progEl.className = `badge-progress ${badge.rankMeta.className}`;
+          progEl.value = badge.progressValue;
+          progEl.max = Math.max(1, badge.nextTarget);
+          progEl.setAttribute("aria-labelledby", progId);
+
+          progWrap.append(progLabel, progEl);
+          card.append(head, descEl, progWrap);
+
+          if (!badge.isUnique) {
+            const ladder = document.createElement("ul");
+            ladder.className = "badge-thresholds";
+            ladder.setAttribute("role", "list");
+            ladder.setAttribute("aria-label", `Paliers pour ${badge.title}`);
+
+            badge.thresholds.forEach((threshold, idx) => {
+              const stepLi = document.createElement("li");
+              const isReached = idx < badge.level;
+              const isNext = idx === badge.level;
+              stepLi.className =
+                "badge-threshold-step" +
+                (isReached ? " is-reached" : isNext ? " is-next" : "");
+              stepLi.textContent = isReached ? `✓ ${threshold}` : String(threshold);
+              ladder.appendChild(stepLi);
+            });
+            card.appendChild(ladder);
+          }
+
+          grid.appendChild(card);
+        }
+
+        famSection.appendChild(grid);
+        badgesCollectionBodyEl.appendChild(famSection);
+      }
+    }
+
+    // Détection polie des nouveaux paliers débloqués (sans spammer lors de la 1re migration)
+    const storedSeen = getSeenBadges();
+    const { allUnlockedKeys, newlyUnlocked } = detectNewlyUnlockedBadgeTiers(
+      badges,
+      storedSeen || []
+    );
+    if (storedSeen === null) {
+      markBadgesSeen(allUnlockedKeys);
+    } else if (newlyUnlocked.length > 0) {
+      markBadgesSeen(allUnlockedKeys);
+      const existingIds = new Set(pendingUnlockItems.map((it) => it.badge.id));
+      for (const item of newlyUnlocked) {
+        if (!existingIds.has(item.badge.id)) {
+          pendingUnlockItems.push(item);
+        }
+      }
+    }
+
+    const dialogIsOpen = Boolean(document.querySelector("dialog[open]"));
+    if (pendingUnlockItems.length > 0 && !dialogIsOpen && unlockBanner && unlockText) {
+      const msg = formatUnlockAnnouncement(pendingUnlockItems);
+      pendingUnlockItems = [];
+      unlockText.textContent = msg;
+      unlockBanner.hidden = false;
+      announce(msg);
+    }
   }
 
   function handlePauseToggle(themeKey, themeTitle, nextPaused, restoreFocusToDue = false) {
@@ -726,6 +1091,16 @@ export function initProgression({ baseUrl, getGrade, showToast, requestPersist }
       computeThemeStats(th, allProgress[th.key], nowMs)
     );
     const totalDueAllGrades = allThemeStats.reduce((acc, s) => acc + s.totalDueCount, 0);
+
+    // 1b. Section Étoiles, régularité & 15 badges multi-niveaux (57 paliers)
+    const gamificationSummary = computeGamificationSummary({
+      allThemeStats,
+      scopedThemeStats: themeStats,
+      activity,
+      goalDays: getWeeklyGoalDays(),
+      nowMs,
+    });
+    renderGamificationSection(gamificationSummary, allProgress);
 
     // 1. File unifiée « À réviser aujourd'hui » (Cartes + QCM) + Chapitres en pause
     const dueStats = themeStats
@@ -1030,6 +1405,26 @@ export function initProgression({ baseUrl, getGrade, showToast, requestPersist }
           subjLink.textContent = subj.subject_label;
           h3.appendChild(subjLink);
 
+          const headPills = document.createElement("div");
+          headPills.className = "mastery-subject-pills";
+
+          if (subjThemes.length > 0) {
+            const subjStarsEarned = subjThemes.reduce((acc, st) => acc + (st.tier || 0), 0);
+            const subjStarsPossible = subjThemes.length * 3;
+            const starsPill = document.createElement("span");
+            starsPill.className = "subject-stars-pill";
+            const sGlyph = document.createElement("span");
+            sGlyph.setAttribute("aria-hidden", "true");
+            sGlyph.textContent = "★ ";
+            const sTxt = document.createElement("span");
+            sTxt.textContent = `${subjStarsEarned} / ${subjStarsPossible}`;
+            const sSr = document.createElement("span");
+            sSr.className = "sr-only";
+            sSr.textContent = " étoiles obtenues";
+            starsPill.append(sGlyph, sTxt, sSr);
+            headPills.appendChild(starsPill);
+          }
+
           const metaSpan = document.createElement("span");
           metaSpan.className = "coverage-pill";
           const pair =
@@ -1040,7 +1435,8 @@ export function initProgression({ baseUrl, getGrade, showToast, requestPersist }
             subjDueTotal > 0 ? ` · ${subjDueTotal} à réviser` : ""
           }`;
 
-          head.append(h3, metaSpan);
+          headPills.appendChild(metaSpan);
+          head.append(h3, headPills);
           card.appendChild(head);
 
           if (subjThemes.length === 0) {
@@ -1079,6 +1475,39 @@ export function initProgression({ baseUrl, getGrade, showToast, requestPersist }
             })
           );
 
+          const subjKey = `${subj.cycle}:${subj.subject}`;
+          const startedThemesCount = subjThemes.filter(
+            (st) => st.cardsStudied > 0 || st.quizStudied > 0
+          ).length;
+          const pausedThemesCount = subjThemes.filter((st) => st.srsPaused).length;
+
+          const subjectDetails = document.createElement("details");
+          subjectDetails.className = "subject-themes-details";
+          subjectDetails.dataset.subjectKey = subjKey;
+          subjectDetails.open = openSubjectKeys.has(subjKey);
+          subjectDetails.addEventListener("toggle", () => {
+            if (subjectDetails.open) {
+              openSubjectKeys.add(subjKey);
+            } else {
+              openSubjectKeys.delete(subjKey);
+            }
+          });
+
+          const subjectSummary = document.createElement("summary");
+          const summaryParts = [
+            `${subjThemes.length} chapitre${subjThemes.length > 1 ? "s" : ""}`,
+          ];
+          if (startedThemesCount > 0) {
+            summaryParts.push(
+              `${startedThemesCount} commencé${startedThemesCount > 1 ? "s" : ""}`
+            );
+          }
+          if (pausedThemesCount > 0) {
+            summaryParts.push(`${pausedThemesCount} en pause`);
+          }
+          subjectSummary.textContent = `Détail par chapitre (${summaryParts.join(" · ")})`;
+          subjectDetails.appendChild(subjectSummary);
+
           const themeListEl = document.createElement("div");
           themeListEl.className = "mastery-theme-list";
 
@@ -1096,6 +1525,11 @@ export function initProgression({ baseUrl, getGrade, showToast, requestPersist }
 
             const tBadges = document.createElement("div");
             tBadges.className = "mastery-theme-badges";
+
+            const themeTierPill = buildTierPill(st.tier, false);
+            if (themeTierPill) {
+              tBadges.appendChild(themeTierPill);
+            }
 
             const totalTag = document.createElement("span");
             totalTag.className = "mastery-pct-tag mastery-pct-tag--total";
@@ -1195,12 +1629,21 @@ export function initProgression({ baseUrl, getGrade, showToast, requestPersist }
             if (st.concepts.length > 0) {
               const details = document.createElement("details");
               details.className = "concept-details";
+              details.open = openConceptThemeKeys.has(st.theme.key);
+              details.addEventListener("toggle", () => {
+                if (details.open) {
+                  openConceptThemeKeys.add(st.theme.key);
+                } else {
+                  openConceptThemeKeys.delete(st.theme.key);
+                }
+              });
               const summary = document.createElement("summary");
               summary.textContent = `Détail par notion clé (${st.concepts.length})`;
               details.appendChild(summary);
 
               const ul = document.createElement("ul");
               ul.className = "concept-list";
+              ul.setAttribute("role", "list");
               for (const cs of st.concepts) {
                 const li = document.createElement("li");
                 li.className = "concept-row";
@@ -1212,11 +1655,20 @@ export function initProgression({ baseUrl, getGrade, showToast, requestPersist }
                 cName.className = "concept-name";
                 cName.textContent = cs.label;
 
+                const cHeadMeta = document.createElement("div");
+                cHeadMeta.className = "concept-head-meta";
+
+                const conceptTierPill = buildTierPill(cs.tier, true);
+                if (conceptTierPill) {
+                  cHeadMeta.appendChild(conceptTierPill);
+                }
+
                 const cTotal = document.createElement("span");
                 cTotal.className = "concept-total-badge";
                 cTotal.textContent = `${cs.totalValidated} / ${cs.totalItems} validé${cs.totalValidated > 1 ? "s" : ""}`;
+                cHeadMeta.appendChild(cTotal);
 
-                cHead.append(cName, cTotal);
+                cHead.append(cName, cHeadMeta);
 
                 const cMetrics = document.createElement("span");
                 cMetrics.className = "concept-metrics";
@@ -1250,7 +1702,8 @@ export function initProgression({ baseUrl, getGrade, showToast, requestPersist }
             themeListEl.appendChild(tBox);
           }
 
-          card.appendChild(themeListEl);
+          subjectDetails.appendChild(themeListEl);
+          card.appendChild(subjectDetails);
           subjectsList.appendChild(card);
         }
       }
@@ -1283,6 +1736,26 @@ export function initProgression({ baseUrl, getGrade, showToast, requestPersist }
 
     populateResetDropdowns(allProgress);
     syncResetSelectorsUI();
+  }
+
+  // Objectif hebdomadaire bienveillant & fermeture du bandeau d'annonce de badges
+  if (weeklyGoalSelect) {
+    weeklyGoalSelect.addEventListener("change", () => {
+      const saved = setWeeklyGoalDays(weeklyGoalSelect.value);
+      if (typeof requestPersist === "function") {
+        requestPersist();
+      }
+      announce(`Objectif hebdomadaire mis à jour : ${saved} jours actifs par semaine.`);
+    });
+  }
+
+  if (dismissUnlockBtn && unlockBanner) {
+    dismissUnlockBtn.addEventListener("click", () => {
+      unlockBanner.hidden = true;
+      if (gamificationHeading) {
+        gamificationHeading.focus();
+      }
+    });
   }
 
   // Export JSON v2
