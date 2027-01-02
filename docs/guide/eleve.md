@@ -9,9 +9,9 @@ Ce guide explique pas à pas comment utiliser Osarai sur ordinateur, tablette ou
    - En sciences (*Physique-Chimie*, *SVT*, *Technologie*), les professeurs peuvent aborder certains chapitres dans un ordre différent selon les collèges : si tu ne trouves pas un thème dans ta classe, sélectionne **Cycle 4 (5e–3e)** ou **Tout le collège** dans le même menu.
 2. **Utilise la barre de recherche** en haut de la page :
    - Tape un mot-clé de ton cahier (par exemple *alvéole*, *sonar*, *fraction*, *démographie*), même sans accent : Osarai te propose immédiatement les chapitres correspondants.
-3. **Repère les chapitres disponibles et à venir** :
-   - Sur la page d'une matière, les chapitres sont rangés dans l'ordre du programme officiel. Les chapitres **disponibles** s'ouvrent d'un clic ; les chapitres grisés marqués **À venir** indiquent les thèmes du programme pas encore publiés.
-   - Certains chapitres liés (par exemple *Signaux sonores (1/2)* et *(2/2)*) affichent un bandeau **Chapitres liés** en haut de page pour passer d'un volet à l'autre en un clic.
+3. **Repère les chapitres disponibles, à venir et tes étoiles** :
+   - Sur la page d'une matière, les chapitres sont rangés dans l'ordre du programme officiel. Les chapitres **disponibles** s'ouvrent d'un clic (et affichent tes étoiles **★☆☆ Découvert**, **★★☆ Solide** ou **★★★ Maîtrisé** dès que tu progresses) ; les chapitres grisés marqués **À venir** indiquent les thèmes du programme pas encore publiés.
+   - En fin de **Fiche de Synthèse**, un bandeau **Pour aller plus loin — Chapitres liés** te permet de passer en un clic aux chapitres complémentaires (par exemple *Signaux sonores (1/2)* et *(2/2)*).
 
 ## 2. Les 4 onglets d'un chapitre
 
@@ -83,6 +83,20 @@ Sur **Ma progression**, chaque barre représente exactement le nombre de cartes 
 1. **Jour 1** : tu réponds à `10` questions et tu en réussis `8` (`2` erreurs) → tu vois **`8 / 18 validés`**, une barre remplie exactement à `8 / 18` en **ambre**, et la légende `Maîtrisées : 0 · En consolidation : 0 · En apprentissage : 8 · Restantes : 10 (dont 2 à revoir)`.
 2. **Quelques jours plus tard** : quand tu réussis de nouveau ces questions dans *À réviser (SRS)*, elles passent au **bleu** (*En consolidation*), puis au **vert** (*Maîtrisées*) au bout de 3 semaines !
 3. **L'objectif** : faire passer progressivement toutes tes barres du gris vers l'ambre, puis le bleu, puis **100 % en vert** !
+
+### Tes étoiles, ton objectif de la semaine et tes `15` badges multi-niveaux
+
+Pour t'encourager sans aucun classement stressant, **Ma progression** suit trois repères bienveillants :
+
+- **Tes étoiles de maîtrise (par notion clé, chapitre et matière)** : elles reprennent les mêmes `3` couleurs que tes barres de révision :
+  - **★☆☆ Découvert** *(ambre)* : au moins la moitié des cartes et QCM validés (*En apprentissage* ou mieux) — accessible dès ta première séance sur une notion clé !
+  - **★★☆ Solide** *(bleu)* : au moins `3/4` validés dont la moitié en *Consolidation* ou *Maîtrisés* (`≥ 7 jours`).
+  - **★★★ Maîtrisé** *(vert)* : au moins `85 %` au palier *Maîtrisé* (`≥ 21 jours`).
+  - Chaque matière cumule tes étoiles de chapitres (**★ X / Y**), et les chapitres étoilés affichent aussi leur pastille sur la page de la matière.
+- **Ton objectif de la semaine (vacances acceptées !)** : choisis ton rythme (**2**, **3**, **4** ou **5 jours actifs par semaine**, `1` seule révision par jour suffit). Osarai compte tes **semaines réussies au total**, même si elles ne se suivent pas : tu ne perds jamais rien pendant les vacances ou en cas d'absence.
+- **Ton carnet de `15` badges multi-niveaux (`57` paliers)** : valable sur tout ton parcours au collège (toutes classes et matières confondues), avec le badge déclic **🌱 Premier déclic** et `14` badges évolutifs en `4` niveaux progressifs :
+  - **`I · Bronze`** (`●○○○`) → **`II · Argent`** (`●●○○`) → **`III · Or`** (`●●●○`) → **`IV · Platine`** (`●●●●`).
+  - Déplie **Collection complète** pour voir exactement ce qu'il te reste avant le palier suivant de chaque badge (y compris **🔁 Persévérance**, qui récompense les erreurs que tu as corrigées !).
 
 ## 4. Confort de lecture et installation sur téléphone ou tablette
 

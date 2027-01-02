@@ -46,6 +46,104 @@
     </div>
   </section>
 
+  <section
+    id="progression-gamification-section"
+    class="progression-section"
+    aria-labelledby="gamification-heading"
+  >
+    <div class="section-header">
+      <div class="section-header-title">
+        <h2 id="gamification-heading" tabindex="-1">Étoiles, régularité &amp; badges</h2>
+        <span id="gamification-tiers-pill" class="coverage-pill">0 / 57 paliers</span>
+      </div>
+    </div>
+
+    <div id="gamification-unlock-banner" class="unlock-banner" hidden>
+      <p id="gamification-unlock-text" class="unlock-banner-text"></p>
+      <button
+        type="button"
+        id="btn-dismiss-unlock-banner"
+        class="btn btn-subtle unlock-banner-close"
+      >
+        Fermer
+      </button>
+    </div>
+
+    <div class="gamification-grid">
+      <article class="gamification-card stars-card">
+        <h3>Étoiles de maîtrise (<span data-current-grade-label>classe de 5ème</span>)</h3>
+        <p id="gamification-stars-value" class="kpi-value">★ 0 / 0 étoile</p>
+        <p id="gamification-stars-tiers" class="kpi-sub">
+          0 chapitre ★☆☆ · 0 chapitre ★★☆ · 0 chapitre ★★★
+        </p>
+        <p id="gamification-stars-concepts" class="kpi-sub">0 notion clé étoilée</p>
+      </article>
+
+      <article class="gamification-card weekly-goal-card">
+        <div class="weekly-goal-head">
+          <h3>Objectif de la semaine</h3>
+          <div class="weekly-goal-control">
+            <label for="weekly-goal-select" class="sr-only">Objectif de jours actifs par semaine</label>
+            <select
+              id="weekly-goal-select"
+              class="select-input weekly-goal-select"
+              aria-describedby="weekly-goal-hint"
+            >
+              <option value="2">2 j / semaine</option>
+              <option value="3" selected>3 j / semaine</option>
+              <option value="4">4 j / semaine</option>
+              <option value="5">5 j / semaine</option>
+            </select>
+          </div>
+        </div>
+        <p id="weekly-current-summary" class="weekly-current-summary">
+          Cette semaine : 0 / 3 jours actifs
+        </p>
+        <ul
+          id="weekly-days-strip"
+          class="week-days-strip"
+          role="list"
+          aria-label="Jours actifs de la semaine en cours (lundi à dimanche)"
+        >
+          <li class="week-day-pill"><span aria-hidden="true">L</span><span class="sr-only">Lundi : inactif</span></li>
+          <li class="week-day-pill"><span aria-hidden="true">M</span><span class="sr-only">Mardi : inactif</span></li>
+          <li class="week-day-pill"><span aria-hidden="true">M</span><span class="sr-only">Mercredi : inactif</span></li>
+          <li class="week-day-pill"><span aria-hidden="true">J</span><span class="sr-only">Jeudi : inactif</span></li>
+          <li class="week-day-pill"><span aria-hidden="true">V</span><span class="sr-only">Vendredi : inactif</span></li>
+          <li class="week-day-pill"><span aria-hidden="true">S</span><span class="sr-only">Samedi : inactif</span></li>
+          <li class="week-day-pill"><span aria-hidden="true">D</span><span class="sr-only">Dimanche : inactif</span></li>
+        </ul>
+        <p id="weekly-completed-summary" class="kpi-sub">
+          0 semaine réussie au total · vacances acceptées sans pénalité
+        </p>
+        <p id="weekly-goal-hint" class="weekly-goal-hint">
+          1 révision par jour suffit ; l'objectif choisi s'applique au bilan de vos semaines.
+        </p>
+      </article>
+    </div>
+
+    <div class="badges-panel">
+      <div class="badges-ribbon-head">
+        <h3 id="badges-ribbon-heading">Badges &amp; paliers (profil global)</h3>
+        <p id="badges-ribbon-count" class="badges-ribbon-count">
+          0 / 57 paliers débloqués (0 / 15 badges actifs)
+        </p>
+      </div>
+      <div id="badges-earned-ribbon" class="badges-earned-ribbon">
+        <p class="badges-empty-note">
+          Validez votre première carte mémoire ou question QCM pour débloquer 🌱 Premier déclic !
+        </p>
+      </div>
+
+      <details id="badges-collection-details" class="badges-collection-details">
+        <summary id="badges-collection-summary">
+          Collection complète (15 badges · 57 paliers en 4 familles)
+        </summary>
+        <div id="badges-collection-body" class="badges-collection-body"></div>
+      </details>
+    </div>
+  </section>
+
   <section class="progression-section" aria-labelledby="overview-heading">
     <div class="section-header">
       <h2 id="overview-heading">Vue d'ensemble &amp; progression</h2>
